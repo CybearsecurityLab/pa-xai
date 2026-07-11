@@ -10,9 +10,15 @@
 # Submit:   qsub experiments/1/jobs/rerun_pa_explain.pbs
 # Watch:    qstat -u $USER      (and `freegpus` shows gpu-queue availability)
 #
-# TODO before first submit — confirm against the Kodiak docs / `module avail`:
+# Dependencies: `uv sync` installs prebuilt wheels only (verified — no source
+# builds), and torch is the cu130 build which BUNDLES its own CUDA 13 runtime
+# (cuda_toolkit-13.0.2, cupy-cuda13x, nvidia-*-cu13 wheels). So NO cuda toolkit
+# module is needed or wanted — the system modules only go to cuda12.8 (< 13.0).
+# The only runtime requirement is an NVIDIA driver new enough for CUDA 13.0;
+# we assert torch.cuda.is_available() below before doing real work.
+#
+# TODO before first submit — confirm against the Kodiak docs:
 #   * queue name + resource syntax (select/ngpus/ncpus) below
-#   * the module load lines (CUDA + Python/uv)
 # =====================================================================
 #PBS -N pa_xai_explain
 #PBS -q gpu
@@ -25,19 +31,19 @@ set -euo pipefail
 
 # --- Environment -----------------------------------------------------
 # We are only allowed the `gpu` queue (gpu001-005). The scheduler pins the
-# GPUs; do not hand-pick nodes.
-module purge
-# TODO: adjust to the exact module names on Kodiak (`module avail`)
-module load cuda        || echo "WARN: adjust cuda module name"
-module load python      || echo "WARN: adjust python/uv module name"
-
+# GPUs; do not hand-pick nodes. No CUDA module load — torch bundles cu130.
 cd "$PBS_O_WORKDIR"
 
 echo "Host: $(hostname)   GPUs: ${CUDA_VISIBLE_DEVICES:-scheduler-assigned}"
-nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv || true
+nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total --format=csv || true
 
-# uv builds torch here (heavy) — correct on a compute node, never on login.
+# Install prebuilt wheels (no compile). Frozen = use the committed lock.
 uv sync --frozen
+
+# Fail fast if the node driver is too old for the bundled CUDA 13 runtime.
+uv run --no-sync python -c "import torch; assert torch.cuda.is_available(), \
+    'CUDA not available — node driver too old for cu130 torch'; \
+    print('CUDA OK:', torch.cuda.device_count(), 'GPU(s),', torch.version.cuda)"
 
 # --- 1) SMOKE TEST: tiny run first to validate the optimized code -----
 # 100 samples on one dataset. Confirms PA-SHAP medoid background + PA-LIME
