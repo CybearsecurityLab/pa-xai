@@ -183,10 +183,17 @@ class XGBWrapper:
 
     @staticmethod
     def _to_gpu(X):
-        """Move input to GPU via cupy for XGBoost GPU inference."""
-        import cupy as cp
-        if isinstance(X, np.ndarray):
-            return cp.asarray(X)
+        """Move input to GPU via cupy for XGBoost GPU inference.
+
+        No-op fallback on CPU compute nodes (no GPU / cupy CUDA init fails), so
+        XGB inference works when this job is routed to the CPU `batch` queue.
+        """
+        try:
+            import cupy as cp
+            if isinstance(X, np.ndarray):
+                return cp.asarray(X)
+        except (ImportError, RuntimeError):
+            pass  # no GPU (CPU node) / cupy CUDA init failure — use CPU array
         return X
 
     @staticmethod

@@ -1,0 +1,42 @@
+#!/bin/bash
+# =====================================================================
+# CPU half of the workload split: the tree-model PA explanations
+# (PA-SHAP-RF/XGB, PA-LIME-RF/XGB) are CPU-bound, so route them to the
+# `batch` CPU queue instead of tying up a scarce gpu-queue node.
+# The DNN/CNN methods (SHAP-deep, IG, DeepLIFT) stay on the GPU job.
+#
+# Submit:  qsub experiments/1/jobs/rerun_pa_explain_cpu.pbs
+# Watch:   qstat -s <jobid> ; tail -f pa_xai_explain_cpu.log
+# =====================================================================
+#PBS -N pa_xai_cpu
+#PBS -q batch
+#PBS -l select=1:ncpus=36:mem=128gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -o pa_xai_explain_cpu.log
+
+set -euo pipefail
+
+# No CUDA modules — this is a CPU node. cupy paths fall back to numpy.
+cd "$PBS_O_WORKDIR"
+echo "Host: $(hostname)  CPUs: $(nproc)"
+
+uv sync --frozen
+# Sanity: torch imports on CPU (cuda simply unavailable here).
+uv run --no-sync python -c "import torch; print('torch', torch.__version__, '| cuda avail:', torch.cuda.is_available())"
+
+# --- 1) SMOKE TEST: tree models, 100 samples, one dataset -------------
+echo "=== CPU SMOKE TEST (rf,xgb; 100 samples, cic-ids-2017) ==="
+uv run --no-sync python experiments/1/main.py \
+    --xai-mode p --phase explain \
+    --models rf xgb \
+    --datasets cic-ids-2017 \
+    --num-explain-samples 100 \
+    --output-dir experiments/1/results/_smoke_cpu
+
+# --- 2) FULL tree-model re-run (uncomment once smoke passes) ----------
+# echo "=== CPU FULL (rf,xgb; all datasets, 10000 samples) ==="
+# uv run --no-sync python experiments/1/main.py \
+#     --xai-mode p --phase explain --models rf xgb
+
+echo "DONE"

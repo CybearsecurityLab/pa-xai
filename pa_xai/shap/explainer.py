@@ -334,8 +334,11 @@ class ProtocolAwareSHAP:
         if self.backend == "tree":
             X = x_row.reshape(1, -1)
             if hasattr(self.model, 'get_booster'):
-                import cupy as cp
-                X = cp.asarray(X)
+                try:
+                    import cupy as cp
+                    X = cp.asarray(X)
+                except (ImportError, RuntimeError):
+                    pass  # no GPU (e.g. CPU compute node) — predict on CPU array
             return int(self.model.predict(X)[0])
         elif self.backend == "kernel":
             preds = self.model(x_row.reshape(1, -1))
@@ -571,7 +574,8 @@ class ProtocolAwareSHAP:
             try:
                 import cupy as cp
                 dm = xgb.DMatrix(cp.asarray(X_explain))
-            except ImportError:
+            except (ImportError, RuntimeError):
+                # no GPU (CPU compute node) or cupy CUDA init failure — CPU path
                 dm = xgb.DMatrix(X_explain)
             raw = self.model.get_booster().predict(dm)
             if raw.ndim == 1:
