@@ -26,20 +26,13 @@ uv sync --frozen
 uv run --no-sync python -c "import torch; print('torch', torch.__version__, '| cuda avail:', torch.cuda.is_available())"
 
 # Models aren't committed, so we train + explain the tree models here (all CPU).
-# --- 1) SMOKE TEST: train+explain rf,xgb, 100 samples, one dataset ----
-echo "=== CPU SMOKE TEST (train+explain rf,xgb; 100 samples, cic-ids-2017) ==="
+# Smoke test (100 samples, cic-ids-2017) passed on 2026-07-11; running full now.
+# --- FULL tree-model run: train + explain RF/XGB, all datasets ---------
+# Writes to results/protocol-aware; models saved to results/models/<ds>/ for the
+# GPU job. num_explain_samples defaults to 10000 (config) so fixed per-run costs
+# amortise and the per-sample latency is representative.
+echo "=== CPU FULL (train+explain rf,xgb; all datasets) ==="
 uv run --no-sync python experiments/1/main.py \
-    --xai-mode p --phase all \
-    --models rf xgb \
-    --datasets cic-ids-2017 \
-    --num-explain-samples 100 \
-    --output-dir experiments/1/results/_smoke_cpu
-
-# --- 2) FULL tree-model run (uncomment once smoke passes) -------------
-# Trains + explains RF/XGB across all datasets on CPU. Models are saved to
-# experiments/1/results/models/<dataset>/ so the GPU job can reuse them.
-# echo "=== CPU FULL (train+explain rf,xgb; all datasets, 10000 samples) ==="
-# uv run --no-sync python experiments/1/main.py \
-#     --xai-mode p --phase all --models rf xgb
+    --xai-mode p --phase all --models rf xgb
 
 echo "DONE"
