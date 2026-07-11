@@ -38,25 +38,29 @@ nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total --form
 # Install prebuilt wheels (no compile). Frozen = use the committed lock.
 uv sync --frozen
 
-# Fail fast if the node driver is too old for the bundled CUDA 13 runtime.
+# Fail fast if the node driver is too old for the cu126 runtime.
 uv run --no-sync python -c "import torch; assert torch.cuda.is_available(), \
-    'CUDA not available — node driver too old for cu130 torch'; \
-    print('CUDA OK:', torch.cuda.device_count(), 'GPU(s),', torch.version.cuda)"
+    'CUDA not available — node driver too old'; \
+    print('CUDA OK:', torch.cuda.device_count(), 'GPU(s),', torch.version.cuda, \
+    '| archs', torch.cuda.get_arch_list())"
 
-# --- 1) SMOKE TEST: tiny run first to validate the optimized code -----
-# 100 samples on one dataset. Confirms PA-SHAP medoid background + PA-LIME
-# explain_batch run end-to-end and produce attributions before the full run.
-echo "=== SMOKE TEST (100 samples, cic-ids-2017) ==="
-uv run python experiments/1/main.py \
-    --xai-mode p --phase explain \
+# GPU half of the split: train + explain the NEURAL models (DNN, CNN-LSTM,
+# CNN-GRU). RF/XGB run on the CPU batch job. Models aren't committed, so we
+# --phase all (train+explain+evaluate). Results merge into results/protocol-aware.
+
+# --- 1) SMOKE TEST: DNN only, one dataset, 100 explain samples --------
+# Validates the GPU path end-to-end: train DNN, then PA-SHAP-deep / PA-IG /
+# PA-DeepLIFT with the optimized code, on real data.
+echo "=== GPU SMOKE TEST (train+explain dnn; cic-ids-2017, 100 samples) ==="
+uv run --no-sync python experiments/1/main.py \
+    --xai-mode p --phase all --models dnn \
     --datasets cic-ids-2017 \
     --num-explain-samples 100 \
     --output-dir experiments/1/results/_smoke
 
-# --- 2) FULL RE-RUN: regenerate PA latency + attribution tables -------
-# Uncomment once the smoke test passes. Writes to results/protocol-aware/;
-# all_results.json now merges + snapshots (never wipes prior runs).
-# echo "=== FULL PA RE-RUN (all datasets, 10000 samples) ==="
-# uv run python experiments/1/main.py --xai-mode p --phase explain
+# --- 2) FULL neural re-run (uncomment once smoke passes) --------------
+# echo "=== GPU FULL (train+explain dnn,cnn-lstm,cnn-gru; all datasets) ==="
+# uv run --no-sync python experiments/1/main.py \
+#     --xai-mode p --phase all --models dnn cnn-lstm cnn-gru
 
 echo "DONE"
