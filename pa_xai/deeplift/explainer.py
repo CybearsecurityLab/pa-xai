@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import threading
 import warnings
 from contextlib import contextmanager
 
@@ -84,6 +85,11 @@ class ProtocolAwareDeepLIFT:
             )
         self.multiply_by_inputs = multiply_by_inputs
         self.eps = eps
+        # Thread-local DeepLift (+ its model clone). captum registers/removes
+        # hooks on the model inside attribute(), so a single clone shared across
+        # the harness's worker threads would race; a per-thread clone is built
+        # once and reused, removing the per-call copy.deepcopy(model).
+        self._local = threading.local()
 
         # Precompute one baseline per output class: the training sample
         # whose logit for that class is closest to zero.
@@ -91,6 +97,21 @@ class ProtocolAwareDeepLIFT:
 
     def _get_device(self) -> torch.device:
         return next(self.model.parameters()).device
+
+    def _get_deeplift(self):
+        """Get or build this thread's cached DeepLift (one clone per thread)."""
+        dl = getattr(self._local, "dl", None)
+        if dl is None:
+            from captum.attr import DeepLift
+            device = self._get_device()
+            softmax_model = _SoftmaxModel(copy.deepcopy(self.model).to(device))
+            softmax_model.eval()
+            dl = DeepLift(
+                softmax_model, eps=self.eps,
+                multiply_by_inputs=self.multiply_by_inputs,
+            )
+            self._local.dl = dl
+        return dl
 
     @torch.no_grad()
     def _precompute_baselines(
@@ -131,8 +152,6 @@ class ProtocolAwareDeepLIFT:
         target: int | None = None,
         return_convergence_delta: bool = False,
     ) -> ExplanationResult:
-        from captum.attr import DeepLift
-
         device = self._get_device()
         x_tensor = torch.tensor(x_row, dtype=torch.float32, device=device).unsqueeze(0)
 
@@ -145,10 +164,7 @@ class ProtocolAwareDeepLIFT:
         baseline = self._baselines[target]
         baseline_tensor = torch.tensor(baseline, dtype=torch.float32, device=device).unsqueeze(0).requires_grad_(True)
 
-        model_clone = copy.deepcopy(self.model).to(device)
-        softmax_model = _SoftmaxModel(model_clone)
-        softmax_model.eval()
-        dl = DeepLift(softmax_model, eps=self.eps, multiply_by_inputs=self.multiply_by_inputs)
+        dl = self._get_deeplift()
 
         convergence_delta = None
         with warnings.catch_warnings(), _disable_cudnn_for_rnn(self.model):
