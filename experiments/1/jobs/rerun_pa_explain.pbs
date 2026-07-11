@@ -10,19 +10,14 @@
 # Submit:   qsub experiments/1/jobs/rerun_pa_explain.pbs
 # Watch:    qstat -u $USER      (and `freegpus` shows gpu-queue availability)
 #
-# Dependencies: `uv sync` installs prebuilt wheels only (verified — no source
-# builds), and torch is the cu130 build which BUNDLES its own CUDA 13 runtime
-# (cuda_toolkit-13.0.2, cupy-cuda13x, nvidia-*-cu13 wheels). So NO cuda toolkit
-# module is needed or wanted — the system modules only go to cuda12.8 (< 13.0).
-# The only runtime requirement is an NVIDIA driver new enough for CUDA 13.0;
-# we assert torch.cuda.is_available() below before doing real work.
-#
-# TODO before first submit — confirm against the Kodiak docs:
-#   * queue name + resource syntax (select/ngpus/ncpus) below
+# Hardware: gpu-queue nodes are Tesla P100 (sm_60) and V100 (sm_70), driver 570
+# / CUDA 12.8 max. The env is built on torch cu126 (ships sm_60+sm_70). We load
+# the matching CUDA 12.6 toolkit + cuDNN modules so cupy/xgboost find the CUDA
+# runtime + nvcc, then assert torch.cuda.is_available() before real work.
 # =====================================================================
 #PBS -N pa_xai_explain
 #PBS -q gpu
-#PBS -l select=1:ncpus=16:ngpus=2:mem=64gb
+#PBS -l select=1:ncpus=32:ngpus=2:mem=128gb
 #PBS -l walltime=12:00:00
 #PBS -j oe
 #PBS -o pa_xai_explain.log
@@ -30,8 +25,11 @@
 set -euo pipefail
 
 # --- Environment -----------------------------------------------------
-# We are only allowed the `gpu` queue (gpu001-005). The scheduler pins the
-# GPUs; do not hand-pick nodes. No CUDA module load — torch bundles cu130.
+# We are only allowed the `gpu` queue (gpu001-005). Load the CUDA 12.6 toolkit
+# + cuDNN that match the torch cu126 build (P100/V100, driver 570 / CUDA 12.8).
+module load cuda12.6/toolkit
+module load cudnn9.6-cuda12.6
+
 cd "$PBS_O_WORKDIR"
 
 echo "Host: $(hostname)   GPUs: ${CUDA_VISIBLE_DEVICES:-scheduler-assigned}"
