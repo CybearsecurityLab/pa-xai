@@ -5,34 +5,33 @@
 # `batch` CPU queue instead of tying up a scarce gpu-queue node.
 # The DNN/CNN methods (SHAP-deep, IG, DeepLIFT) stay on the GPU job.
 #
-# Submit:  qsub experiments/1/jobs/rerun_pa_explain_cpu.pbs
-# Watch:   qstat -s <jobid> ; tail -f pa_xai_explain_cpu.log
+# One job per dataset (multi-node fan-out): pass -v DATASET=<name>. Without it,
+# runs all datasets on this one node. Use submit_cpu_fanout.sh to launch all 4.
+# Submit one:  qsub -v DATASET=cic-ids-2017 experiments/1/jobs/rerun_pa_explain_cpu.pbs
+# Fan out all: bash experiments/1/jobs/submit_cpu_fanout.sh
 # =====================================================================
 #PBS -N pa_xai_cpu
 #PBS -q batch
 #PBS -l select=1:ncpus=36:mem=128gb
 #PBS -l walltime=24:00:00
 #PBS -j oe
-#PBS -o pa_xai_explain_cpu.log
 
 set -euo pipefail
 
 # No CUDA modules — this is a CPU node. cupy paths fall back to numpy.
 cd "$PBS_O_WORKDIR"
-echo "Host: $(hostname)  CPUs: $(nproc)"
+echo "Host: $(hostname)  CPUs: $(nproc)  NCPUS(alloc)=${NCPUS:-?}  DATASET=${DATASET:-ALL}"
 
 uv sync --frozen
-# Sanity: torch imports on CPU (cuda simply unavailable here).
 uv run --no-sync python -c "import torch; print('torch', torch.__version__, '| cuda avail:', torch.cuda.is_available())"
 
 # Models aren't committed, so we train + explain the tree models here (all CPU).
-# Smoke test (100 samples, cic-ids-2017) passed on 2026-07-11; running full now.
-# --- FULL tree-model run: train + explain RF/XGB, all datasets ---------
-# Writes to results/protocol-aware; models saved to results/models/<ds>/ for the
-# GPU job. num_explain_samples defaults to 10000 (config) so fixed per-run costs
-# amortise and the per-sample latency is representative.
-echo "=== CPU FULL (train+explain rf,xgb; all datasets) ==="
+# DATASET (if set) restricts to one dataset so 4 jobs fan out across nodes;
+# results merge by dataset key into results/protocol-aware. 10000 explain samples
+# (config default) so fixed per-run costs amortise into a representative latency.
+DS_ARG="${DATASET:+--datasets $DATASET}"
+echo "=== CPU train+explain rf,xgb  (${DATASET:-all datasets}) ==="
 uv run --no-sync python experiments/1/main.py \
-    --xai-mode p --phase all --models rf xgb
+    --xai-mode p --phase all --models rf xgb $DS_ARG
 
 echo "DONE"

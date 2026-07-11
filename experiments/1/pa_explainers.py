@@ -21,6 +21,23 @@ from explainers import ExplanationResult
 
 logger = logging.getLogger(__name__)
 
+
+def _allocated_cpus() -> int:
+    """CPUs actually allocated to this job, not the whole host.
+
+    os.cpu_count() reports all physical cores (e.g. 48 on a Kodiak regular node),
+    so deriving worker counts from it over-subscribes a smaller PBS allocation
+    (ncpus=36). Prefer PBS's $NCPUS, then the cpuset affinity mask.
+    """
+    ncpus = os.environ.get("NCPUS") or os.environ.get("PBS_NCPUS")
+    if ncpus and ncpus.isdigit():
+        return max(1, int(ncpus))
+    try:
+        return max(1, len(os.sched_getaffinity(0)))
+    except AttributeError:
+        return os.cpu_count() or 1
+
+
 # How many LIME instances to process before writing a checkpoint to disk.
 # If the run crashes, at most this many instances of work are lost.
 CHECKPOINT_BATCH_SIZE = 500
@@ -233,7 +250,7 @@ def pa_explain_lime(
         lime_num_samples = tuned
 
     if n_jobs is None:
-        total_cpus = os.cpu_count() or 1
+        total_cpus = _allocated_cpus()
         frac = getattr(config, "cpu_fraction", 0.9)
         n_jobs = max(1, int(total_cpus * frac))
 
@@ -352,7 +369,7 @@ def pa_explain_ig(
             time_per_sample_ms=0.0, total_time_s=0.0,
         )
 
-    total_cpus = os.cpu_count() or 1
+    total_cpus = _allocated_cpus()
     frac = getattr(config, "cpu_fraction", 0.9)
     n_jobs = max(1, min(int(total_cpus * frac), 8))
 
@@ -434,7 +451,7 @@ def pa_explain_deeplift(
             time_per_sample_ms=0.0, total_time_s=0.0,
         )
 
-    total_cpus = os.cpu_count() or 1
+    total_cpus = _allocated_cpus()
     frac = getattr(config, "cpu_fraction", 0.9)
     n_jobs = max(1, min(int(total_cpus * frac), 8))
 
@@ -537,7 +554,7 @@ def pa_generate_all_explanations(
     ])
     # Tree SHAPs and DNN SHAP are now batched (single vectorised call) —
     # only LIMEs need parallel CPU workers.
-    total_cpus = os.cpu_count() or 1
+    total_cpus = _allocated_cpus()
     frac = getattr(config, "cpu_fraction", 0.9)
     usable_cpus = max(1, int(total_cpus * frac))
     n_jobs_each = max(1, usable_cpus // max(1, lime_job_count))
