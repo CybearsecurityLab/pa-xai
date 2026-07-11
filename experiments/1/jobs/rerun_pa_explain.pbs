@@ -1,0 +1,58 @@
+#!/bin/bash
+# =====================================================================
+# Re-run the Protocol-Aware explanation phase to validate + measure the
+# latency optimizations (PA-SHAP background summarization, PA-LIME batching).
+#
+# Runs on a GPU compute node — NEVER on the login node. The explain phase is
+# mixed CPU+GPU: DNN SHAP / IG / DeepLIFT are GPU-bound, tree SHAP and LIME
+# neighborhood generation are CPU-bound, so we ask for GPUs *and* many CPUs.
+#
+# Submit:   qsub experiments/1/jobs/rerun_pa_explain.pbs
+# Watch:    qstat -u $USER      (and `freegpus` shows gpu-queue availability)
+#
+# TODO before first submit — confirm against the Kodiak docs / `module avail`:
+#   * queue name + resource syntax (select/ngpus/ncpus) below
+#   * the module load lines (CUDA + Python/uv)
+# =====================================================================
+#PBS -N pa_xai_explain
+#PBS -q gpu
+#PBS -l select=1:ncpus=16:ngpus=2:mem=64gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o pa_xai_explain.log
+
+set -euo pipefail
+
+# --- Environment -----------------------------------------------------
+# We are only allowed the `gpu` queue (gpu001-005). The scheduler pins the
+# GPUs; do not hand-pick nodes.
+module purge
+# TODO: adjust to the exact module names on Kodiak (`module avail`)
+module load cuda        || echo "WARN: adjust cuda module name"
+module load python      || echo "WARN: adjust python/uv module name"
+
+cd "$PBS_O_WORKDIR"
+
+echo "Host: $(hostname)   GPUs: ${CUDA_VISIBLE_DEVICES:-scheduler-assigned}"
+nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv || true
+
+# uv builds torch here (heavy) — correct on a compute node, never on login.
+uv sync --frozen
+
+# --- 1) SMOKE TEST: tiny run first to validate the optimized code -----
+# 100 samples on one dataset. Confirms PA-SHAP medoid background + PA-LIME
+# explain_batch run end-to-end and produce attributions before the full run.
+echo "=== SMOKE TEST (100 samples, cic-ids-2017) ==="
+uv run python experiments/1/main.py \
+    --xai-mode p --phase explain \
+    --datasets cic-ids-2017 \
+    --num-explain-samples 100 \
+    --output-dir experiments/1/results/_smoke
+
+# --- 2) FULL RE-RUN: regenerate PA latency + attribution tables -------
+# Uncomment once the smoke test passes. Writes to results/protocol-aware/;
+# all_results.json now merges + snapshots (never wipes prior runs).
+# echo "=== FULL PA RE-RUN (all datasets, 10000 samples) ==="
+# uv run python experiments/1/main.py --xai-mode p --phase explain
+
+echo "DONE"
