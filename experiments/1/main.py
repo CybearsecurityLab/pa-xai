@@ -727,11 +727,26 @@ def run_experiment(
         logger.info(f"Dataset {ds_name} completed in {ds_elapsed:.1f}s")
         all_results[ds_name] = ds_results
 
-    # Save combined results
+    # Save combined results — append, never wipe. Merge into the canonical file
+    # so a partial re-run keeps datasets it didn't touch, and also drop a
+    # timestamped snapshot so no run's results are ever lost.
     combined_path = config.output_dir / "all_results.json"
+    merged: dict = {}
+    if combined_path.exists():
+        try:
+            with open(combined_path) as f:
+                merged = json.load(f)
+        except (json.JSONDecodeError, OSError) as e:
+            logger.warning(f"Could not read existing {combined_path} ({e}); starting fresh")
+            merged = {}
+    merged.update(all_results)
     with open(combined_path, "w") as f:
+        json.dump(merged, f, indent=2, default=_json_serialize)
+
+    snapshot_path = config.output_dir / f"all_results_{time.strftime('%Y%m%d_%H%M%S')}.json"
+    with open(snapshot_path, "w") as f:
         json.dump(all_results, f, indent=2, default=_json_serialize)
-    logger.info(f"\nAll results saved to {combined_path}")
+    logger.info(f"\nAll results merged into {combined_path} (snapshot: {snapshot_path.name})")
 
     # Generate summary plots
     try:
