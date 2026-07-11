@@ -97,6 +97,7 @@ class ProtocolAwareIG:
         self.model = model
         self.multiply_by_inputs = multiply_by_inputs
         self.use_softmax = use_softmax
+        self._forward_model: nn.Module | None = None  # cached; built once
 
         self._baselines = self._precompute_baselines(X_train, batch_size)
 
@@ -135,14 +136,16 @@ class ProtocolAwareIG:
         return {c: sample for c, (_, sample) in best.items()}
 
     def _get_forward_model(self) -> nn.Module:
-        device = self._get_device()
-        model_clone = copy.deepcopy(self.model).to(device)
-        if self.use_softmax:
-            m = _SoftmaxModel(model_clone)
-        else:
-            m = model_clone
-        m.eval()
-        return m
+        # Built once and cached: previously every explain call deep-copied the
+        # whole model (per-sample setup cost). The wrapper never mutates weights,
+        # so one shared eval-mode clone is reused across all samples/threads.
+        if self._forward_model is None:
+            device = self._get_device()
+            model_clone = copy.deepcopy(self.model).to(device)
+            m = _SoftmaxModel(model_clone) if self.use_softmax else model_clone
+            m.eval()
+            self._forward_model = m
+        return self._forward_model
 
     def _compute_ig(self, x_tensor, baseline_tensor, x_row, target, n_steps):
         """Compute IG using Sequential Path to guarantee completeness.
@@ -181,12 +184,17 @@ class ProtocolAwareIG:
                 + alphas_t * (x_tensor[cont_indices] - baseline_tensor[cont_indices])
             )
 
-            total_grads = torch.zeros_like(x_tensor)
-            for i, step_size in enumerate(step_sizes):
-                interp_point = path[i].requires_grad_(True)
-                output = forward_model(interp_point.unsqueeze(0))
-                output[0, target].backward()
-                total_grads += interp_point.grad * step_size
+            # Single batched forward+backward over all quadrature nodes instead
+            # of n_steps sequential batch-size-1 passes. The rows are independent,
+            # so d(sum_i out_i)/d(path)[i] == d(out_i)/d(path_i) — exactly the
+            # per-step gradient the loop computed, at a fraction of the launches.
+            path.requires_grad_(True)
+            outputs = forward_model(path)
+            grads = torch.autograd.grad(outputs[:, target].sum(), path)[0]
+            step_sizes_t = torch.tensor(
+                step_sizes, dtype=torch.float32, device=device,
+            ).unsqueeze(1)
+            total_grads = (grads * step_sizes_t).sum(dim=0)
 
             if self.multiply_by_inputs:
                 attributions[cont_indices] = (
@@ -204,10 +212,13 @@ class ProtocolAwareIG:
         if disc_indices:
             x_mixed[disc_indices] = baseline_tensor[disc_indices]
 
+        # One batched forward over [baseline, mixed, input] instead of three.
         with torch.no_grad():
-            F_baseline = forward_model(baseline_tensor.unsqueeze(0))[0, target].item()
-            F_mixed = forward_model(x_mixed.unsqueeze(0))[0, target].item()
-            F_input = forward_model(x_tensor.unsqueeze(0))[0, target].item()
+            triple = torch.stack([baseline_tensor, x_mixed, x_tensor], dim=0)
+            F_vals = forward_model(triple)[:, target]
+            F_baseline = float(F_vals[0].item())
+            F_mixed = float(F_vals[1].item())
+            F_input = float(F_vals[2].item())
 
         if disc_indices:
             discrete_diff = F_input - F_mixed
