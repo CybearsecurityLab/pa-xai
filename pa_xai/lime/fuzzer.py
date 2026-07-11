@@ -150,8 +150,10 @@ class DomainConstraintFuzzer:
         s = self.schema
         d = len(x_row)
 
-        # Start with copies of x_row
-        neighborhood = np.tile(x_row, (num_samples, 1)).astype(np.float64)
+        # Start with copies of x_row. float32 halves the host<->device transfer
+        # cost when this neighborhood is fed to a GPU predict_fn; the model
+        # already casts to float32 internally, so no precision is lost downstream.
+        neighborhood = np.tile(x_row, (num_samples, 1)).astype(np.float32)
 
         # Identify continuous columns (everything not discrete, not protocol)
         discrete_set = set(s.discrete_indices)

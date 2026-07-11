@@ -101,6 +101,12 @@ class ExplainerConfig:
     shap_background_summary_k: int | None = 32
     lime_num_features: int = 10
     lime_num_samples: int = 2000
+    # PA-LIME batching: explain this many instances per batched predict_fn call.
+    # Batching amortises the per-call model-invocation overhead (GPU launch +
+    # transfer for NNs) that dominates per-instance LIME latency.
+    lime_batch_instances: int = 128
+    # Cap rows per forward pass inside a batched predict (bounds GPU memory).
+    lime_predict_batch_size: int = 32768
     ig_n_steps: int = 50
     ig_internal_batch_size: int = 8192
     num_explain_samples: int = 10000

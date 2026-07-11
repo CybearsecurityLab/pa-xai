@@ -232,16 +232,21 @@ def pa_explain_lime(
         logger.info(f"  PA-LIME auto-tuned num_samples: {config.lime_num_samples} → {tuned}")
         lime_num_samples = tuned
 
-    # loky (process-based) for tree models to bypass GIL;
-    # threading for neural nets whose predict_fn forwards to GPU.
-    is_tree = model_name.upper() in ("RF", "XGB")
-    backend = "loky" if is_tree else "threading"
-
     if n_jobs is None:
         total_cpus = os.cpu_count() or 1
         frac = getattr(config, "cpu_fraction", 0.9)
         n_jobs = max(1, int(total_cpus * frac))
-    logger.info(f"  PA-LIME {model_name}: {n_jobs} workers, backend={backend}")
+
+    # Batched prediction: explain lime_batch_instances instances per batched
+    # predict_fn call, amortising the per-call model-invocation overhead that
+    # dominates per-instance LIME. Neighborhood generation + surrogate fitting
+    # run across n_jobs CPU threads inside explain_batch.
+    lime_batch_instances = getattr(config, "lime_batch_instances", 128)
+    predict_batch_size = getattr(config, "lime_predict_batch_size", 32768)
+    logger.info(
+        f"  PA-LIME {model_name}: batched predict "
+        f"({lime_batch_instances} instances/call, {n_jobs} CPU threads)"
+    )
 
     # ── Resume from checkpoint if one exists ──
     n_features = X_explain.shape[1]
@@ -261,32 +266,32 @@ def pa_explain_lime(
 
     logger.info(f"  {len(remaining)}/{n} samples remaining")
 
-    def _explain_one(i):
-        r = explainer.explain_instance(
-            X_explain[i], predict_fn,
-            num_samples=lime_num_samples,
-        )
-        return i, r.attributions
-
     start = time.time()
 
-    # Process in checkpoint-sized batches, reusing the worker pool.
-    with Parallel(n_jobs=n_jobs, backend=backend, verbose=1,
-                   batch_size=50, pre_dispatch="2*n_jobs",
-                   max_nbytes="100M") as parallel:
-        for batch_off in range(0, len(remaining), CHECKPOINT_BATCH_SIZE):
-            batch = remaining[batch_off : batch_off + CHECKPOINT_BATCH_SIZE]
+    # Process remaining instances in prediction-batches; flush a checkpoint
+    # every CHECKPOINT_BATCH_SIZE completed instances.
+    since_ckpt = 0
+    for sub_off in range(0, len(remaining), lime_batch_instances):
+        sub = remaining[sub_off : sub_off + lime_batch_instances]
+        sub_results = explainer.explain_batch(
+            X_explain[sub], predict_fn,
+            num_samples=lime_num_samples,
+            predict_batch_size=predict_batch_size,
+            n_jobs=n_jobs,
+        )
+        for j, idx in enumerate(sub):
+            attributions[idx] = sub_results[j].attributions
+            done[idx] = True
 
-            batch_results = parallel(
-                delayed(_explain_one)(i) for i in batch
-            )
-
-            for idx, attrs in batch_results:
-                attributions[idx] = attrs
-                done[idx] = True
-
+        since_ckpt += len(sub)
+        if since_ckpt >= CHECKPOINT_BATCH_SIZE:
             _save_checkpoint(ckpt_path, attributions, done)
             logger.info(f"  Checkpoint saved: {int(done.sum())}/{n} complete")
+            since_ckpt = 0
+
+    if since_ckpt > 0:
+        _save_checkpoint(ckpt_path, attributions, done)
+        logger.info(f"  Checkpoint saved: {int(done.sum())}/{n} complete")
 
     elapsed = time.time() - start
 

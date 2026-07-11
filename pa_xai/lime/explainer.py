@@ -12,6 +12,19 @@ from pa_xai.core.result import ExplanationResult
 from pa_xai.core.schemas import DatasetSchema
 
 
+def _predict_chunked(predict_fn, X: np.ndarray, chunk: int | None) -> np.ndarray:
+    """Call predict_fn over X in row-chunks and concatenate.
+
+    Bounds peak memory (e.g. GPU) when X is a large concatenation of many
+    instances' neighborhoods — DNNWrapper.predict_proba uploads the whole
+    input at once, so we cap the rows per forward pass.
+    """
+    if chunk is None or len(X) <= chunk:
+        return predict_fn(X)
+    parts = [predict_fn(X[i:i + chunk]) for i in range(0, len(X), chunk)]
+    return np.concatenate(parts, axis=0)
+
+
 class ProtocolAwareLIME:
     """Protocol-Aware Local Interpretable Model-Agnostic Explanations.
 
@@ -63,13 +76,31 @@ class ProtocolAwareLIME:
         Returns:
             ExplanationResult with attributions, fidelity, feature names.
         """
-        d = len(x_row)
-
         # 1. Generate constrained neighborhood
         neighborhood = self.fuzzer.generate(x_row, num_samples, sigma)
 
         # 2. Get black-box predictions
         raw_preds = predict_fn(neighborhood)
+
+        # 3-4. Fit the weighted local surrogate.
+        return self._fit_surrogate(
+            neighborhood, raw_preds, num_samples, kernel_width, class_to_explain,
+        )
+
+    def _fit_surrogate(
+        self,
+        neighborhood: np.ndarray,
+        raw_preds: np.ndarray,
+        num_samples: int,
+        kernel_width: float | None,
+        class_to_explain: int | None,
+    ) -> ExplanationResult:
+        """Fit the weighted Ridge surrogate on a neighborhood + its predictions.
+
+        Shared by explain_instance (per-sample predict) and explain_batch
+        (one batched predict split across instances).
+        """
+        d = neighborhood.shape[1]
 
         # Handle multi-class
         predicted_class = None
@@ -81,18 +112,16 @@ class ProtocolAwareLIME:
         else:
             y_neighborhood = raw_preds
 
-        # 3. Compute proximity weights (euclidean distance in original space)
+        # Proximity weights (euclidean distance to the query, i.e. row 0).
+        # Direct norm avoids sklearn's per-call array validation + generic dispatch.
         query = neighborhood[0:1]
-        distances = pairwise_distances(
-            neighborhood, query, metric="euclidean"
-        ).flatten()
+        distances = np.linalg.norm(neighborhood - query, axis=1)
 
         if kernel_width is None:
             kernel_width = 0.75 * np.sqrt(d)
 
         weights = np.exp(-(distances ** 2) / (2 * kernel_width ** 2))
 
-        # 4. Fit weighted Ridge surrogate
         surrogate = Ridge(alpha=self.ridge_alpha)
         surrogate.fit(neighborhood, y_neighborhood, sample_weight=weights)
 
@@ -111,6 +140,59 @@ class ProtocolAwareLIME:
             intercept=float(surrogate.intercept_),
             local_prediction=local_prediction,
         )
+
+    def explain_batch(
+        self,
+        X_rows: np.ndarray,
+        predict_fn,
+        num_samples: int = 2000,
+        sigma: float | np.ndarray = 0.1,
+        kernel_width: float | None = None,
+        class_to_explain: int | None = None,
+        predict_batch_size: int | None = 32768,
+        n_jobs: int | None = None,
+    ) -> list[ExplanationResult]:
+        """Explain K instances with a SINGLE batched predict_fn call.
+
+        Per-instance PA-LIME is dominated by ``predict_fn`` on the
+        ``num_samples``-row neighborhood; issued one instance at a time it pays
+        the model-invocation overhead (GPU launch + host<->device transfer for
+        NNs, or joblib/predict dispatch for trees) K times.  This method
+        generates every instance's constrained neighborhood, concatenates them
+        into one ``(K * num_samples, D)`` matrix, and predicts once (chunked to
+        bound memory), then fits the K local surrogates independently.
+
+        Neighborhood generation and surrogate fitting are CPU-bound and released
+        from the GIL by numpy/sklearn, so they optionally run across ``n_jobs``
+        threads; the batched predict is the GPU-bound part.  Returns one
+        ExplanationResult per input row, in input order.
+        """
+        X_rows = np.asarray(X_rows)
+        k = len(X_rows)
+
+        def _gen(i):
+            return self.fuzzer.generate(X_rows[i], num_samples, sigma)
+
+        def _fit(i, neigh, raw_all):
+            raw = raw_all[i * num_samples:(i + 1) * num_samples]
+            return self._fit_surrogate(
+                neigh, raw, num_samples, kernel_width, class_to_explain,
+            )
+
+        if n_jobs and n_jobs > 1 and k > 1:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=n_jobs) as ex:
+                neighborhoods = list(ex.map(_gen, range(k)))
+                stacked = np.concatenate(neighborhoods, axis=0)
+                raw_all = _predict_chunked(predict_fn, stacked, predict_batch_size)
+                return list(ex.map(
+                    lambda i: _fit(i, neighborhoods[i], raw_all), range(k),
+                ))
+
+        neighborhoods = [_gen(i) for i in range(k)]
+        stacked = np.concatenate(neighborhoods, axis=0)
+        raw_all = _predict_chunked(predict_fn, stacked, predict_batch_size)
+        return [_fit(i, neighborhoods[i], raw_all) for i in range(k)]
 
     def explain_pcap(
         self,
