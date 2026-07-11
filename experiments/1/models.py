@@ -563,36 +563,52 @@ def load_models(
     num_classes: int,
     dnn_config: DNNConfig,
     device: torch.device,
+    models: list[str] | None = None,
 ) -> tuple:
-    """Load previously trained models from disk."""
+    """Load previously trained models from disk.
+
+    Only the requested ``models`` (default: dnn+rf+xgb) that actually exist on
+    disk are loaded; missing ones are returned as None. This lets a CPU-only
+    tree job (models=["rf","xgb"]) run without a trained DNN present, so the
+    tree and DNN halves of the workload can be trained/explained separately.
+    """
     import joblib
 
+    want = set(models) if models is not None else {"dnn", "rf", "xgb"}
     model_dir = output_dir / "models" / dataset_name
 
-    # Load DNN
-    dnn = NIDSNet(
-        input_dim=input_dim,
-        num_classes=num_classes,
-        hidden_layers=dnn_config.hidden_layers,
-        dropout_rate=dnn_config.dropout_rate,
-    )
-    dnn.load_state_dict(torch.load(model_dir / "dnn.pt", map_location=device, weights_only=True))
-    dnn = dnn.to(device)
-    dnn.eval()
+    # Load DNN (only if requested and present)
+    dnn = None
+    dnn_path = model_dir / "dnn.pt"
+    if "dnn" in want and dnn_path.exists():
+        dnn = NIDSNet(
+            input_dim=input_dim,
+            num_classes=num_classes,
+            hidden_layers=dnn_config.hidden_layers,
+            dropout_rate=dnn_config.dropout_rate,
+        )
+        dnn.load_state_dict(torch.load(dnn_path, map_location=device, weights_only=True))
+        dnn = dnn.to(device)
+        dnn.eval()
+        # Warmup CUDA context to avoid cuBLAS initialization warning
+        if device.type == "cuda":
+            with torch.no_grad():
+                dnn(torch.zeros(1, input_dim, device=device))
 
-    # Warmup CUDA context to avoid cuBLAS initialization warning
-    if device.type == "cuda":
-        with torch.no_grad():
-            dnn(torch.zeros(1, input_dim, device=device))
+    # Load RF (only if requested and present)
+    rf = None
+    rf_path = model_dir / "rf.joblib"
+    if "rf" in want and rf_path.exists():
+        rf = joblib.load(rf_path)
 
-    # Load RF
-    rf = joblib.load(model_dir / "rf.joblib")
-
-    # Load XGBoost (if available)
-    xgb_path = model_dir / "xgb.joblib"
-    xgb_model = joblib.load(xgb_path) if xgb_path.exists() else None
-    xgb_label_map_path = model_dir / "xgb_label_map.npy"
-    xgb_label_map = np.load(xgb_label_map_path) if xgb_label_map_path.exists() else None
+    # Load XGBoost (only if requested and present)
+    xgb_model = None
+    xgb_label_map = None
+    if "xgb" in want:
+        xgb_path = model_dir / "xgb.joblib"
+        xgb_model = joblib.load(xgb_path) if xgb_path.exists() else None
+        xgb_label_map_path = model_dir / "xgb_label_map.npy"
+        xgb_label_map = np.load(xgb_label_map_path) if xgb_label_map_path.exists() else None
 
     return dnn, rf, xgb_model, xgb_label_map
 

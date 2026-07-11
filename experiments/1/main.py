@@ -220,9 +220,9 @@ def phase_explain(
         dnn_model, rf_model, xgb_model, xgb_label_map = load_models(
             config.models_dir, dataset.dataset_name,
             dataset.X_train.shape[1], dataset.num_classes,
-            config.dnn, device,
+            config.dnn, device, models=models_to_explain,
         )
-        if "dnn" in models_to_explain:
+        if "dnn" in models_to_explain and dnn_model is not None:
             dnn_wrapper = DNNWrapper(dnn_model, device)
         if "rf" in models_to_explain:
             rf_wrapper = RFWrapper(rf_model, num_classes=dataset.num_classes)
@@ -352,11 +352,11 @@ def phase_evaluate(
         dnn_model, rf_model, xgb_model, xgb_label_map = load_models(
             config.models_dir, dataset.dataset_name,
             dataset.X_train.shape[1], dataset.num_classes,
-            config.dnn, device,
+            config.dnn, device, models=models_to_eval,
         )
-        if "dnn" in models_to_eval:
+        if "dnn" in models_to_eval and dnn_model is not None:
             dnn_wrapper = DNNWrapper(dnn_model, device)
-        if "rf" in models_to_eval:
+        if "rf" in models_to_eval and rf_model is not None:
             rf_wrapper = RFWrapper(rf_model, num_classes=dataset.num_classes)
         if "xgb" in models_to_eval and xgb_model is not None:
             xgb_wrapper = XGBWrapper(xgb_model, num_classes=dataset.num_classes, label_map=xgb_label_map)
