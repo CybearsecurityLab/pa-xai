@@ -13,7 +13,11 @@ datasets:
   - cse-cic-ids2018
 
 data:
-  data_root: /home/resbears/Downloads/data
+  data_root: /data/orojoa
+  nsl_kdd_dir: NSL-KDD-Dataset
+  cic_ids_2017_dir: CICDataset/CIC-IDS-2017
+  unsw_nb15_dir: CIC-UNSW
+  cse_cic_ids2018_dir: cse-cic-ids2018
   test_size: 0.2
   val_split: 0.1
   apply_smote: true
