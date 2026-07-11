@@ -17,10 +17,12 @@ import yaml
 
 @dataclass
 class DataConfig:
-    data_root: Path = Path("/home/resbears/Downloads/data")
-    nsl_kdd_dir: str = "nsl-kdd"
-    cic_ids_2017_dir: str = "cic-ids-2017"
-    unsw_nb15_dir: str = "cic_unsw-nb15_augmented_dataset"
+    # Data lives in /data/orojoa (per-dataset layout below). CIC-IDS-2017 CSVs
+    # are extracted under CICDataset/CIC-IDS-2017/csv/MachineLearningCVE.
+    data_root: Path = Path("/data/orojoa")
+    nsl_kdd_dir: str = "NSL-KDD-Dataset"
+    cic_ids_2017_dir: str = "CICDataset/CIC-IDS-2017"
+    unsw_nb15_dir: str = "CIC-UNSW"
     cse_cic_ids2018_dir: str = "cse-cic-ids2018"
 
     test_size: float = 0.2
