@@ -42,6 +42,33 @@ def _subsample_background(
     return candidates[idx]
 
 
+def _summarize_background_medoids(
+    background: np.ndarray,
+    k: int | None,
+    seed: int = 42,
+) -> np.ndarray:
+    """Reduce a background set to ``k`` protocol-valid medoids.
+
+    Interventional SHAP cost scales linearly with the number of background
+    rows, so a smaller background is proportionally faster.  We summarise via
+    *medoids* — the real benign sample nearest to each KMeans centroid —
+    rather than the centroids themselves: averaging benign rows would fabricate
+    physically invalid states (e.g. fractional TCP flags), the exact artefact
+    PA-XAI exists to avoid.  Every returned row is therefore a real,
+    constraint-valid benign packet, and the background stays "protocol-aware".
+    """
+    if k is None or k >= len(background):
+        return background
+    from sklearn.cluster import KMeans
+    from scipy.spatial.distance import cdist
+
+    km = KMeans(n_clusters=k, random_state=seed, n_init=10)
+    km.fit(background)
+    # Snap each centroid to its nearest real benign sample (medoid).
+    medoid_idx = np.unique(np.argmin(cdist(km.cluster_centers_, background), axis=1))
+    return background[medoid_idx].copy()
+
+
 def _has_rnn_modules(model: nn.Module) -> bool:
     return any(isinstance(m, (nn.LSTM, nn.GRU, nn.RNN)) for m in model.modules())
 
@@ -114,6 +141,7 @@ class ProtocolAwareSHAP:
         backend: str = "kernel",
         n_background: int = 100,
         tcp_label_value: int = TCP_PROTOCOL_INT,
+        background_summary_k: int | None = None,
     ) -> None:
         if backend not in ("kernel", "deep", "tree"):
             raise ValueError(f"backend must be 'kernel', 'deep', or 'tree', got {backend!r}")
@@ -123,7 +151,17 @@ class ProtocolAwareSHAP:
         self.tcp_label_value = tcp_label_value
         self.enforcer = ConstraintEnforcer(schema)
         self._background = _subsample_background(X_train, y_train, n_background, benign_label)
+        # Summarise to k protocol-valid medoids: interventional SHAP cost is
+        # linear in background rows, so this is a direct latency lever.
+        self._background = _summarize_background_medoids(self._background, background_summary_k)
         self._tree_explainer: object | None = None
+        # Cached explainers/clones — built once, reused across every call so we
+        # never pay per-sample copy.deepcopy(model) + explainer reconstruction.
+        self._deep_explainer: object | None = None
+        self._deep_base_model: object | None = None
+        self._deep_use_gradient: bool = False
+        self._deep_bg_tensor: object | None = None
+        self._kernel_explainers: dict = {}
         # Patch SHAP's XGBTreeModelLoader to handle vector base_score
         if backend == "tree" and hasattr(model, 'get_booster'):
             self._patch_shap_xgb_loader()
@@ -311,10 +349,21 @@ class ProtocolAwareSHAP:
 
     def _explain_kernel(self, x_row, target, nsamples):
         protocol_value, encoding, tcp_val = self._resolve_protocol_params(x_row)
-        explainer = _ConstrainedKernelExplainer(
-            self.model, self._background, self.schema, self.enforcer,
-            protocol_value, encoding, tcp_val,
+        # KernelExplainer.__init__ forward-passes the whole background to compute
+        # fnull; only the protocol params vary per sample, so cache one explainer
+        # per distinct (protocol, encoding) pair instead of rebuilding each call.
+        key = (
+            float(protocol_value) if protocol_value is not None else None,
+            encoding,
+            tcp_val,
         )
+        explainer = self._kernel_explainers.get(key)
+        if explainer is None:
+            explainer = _ConstrainedKernelExplainer(
+                self.model, self._background, self.schema, self.enforcer,
+                protocol_value, encoding, tcp_val,
+            )
+            self._kernel_explainers[key] = explainer
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore")
             shap_values = explainer.shap_values(x_row.reshape(1, -1), nsamples=nsamples)
@@ -324,14 +373,30 @@ class ProtocolAwareSHAP:
         expected_value = float(ev[target]) if isinstance(ev, (list, np.ndarray)) else float(ev)
         return attributions, expected_value
 
-    def _explain_deep(self, x_row, target):
+    def _get_deep_explainer(self):
+        """Build (once) and cache the Deep/Gradient explainer + model clone.
+
+        Previously every explain_instance / explain_batch_deep call ran
+        copy.deepcopy(model) and reconstructed the explainer (which forward-
+        passes the entire background in __init__) — pure per-call setup cost.
+        We build it a single time and reuse it for every sample.
+        """
+        if self._deep_explainer is not None:
+            return self._deep_explainer, self._deep_base_model, self._deep_use_gradient
         import shap
+
         device = next(self.model.parameters()).device
+        # deepcopy keeps SHAP's forward hooks off the caller's model (which
+        # concurrent IG/DeepLIFT threads may be using); we pay it once, not per sample.
         model_clone = copy.deepcopy(self.model).to(device)
-        bg_tensor = torch.tensor(self._background, dtype=torch.float32).to(device)
-        base_model = model_clone.module if isinstance(model_clone, torch.nn.DataParallel) else model_clone
+        base_model = (
+            model_clone.module
+            if isinstance(model_clone, torch.nn.DataParallel)
+            else model_clone
+        )
         base_model.eval()
         use_gradient = _has_rnn_modules(base_model)
+        bg_tensor = torch.tensor(self._background, dtype=torch.float32).to(device)
         # Disable cuDNN for RNN models — fused kernels don't support backward in eval mode
         prev_cudnn = torch.backends.cudnn.enabled
         if use_gradient:
@@ -343,6 +408,25 @@ class ProtocolAwareSHAP:
                     explainer = shap.GradientExplainer(base_model, bg_tensor)
                 else:
                     explainer = shap.DeepExplainer(base_model, bg_tensor)
+        finally:
+            if use_gradient:
+                torch.backends.cudnn.enabled = prev_cudnn
+
+        self._deep_explainer = explainer
+        self._deep_base_model = base_model
+        self._deep_use_gradient = use_gradient
+        self._deep_bg_tensor = bg_tensor
+        return explainer, base_model, use_gradient
+
+    def _explain_deep(self, x_row, target):
+        device = next(self.model.parameters()).device
+        explainer, base_model, use_gradient = self._get_deep_explainer()
+        prev_cudnn = torch.backends.cudnn.enabled
+        if use_gradient:
+            torch.backends.cudnn.enabled = False
+        try:
+            with warnings.catch_warnings():
+                warnings.filterwarnings("ignore")
                 x_tensor = torch.tensor(x_row, dtype=torch.float32).unsqueeze(0).to(device)
                 if use_gradient:
                     shap_values = explainer.shap_values(x_tensor)
@@ -356,8 +440,7 @@ class ProtocolAwareSHAP:
         if use_gradient:
             # GradientExplainer does not set expected_value — compute manually
             with torch.no_grad():
-                ev_tensor = base_model(bg_tensor).mean(0).cpu().numpy()
-            ev = ev_tensor
+                ev = base_model(self._deep_bg_tensor).mean(0).cpu().numpy()
         else:
             ev = explainer.expected_value
         expected_value = float(ev[target]) if isinstance(ev, (list, np.ndarray)) else float(ev)
@@ -424,18 +507,8 @@ class ProtocolAwareSHAP:
         Returns attributions array of shape (N, D) with each row containing
         the SHAP values for the predicted class of that sample.
         """
-        import shap
-
+        explainer, base_model, use_gradient = self._get_deep_explainer()
         device = next(self.model.parameters()).device
-        model_clone = copy.deepcopy(self.model).to(device)
-        bg_tensor = torch.tensor(self._background, dtype=torch.float32).to(device)
-        base_model = (
-            model_clone.module
-            if isinstance(model_clone, torch.nn.DataParallel)
-            else model_clone
-        )
-        base_model.eval()
-        use_gradient = _has_rnn_modules(base_model)
 
         prev_cudnn = torch.backends.cudnn.enabled
         if use_gradient:
@@ -443,11 +516,6 @@ class ProtocolAwareSHAP:
         try:
             with warnings.catch_warnings():
                 warnings.filterwarnings("ignore")
-                if use_gradient:
-                    explainer = shap.GradientExplainer(base_model, bg_tensor)
-                else:
-                    explainer = shap.DeepExplainer(base_model, bg_tensor)
-
                 explain_tensor = torch.tensor(
                     X_explain, dtype=torch.float32,
                 ).to(device)
@@ -458,16 +526,15 @@ class ProtocolAwareSHAP:
                     shap_values = explainer.shap_values(
                         explain_tensor, check_additivity=False,
                     )
+
+                # Reuse the same input tensor for the class-prediction forward.
+                with torch.no_grad():
+                    preds = torch.argmax(
+                        base_model(explain_tensor), dim=1,
+                    ).cpu().numpy()
         finally:
             if use_gradient:
                 torch.backends.cudnn.enabled = prev_cudnn
-
-        # Predict classes for all samples
-        with torch.no_grad():
-            explain_t = torch.tensor(
-                X_explain, dtype=torch.float32,
-            ).to(device)
-            preds = torch.argmax(base_model(explain_t), dim=1).cpu().numpy()
 
         # Extract per-sample attributions for predicted class (vectorised)
         n = len(X_explain)

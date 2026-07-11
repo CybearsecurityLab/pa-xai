@@ -122,6 +122,7 @@ def pa_explain_shap_dnn(
     explainer = ProtocolAwareSHAP(
         schema, base_model, X_train, y_train,
         backend="deep", n_background=config.shap_background_samples,
+        background_summary_k=getattr(config, "shap_background_summary_k", None),
     )
 
     start = time.time()
@@ -162,6 +163,7 @@ def pa_explain_shap_tree(
     explainer = ProtocolAwareSHAP(
         schema, model, X_train, y_train,
         backend="tree", n_background=config.shap_background_samples,
+        background_summary_k=getattr(config, "shap_background_summary_k", None),
     )
 
     start = time.time()

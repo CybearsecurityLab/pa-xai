@@ -95,6 +95,10 @@ class CNNGRUConfig:
 @dataclass
 class ExplainerConfig:
     shap_background_samples: int = 100
+    # Summarise the benign SHAP background to k protocol-valid medoids before
+    # explaining. Interventional Tree/Deep SHAP cost is linear in background
+    # rows, so this is the primary PA-SHAP latency lever. None disables it.
+    shap_background_summary_k: int | None = 32
     lime_num_features: int = 10
     lime_num_samples: int = 2000
     ig_n_steps: int = 50
