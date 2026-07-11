@@ -15,18 +15,20 @@
 # the matching CUDA 12.6 toolkit + cuDNN modules so cupy/xgboost find the CUDA
 # runtime + nvcc, then assert torch.cuda.is_available() before real work.
 # =====================================================================
+# Queue/host/resources are set on the qsub command line (so the same script
+# targets the gpu queue OR a free A100/H100/H200 in another queue). Pass
+# -v DATASET=<name>,MODELS="dnn ..." to scope the run.
 #PBS -N pa_xai_explain
 #PBS -q gpu
-#PBS -l select=1:ncpus=32:ngpus=2:mem=128gb
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb
 #PBS -l walltime=12:00:00
 #PBS -j oe
-#PBS -o pa_xai_explain.log
 
 set -euo pipefail
 
 # --- Environment -----------------------------------------------------
-# We are only allowed the `gpu` queue (gpu001-005). Load the CUDA 12.6 toolkit
-# + cuDNN that match the torch cu126 build (P100/V100, driver 570 / CUDA 12.8).
+# CUDA 12.6 toolkit + cuDNN match the torch cu126 build. Works on P100/V100
+# (gpu queue) and A100/H100/H200 (sm_80/90) in other queues.
 module load cuda12.6/toolkit
 module load cudnn9.6-cuda12.6
 
@@ -44,22 +46,18 @@ uv run --no-sync python -c "import torch; assert torch.cuda.is_available(), \
     print('CUDA OK:', torch.cuda.device_count(), 'GPU(s),', torch.version.cuda, \
     '| archs', torch.cuda.get_arch_list())"
 
-# GPU half of the split: train + explain the NEURAL models (DNN, CNN-LSTM,
-# CNN-GRU). RF/XGB run on the CPU batch job. Models aren't committed, so we
-# --phase all (train+explain+evaluate). Results merge into results/protocol-aware.
-
-# --- 1) SMOKE TEST: DNN only, one dataset, 100 explain samples --------
-# Validates the GPU path end-to-end: train DNN, then PA-SHAP-deep / PA-IG /
-# PA-DeepLIFT with the optimized code, on real data.
-echo "=== GPU SMOKE TEST (train+explain dnn; cic-ids-2017, 100 samples) ==="
+# GPU half of the split: train + explain the NEURAL models. RF/XGB run on the CPU
+# batch job. Models aren't committed, so --phase all (train+explain+evaluate).
+# Results merge into results/protocol-aware. Scope with env vars:
+#   DATASET  one dataset (default: all)
+#   MODELS   space-separated (default: "dnn"; full neural: "dnn cnn-lstm cnn-gru")
+DS_ARG="${DATASET:+--datasets $DATASET}"
+MODELS="${MODELS:-dnn}"
+echo "=== GPU train+explain [$MODELS] (${DATASET:-all}) on $(hostname) ==="
 uv run --no-sync python experiments/1/main.py \
-    --xai-mode p --phase all --models dnn \
-    --datasets cic-ids-2017 \
-    --num-explain-samples 100 \
-    --output-dir experiments/1/results/_smoke
+    --xai-mode p --phase all --models $MODELS $DS_ARG
 
-# --- 2) FULL neural re-run (uncomment once smoke passes) --------------
-# echo "=== GPU FULL (train+explain dnn,cnn-lstm,cnn-gru; all datasets) ==="
+# (old commented full-run block removed; use MODELS/DATASET env vars instead)
 # uv run --no-sync python experiments/1/main.py \
 #     --xai-mode p --phase all --models dnn cnn-lstm cnn-gru
 
