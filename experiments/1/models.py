@@ -18,7 +18,28 @@ from torch.amp import GradScaler, autocast
 from torch.utils.data import DataLoader, Dataset, TensorDataset
 from tqdm import tqdm
 
-from config import CNNGRUConfig, CNNLSTMConfig, DNNConfig, RFConfig, XGBConfig
+# Load THIS package's own `config`/`data_loader` by explicit file path under
+# unique module names, so they never collide with another experiment's config.py
+# that shadows sys.path. Critical for loky LIME workers: exp2 spawns fresh workers
+# that re-import this module (via a pickled DNNWrapper), and a plain
+# `from config import CNNGRUConfig` would resolve to experiments/2/config.py
+# (which lacks CNNGRUConfig) → ImportError, surfaced by loky as an un-serialize
+# failure. Explicit-path loading is immune to sys.path ordering.
+import importlib.util as _ilu
+import os as _os
+def _load_sibling(_name, _fname):
+    _spec = _ilu.spec_from_file_location(
+        _name, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), _fname))
+    _mod = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(_mod)
+    return _mod
+_exp1_config = _load_sibling("_exp1_config", "config.py")
+CNNGRUConfig = _exp1_config.CNNGRUConfig
+CNNLSTMConfig = _exp1_config.CNNLSTMConfig
+DNNConfig = _exp1_config.DNNConfig
+RFConfig = _exp1_config.RFConfig
+XGBConfig = _exp1_config.XGBConfig
+
 from data_loader import DatasetBundle
 
 logger = logging.getLogger(__name__)
@@ -190,10 +211,14 @@ class XGBWrapper:
         """
         try:
             import cupy as cp
+        except ImportError:
+            return X  # cupy not installed — use CPU array
+        try:
             if isinstance(X, np.ndarray):
                 return cp.asarray(X)
-        except (ImportError, RuntimeError):
-            pass  # no GPU (CPU node) / cupy CUDA init failure — use CPU array
+        except (RuntimeError, cp.cuda.runtime.CUDARuntimeError):
+            # no GPU (CPU node) / cupy CUDA init or driver mismatch — use CPU array
+            pass
         return X
 
     @staticmethod
@@ -524,6 +549,55 @@ def train_xgb(
     return model, wrapper, metrics
 
 
+def write_split_meta(model_dir: Path, split_mode: str | None) -> None:
+    """Record the split protocol the models in ``model_dir`` were trained on.
+
+    Lets downstream phases / experiments assert they are not evaluating
+    legacy-split models against a leakage-safe split (or vice-versa). No-op when
+    ``split_mode`` is None (caller has nothing to record).
+    """
+    if split_mode is None:
+        return
+    model_dir.mkdir(parents=True, exist_ok=True)
+    with open(model_dir / "split_meta.json", "w") as f:
+        json.dump({"split_mode": split_mode}, f, indent=2)
+
+
+def read_split_meta(model_dir: Path) -> str | None:
+    """Return the recorded training split_mode, or None if unrecorded."""
+    meta_path = model_dir / "split_meta.json"
+    if not meta_path.exists():
+        return None
+    with open(meta_path) as f:
+        return json.load(f).get("split_mode")
+
+
+def verify_split_mode(
+    output_dir: Path, dataset_name: str, expected: str | None
+) -> None:
+    """Raise if saved models were trained under a different split than ``expected``.
+
+    Guards the exp2/3/4 foot-gun of loading legacy-split models against a
+    leakage-safe dataset bundle. Unrecorded metadata (legacy models) only warns.
+    """
+    if expected is None:
+        return
+    model_dir = output_dir / "models" / dataset_name
+    recorded = read_split_meta(model_dir)
+    if recorded is None:
+        logger.warning(
+            f"  {dataset_name}: models in {model_dir} carry no split_meta.json; "
+            f"cannot verify they match the '{expected}' split. Retrain to stamp."
+        )
+        return
+    if recorded != expected:
+        raise ValueError(
+            f"{dataset_name}: models in {model_dir} were trained under split "
+            f"'{recorded}' but the loaded data uses '{expected}'. Point "
+            f"--models-dir at the matching results root (or retrain)."
+        )
+
+
 def save_models(
     dnn_model: nn.Module | None,
     rf_model: RandomForestClassifier | None,
@@ -531,12 +605,14 @@ def save_models(
     dataset_name: str,
     xgb_model=None,
     xgb_label_map: np.ndarray | None = None,
+    split_mode: str | None = None,
 ) -> None:
     """Save trained models to disk."""
     import joblib
 
     model_dir = output_dir / "models" / dataset_name
     model_dir.mkdir(parents=True, exist_ok=True)
+    write_split_meta(model_dir, split_mode)
 
     # Save DNN
     if dnn_model is not None:
@@ -600,13 +676,33 @@ def load_models(
     rf_path = model_dir / "rf.joblib"
     if "rf" in want and rf_path.exists():
         rf = joblib.load(rf_path)
+        # Large-dataset RFs were fit (and pickled) with n_jobs=2 to cap training
+        # memory. That pickled value throttles every downstream predict/
+        # predict_proba (CHILLI/LIME/PA-LIME perturbation arms) to 2 cores at
+        # inference. Restore full parallelism: n_jobs affects only thread
+        # distribution, never the (deterministic) tree-vote output.
+        rf.n_jobs = -1
 
-    # Load XGBoost (only if requested and present)
+    # Load XGBoost (only if requested and present). A booster saved with a CUDA
+    # device fails to deserialize when no GPU is visible (CUDA_VISIBLE_DEVICES="");
+    # degrade to None so CPU-only consumers that do not need XGB (e.g. exp2
+    # robustness/scaffolding and exp3 consensus, which use DNN+RF only) can still
+    # run instead of hard-crashing on load.
+    from xgboost.core import XGBoostError
     xgb_model = None
     xgb_label_map = None
     if "xgb" in want:
         xgb_path = model_dir / "xgb.joblib"
-        xgb_model = joblib.load(xgb_path) if xgb_path.exists() else None
+        if xgb_path.exists():
+            try:
+                xgb_model = joblib.load(xgb_path)
+            except XGBoostError as e:
+                logger.warning(
+                    f"XGBoost model at {xgb_path} could not be loaded "
+                    f"(likely no CUDA device for a GPU-saved booster): {e}. "
+                    f"Continuing with xgb=None."
+                )
+                xgb_model = None
         xgb_label_map_path = model_dir / "xgb_label_map.npy"
         xgb_label_map = np.load(xgb_label_map_path) if xgb_label_map_path.exists() else None
 
@@ -639,6 +735,38 @@ def _features_to_grid(X: torch.Tensor, grid_size: int) -> torch.Tensor:
 def F_pad(tensor: torch.Tensor, pad: tuple) -> torch.Tensor:
     """Functional pad wrapper (avoids shadowing torch.nn.functional)."""
     return F.pad(tensor, pad)
+
+
+# Max rows per GPU forward pass in CNN wrapper inference.  Bounds peak GPU
+# memory so a single forward never materialises a dataset-sized activation or
+# cuDNN-RNN workspace tensor.  Unbatched inference over the full test set (or
+# LIME's 32k-row perturbation batches) was the root cause of the 14.55 GiB
+# (CNN-LSTM eval), 33.23 GiB (CNN-GRU eval) and 17.79 GiB (PA-LIME CNN-GRU)
+# OOMs on the 16 GB Tesla P100 — the CNN-GRU GRU unrolls over seq_len=grid²
+# so its workspace scales with the number of rows fed in one call, not batch
+# size.  4096 matches the training mini-batch, which is proven to fit (it
+# survives forward+backward); forward-only inference at this size is well
+# under 16 GB.
+CNN_INFER_BATCH_SIZE = 4096
+
+
+def _cnn_predict_proba_batched(forward_fn, X: np.ndarray, batch_size: int) -> np.ndarray:
+    """Run a CNN forward in row-chunks, returning stacked softmax probabilities.
+
+    ``forward_fn`` takes a CPU float tensor chunk and returns a CPU numpy
+    probability array for that chunk.  Chunks are fixed size (except the last)
+    so the caching allocator reuses buffers across calls without growth.
+    """
+    n = X.shape[0]
+    if n == 0:
+        # Probe one shape-preserving forward to learn num_classes for empty out.
+        empty = np.zeros((0, X.shape[1]), dtype=np.float32)
+        return forward_fn(empty)
+    chunks = []
+    for start in range(0, n, batch_size):
+        chunk = np.ascontiguousarray(X[start:start + batch_size], dtype=np.float32)
+        chunks.append(forward_fn(chunk))
+    return np.concatenate(chunks, axis=0)
 
 
 # ---------------------------------------------------------------------------
@@ -713,13 +841,21 @@ class CNNLSTMWrapper:
         self.grid_size = grid_size
         self.base_model = model.module if isinstance(model, nn.DataParallel) else model
 
-    def predict_proba(self, X: np.ndarray) -> np.ndarray:
-        self.model.eval()
+    def _forward_chunk(self, chunk: np.ndarray) -> np.ndarray:
         with torch.no_grad():
-            tensor = torch.tensor(X, dtype=torch.float32).to(self.device)
+            tensor = torch.from_numpy(chunk).to(self.device)
             tensor = _features_to_grid(tensor, self.grid_size)
             logits = self.model(tensor)
             return torch.softmax(logits, dim=1).cpu().numpy()
+
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        # Chunk the forward so a single call never allocates a dataset-sized
+        # tensor on the GPU (see CNN_INFER_BATCH_SIZE).  Callers (full-set eval,
+        # LIME perturbation batches) may pass 10k-400k rows at once.
+        self.model.eval()
+        return _cnn_predict_proba_batched(
+            self._forward_chunk, np.asarray(X, dtype=np.float32), CNN_INFER_BATCH_SIZE
+        )
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         return np.argmax(self.predict_proba(X), axis=1)
@@ -833,13 +969,21 @@ class CNNGRUWrapper:
         x_temporal = tensor_pad.unsqueeze(2)  # (B, seq_len, 1)
         return x_spatial, x_temporal
 
-    def predict_proba(self, X: np.ndarray) -> np.ndarray:
-        self.model.eval()
+    def _forward_chunk(self, chunk: np.ndarray) -> np.ndarray:
         with torch.no_grad():
-            tensor = torch.tensor(X, dtype=torch.float32).to(self.device)
+            tensor = torch.from_numpy(chunk).to(self.device)
             x_spatial, x_temporal = self._prepare_inputs(tensor)
             logits = self.model(x_spatial, x_temporal)
             return torch.softmax(logits, dim=1).cpu().numpy()
+
+    def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        # Chunk the forward: the GRU unrolls over seq_len=grid² timesteps, so a
+        # full-test-set (or LIME-batch) forward allocates a workspace scaling
+        # with row count — the 33 GiB / 17.79 GiB OOMs.  See CNN_INFER_BATCH_SIZE.
+        self.model.eval()
+        return _cnn_predict_proba_batched(
+            self._forward_chunk, np.asarray(X, dtype=np.float32), CNN_INFER_BATCH_SIZE
+        )
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         return np.argmax(self.predict_proba(X), axis=1)
@@ -1188,10 +1332,12 @@ def save_cnn_models(
     cnn_lstm_config: CNNLSTMConfig | None = None,
     cnn_gru_model: nn.Module | None = None,
     cnn_gru_config: CNNGRUConfig | None = None,
+    split_mode: str | None = None,
 ) -> None:
     """Save trained CNN models and their configs to disk."""
     model_dir = output_dir / "models" / dataset_name
     model_dir.mkdir(parents=True, exist_ok=True)
+    write_split_meta(model_dir, split_mode)
 
     if cnn_lstm_model is not None:
         base = cnn_lstm_model.module if isinstance(cnn_lstm_model, nn.DataParallel) else cnn_lstm_model

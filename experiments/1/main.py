@@ -47,9 +47,12 @@ from config import ExperimentConfig, load_config
 from data_loader import DatasetBundle, load_dataset
 from explainers import (
     ExplanationResult,
+    explain_chilli,
     explain_deeplift,
+    explain_gradient_input,
     explain_ig,
     explain_lime,
+    explain_occlusion,
     explain_shap_dnn,
     explain_shap_rf,
     generate_all_explanations,
@@ -78,6 +81,7 @@ from models import (
     load_models,
     save_cnn_models,
     save_models,
+    verify_split_mode,
     train_cnn_gru,
     train_cnn_lstm,
     train_dnn,
@@ -179,10 +183,12 @@ def phase_train(
         log_gpu_memory("post-CNN-GRU-train")
 
     # Save models
+    split_mode = dataset.split_info.get("split_mode")
     if dnn_model is not None or rf_model is not None:
         save_models(
             dnn_model, rf_model, config.models_dir, dataset.dataset_name,
             xgb_model=xgb_model, xgb_label_map=xgb_label_map,
+            split_mode=split_mode,
         )
     if cnn_lstm_model is not None or cnn_gru_model is not None:
         save_cnn_models(
@@ -191,6 +197,7 @@ def phase_train(
             cnn_lstm_config=config.cnn_lstm if cnn_lstm_model else None,
             cnn_gru_model=cnn_gru_model,
             cnn_gru_config=config.cnn_gru if cnn_gru_model else None,
+            split_mode=split_mode,
         )
 
     # Save training metrics
@@ -210,6 +217,12 @@ def phase_explain(
     models_to_explain = selected_models or ALL_MODELS
     logger.info(f"=== EXPLAINING on {dataset.dataset_name} (models: {models_to_explain}) ===")
     log_gpu_memory("pre-explain")
+    # Fail fast if the saved models were trained under a different split than
+    # the loaded data (e.g. legacy models against a leakage-safe bundle).
+    verify_split_mode(
+        config.models_dir, dataset.dataset_name,
+        dataset.split_info.get("split_mode"),
+    )
     output_dir = config.output_dir / dataset.dataset_name
 
     # Load trained models (only those selected)
@@ -314,7 +327,9 @@ def phase_explain(
         np.save(explain_dir / fname, exp_result.attributions)
         logger.info(f"  Saved {fname} ({exp_result.attributions.shape})")
 
-    # Save timing summary
+    # Save timing summary. Merge into any existing timing.json (never wipe) so
+    # a DNN-only GPU run and an RF/XGB-only CPU run on the same dataset keep
+    # each other's numbers. Also drop a timestamped snapshot as a safety net.
     timing = {
         f"{r.model_name}_{r.method_name}": {
             "time_per_sample_ms": r.time_per_sample_ms,
@@ -323,7 +338,18 @@ def phase_explain(
         }
         for r in results
     }
-    with open(explain_dir / "timing.json", "w") as f:
+    timing_path = explain_dir / "timing.json"
+    existing_timing: dict = {}
+    if timing_path.exists():
+        try:
+            with open(timing_path) as f:
+                existing_timing = json.load(f)
+        except (json.JSONDecodeError, OSError) as e:
+            logger.warning(f"Could not read existing {timing_path} ({e}); starting fresh")
+    _deep_merge(existing_timing, timing)
+    with open(timing_path, "w") as f:
+        json.dump(existing_timing, f, indent=2)
+    with open(explain_dir / f"timing_{time.strftime('%Y%m%d_%H%M%S')}.json", "w") as f:
         json.dump(timing, f, indent=2)
 
     return results, indices
@@ -342,6 +368,10 @@ def phase_evaluate(
     _explain_fn_maker = pa_make_explain_fn if config.xai_mode == "p" else _make_explain_fn
     logger.info(f"=== EVALUATING on {dataset.dataset_name} (models: {models_to_eval}) ===")
     log_gpu_memory("pre-evaluate")
+    verify_split_mode(
+        config.models_dir, dataset.dataset_name,
+        dataset.split_info.get("split_mode"),
+    )
     output_dir = config.output_dir / dataset.dataset_name
     explain_dir = output_dir / "explanations"
 
@@ -427,16 +457,28 @@ def phase_evaluate(
                 dataset, device, config.explainer, rf_model=rf_model,
             )
 
-        metrics = evaluate_all_metrics(
-            predict_fn=predict_fn,
-            explain_fn=explain_fn,
-            explanation_result=exp_result,
-            X_test=dataset.X_test,
-            y_test=dataset.y_test,
-            explain_indices=explain_indices,
-            num_classes=dataset.num_classes,
-            config=config.metric,
-        )
+        # Isolate per-method failures: one explainer crashing (e.g. XGB SHAP's
+        # base_score vector under XGBoost 3.x during the stability re-explain)
+        # must NOT abort the whole dataset's persistence and wipe the other
+        # eleven cells.  Record the failure and move on.
+        try:
+            metrics = evaluate_all_metrics(
+                predict_fn=predict_fn,
+                explain_fn=explain_fn,
+                explanation_result=exp_result,
+                X_test=dataset.X_test,
+                y_test=dataset.y_test,
+                explain_indices=explain_indices,
+                num_classes=dataset.num_classes,
+                config=config.metric,
+            )
+        except Exception as e:
+            logger.error(
+                f"    Evaluation FAILED for {exp_result.model_name}/"
+                f"{exp_result.method_name}: {type(e).__name__}: {e}",
+                exc_info=True,
+            )
+            continue
         metrics["dataset"] = dataset.dataset_name
         all_metrics.append(metrics)
 
@@ -447,11 +489,50 @@ def phase_evaluate(
             f"Stability: {metrics.get('stability_jaccard_mean', 'N/A'):.4f}"
         )
 
-    # Save all metrics
+    # Save all metrics.
+    #
+    # MERGE semantics (never overwrite): a subset evaluate (e.g. only DNN/RF/XGB,
+    # or only the CNNs) must NOT wipe rows for models it did not touch. Overwriting
+    # is exactly how the PA evaluation_metrics.json files ended up CNN-only. Mirror
+    # the (dataset, model, method) merge that _save_summary_table already does for
+    # the CSV: snapshot the existing JSON, read it back, update/append the new rows,
+    # write the union.
     metrics_path = output_dir / "evaluation_metrics.json"
+
+    def _metrics_key(row: dict) -> tuple:
+        return (row.get("dataset"), row.get("model"), row.get("method"))
+
+    merged: dict[tuple, dict] = {}
+    if metrics_path.exists():
+        # Snapshot first (cheap insurance -- preserves the pre-merge state).
+        ts = time.strftime("%Y%m%d_%H%M%S")
+        snapshot_path = metrics_path.parent / f"{metrics_path.stem}_{ts}.json"
+        try:
+            snapshot_path.write_text(metrics_path.read_text())
+        except OSError as e:
+            logger.warning("could not snapshot %s (%s)", metrics_path, e)
+        # Load existing rows so this run preserves the models it did not evaluate.
+        try:
+            existing = json.loads(metrics_path.read_text())
+            for row in existing:
+                merged[_metrics_key(row)] = row
+        except (FileNotFoundError, json.JSONDecodeError) as e:
+            logger.warning("could not read existing metrics %s (%s); rewriting", metrics_path, e)
+
+    # New metrics update/append (this run's cells win on their keys).
+    for m in all_metrics:
+        merged[_metrics_key(m)] = m
+
+    union = sorted(
+        merged.values(),
+        key=lambda r: (str(r.get("dataset")), str(r.get("model")), str(r.get("method"))),
+    )
     with open(metrics_path, "w") as f:
-        json.dump(all_metrics, f, indent=2, default=_json_serialize)
-    logger.info(f"Evaluation metrics saved to {metrics_path}")
+        json.dump(union, f, indent=2, default=_json_serialize)
+    logger.info(
+        f"Evaluation metrics saved to {metrics_path} "
+        f"({len(all_metrics)} new, {len(union)} total rows)"
+    )
 
     # Save summary table
     _save_summary_table(all_metrics, output_dir / "summary.csv")
@@ -502,6 +583,17 @@ def _generate_cnn_explanations(
     except Exception as e:
         logger.warning(f"  LIME failed for {model_name}: {e}")
 
+    # CHILLI
+    try:
+        r = explain_chilli(
+            wrapper.predict_proba, X_explain, dataset.X_train,
+            dataset.feature_names, dataset.num_classes, model_name, config,
+        )
+        r.model_name = model_name
+        results.append(r)
+    except (ValueError, RuntimeError, MemoryError) as e:
+        logger.warning(f"  CHILLI failed for {model_name}: {e}")
+
     # Integrated Gradients
     try:
         r = explain_ig(flat_model, X_explain, device, config)
@@ -517,6 +609,22 @@ def _generate_cnn_explanations(
         results.append(r)
     except Exception as e:
         logger.warning(f"  DeepLIFT failed for {model_name}: {e}")
+
+    # Gradient x Input
+    try:
+        r = explain_gradient_input(flat_model, X_explain, device, config, model_name)
+        r.model_name = model_name
+        results.append(r)
+    except Exception as e:
+        logger.warning(f"  GradInput failed for {model_name}: {e}")
+
+    # Occlusion
+    try:
+        r = explain_occlusion(wrapper.predict_proba, X_explain, model_name, config)
+        r.model_name = model_name
+        results.append(r)
+    except Exception as e:
+        logger.warning(f"  Occlusion failed for {model_name}: {e}")
 
 
 def _make_explain_fn(
@@ -553,6 +661,13 @@ def _make_explain_fn(
                 dataset.feature_names, dataset.num_classes, model_type, config,
             )
             return r.attributions
+    elif method_name == "CHILLI":
+        def fn(X):
+            r = explain_chilli(
+                wrapper.predict_proba, X, dataset.X_train,
+                dataset.feature_names, dataset.num_classes, model_type, config,
+            )
+            return r.attributions
     elif method_name == "IG":
         def fn(X):
             r = explain_ig(dnn_model, X, device, config)
@@ -560,6 +675,14 @@ def _make_explain_fn(
     elif method_name == "DeepLIFT":
         def fn(X):
             r = explain_deeplift(dnn_model, X, device, config)
+            return r.attributions
+    elif method_name == "GradInput":
+        def fn(X):
+            r = explain_gradient_input(dnn_model, X, device, config, model_type)
+            return r.attributions
+    elif method_name == "Occlusion":
+        def fn(X):
+            r = explain_occlusion(wrapper.predict_proba, X, model_type, config)
             return r.attributions
     else:
         raise ValueError(f"Unknown method: {method_name}")
@@ -600,7 +723,13 @@ def _load_explanations(
 
 
 def _save_summary_table(all_metrics: list[dict], path: Path) -> None:
-    """Save a CSV summary of key metrics across all methods."""
+    """Save a CSV summary of key metrics across all methods.
+
+    MERGE semantics (never overwrite): a run that evaluates only a subset of
+    models (e.g. just the CNNs) must not wipe rows for models it didn't touch.
+    Existing rows are keyed by (dataset, model, method); new rows update or
+    append, and the union is written back.
+    """
     import csv
 
     key_cols = [
@@ -610,13 +739,33 @@ def _save_summary_table(all_metrics: list[dict], path: Path) -> None:
         "stability_jaccard_mean", "completeness_success_rate",
     ]
 
+    def _row_key(row: dict) -> tuple:
+        return (row.get("dataset"), row.get("model"), row.get("method"))
+
+    merged: dict[tuple, dict] = {}
+
+    # Load existing rows first so subset-runs preserve the other models.
+    if path.exists():
+        try:
+            with open(path, newline="") as f:
+                for row in csv.DictReader(f):
+                    merged[_row_key(row)] = {k: row.get(k, "N/A") for k in key_cols}
+        except (OSError, csv.Error) as e:
+            logger.warning("could not read existing summary %s (%s); rewriting", path, e)
+
+    # New metrics update/append.
+    for m in all_metrics:
+        row = {k: f"{m.get(k, 'N/A')}" for k in key_cols}
+        merged[_row_key(row)] = row
+
+    ordered = sorted(merged.values(), key=lambda r: (str(r.get("dataset")), str(r.get("model")), str(r.get("method"))))
     with open(path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=key_cols, extrasaction="ignore")
         writer.writeheader()
-        for m in all_metrics:
-            writer.writerow({k: f"{m.get(k, 'N/A')}" for k in key_cols})
+        for row in ordered:
+            writer.writerow(row)
 
-    logger.info(f"Summary table saved to {path}")
+    logger.info(f"Summary table saved to {path} ({len(all_metrics)} new, {len(merged)} total rows)")
 
 
 def _json_serialize(obj):
@@ -633,6 +782,24 @@ def _json_serialize(obj):
     if isinstance(obj, np.ndarray):
         return obj.tolist()
     raise TypeError(f"Object of type {type(obj)} is not JSON serializable")
+
+
+def _deep_merge(dst: dict, src: dict) -> dict:
+    """Recursively merge ``src`` into ``dst`` (in place) and return ``dst``.
+
+    Nested dicts are merged key-by-key so a partial re-run (e.g. DNN-only on
+    the GPU while RF/XGB run on the CPU) updates only the models it recomputed
+    instead of replacing the whole dataset/phase entry. Non-dict values (and
+    dict-vs-non-dict conflicts) are overwritten by ``src``. This is what keeps
+    the split CPU/GPU workloads from clobbering each other's results.
+    """
+    for key, sval in src.items():
+        dval = dst.get(key)
+        if isinstance(dval, dict) and isinstance(sval, dict):
+            _deep_merge(dval, sval)
+        else:
+            dst[key] = sval
+    return dst
 
 
 def run_experiment(
@@ -739,7 +906,7 @@ def run_experiment(
         except (json.JSONDecodeError, OSError) as e:
             logger.warning(f"Could not read existing {combined_path} ({e}); starting fresh")
             merged = {}
-    merged.update(all_results)
+    _deep_merge(merged, all_results)
     with open(combined_path, "w") as f:
         json.dump(merged, f, indent=2, default=_json_serialize)
 
@@ -878,7 +1045,7 @@ def parse_args():
         "--datasets",
         nargs="+",
         default=None,
-        choices=["nsl-kdd", "cic-ids-2017", "unsw-nb15", "cse-cic-ids2018"],
+        choices=["nsl-kdd", "cic-ids-2017", "unsw-nb15", "cse-cic-ids2018", "cic-iiot-2025"],
         help="Datasets to process (default: all)",
     )
     parser.add_argument(
@@ -899,6 +1066,22 @@ def parse_args():
         type=str,
         default=None,
         help="Output directory for results",
+    )
+    parser.add_argument(
+        "--models-dir",
+        type=str,
+        default=None,
+        help="Directory root for saved models (append-safe: point at a new "
+             "root, e.g. experiments/1/results/leakage_safe, to preserve "
+             "leaky-era models under experiments/1/results/models).",
+    )
+    parser.add_argument(
+        "--split-mode",
+        type=str,
+        default=None,
+        choices=["leakage_safe", "legacy_random"],
+        help="Train/test split protocol (default: DataConfig default = "
+             "leakage_safe). legacy_random reproduces the historical split.",
     )
     parser.add_argument(
         "--models",
@@ -947,6 +1130,12 @@ def main():
         # CLI overrides (only when explicitly passed)
         if args.output_dir:
             config.output_dir = Path(args.output_dir) / mode_dir
+        if args.models_dir:
+            config.models_dir = Path(args.models_dir)
+        if args.split_mode:
+            config.data.split_mode = args.split_mode
+        # Record the leakage-safe split manifest next to the results (merge-safe).
+        config.data.manifest_path = config.output_dir / "split_manifest.json"
         if args.no_smote:
             config.data.apply_smote = False
         if args.seed is not None:
