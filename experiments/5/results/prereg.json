@@ -1,0 +1,127 @@
+{
+  "spec": "docs/BENCHMARK_HARNESS_SPEC.md \u00a73",
+  "frozen_note": "Committed BEFORE any baseline number is produced; commit hash is the freeze receipt. Every number ships as measured; reversals are findings.",
+  "methods": {
+    "std-LIME": {
+      "query_validity_full": "LOW (<0.50; prior EPV audits)",
+      "reference_validity": "n/a",
+      "impossible_mass": "HIGH (>0.15 mass; top-10 hit ~1.0)",
+      "guarantee": "none",
+      "rra15": "lowest band",
+      "faithfulness": "mid",
+      "latency": "slow (sampling)"
+    },
+    "std-SHAP": {
+      "query_validity_full": "n/a (no neighborhood)",
+      "reference_validity": "background real rows: ~ceiling",
+      "impossible_mass": "MID",
+      "guarantee": "none",
+      "rra15": "low-mid",
+      "faithfulness": "mid",
+      "latency": "fast"
+    },
+    "CHILLI": {
+      "query_validity_full": "MID \u2014 above std-LIME, below 1.0 (density-aware, not constraint-aware)",
+      "reference_validity": "n/a",
+      "impossible_mass": "reduced but NONZERO",
+      "guarantee": "none",
+      "rra15": ">= std-LIME",
+      "faithfulness": "~std-LIME",
+      "latency": "~std-LIME x1-3"
+    },
+    "DeepAID": {
+      "query_validity_full": "trajectory: MID",
+      "reference_validity": "x* PARTIALLY valid: box bounds hold (when passed; upstream default unbounded), discreteness only via post-hoc rounding, cross-feature arithmetic + protocol exclusivity fail at a nonzero rate; may still beat every non-PA method",
+      "impossible_mass": "LOW-MID (sparse K=5 helps)",
+      "guarantee": "none",
+      "rra15": "context only (different model); capped at 5/6 by K",
+      "faithfulness": "context only",
+      "latency": "slow-mid (500-step SGD per anomaly)"
+    },
+    "TRUSTEE": {
+      "query_validity_full": "CEILING \u2014 ties real-data ceiling within eps (TIE; trivial, credited). Measured BELOW the ceiling is a FINDING (our SMOTE-pool artifact, B3), not a credited tie.",
+      "reference_validity": "n/a",
+      "impossible_mass": "path-impossible UNKNOWN \u2014 genuinely open; nonzero suspected on mixed-traffic DTs",
+      "guarantee": "none",
+      "rra15": "mid; K-limited",
+      "faithfulness": "context only",
+      "latency": "distill: minutes; per-flow: ~0"
+    },
+    "PA-LIME": {
+      "query_validity_full": "1.0 by construction",
+      "reference_validity": "1.0 (protocol-matched prototypes)",
+      "impossible_mass": "exactly 0",
+      "guarantee": "proof",
+      "rra15": ">= masked-std baseline",
+      "faithfulness": "~std under standard metric; > std under protocol-valid (W2) metric",
+      "latency": "LIME slow / others fast"
+    },
+    "PA-SHAP": {
+      "query_validity_full": "1.0 by construction",
+      "reference_validity": "1.0 (protocol-matched prototypes)",
+      "impossible_mass": "exactly 0",
+      "guarantee": "proof",
+      "rra15": ">= masked-std baseline",
+      "faithfulness": "~std under standard metric; > std under protocol-valid (W2) metric",
+      "latency": "LIME slow / others fast"
+    },
+    "PA-IG": {
+      "query_validity_full": "1.0 by construction",
+      "reference_validity": "1.0 (protocol-matched prototypes)",
+      "impossible_mass": "exactly 0",
+      "guarantee": "proof",
+      "rra15": ">= masked-std baseline",
+      "faithfulness": "~std under standard metric; > std under protocol-valid (W2) metric",
+      "latency": "LIME slow / others fast"
+    },
+    "PA-DeepLIFT": {
+      "query_validity_full": "1.0 by construction",
+      "reference_validity": "1.0 (protocol-matched prototypes)",
+      "impossible_mass": "exactly 0",
+      "guarantee": "proof",
+      "rra15": ">= masked-std baseline",
+      "faithfulness": "~std under standard metric; > std under protocol-valid (W2) metric",
+      "latency": "LIME slow / others fast"
+    }
+  },
+  "expected_validity_ordering": "std-LIME << CHILLI < DeepAID-reference <= PA = 1.0; TRUSTEE ties the real-data ceiling by construction",
+  "where_PA_does_not_win": [
+    "TRUSTEE ties/wins query validity trivially (global surrogate on real data) \u2014 credited",
+    "DeepAID may win conciseness (sparse K) and may score high reference validity \u2014 credit",
+    "CHILLI expected to beat std-LIME substantially on EPV without constraint machinery",
+    "On the STANDARD faithfulness metric, PA ~tie with std (W2 pre-registration)",
+    "Latency: PA-LIME is not the fastest row and will not be presented as such"
+  ],
+  "calibration": {
+    "real_data_full_tier": "real CICFlowMeter output does NOT score 1.0 on tier-2 (tool rounding); this ceiling calibrates the table \u2014 any method above it on full-tier is over-fitting the predicate"
+  },
+  "_bands": {
+    "LOW": [
+      0.0,
+      0.5
+    ],
+    "MID": [
+      0.5,
+      0.9
+    ],
+    "HIGH": [
+      0.9,
+      1.0001
+    ]
+  },
+  "_mass_bands": {
+    "LOW": [
+      0.0,
+      0.05
+    ],
+    "MID": [
+      0.05,
+      0.15
+    ],
+    "HIGH": [
+      0.15,
+      1000000000.0
+    ]
+  },
+  "_ceiling_eps": 0.02
+}
