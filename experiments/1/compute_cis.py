@@ -1,0 +1,1180 @@
+"""S1 aggregator: confidence intervals & significance tests for reported quantities.
+
+READ-ONLY. Reads existing result JSON/CSV files under ``experiments/1/results`` and
+emits TWO new files (and nothing else):
+
+  * ``experiments/1/results/cis.json``       machine-readable  item -> {estimate,
+        ci_low, ci_high, method, n, [p_value, test, note, label]}
+  * ``experiments/1/results/cis_macros.tex`` LaTeX ``\\newcommand`` macros the paper
+        can ``\\input`` (e.g. ``\\newcommand{\\overlapCICci}{0.209 to 0.242}``).
+
+This script NEVER modifies any existing results file. It follows the plan in
+``docs/STATS_ERRORBARS_PLAN.md`` (script column "S1"), and for every item the plan
+assigns to another script (S2/S3/S4/S5 per-unit dumps) or that depends on the
+still-regenerating protocol-aware attributions, it records a "PENDING (regenerate)"
+entry instead of crashing.
+
+Methods used (see plan §0):
+  * per-unit means            -> 2000-resample bootstrap percentile 95% CI (only when
+                                 the per-unit array is actually saved; otherwise the
+                                 already-saved bootstrap CI is surfaced verbatim).
+  * proportions               -> Wilson score 95% interval; boundary (0/100%) ->
+                                 one-sided Clopper-Pearson bound.
+  * across-dataset averages   -> mean +/- sd across the 5 datasets (n=5, sd not CI).
+  * Pearson r                 -> Fisher z-transform 95% CI (n = feature/group count).
+  * paired null comparisons   -> paired Wilcoxon signed-rank + bootstrap CI on the
+                                 paired difference.
+
+Run:  uv run --no-sync python experiments/1/compute_cis.py
+      (add --pa-ready once the protocol-aware regeneration has finished, to compute
+       the protocol-aware-attribution-dependent items too.)
+"""
+
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+from _results_root import results_root
+
+import numpy as np
+from scipy import stats
+
+RESULTS = results_root(Path(__file__).resolve().parent / "results")
+NORMAL = RESULTS / "normal"
+PA = RESULTS / "protocol-aware"
+PERUNIT = RESULTS / "perunit"  # S2/S3/S4/S5 per-unit array dumps
+EXP2 = Path(__file__).resolve().parent.parent / "2" / "results"  # exp2 adversarial/robustness
+
+DATASETS = ["cic-ids-2017", "cse-cic-ids2018", "unsw-nb15", "nsl-kdd", "cic-iiot-2025"]
+# short alphabetic tags for LaTeX macro names (macro names cannot contain digits/hyphens)
+DS_TAG = {
+    "cic-ids-2017": "CIC",
+    "cse-cic-ids2018": "CSE",
+    "unsw-nb15": "UNSW",
+    "nsl-kdd": "NSL",
+    "cic-iiot-2025": "IIOT",
+}
+# exp2 macro-name tags (letters only; eps/method strings carry digits/hyphens)
+EPS_TAG = {0.01: "EpsA", 0.05: "EpsB", 0.1: "EpsC", 0.2: "EpsD", 0.3: "EpsE"}
+METHOD_TAG = {
+    "SHAP": "Shap", "LIME": "Lime", "IG": "Ig", "DeepLIFT": "Deeplift",
+    "PA-SHAP": "PaShap", "PA-LIME": "PaLime", "PA-IG": "PaIg", "PA-DeepLIFT": "PaDeeplift",
+}
+PA_FAMILY = {"LIME": "PA-LIME", "SHAP": "PA-SHAP", "IG": "PA-IG", "DeepLIFT": "PA-DeepLIFT"}
+EXP2_EPS = {"fgsm": [0.01, 0.05, 0.1, 0.2, 0.3], "pgd": [0.01, 0.05, 0.1]}
+
+Z95 = 1.959963984540054  # two-sided 95% normal quantile
+
+# --------------------------------------------------------------------------------------
+# registry + macro emission
+# --------------------------------------------------------------------------------------
+
+REGISTRY = {}          # item_key -> record dict
+_MACRO_SEEN = set()
+
+
+def _macro_name(name):
+    """Sanitise to a valid LaTeX control-word (letters only), keep it unique."""
+    base = "".join(ch for ch in name if ch.isalpha())
+    if not base:
+        base = "macro"
+    cand = base
+    i = 2
+    while cand in _MACRO_SEEN:
+        # append roman-ish suffix without digits
+        cand = base + _int_to_alpha(i)
+        i += 1
+    _MACRO_SEEN.add(cand)
+    return cand
+
+
+def _int_to_alpha(n):
+    out = ""
+    while n > 0:
+        n, r = divmod(n - 1, 26)
+        out = chr(ord("a") + r) + out
+    return out.upper()
+
+
+def add(key, estimate=None, ci_low=None, ci_high=None, method="", n=None,
+        p_value=None, test=None, note=None, label=None, macro=None, emit_macro=True):
+    """Record one item and (optionally) queue a LaTeX macro for its interval."""
+    rec = {"method": method}
+    if estimate is not None:
+        rec["estimate"] = _f(estimate)
+    if ci_low is not None:
+        rec["ci_low"] = _f(ci_low)
+    if ci_high is not None:
+        rec["ci_high"] = _f(ci_high)
+    if n is not None:
+        rec["n"] = int(n)
+    if p_value is not None:
+        rec["p_value"] = _f(p_value)
+    if test is not None:
+        rec["test"] = test
+    if note is not None:
+        rec["note"] = note
+    if label is not None:
+        rec["label"] = label
+    if macro is not None and emit_macro:
+        rec["macro"] = _macro_name(macro)
+    REGISTRY[key] = rec
+    return rec
+
+
+def _f(x):
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return x
+    if math.isnan(v):
+        return None
+    return v
+
+
+def pending(key, why, macro=None):
+    rec = {"status": "PENDING (regenerate)", "reason": why}
+    REGISTRY[key] = rec
+    return rec
+
+
+# --------------------------------------------------------------------------------------
+# statistics helpers
+# --------------------------------------------------------------------------------------
+
+def wilson_ci(k, n, z=Z95):
+    """Wilson score 95% interval for a binomial proportion."""
+    if n <= 0:
+        return (float("nan"), float("nan"))
+    p = k / n
+    denom = 1.0 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = (z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / denom
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+def cp_one_sided_lower(n, alpha=0.05):
+    """One-sided 95% lower bound when all n trials are successes (p_hat = 1)."""
+    return alpha ** (1.0 / n) if n > 0 else float("nan")
+
+
+def cp_one_sided_upper(n, alpha=0.05):
+    """One-sided 95% upper bound when zero of n trials are successes (p_hat = 0)."""
+    return 1.0 - alpha ** (1.0 / n) if n > 0 else float("nan")
+
+
+def proportion_interval(rate, n):
+    """Return (low, high, method) choosing Wilson or a one-sided CP boundary bound."""
+    k = int(round(rate * n))
+    if k >= n:
+        return (cp_one_sided_lower(n), 1.0, "Clopper-Pearson one-sided 95% lower bound")
+    if k <= 0:
+        return (0.0, cp_one_sided_upper(n), "Clopper-Pearson one-sided 95% upper bound")
+    lo, hi = wilson_ci(k, n)
+    return (lo, hi, "Wilson score 95%")
+
+
+def fisher_z_ci(r, n, z=Z95):
+    """95% CI for Pearson r via the Fisher z-transform (n = number of paired units)."""
+    if n is None or n <= 3 or abs(r) >= 1.0:
+        return (float("nan"), float("nan"))
+    zr = math.atanh(r)
+    se = 1.0 / math.sqrt(n - 3)
+    return (math.tanh(zr - z * se), math.tanh(zr + z * se))
+
+
+def bootstrap_mean_ci(values, n_boot=2000, seed=0):
+    """2000-resample bootstrap percentile 95% CI for the mean of a per-unit array."""
+    a = np.asarray(values, dtype=float)
+    a = a[~np.isnan(a)]
+    if a.size == 0:
+        return (float("nan"), float("nan"))
+    rs = np.random.RandomState(seed)
+    means = np.array([a[rs.randint(0, a.size, a.size)].mean() for _ in range(n_boot)])
+    return (float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5)))
+
+
+def two_proportion_ztest(k1, n1, k2, n2):
+    """Pooled two-sided 2-proportion z-test. Returns (diff=p1-p2, z, p_value)."""
+    if n1 <= 0 or n2 <= 0:
+        return (float("nan"), float("nan"), float("nan"))
+    p1, p2 = k1 / n1, k2 / n2
+    pool = (k1 + k2) / (n1 + n2)
+    se = math.sqrt(pool * (1 - pool) * (1.0 / n1 + 1.0 / n2))
+    if se == 0:
+        return (p1 - p2, 0.0, 1.0)
+    z = (p1 - p2) / se
+    p = math.erfc(abs(z) / math.sqrt(2.0))  # two-sided normal p-value
+    return (p1 - p2, z, p)
+
+
+def normal_mean_ci(mean, std, n, z=Z95):
+    """Normal-approximation (Wald) 95% CI on a mean given saved std and count."""
+    if n is None or n <= 0 or std is None:
+        return (float("nan"), float("nan"))
+    half = z * std / math.sqrt(n)
+    return (mean - half, mean + half)
+
+
+def across_dataset_sd(values):
+    a = np.asarray(values, dtype=float)
+    a = a[~np.isnan(a)]
+    if a.size == 0:
+        return (float("nan"), float("nan"), 0)
+    return (float(a.mean()), float(a.std(ddof=1)) if a.size > 1 else 0.0, int(a.size))
+
+
+def read_json(path):
+    if not path.exists():
+        return None
+    return json.loads(path.read_text())
+
+
+def read_summary_csv(path):
+    if not path.exists():
+        return []
+    with path.open() as fh:
+        return list(csv.DictReader(fh))
+
+
+def pa_ready(args):
+    """Whether protocol-aware attributions may be read (default: no, they regenerate)."""
+    return bool(args.pa_ready)
+
+
+# --------------------------------------------------------------------------------------
+# feature counts (Fisher-z n for the per-feature faithfulness Pearson) — from the
+# saved validity-alignment map; verified to equal the n recovered by inverting the
+# stored faithfulness_p_value (see report).
+# --------------------------------------------------------------------------------------
+
+def feature_counts():
+    d = read_json(RESULTS / "validity" / "validity_results.json")
+    out = {}
+    if d and "datasets" in d:
+        for ds, v in d["datasets"].items():
+            out[ds] = v.get("alignment", {}).get("n_data_features")
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# ITEM 3 / 8 — Table I faithfulness Pearson r, Fisher-z CIs (+ surface stored p-values)
+# --------------------------------------------------------------------------------------
+
+def item_table1_faithfulness(args):
+    nfeat = feature_counts()
+    for ds in DATASETS:
+        n = nfeat.get(ds)
+        rows = read_json(NORMAL / ds / "evaluation_metrics.json")
+        if not rows:
+            pending(f"tableI_faith_std.{ds}", f"{NORMAL/ds/'evaluation_metrics.json'} missing")
+            continue
+        for row in rows:
+            r = row.get("faithfulness_correlation")
+            p = row.get("faithfulness_p_value")
+            if r is None:
+                continue
+            lo, hi = fisher_z_ci(r, n)
+            key = f"tableI_faith_std.{ds}.{row['model']}.{row['method']}"
+            macro = f"faithStd{DS_TAG.get(ds,ds)}{row['model']}{row['method']}"
+            add(key, estimate=r, ci_low=lo, ci_high=hi,
+                method="Fisher-z 95% CI on per-feature Pearson r", n=n,
+                p_value=p, test="Pearson (stored p-value)", macro=macro)
+    # PA arm depends on the regenerating protocol-aware attributions
+    if pa_ready(args):
+        for ds in DATASETS:
+            n = nfeat.get(ds)
+            rows = read_json(PA / ds / "evaluation_metrics.json")
+            if not rows:
+                pending(f"tableI_faith_pa.{ds}", f"{PA/ds/'evaluation_metrics.json'} missing")
+                continue
+            for row in rows:
+                r = row.get("faithfulness_correlation")
+                if r is None:
+                    continue
+                lo, hi = fisher_z_ci(r, n)
+                key = f"tableI_faith_pa.{ds}.{row['model']}.{row['method']}"
+                macro = f"faithPA{DS_TAG.get(ds,ds)}{row['model']}{row['method']}"
+                add(key, estimate=r, ci_low=lo, ci_high=hi,
+                    method="Fisher-z 95% CI on per-feature Pearson r", n=n,
+                    p_value=row.get("faithfulness_p_value"),
+                    test="Pearson (stored p-value)", macro=macro)
+    else:
+        pending("tableI_faith_pa.*",
+                "protocol-aware evaluation_metrics.json derives from regenerating "
+                "attributions; rerun with --pa-ready after regeneration")
+
+    # item 8 audit convenience: RF-LIME faithfulness sign across the 5 datasets (std arm)
+    rf_lime = {}
+    for ds in DATASETS:
+        rows = read_json(NORMAL / ds / "evaluation_metrics.json") or []
+        for row in rows:
+            if row.get("model") == "RF" and row.get("method") == "LIME":
+                rf_lime[ds] = row.get("faithfulness_correlation")
+    if rf_lime:
+        add("audit_rf_lime_faith_std_perdataset",
+            method="descriptive (per-dataset std RF-LIME r; PA arm PENDING)",
+            note=json.dumps({k: _f(v) for k, v in rf_lime.items()}),
+            emit_macro=False)
+
+
+# --------------------------------------------------------------------------------------
+# ITEM 9 — protocol-valid faithfulness ablation, Fisher-z CIs (both arms, stable file)
+# --------------------------------------------------------------------------------------
+
+def item_faithfulness_ablation(args):
+    for ds in DATASETS:
+        rows = read_json(RESULTS / f"faithfulness_ablation_{ds}.json")
+        if not rows:
+            pending(f"ablation_faith.{ds}", f"faithfulness_ablation_{ds}.json missing")
+            continue
+        for row in rows:
+            for arm in ("standard", "protocol_valid"):
+                r = row.get(f"{arm}__faithfulness_correlation")
+                p = row.get(f"{arm}__faithfulness_p_value")
+                n = row.get(f"{arm}__n_closure_groups")
+                if r is None:
+                    continue
+                lo, hi = fisher_z_ci(r, n)
+                key = f"ablation_faith.{ds}.{row['model']}.{row['method']}.{arm}"
+                macro = f"ablFaith{DS_TAG.get(ds,ds)}{row['model']}{row['method']}{arm}"
+                add(key, estimate=r, ci_low=lo, ci_high=hi,
+                    method="Fisher-z 95% CI on per-closure-group Pearson r", n=n,
+                    p_value=p, test="Pearson (stored p-value)", macro=macro)
+
+
+# --------------------------------------------------------------------------------------
+# ITEM 5 / 6 — Table II across-dataset averages (mean +/- sd, n=5) faith/stab/eff
+# --------------------------------------------------------------------------------------
+
+def item_table2_across_datasets(args):
+    # standard generation: normal/<ds>/summary.csv, grouped by (model,method)
+    groups = {}
+    for ds in DATASETS:
+        for row in read_summary_csv(NORMAL / ds / "summary.csv"):
+            key = (row["model"], row["method"])
+            groups.setdefault(key, {"faith": [], "stab": [], "eff": []})
+            groups[key]["faith"].append(float(row["faithfulness_correlation"]))
+            groups[key]["stab"].append(float(row["stability_jaccard_mean"]))
+            groups[key]["eff"].append(float(row["time_per_sample_ms"]))
+    for (model, method), v in sorted(groups.items()):
+        for metric, tag, lname in (("faith", "faith", "Faith"),
+                                   ("stab", "stab", "Stab"),
+                                   ("eff", "eff", "Eff")):
+            mean, sd, k = across_dataset_sd(v[metric])
+            note = None
+            if metric == "stab" and sd == 0.0:
+                note = "exact 1.00 for deterministic explainers (LIME is the only varying method)"
+            key = f"tableII_std.{model}.{method}.{tag}"
+            macro = f"avg{lname}Std{model}{method}"
+            add(key, estimate=mean, ci_low=mean - sd, ci_high=mean + sd,
+                method="mean +/- sd ACROSS datasets (n=5, sd not CI)", n=k,
+                note=note, macro=macro)
+    if not pa_ready(args):
+        pending("tableII_pa.*",
+                "protocol-aware summary.csv derives from regenerating attributions; "
+                "rerun with --pa-ready")
+    else:
+        pa_groups = {}
+        for ds in DATASETS:
+            for row in read_summary_csv(PA / ds / "summary.csv"):
+                key = (row["model"], row["method"])
+                pa_groups.setdefault(key, {"faith": [], "stab": [], "eff": []})
+                pa_groups[key]["faith"].append(float(row["faithfulness_correlation"]))
+                pa_groups[key]["stab"].append(float(row["stability_jaccard_mean"]))
+                pa_groups[key]["eff"].append(float(row["time_per_sample_ms"]))
+        for (model, method), v in sorted(pa_groups.items()):
+            for metric, tag, lname in (("faith", "faith", "Faith"),
+                                       ("stab", "stab", "Stab"),
+                                       ("eff", "eff", "Eff")):
+                mean, sd, k = across_dataset_sd(v[metric])
+                key = f"tableII_pa.{model}.{method}.{tag}"
+                macro = f"avg{lname}PA{model}{method}"
+                add(key, estimate=mean, ci_low=mean - sd, ci_high=mean + sd,
+                    method="mean +/- sd ACROSS datasets (n=5, sd not CI)", n=k,
+                    macro=macro)
+
+    # item 7 sign test (PA vs std on 8 pairs) needs the PA Table II numbers
+    if not pa_ready(args):
+        pending("audit_sign_test_pa_vs_std",
+                "sign test over PA-vs-std Table II pairs needs regenerated PA faith")
+
+
+# --------------------------------------------------------------------------------------
+# ITEM 10 / 15 — Table III standard-generation EPV + per-constraint-family EPV (Wilson)
+# --------------------------------------------------------------------------------------
+
+def item_epv_validity(args):
+    d = read_json(RESULTS / "validity" / "validity_results.json")
+    if not d or "datasets" not in d:
+        pending("epv_std.*", "validity/validity_results.json missing")
+        return
+    for ds, v in d["datasets"].items():
+        std = v.get("standard_lime")
+        if not std:
+            continue
+        n = std.get("n_rows")
+        rate = std.get("valid_rate")
+        if rate is not None and n:
+            lo, hi, meth = proportion_interval(rate, n)
+            add(f"epv_std.{ds}", estimate=rate, ci_low=lo, ci_high=hi, method=meth, n=n,
+                macro=f"epvStd{DS_TAG.get(ds,ds)}")
+        # per-constraint-family EPV (valid rate = 1 - pct_violating)
+        pv = std.get("pct_violating_by_constraint", {})
+        widths = []
+        for fam, pct in pv.items():
+            frate = 1.0 - pct
+            lo, hi, meth = proportion_interval(frate, n)
+            add(f"epv_family_std.{ds}.{fam}", estimate=frate, ci_low=lo, ci_high=hi,
+                method=meth, n=n, emit_macro=False)
+            if not math.isnan(hi) and not math.isnan(lo):
+                widths.append((hi - lo) / 2.0)
+        if widths:
+            add(f"epv_family_std_maxhalfwidth.{ds}", estimate=max(widths),
+                method="max Wilson half-width over constraint families", n=n,
+                note="single-footnote summary; per-family intervals in cis.json",
+                emit_macro=False)
+    # PA EPV = 100% by construction (item 11)
+    add("epv_pa_all", estimate=1.0, method="exact (structural), no CI",
+        label="PA enforced-point-validity = 100% by construction", emit_macro=False)
+
+
+# --------------------------------------------------------------------------------------
+# ITEM 14 — LIME default-sampler EPV (Wilson, n = 50 anchors x 2000 rows)
+# --------------------------------------------------------------------------------------
+
+def item_lime_default_epv(args):
+    d = read_json(RESULTS / "lime_default_epv.json")
+    if not d:
+        pending("lime_default_epv.*", "lime_default_epv.json missing")
+        return
+    for ds, v in d.items():
+        n = int(v.get("n_anchors", 0)) * 2000
+        for field, tag in (("lime_default_epv_mean", "mean"),
+                           ("lime_default_epv_tier1", "tier1")):
+            rate = v.get(field)
+            if rate is None or n <= 0:
+                continue
+            lo, hi, meth = proportion_interval(rate, n)
+            add(f"lime_default_epv.{ds}.{tag}", estimate=rate, ci_low=lo, ci_high=hi,
+                method=meth, n=n, macro=f"limeDefEpv{tag.title()}{DS_TAG.get(ds,ds)}")
+
+
+# --------------------------------------------------------------------------------------
+# ITEM 16 — real-flow calibration pass rates (Wilson, n = test flows)
+# --------------------------------------------------------------------------------------
+
+def item_realflow_calibration(args):
+    d = read_json(RESULTS / "reviewer3_analyses.json")
+    rc = (d or {}).get("realflow_calibration")
+    if not rc:
+        pending("realflow_calibration.*", "reviewer3_analyses.json missing realflow_calibration")
+        return
+    for ds, v in rc.items():
+        n = v.get("n_test")
+        for field in ("overall_valid", "tier1_valid", "tier2_valid"):
+            rate = v.get(field)
+            if rate is None or not n:
+                continue
+            lo, hi, meth = proportion_interval(rate, n)
+            add(f"realflow_calib.{ds}.{field}", estimate=rate, ci_low=lo, ci_high=hi,
+                method=meth, n=n, macro=f"calib{field.split('_')[0].title()}{DS_TAG.get(ds,ds)}")
+        for fam, rate in (v.get("family_pass") or {}).items():
+            lo, hi, meth = proportion_interval(rate, n)
+            add(f"realflow_calib_family.{ds}.{fam}", estimate=rate, ci_low=lo, ci_high=hi,
+                method=meth, n=n, emit_macro=False)
+
+
+# --------------------------------------------------------------------------------------
+# ITEM 17 — wire-level (PCAP tier-3) first-pass validity (Wilson, n = attempts/arm)
+# --------------------------------------------------------------------------------------
+
+def item_wire_level(args):
+    # CIC-IDS-2017 (run of record): emitted under the historical un-namespaced
+    # keys wire_level.<class>.<arm>.<field> so nothing downstream / in the paper
+    # transcription breaks.
+    d = read_json(RESULTS / "validity_protocol" / "validity_protocol_results.json")
+    if not d or "results" not in d:
+        pending("wire_level.*", "validity_protocol_results.json missing")
+    else:
+        for entry in d["results"]:
+            cls = entry.get("class", "?")
+            n = entry.get("n_attempts_per_arm")
+            for arm in ("std", "pa"):
+                a = entry.get(arm) or {}
+                for field in ("inhouse_first_pass_rate", "external_first_pass_rate",
+                              "tshark_first_pass_rate"):
+                    rate = a.get(field)
+                    if rate is None or not n:
+                        continue
+                    lo, hi, meth = proportion_interval(rate, n)
+                    add(f"wire_level.{cls}.{arm}.{field}", estimate=rate, ci_low=lo,
+                        ci_high=hi, method=meth, n=n, emit_macro=False)
+
+    # CSE-CIC-IDS2018 (wire-tier extension): emitted under a dataset-namespaced
+    # key wire_level.cse.<class>.<arm>.<field>. Only present once the CSE run has
+    # produced validity_protocol_results_cse.json.
+    dc = read_json(RESULTS / "validity_protocol" / "validity_protocol_results_cse.json")
+    if not dc or "results" not in dc:
+        pending("wire_level.cse.*", "validity_protocol_results_cse.json missing")
+    else:
+        for entry in dc["results"]:
+            cls = entry.get("class", "?")
+            n = entry.get("n_attempts_per_arm")
+            for arm in ("std", "pa"):
+                a = entry.get(arm) or {}
+                for field in ("inhouse_first_pass_rate", "external_first_pass_rate",
+                              "tshark_first_pass_rate"):
+                    rate = a.get(field)
+                    if rate is None or not n:
+                        continue
+                    lo, hi, meth = proportion_interval(rate, n)
+                    add(f"wire_level.cse.{cls}.{arm}.{field}", estimate=rate,
+                        ci_low=lo, ci_high=hi, method=meth, n=n, emit_macro=False)
+
+
+# --------------------------------------------------------------------------------------
+# ITEM 24 — gradient-path realizability (Wilson over path points; boundaries -> CP)
+# --------------------------------------------------------------------------------------
+
+def item_gradient_path_validity(args):
+    rows = read_json(RESULTS / "gradient_path_validity.json")
+    if not rows:
+        pending("gradient_path_validity.*", "gradient_path_validity.json missing")
+        return
+    for row in rows:
+        ds = row["dataset"]
+        n = int(row.get("n_flows", 0)) * int(row.get("n_steps", 0))
+        for field in ("pa_path_tier1_valid", "pa_path_alltier_valid",
+                      "pa_path_discrete_integral", "std_path_tier1_valid",
+                      "control_real_flow_tier1_valid"):
+            rate = row.get(field)
+            if rate is None or n <= 0:
+                continue
+            lo, hi, meth = proportion_interval(rate, n)
+            add(f"gradient_path.{ds}.{field}", estimate=rate, ci_low=lo, ci_high=hi,
+                method=meth, n=n,
+                macro=f"path{''.join(w.title() for w in field.split('_'))}{DS_TAG.get(ds,ds)}"
+                if field.startswith("pa_path_tier1") or field == "control_real_flow_tier1_valid"
+                else None,
+                emit_macro=field.startswith("pa_path_tier1") or field == "control_real_flow_tier1_valid")
+    # benign-baseline gradient EPV (ig_ablation validbase arm)
+    ig = read_json(RESULTS / "ig_ablation.json") or []
+    for row in ig:
+        ds = row.get("dataset")
+        rate = row.get("epv_validbase")
+        if rate is None:
+            continue
+        # same path-point denominator as gradient_path_validity (300 flows x 50 steps)
+        n = 300 * 50
+        lo, hi, meth = proportion_interval(rate, n)
+        add(f"gradient_benign_baseline.{ds}", estimate=rate, ci_low=lo, ci_high=hi,
+            method=meth + " (n assumed 300x50 path points, per plan item 24)", n=n,
+            emit_macro=False)
+
+
+# --------------------------------------------------------------------------------------
+# ITEM 13 — "impossible feature in top-10 for 100% of UDP flows" -> CP lower bound
+#        (+ surface standard-generation impossible-mass point estimates)
+# --------------------------------------------------------------------------------------
+
+def item_impossible_top10(args):
+    rows = read_json(RESULTS / "impossible_mass.json")
+    if not rows:
+        pending("impossible_top10.*", "impossible_mass.json missing")
+        return
+    for row in rows:
+        if row.get("mode") != "normal":
+            continue
+        ds, model, method = row["dataset"], row["model"], row["method"]
+        n = row.get("n_udp_flows")
+        rate = row.get("top10_impossible_rate")
+        if rate is None or not n:
+            continue
+        lo, hi, meth = proportion_interval(rate, n)
+        key = f"impossible_top10_std.{ds}.{model}.{method}"
+        emit = rate >= 1.0  # the paper's "100% of UDP flows" claim
+        add(key, estimate=rate, ci_low=lo, ci_high=hi, method=meth, n=n,
+            macro=f"topTenImp{DS_TAG.get(ds,ds)}{model}{method}" if emit else None,
+            emit_macro=emit)
+    # per-flow impossible-MASS mean CI (item 12): read the S2a per-flow dumps.
+    # PA arm is structurally 0 (no CI); bootstrap only the standard-generation arm.
+    found_impmass = False
+    for row in rows:
+        if row.get("mode") != "normal":
+            continue
+        ds, model, method = row["dataset"], row["model"], row["method"]
+        dump = PERUNIT / f"impmass_{ds}_normal_{model}_{method}.npy"
+        if not dump.exists():
+            continue
+        try:
+            mass = np.load(dump)
+        except (FileNotFoundError, ValueError):
+            continue
+        found_impmass = True
+        lo, hi = bootstrap_mean_ci(mass)
+        add(f"impossible_mass_ci.{ds}.{model}.{method}",
+            estimate=float(np.mean(mass)), ci_low=lo, ci_high=hi,
+            method="2000-resample bootstrap percentile 95% CI over UDP flows (standard generation)",
+            n=int(mass.size),
+            macro=f"impMassStd{DS_TAG.get(ds,ds)}{model}{method}")
+    if not found_impmass:
+        pending("impossible_mass_ci.*",
+                "mean per-flow impossible-mass 95% bootstrap CI needs the per-flow mass "
+                "array dumped by S2a (exp_impossible_mass.py -> results/perunit/); only "
+                "aggregate mean is in impossible_mass.json. Point estimates present; CI PENDING.")
+
+
+# --------------------------------------------------------------------------------------
+# ITEM 29 — planted-signal recovery: per-cell mean+/-sd over 5 seeds; pooled paired
+#           Wilcoxon (PA vs std) + bootstrap CI on the pooled cell-mean delta
+# --------------------------------------------------------------------------------------
+
+def item_planted_signal(args):
+    metrics = [("recall_at_S", "recall"), ("spearman_impVSw", "spearman"),
+               ("precision_at_S", "precision")]
+    planted_ds = ["cic-ids-2017", "nsl-kdd", "unsw-nb15"]
+    for field, tag in metrics:
+        pooled_std, pooled_pa = [], []
+        for ds in planted_ds:
+            rows = read_json(RESULTS / f"planted_ground_truth_{ds}.json")
+            if not rows:
+                continue
+            cells = {}
+            for row in rows:
+                cell = (row["model"], row["method"])
+                s = row.get(f"std__{field}")
+                p = row.get(f"pa__{field}")
+                if s is None or p is None:
+                    continue
+                cells.setdefault(cell, {"std": [], "pa": []})
+                cells[cell]["std"].append(s)
+                cells[cell]["pa"].append(p)
+            for cell, v in cells.items():
+                sm, pm = float(np.mean(v["std"])), float(np.mean(v["pa"]))
+                pooled_std.append(sm)
+                pooled_pa.append(pm)
+                add(f"planted_cell.{ds}.{cell[0]}.{cell[1]}.{tag}",
+                    estimate=pm - sm,
+                    method="per-cell mean delta (PA-std) over 5 seeds; sd reported",
+                    n=len(v["std"]),
+                    note=f"std_mean={sm:.4f} sd={np.std(v['std'], ddof=1):.4f}; "
+                         f"pa_mean={pm:.4f} sd={np.std(v['pa'], ddof=1):.4f}",
+                    emit_macro=False)
+        if len(pooled_std) >= 2:
+            deltas = np.array(pooled_pa) - np.array(pooled_std)
+            lo, hi = bootstrap_mean_ci(deltas)
+            try:
+                wp = float(stats.wilcoxon(pooled_pa, pooled_std).pvalue)
+            except ValueError:
+                wp = float("nan")
+            sig = (not math.isnan(wp)) and wp < 0.05
+            add(f"planted_pooled.{tag}", estimate=float(deltas.mean()),
+                ci_low=lo, ci_high=hi,
+                method="pooled cell-mean delta (PA-std): 2000-bootstrap 95% CI",
+                n=len(deltas), p_value=wp, test="paired Wilcoxon signed-rank",
+                note=("NON-SIGNIFICANT: CI spans zero / p>=0.05 -> supports the "
+                      "'does not improve' (equivalence) wording"
+                      if (not sig) or (lo <= 0 <= hi) else
+                      "SIGNIFICANT pooled difference -- author should verify wording"),
+                macro=f"plantedPooled{tag.title()}")
+
+
+# --------------------------------------------------------------------------------------
+# ITEMS 20/21/23/25 — surface already-computed bootstrap CIs verbatim
+# --------------------------------------------------------------------------------------
+
+def item_surface_downstream(args):
+    rows = read_json(RESULTS / "downstream_consequence.json")
+    if not rows:
+        pending("downstream.*", "downstream_consequence.json missing")
+    else:
+        for row in rows:
+            ds = row["dataset"]
+            n = row.get("n_anchors")
+            for field, mtag in (("ov_std_pa", "overlapStdPa"),
+                                ("ov_std_proj", "overlapStdProj"),
+                                ("meanp_std", "meanpStd"), ("meanp_pa", "meanpPa"),
+                                ("flip_std", "flipStd"), ("flip_pa", "flipPa"),
+                                ("js_std_pa", "jsStdPa")):
+                ci = row.get(f"ci_{field}")
+                est = row.get(field)
+                if ci is None or est is None:
+                    continue
+                add(f"downstream.{ds}.{field}", estimate=est, ci_low=ci[0], ci_high=ci[1],
+                    method="2000-resample bootstrap percentile 95% CI over anchors (saved)",
+                    n=n, macro=f"{mtag}{DS_TAG.get(ds,ds)}")
+        # item 20 per-anchor PAIRED std-vs-valid comparison from the S3 per-anchor dumps:
+        # bootstrap CI on the paired difference + paired Wilcoxon signed-rank p-value.
+        found_paired = False
+        for row in rows:
+            ds = row["dataset"]
+            dump = PERUNIT / f"downstream_peranchor_{ds}.npz"
+            if not dump.exists():
+                continue
+            try:
+                z = np.load(dump)
+            except (FileNotFoundError, ValueError):
+                continue
+            found_paired = True
+            paired = [
+                ("meanp_pa_minus_std", z["meanp_pa"] - z["meanp_std"], "dsPairedMeanp"),
+                ("flip_pa_minus_std", z["flip_pa"] - z["flip_std"], "dsPairedFlip"),
+                ("js_std_pa", np.asarray(z["js_std_pa"], dtype=float), "dsPairedJs"),
+                ("ov_std_proj_minus_pa", z["ov_std_proj"] - z["ov_std_pa"], "dsPairedOv"),
+            ]
+            for field, diff, mtag in paired:
+                diff = np.asarray(diff, dtype=float)
+                diff = diff[~np.isnan(diff)]
+                if diff.size == 0:
+                    continue
+                lo, hi = bootstrap_mean_ci(diff)
+                try:
+                    wp = float(stats.wilcoxon(diff).pvalue)
+                except ValueError:
+                    wp = float("nan")
+                add(f"downstream_paired.{ds}.{field}", estimate=float(diff.mean()),
+                    ci_low=lo, ci_high=hi,
+                    method="2000-resample bootstrap percentile 95% CI on paired per-anchor difference",
+                    n=int(diff.size), p_value=wp, test="paired Wilcoxon signed-rank",
+                    macro=f"{mtag}{DS_TAG.get(ds,ds)}")
+        if not found_paired:
+            pending("downstream_paired.*",
+                    "paired per-anchor std-vs-valid difference CI + Wilcoxon needs the "
+                    "per-anchor arrays from the S3 re-run (exp_downstream_consequence.py "
+                    "-> results/perunit/; currently stores aggregates only).")
+
+    nf = read_json(RESULTS / "lime_noisefloor.json")
+    if not nf:
+        pending("noisefloor.*", "lime_noisefloor.json missing")
+    else:
+        for ds, v in nf.items():
+            n = v.get("n_anchors")
+            for field, mtag in (("within_std", "floorWithinStd"),
+                                ("cross_std_pa", "floorCrossStdPa")):
+                est = v.get(f"{field}_overlap")
+                ci = v.get(f"{field}_ci")
+                if est is None or ci is None:
+                    continue
+                add(f"noisefloor.{ds}.{field}", estimate=est, ci_low=ci[0], ci_high=ci[1],
+                    method="2000-resample bootstrap percentile 95% CI over anchors (saved)",
+                    n=n, macro=f"{mtag}{DS_TAG.get(ds,ds)}")
+
+    go = read_json(RESULTS / "grad_overlap_ci.json")
+    if not go:
+        pending("grad_overlap.*", "grad_overlap_ci.json missing")
+    else:
+        for ds, v in go.items():
+            n = v.get("n_udp")
+            for method in ("IG", "DeepLIFT"):
+                mv = v.get(method)
+                if not mv:
+                    continue
+                est = mv.get("overlap_mean")
+                ci = mv.get("overlap_ci")
+                add(f"grad_overlap.{ds}.{method}", estimate=est, ci_low=ci[0], ci_high=ci[1],
+                    method="2000-resample bootstrap percentile 95% CI over UDP flows (saved)",
+                    n=n, macro=f"gradOverlap{method}{DS_TAG.get(ds,ds)}")
+
+
+# --------------------------------------------------------------------------------------
+# ITEMS 26 / 12 / 22 / 4 — per-unit CIs that require S2/S4/S5 per-unit dumps
+# --------------------------------------------------------------------------------------
+
+def item_pending_perunit(args):
+    # ---- S4: boundary-confound per-flow overlap bootstrap CI ----
+    bc = read_json(RESULTS / "boundary_confound.json")
+    if bc:
+        found_bc = False
+        for ds in bc:  # boundary_confound.json is keyed by dataset
+            dump = PERUNIT / f"boundary_confound_perflow_{ds}.npz"
+            if not dump.exists():
+                continue
+            try:
+                z = np.load(dump)
+            except (FileNotFoundError, ValueError):
+                continue
+            found_bc = True
+            for pair in ("ov_std_vbase", "ov_std_pa", "ov_vbase_pa"):
+                arr = np.asarray(z[pair], dtype=float)
+                arr = arr[~np.isnan(arr)]
+                if arr.size == 0:
+                    continue
+                lo, hi = bootstrap_mean_ci(arr)
+                mtag = "boundaryConfound" + "".join(w.title() for w in pair.split("_"))
+                add(f"boundary_confound_ci.{ds}.{pair}", estimate=float(arr.mean()),
+                    ci_low=lo, ci_high=hi,
+                    method="2000-resample bootstrap percentile 95% CI over UDP flows",
+                    n=int(arr.size), macro=f"{mtag}{DS_TAG.get(ds,ds)}")
+        if not found_bc:
+            pending("boundary_confound_ci.*",
+                    "three-way boundary-confound overlaps have point estimates only; the "
+                    "2000-bootstrap CI over UDP flows is the S4 job (exp_boundary_confound.py "
+                    "-> results/perunit/) reading saved attributions.")
+
+    # ---- S5: LIME-stability per-sample Jaccard bootstrap CI (n=15) ----
+    ls = read_json(RESULTS / "lime_stability_remeasure.json")
+    if ls:
+        found_ls = False
+        for row in ls:
+            ds, model = row["dataset"], row["model"]
+            dump = PERUNIT / f"lime_stability_persample_{ds}_{model}.npz"
+            if not dump.exists():
+                continue
+            try:
+                z = np.load(dump)
+            except (FileNotFoundError, ValueError):
+                continue
+            found_ls = True
+            for arm, armtag in (("std", "Std"), ("pa", "Pa")):
+                arr = np.asarray(z[arm], dtype=float)
+                arr = arr[~np.isnan(arr)]
+                if arr.size == 0:
+                    continue
+                lo, hi = bootstrap_mean_ci(arr)
+                add(f"lime_stability_ci.{ds}.{model}.{arm}", estimate=float(arr.mean()),
+                    ci_low=lo, ci_high=hi,
+                    method="2000-resample bootstrap percentile 95% CI over test samples",
+                    n=int(arr.size), note="n=15 samples; wide interval expected",
+                    macro=f"limeStab{armtag}{DS_TAG.get(ds,ds)}{model}")
+        if not found_ls:
+            pending("lime_stability_ci.*",
+                    "Table I LIME stability Jaccard CI needs per-sample Jaccards (S5 dump; "
+                    "exp_lime_stability_remeasure.py -> results/perunit/); "
+                    "lime_stability_remeasure.json stores means only.")
+
+    # ---- S2b: masking-baseline per-flow impossible-mass bootstrap CI ----
+    mb = read_json(RESULTS / "masking_baseline.json")
+    if mb:
+        # masked impossible mass = 0 by construction (exact); std/PA mass CI is S2b
+        add("masking_masked_mass_exact", estimate=0.0,
+            method="exact (structural), no CI",
+            label="masked-baseline impossible mass = 0 by construction", emit_macro=False)
+        found_mm = False
+        for row in mb:
+            ds = row["dataset"]
+            dump = PERUNIT / f"masking_mass_perflow_{ds}.npz"
+            if not dump.exists():
+                continue
+            try:
+                z = np.load(dump)
+            except (FileNotFoundError, ValueError):
+                continue
+            found_mm = True
+            for arm, armtag in (("std", "Std"), ("pa", "Pa")):
+                arr = np.asarray(z[arm], dtype=float)
+                arr = arr[~np.isnan(arr)]
+                if arr.size == 0:
+                    continue
+                if arm == "pa" and np.all(arr == 0):
+                    add(f"masking_mass_ci.{ds}.pa", estimate=0.0,
+                        method="exact (structural), no CI",
+                        label="PA masking-baseline impossible mass = 0 by construction",
+                        n=int(arr.size), emit_macro=False)
+                    continue
+                lo, hi = bootstrap_mean_ci(arr)
+                add(f"masking_mass_ci.{ds}.{arm}", estimate=float(arr.mean()),
+                    ci_low=lo, ci_high=hi,
+                    method="2000-resample bootstrap percentile 95% CI over UDP flows",
+                    n=int(arr.size), macro=f"maskingMass{armtag}{DS_TAG.get(ds,ds)}")
+        if not found_mm:
+            pending("masking_mass_ci.*",
+                    "std & PA impossible-mass 95% CI for the masking baseline needs the "
+                    "per-flow mass array (S2b; exp_masking_baseline.py -> results/perunit/).")
+
+
+# --------------------------------------------------------------------------------------
+# exact-by-construction descriptive items
+# --------------------------------------------------------------------------------------
+
+def item_rra_udp_expanded(args):
+    """RRA@15 LOIC-UDP expansion (cse-cic-ids2018 only, n=346): per-method bootstrap
+    95% CI on std and PA RRA@15 + paired diff CI + paired Wilcoxon (pratt) std-vs-PA.
+    Reads the per-flow arrays dumped by exp_rra_udp_expanded.py. PENDING if absent."""
+    idx_path = PERUNIT / "rra_udp_flow_testidx.npy"
+    if not idx_path.exists():
+        pending("rra_udp_expanded.*",
+                "per-flow arrays absent; run experiments/1/exp_rra_udp_expanded.py "
+                "(dumps results/perunit/rra_udp_perflow_<method>_<mode>.npy)")
+        return
+    try:
+        n = int(np.load(idx_path).size)
+    except (FileNotFoundError, ValueError):
+        pending("rra_udp_expanded.*", "rra_udp_flow_testidx.npy unreadable")
+        return
+    add("rra_udp_expanded.n", estimate=n,
+        method="exact (census of cse-cic-ids2018 LOIC-UDP UDP-attack test flows)",
+        n=n, macro="rraUdpN")
+    for method in ("LIME", "IG", "DeepLIFT", "SHAP"):
+        std_p = PERUNIT / f"rra_udp_perflow_{method}_std.npy"
+        pa_p = PERUNIT / f"rra_udp_perflow_{method}_pa.npy"
+        if not (std_p.exists() and pa_p.exists()):
+            pending(f"rra_udp_expanded.{method}",
+                    f"per-flow arrays for {method} absent (std/pa)")
+            continue
+        try:
+            std_pf = np.load(std_p).astype(float)
+            pa_pf = np.load(pa_p).astype(float)
+        except (FileNotFoundError, ValueError):
+            pending(f"rra_udp_expanded.{method}",
+                    f"per-flow arrays for {method} unreadable")
+            continue
+        slo, shi = bootstrap_mean_ci(std_pf)
+        add(f"rra_udp_expanded.{method}.std", estimate=float(std_pf.mean()),
+            ci_low=slo, ci_high=shi,
+            method="2000-resample bootstrap percentile 95% CI on per-flow RRA@15 (std)",
+            n=int(std_pf.size), macro=f"rraUdp{method}Std")
+        plo, phi = bootstrap_mean_ci(pa_pf)
+        add(f"rra_udp_expanded.{method}.pa", estimate=float(pa_pf.mean()),
+            ci_low=plo, ci_high=phi,
+            method="2000-resample bootstrap percentile 95% CI on per-flow RRA@15 (PA)",
+            n=int(pa_pf.size),
+            note=("degenerate CI: PA ranks exactly 4/6 expert features top-15 on every "
+                  "flow (per-flow sd=0)" if pa_pf.std() == 0 else None),
+            macro=f"rraUdp{method}Pa")
+        diff = pa_pf - std_pf
+        dlo, dhi = bootstrap_mean_ci(diff)
+        try:
+            wp = float(stats.wilcoxon(pa_pf, std_pf, zero_method="pratt").pvalue)
+        except ValueError:
+            wp = None  # all paired diffs zero -> Wilcoxon undefined (not a crash)
+        add(f"rra_udp_expanded.{method}.diff", estimate=float(diff.mean()),
+            ci_low=dlo, ci_high=dhi,
+            method="2000-resample bootstrap percentile 95% CI on paired per-flow (PA-std)",
+            n=int(diff.size), p_value=wp, test="paired Wilcoxon signed-rank (pratt)",
+            macro=f"rraUdp{method}Diff")
+
+
+# --------------------------------------------------------------------------------------
+# EXP2 — adversarial evasion success (proportions) + adversarial-cosine robustness.
+# Source of truth: experiments/2/results/<ds>/adversarial/<mode>/attack_summary.json and
+# experiments/2/results/<ds>/robustness/robustness_metrics.json (post-fix regen, 07-26).
+#   * evasion success rate is a binomial proportion over num_samples flows -> Wilson CI;
+#     the constrained-vs-unconstrained DIFFERENCE gets a 2-proportion z-test so the
+#     "constrained marginally exceeds unconstrained" claim (tab:evasion_rates / l.458)
+#     receives a significance verdict. Per-sample success flags are NOT persisted, so the
+#     comparison is an unpaired 2-proportion test rather than paired McNemar (noted).
+#   * adversarial cosine similarity is a mean over samples. exp2 attributions are computed
+#     in-process and never saved, so per-sample cosines cannot be resampled; the saved
+#     mean/std/valid-count give a normal-approximation 95% CI instead of a bootstrap.
+# --------------------------------------------------------------------------------------
+
+def item_exp2_evasion(args):
+    for ds in DATASETS:
+        summ = {}
+        for mode in ("constrained", "unconstrained"):
+            summ[mode] = read_json(EXP2 / ds / "adversarial" / mode / "attack_summary.json")
+        if not summ["constrained"] or not summ["unconstrained"]:
+            pending(f"exp2_evasion.{ds}",
+                    f"{EXP2/ds/'adversarial'}/<mode>/attack_summary.json missing")
+            continue
+        cc, uu = summ["constrained"], summ["unconstrained"]
+        nc, nu = cc.get("num_samples"), uu.get("num_samples")
+        T = DS_TAG.get(ds, ds)
+        for atk in ("fgsm", "pgd"):
+            rk = f"{atk}_success_rates"
+            A = atk.capitalize()
+            for eps in EXP2_EPS[atk]:
+                ek, et = str(eps), EPS_TAG[eps]
+                if rk not in cc or ek not in cc[rk] or ek not in uu.get(rk, {}):
+                    continue
+                rc, ru = cc[rk][ek], uu[rk][ek]
+                kc, ku = int(round(rc * nc)), int(round(ru * nu))
+                lo_c, hi_c, meth_c = proportion_interval(rc, nc)
+                lo_u, hi_u, meth_u = proportion_interval(ru, nu)
+                add(f"exp2_evasion.{ds}.{atk}.eps{eps}.constrained", estimate=rc,
+                    ci_low=lo_c, ci_high=hi_c, method=meth_c, n=nc,
+                    macro=f"evasCon{T}{A}{et}")
+                add(f"exp2_evasion.{ds}.{atk}.eps{eps}.unconstrained", estimate=ru,
+                    ci_low=lo_u, ci_high=hi_u, method=meth_u, n=nu,
+                    macro=f"evasUnc{T}{A}{et}")
+                diff, z, pval = two_proportion_ztest(kc, nc, ku, nu)
+                se = math.sqrt(rc * (1 - rc) / nc + ru * (1 - ru) / nu)
+                add(f"exp2_evasion_diff.{ds}.{atk}.eps{eps}", estimate=diff,
+                    ci_low=diff - Z95 * se, ci_high=diff + Z95 * se,
+                    method="constrained-minus-unconstrained evasion success; "
+                           "95% CI (Wald, independent approx)", n=nc,
+                    p_value=pval,
+                    test="2-proportion z-test (unpaired; per-sample flags not saved)",
+                    macro=f"evasDiff{T}{A}{et}")
+
+
+def item_exp2_cosine(args):
+    METHODS = ["SHAP", "LIME", "IG", "DeepLIFT",
+               "PA-SHAP", "PA-LIME", "PA-IG", "PA-DeepLIFT"]
+
+    def cell_n(row):
+        lip = row.get("lipschitz", {})
+        return lip.get("num_valid") or lip.get("num_total")
+
+    for ds in DATASETS:
+        rob = read_json(EXP2 / ds / "robustness" / "robustness_metrics.json")
+        if not rob:
+            pending(f"exp2_cosine.{ds}",
+                    f"{EXP2/ds/'robustness'/'robustness_metrics.json'} missing")
+            continue
+        idx = {(r["method"], r["attack"], round(r["epsilon"], 4),
+                r["constraint_mode"]): r for r in rob}
+        T = DS_TAG.get(ds, ds)
+        # full-grid cosine CIs (macro only for the eps=0.01 constrained CosSim band, l.568)
+        for mode in ("constrained", "unconstrained"):
+            mtag = "Con" if mode == "constrained" else "Unc"
+            for method in METHODS:
+                for atk in ("fgsm", "pgd"):
+                    for eps in EXP2_EPS[atk]:
+                        r = idx.get((method, atk, round(eps, 4), mode))
+                        if r is None:
+                            continue
+                        sim = r.get("similarity", {})
+                        mean = sim.get("cosine_similarity_mean")
+                        sd = sim.get("cosine_similarity_std")
+                        n = cell_n(r)
+                        if mean is None or sd is None or not n:
+                            continue
+                        lo, hi = normal_mean_ci(mean, sd, n)
+                        emit = (mode == "constrained" and abs(eps - 0.01) < 1e-9)
+                        mac = (f"cossim{mtag}{T}{METHOD_TAG[method]}"
+                               f"{atk.capitalize()}{EPS_TAG[eps]}")
+                        add(f"exp2_cosine.{ds}.{method}.{atk}.eps{eps}.{mode}",
+                            estimate=mean, ci_low=max(-1.0, lo), ci_high=min(1.0, hi),
+                            method="normal-approx 95% CI on saved cosine mean "
+                                   "(std/sqrt(n_valid)); per-sample cosines not persisted "
+                                   "(no resample bootstrap)",
+                            n=int(n), macro=mac, emit_macro=emit)
+        # std-vs-PA family cosine differences at eps=0.01 constrained (l.570 comparison)
+        for std_m, pa_m in PA_FAMILY.items():
+            for atk in ("fgsm", "pgd"):
+                rs = idx.get((std_m, atk, 0.01, "constrained"))
+                rp = idx.get((pa_m, atk, 0.01, "constrained"))
+                if not rs or not rp:
+                    continue
+                ms = rs["similarity"]["cosine_similarity_mean"]
+                ss = rs["similarity"]["cosine_similarity_std"]
+                mp = rp["similarity"]["cosine_similarity_mean"]
+                sp = rp["similarity"]["cosine_similarity_std"]
+                ns, npv = cell_n(rs), cell_n(rp)
+                if not ns or not npv:
+                    continue
+                diff = mp - ms
+                se = math.sqrt(ss * ss / ns + sp * sp / npv)
+                add(f"exp2_cosine_diff.{ds}.{std_m}_vs_{pa_m}.{atk}.eps0.01.constrained",
+                    estimate=diff, ci_low=diff - Z95 * se, ci_high=diff + Z95 * se,
+                    method="PA-minus-std cosine at eps=0.01 constrained; "
+                           "95% CI (independent normal approx)",
+                    macro=f"cossimDiff{T}{METHOD_TAG[std_m]}{atk.capitalize()}")
+
+
+def item_exact_by_construction(args):
+    add("fig2_path_points", method="exact (structural), no CI",
+        label="Fig. 2 standard 0% / PA 100% gradient-path points are structural", emit_macro=False)
+    # UDP share of test traffic (descriptive count of a fixed test set)
+    mb = read_json(RESULTS / "masking_baseline.json") or []
+    for row in mb:
+        add(f"udp_share.{row['dataset']}", estimate=row.get("udp_frac"),
+            method="exact (descriptive count of a fixed test set), no CI",
+            n=row.get("n_udp"), emit_macro=False)
+
+
+# --------------------------------------------------------------------------------------
+# output
+# --------------------------------------------------------------------------------------
+
+def write_outputs():
+    (RESULTS / "cis.json").write_text(json.dumps(REGISTRY, indent=2, sort_keys=True))
+    lines = [
+        "% Auto-generated by experiments/1/compute_cis.py -- do not edit by hand.",
+        "% Each macro gives a 95% interval as 'low to high' unless noted.",
+        "",
+    ]
+    n_ci = n_pending = n_exact = 0
+    for key in sorted(REGISTRY):
+        rec = REGISTRY[key]
+        if rec.get("status", "").startswith("PENDING"):
+            n_pending += 1
+            continue
+        if "exact" in rec.get("method", ""):
+            n_exact += 1
+        macro = rec.get("macro")
+        if not macro:
+            continue
+        if "ci_low" in rec and "ci_high" in rec and rec["ci_low"] is not None \
+                and rec["ci_high"] is not None:
+            lo, hi = rec["ci_low"], rec["ci_high"]
+            lines.append(f"\\newcommand{{\\{macro}ci}}{{{lo:.3g} to {hi:.3g}}}")
+            if "estimate" in rec and rec["estimate"] is not None:
+                lines.append(f"\\newcommand{{\\{macro}est}}{{{rec['estimate']:.3g}}}")
+            n_ci += 1
+        elif "estimate" in rec and rec["estimate"] is not None:
+            lines.append(f"\\newcommand{{\\{macro}est}}{{{rec['estimate']:.3g}}}")
+    (RESULTS / "cis_macros.tex").write_text("\n".join(lines) + "\n")
+    return n_ci, n_pending, n_exact
+
+
+def print_summary(args, n_ci, n_pending, n_exact):
+    print("=" * 78)
+    print("compute_cis.py  (READ-ONLY)   pa_ready =", pa_ready(args))
+    print("=" * 78)
+    computed = [k for k, v in REGISTRY.items() if not v.get("status", "").startswith("PENDING")]
+    pend = [k for k, v in REGISTRY.items() if v.get("status", "").startswith("PENDING")]
+    print(f"registry entries: {len(REGISTRY)}  "
+          f"(computed={len(computed)}, PENDING={len(pend)})")
+    print(f"macros emitted:   {n_ci} interval macros + exact/label items ({n_exact} exact)")
+    print()
+    print("--- computed now (sample) ---")
+    for k in sorted(computed)[:14]:
+        r = REGISTRY[k]
+        est = r.get("estimate")
+        lo, hi = r.get("ci_low"), r.get("ci_high")
+        if lo is not None and hi is not None:
+            print(f"  {k:52} est={_fmt(est)} CI=[{_fmt(lo)}, {_fmt(hi)}]  {r['method'][:38]}")
+        else:
+            print(f"  {k:52} {r.get('method','')[:50]}")
+    if len(computed) > 14:
+        print(f"  ... (+{len(computed)-14} more in cis.json)")
+    print()
+    print("--- PENDING (regenerate / needs S2-S5 per-unit dump) ---")
+    for k in sorted(pend):
+        print(f"  {k:34} {REGISTRY[k]['reason'][:82]}")
+    print()
+    print("wrote:", RESULTS / "cis.json")
+    print("wrote:", RESULTS / "cis_macros.tex")
+
+
+def _fmt(x):
+    if x is None:
+        return "  nan "
+    return f"{x:.4g}"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--pa-ready", action="store_true",
+                    help="protocol-aware attribution regeneration has finished; compute "
+                         "the protocol-aware-dependent items too")
+    args = ap.parse_args()
+
+    item_table1_faithfulness(args)     # 3, 8
+    item_faithfulness_ablation(args)   # 9
+    item_table2_across_datasets(args)  # 5, 6, 7
+    item_epv_validity(args)            # 10, 11, 15
+    item_lime_default_epv(args)        # 14
+    item_realflow_calibration(args)    # 16
+    item_wire_level(args)              # 17
+    item_gradient_path_validity(args)  # 24
+    item_impossible_top10(args)        # 13, 12
+    item_planted_signal(args)          # 29
+    item_surface_downstream(args)      # 20, 21, 23, 25
+    item_pending_perunit(args)         # 26, 12, 22, 4, 19
+    item_rra_udp_expanded(args)        # RRA@15 LOIC-UDP expansion (n=346, 4 methods)
+    item_exp2_evasion(args)            # exp2 tab:evasion_rates Wilson CIs + 2-prop diff test
+    item_exp2_cosine(args)             # exp2 fig CosSim normal-approx CIs + std-vs-PA diffs
+    item_exact_by_construction(args)   # 2, 18
+
+    n_ci, n_pending, n_exact = write_outputs()
+    print_summary(args, n_ci, n_pending, n_exact)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

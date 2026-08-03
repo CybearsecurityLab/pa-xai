@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -855,8 +857,16 @@ def _load_unsw_nb15(config: DataConfig):
         raise ValueError(f"UNSW join: {len(missing)} feature cols absent from CFM: {missing[:5]}")
 
     logger.info("  Recovering UNSW timestamps via CICFlowMeter_out.csv feature join")
-    key_to_ts: dict[int, int] = {}
+    # Vectorized min-ts-per-key join (EFFICIENCY_PASS D1). Per chunk collect the
+    # (feature-hash key, int64-ns Timestamp) pairs for rows whose Timestamp
+    # parses, then a single groupby("k")["ts"].min() reproduces the old per-row
+    # loop's "keep earliest ts per key" semantics exactly. NOTE: ns timestamps
+    # (~1.5e18) exceed 2**53, so any float64 intermediate would lose precision;
+    # the lookup below never routes ts values through float (reindex on the
+    # matched-only keys stays int64, membership is computed separately).
     usecols = feat_cols + ["Timestamp"]
+    key_parts: list[np.ndarray] = []
+    ts_parts: list[np.ndarray] = []
     for chunk in pd.read_csv(cfm_path, usecols=usecols, chunksize=500000, low_memory=False):
         k = _unsw_feature_hash(chunk, feat_cols)
         ts = pd.to_datetime(
@@ -865,15 +875,21 @@ def _load_unsw_nb15(config: DataConfig):
         )
         tvals = ts.to_numpy(dtype="datetime64[ns]").astype(np.int64)
         valid = ts.notna().to_numpy()
-        for kk, tv, ok in zip(k, tvals, valid):
-            if not ok:
-                continue
-            old = key_to_ts.get(kk)
-            if old is None or tv < old:
-                key_to_ts[kk] = int(tv)
+        if valid.any():
+            key_parts.append(k[valid])
+            ts_parts.append(tvals[valid])
+
+    if key_parts:
+        pair_df = pd.DataFrame(
+            {"k": np.concatenate(key_parts), "ts": np.concatenate(ts_parts)}
+        )
+        min_ts_by_key = pair_df.groupby("k")["ts"].min()  # int64, unique keys
+    else:
+        min_ts_by_key = pd.Series([], dtype=np.int64, name="ts")
+    min_ts_by_key.index = min_ts_by_key.index.astype(np.uint64, copy=False)
 
     dkey = _unsw_feature_hash(df_data, feat_cols)
-    matched = np.array([kk in key_to_ts for kk in dkey])
+    matched = np.isin(dkey, min_ts_by_key.index.to_numpy())
     match_rate = float(matched.mean())
     logger.info(f"  UNSW feature-join match rate: {match_rate:.4f} ({matched.sum()}/{len(dkey)})")
 
@@ -890,9 +906,10 @@ def _load_unsw_nb15(config: DataConfig):
         df_data = _derive_unsw_protocol(df_data)
         return df_data, None, None, diag
 
-    # Drop the <1% unmatched rows, attach recovered timestamps.
+    # Drop the <1% unmatched rows, attach recovered timestamps. reindex on the
+    # matched-only keys keeps int64 (no missing -> no float64 NaN coercion).
     df_data = df_data.loc[matched].reset_index(drop=True)
-    ts_all = np.array([key_to_ts[kk] for kk in dkey[matched]], dtype=np.int64)
+    ts_all = min_ts_by_key.reindex(dkey[matched]).to_numpy(dtype=np.int64)
     diag["unsw_unmatched_dropped"] = int((~matched).sum())
     df_data = _derive_unsw_protocol(df_data)
     return df_data, ts_all, None, diag
@@ -1450,6 +1467,429 @@ def _preprocess_flow_dataset(
     )
 
 
+# ---------------------------------------------------------------------------
+# CIC-DDoS2019 (multi-attack, day-disjoint by construction).
+# ---------------------------------------------------------------------------
+# CIC-DDoS2019 CSVs are CICFlowMeter-V3 with LONG-FORM column names
+# ("Total Fwd Packets", "Fwd Packet Length Max", ...). The cse-family schema
+# (cse-cic-ids2018 / this pipeline) uses the ABBREVIATED CICFlowMeter names
+# ("Tot Fwd Pkts", "Fwd Pkt Len Max", ...). Only 29 names match verbatim; the
+# remaining ~50 are the SAME quantities under a different naming convention.
+# This map renames DDoS2019 -> cse-abbreviated so PA constraint maps (which key
+# off feature NAMES, e.g. "Protocol", "Dst Port") resolve. Keys/values are the
+# whitespace-stripped column names.
+_DDOS2019_RENAME_MAP: dict[str, str] = {
+    "Destination Port": "Dst Port",
+    "Total Fwd Packets": "Tot Fwd Pkts",
+    "Total Backward Packets": "Tot Bwd Pkts",
+    "Total Length of Fwd Packets": "TotLen Fwd Pkts",
+    "Total Length of Bwd Packets": "TotLen Bwd Pkts",
+    "Fwd Packet Length Max": "Fwd Pkt Len Max",
+    "Fwd Packet Length Min": "Fwd Pkt Len Min",
+    "Fwd Packet Length Mean": "Fwd Pkt Len Mean",
+    "Fwd Packet Length Std": "Fwd Pkt Len Std",
+    "Bwd Packet Length Max": "Bwd Pkt Len Max",
+    "Bwd Packet Length Min": "Bwd Pkt Len Min",
+    "Bwd Packet Length Mean": "Bwd Pkt Len Mean",
+    "Bwd Packet Length Std": "Bwd Pkt Len Std",
+    "Flow Bytes/s": "Flow Byts/s",
+    "Flow Packets/s": "Flow Pkts/s",
+    "Fwd IAT Total": "Fwd IAT Tot",
+    "Bwd IAT Total": "Bwd IAT Tot",
+    "Fwd Header Length": "Fwd Header Len",
+    "Bwd Header Length": "Bwd Header Len",
+    "Fwd Packets/s": "Fwd Pkts/s",
+    "Bwd Packets/s": "Bwd Pkts/s",
+    "Min Packet Length": "Pkt Len Min",
+    "Max Packet Length": "Pkt Len Max",
+    "Packet Length Mean": "Pkt Len Mean",
+    "Packet Length Std": "Pkt Len Std",
+    "Packet Length Variance": "Pkt Len Var",
+    "FIN Flag Count": "FIN Flag Cnt",
+    "SYN Flag Count": "SYN Flag Cnt",
+    "RST Flag Count": "RST Flag Cnt",
+    "PSH Flag Count": "PSH Flag Cnt",
+    "ACK Flag Count": "ACK Flag Cnt",
+    "URG Flag Count": "URG Flag Cnt",
+    "ECE Flag Count": "ECE Flag Cnt",
+    "Average Packet Size": "Pkt Size Avg",
+    "Avg Fwd Segment Size": "Fwd Seg Size Avg",
+    "Avg Bwd Segment Size": "Bwd Seg Size Avg",
+    "Fwd Avg Bytes/Bulk": "Fwd Byts/b Avg",
+    "Fwd Avg Packets/Bulk": "Fwd Pkts/b Avg",
+    "Fwd Avg Bulk Rate": "Fwd Blk Rate Avg",
+    "Bwd Avg Bytes/Bulk": "Bwd Byts/b Avg",
+    "Bwd Avg Packets/Bulk": "Bwd Pkts/b Avg",
+    "Bwd Avg Bulk Rate": "Bwd Blk Rate Avg",
+    "Subflow Fwd Packets": "Subflow Fwd Pkts",
+    "Subflow Fwd Bytes": "Subflow Fwd Byts",
+    "Subflow Bwd Packets": "Subflow Bwd Pkts",
+    "Subflow Bwd Bytes": "Subflow Bwd Byts",
+    "Init_Win_bytes_forward": "Init Fwd Win Byts",
+    "Init_Win_bytes_backward": "Init Bwd Win Byts",
+    "act_data_pkt_fwd": "Fwd Act Data Pkts",
+    "min_seg_size_forward": "Fwd Seg Size Min",
+    # "CWE Flag Count", "Down/Up Ratio", flow/IAT/active/idle stats, "Protocol",
+    # the *PSH/URG Flags, etc. already match the cse names verbatim.
+}
+
+# Canonical cse-family feature schema (whitespace-stripped, Timestamp/Label
+# excluded; ORDER matches the cse-cic-ids2018 CICFlowMeter header). The DDoS2019
+# feature matrix is projected onto this list (post-rename) so its columns are
+# name- and order-aligned with the rest of the campaign.
+_CSE_FLOW_FEATURE_SCHEMA: list[str] = [
+    "Dst Port", "Protocol", "Flow Duration", "Tot Fwd Pkts", "Tot Bwd Pkts",
+    "TotLen Fwd Pkts", "TotLen Bwd Pkts", "Fwd Pkt Len Max", "Fwd Pkt Len Min",
+    "Fwd Pkt Len Mean", "Fwd Pkt Len Std", "Bwd Pkt Len Max", "Bwd Pkt Len Min",
+    "Bwd Pkt Len Mean", "Bwd Pkt Len Std", "Flow Byts/s", "Flow Pkts/s",
+    "Flow IAT Mean", "Flow IAT Std", "Flow IAT Max", "Flow IAT Min",
+    "Fwd IAT Tot", "Fwd IAT Mean", "Fwd IAT Std", "Fwd IAT Max", "Fwd IAT Min",
+    "Bwd IAT Tot", "Bwd IAT Mean", "Bwd IAT Std", "Bwd IAT Max", "Bwd IAT Min",
+    "Fwd PSH Flags", "Bwd PSH Flags", "Fwd URG Flags", "Bwd URG Flags",
+    "Fwd Header Len", "Bwd Header Len", "Fwd Pkts/s", "Bwd Pkts/s",
+    "Pkt Len Min", "Pkt Len Max", "Pkt Len Mean", "Pkt Len Std", "Pkt Len Var",
+    "FIN Flag Cnt", "SYN Flag Cnt", "RST Flag Cnt", "PSH Flag Cnt",
+    "ACK Flag Cnt", "URG Flag Cnt", "CWE Flag Count", "ECE Flag Cnt",
+    "Down/Up Ratio", "Pkt Size Avg", "Fwd Seg Size Avg", "Bwd Seg Size Avg",
+    "Fwd Byts/b Avg", "Fwd Pkts/b Avg", "Fwd Blk Rate Avg", "Bwd Byts/b Avg",
+    "Bwd Pkts/b Avg", "Bwd Blk Rate Avg", "Subflow Fwd Pkts", "Subflow Fwd Byts",
+    "Subflow Bwd Pkts", "Subflow Bwd Byts", "Init Fwd Win Byts",
+    "Init Bwd Win Byts", "Fwd Act Data Pkts", "Fwd Seg Size Min", "Active Mean",
+    "Active Std", "Active Max", "Active Min", "Idle Mean", "Idle Std",
+    "Idle Max", "Idle Min",
+]
+
+# FROZEN label normalization (F4; disclosed in manifest). CIC-DDoS2019 spells
+# the same attack differently across days: train day tags reflection floods
+# "DrDoS_<PROTO>" and the UDP-lag class "UDP-lag"; test day drops the "DrDoS_"
+# prefix ("LDAP", "UDP", ...) and spells UDP-lag "UDPLag". Without a shared
+# label space the two days would carry disjoint classes and the day-disjoint
+# split would be non-functional. This map canonicalizes to the test-day
+# spelling. The FROZEN prereg receipt lives at experiments/1/ddos2019_label_map.json
+# (SCORED_WAVE_PLAN §8.4); _load_cicddos2019 asserts this constant equals that
+# committed file (fail-loud on drift) before any scored run.
+_DDOS2019_LABEL_NORMALIZE: dict[str, str] = {
+    "DrDoS_LDAP": "LDAP",
+    "DrDoS_MSSQL": "MSSQL",
+    "DrDoS_NetBIOS": "NetBIOS",
+    "DrDoS_UDP": "UDP",
+    "DrDoS_DNS": "DNS",
+    "DrDoS_NTP": "NTP",
+    "DrDoS_SNMP": "SNMP",
+    "DrDoS_SSDP": "SSDP",
+    "UDP-lag": "UDPLag",
+}
+
+# Attacks present on BOTH days (UDP-carried reflection set + SYN) — the scored
+# multi-attack RRA targets. Coverage gate asserts each has nonzero train AND
+# test rows. Portmap is test-only (disclosed, excluded); TFTP/DNS/NTP/SNMP/SSDP/
+# WebDDoS are train-day-only (train classes, not RRA targets).
+_DDOS2019_SCORED_ATTACKS: tuple[str, ...] = (
+    "UDP", "UDPLag", "MSSQL", "NetBIOS", "LDAP", "Syn",
+)
+
+
+def _ddos2019_iter_day(
+    config: DataConfig, day: str, nrows_per_file: int | None = None,
+):
+    """Yield (filename, chunk_iterator) for every attack CSV of one DDoS2019 day.
+
+    ``day`` is "01-12" (train) or "03-11" (test). Prefers an extracted
+    ``<dir>/<day>/`` directory of CSVs; otherwise streams entries from the
+    matching ``CSV-<day>.zip``. ``nrows_per_file`` caps rows read per file
+    (smoke path only; ``None`` streams the whole file in chunks).
+    """
+    base = config.data_root / config.cicddos2019_dir
+    chunksize = 250_000
+    read_kw = dict(low_memory=False)
+    if nrows_per_file is not None:
+        read_kw["nrows"] = nrows_per_file
+
+    extracted = base / day
+    if extracted.is_dir():
+        csvs = sorted(p for p in extracted.glob("*.csv")
+                      if not p.name.startswith(".~lock"))
+        if not csvs:
+            raise FileNotFoundError(f"No CSVs in extracted DDoS2019 dir {extracted}")
+        for p in csvs:
+            yield p.name, pd.read_csv(p, chunksize=chunksize, **read_kw)
+        return
+
+    zip_path = base / f"CSV-{day}.zip"
+    if not zip_path.exists():
+        raise FileNotFoundError(
+            f"DDoS2019 day {day}: neither extracted dir {extracted} nor "
+            f"{zip_path} found"
+        )
+    with zipfile.ZipFile(zip_path) as z:
+        names = [n for n in z.namelist()
+                 if n.lower().endswith(".csv")
+                 and not Path(n).name.startswith(".~lock")]
+        for n in sorted(names):
+            with z.open(n) as fh:
+                yield Path(n).name, pd.read_csv(fh, chunksize=chunksize, **read_kw)
+
+
+def _ddos2019_prepare_chunk(
+    chunk: pd.DataFrame, schema: list[str],
+) -> tuple[np.ndarray, np.ndarray] | None:
+    """Rename -> project onto the cse schema -> clean one raw DDoS2019 chunk.
+
+    Returns (X float32 [n, len(schema)], y_str [n]) or None if the chunk holds
+    no usable rows. The per-row Label (not the filename) is authoritative, which
+    correctly handles the test-day files that interleave several attacks.
+    """
+    chunk.columns = chunk.columns.str.strip()
+    chunk = chunk.rename(columns=_DDOS2019_RENAME_MAP)
+
+    label_col = None
+    for cand in ("Label", "label"):
+        if cand in chunk.columns:
+            label_col = cand
+            break
+    if label_col is None:
+        raise ValueError(
+            f"DDoS2019 chunk missing Label column; have {chunk.columns.tolist()[:8]}..."
+        )
+    y = chunk[label_col].astype(str).str.strip()
+    y = y.replace(_DDOS2019_LABEL_NORMALIZE).to_numpy()
+
+    # F5: RAISE on any expected feature column absent from the (renamed) header.
+    # ``reindex(columns=schema)`` would otherwise CREATE a missing column full of
+    # NaN, which the non-finite impute below silently turns into an all-zero
+    # feature (nanmedian of an all-NaN column -> NaN -> 0.0) — a silent schema
+    # drift that corrupts the attribution/PA-map alignment. Fail loud instead so
+    # a header change (e.g. a future CICFlowMeter export) is caught at load time.
+    missing = [c for c in schema if c not in chunk.columns]
+    if missing:
+        raise ValueError(
+            f"DDoS2019 chunk missing {len(missing)} expected feature column(s) "
+            f"after rename: {missing}. Header has "
+            f"{sorted(chunk.columns.tolist())[:12]}... — update "
+            f"_DDOS2019_RENAME_MAP or the schema; refusing to zero-fill "
+            f"(silent schema drift would corrupt PA-map alignment)."
+        )
+
+    feat = chunk.reindex(columns=schema)
+    for col in schema:
+        feat[col] = pd.to_numeric(feat[col], errors="coerce")
+    vals = feat.to_numpy(dtype=np.float64)
+    finite = np.isfinite(vals)
+    # Column-median impute non-finite entries (train-day-blind, per-chunk — the
+    # same treatment the other flow loaders apply).
+    if not finite.all():
+        col_med = np.nanmedian(np.where(finite, vals, np.nan), axis=0)
+        col_med = np.where(np.isfinite(col_med), col_med, 0.0)
+        vals = np.where(finite, vals, col_med)
+    keep = np.isfinite(vals).all(axis=1)
+    if not keep.any():
+        return None
+    return vals[keep].astype(np.float32), y[keep]
+
+
+def _ddos2019_load_day(
+    config: DataConfig, day: str, schema: list[str],
+    per_class_cap: int | None, nrows_per_file: int | None = None,
+) -> tuple[np.ndarray, np.ndarray, dict]:
+    """Stream one DDoS2019 day into (X, y_str) with a per-class row cap."""
+    X_parts: list[np.ndarray] = []
+    y_parts: list[np.ndarray] = []
+    class_counts: dict[str, int] = {}
+    for fname, it in _ddos2019_iter_day(config, day, nrows_per_file):
+        logger.info(f"  DDoS2019 [{day}] reading {fname}")
+        for chunk in it:
+            prepared = _ddos2019_prepare_chunk(chunk, schema)
+            if prepared is None:
+                continue
+            Xc, yc = prepared
+            if per_class_cap is not None:
+                sel = np.ones(len(yc), dtype=bool)
+                for cls in np.unique(yc):
+                    idx = np.flatnonzero(yc == cls)
+                    room = per_class_cap - class_counts.get(cls, 0)
+                    if room <= 0:
+                        sel[idx] = False
+                    elif len(idx) > room:
+                        sel[idx[room:]] = False
+                Xc, yc = Xc[sel], yc[sel]
+                if len(yc) == 0:
+                    continue
+            for cls, n in zip(*np.unique(yc, return_counts=True)):
+                class_counts[cls] = class_counts.get(cls, 0) + int(n)
+            X_parts.append(Xc)
+            y_parts.append(yc)
+    if not X_parts:
+        raise ValueError(f"DDoS2019 day {day}: no usable rows read")
+    X = np.concatenate(X_parts)
+    y = np.concatenate(y_parts)
+    diag = {"rows": int(len(y)), "class_counts": {k: int(v) for k, v in class_counts.items()}}
+    return X, y, diag
+
+
+def _load_cicddos2019(
+    config: DataConfig, nrows_per_file: int | None = None,
+) -> DatasetBundle:
+    """CIC-DDoS2019 multi-attack loader (day-disjoint, leakage-safe).
+
+    Train = 01-12 day, test = 03-11 day -> the partitions are disjoint by
+    construction (different capture days), so no temporal/Flow-ID split is
+    needed. Features are renamed + projected onto the cse-family schema; labels
+    are canonicalized across days (disclosed). Exact-row dedup within each day +
+    a 0-crossover guard across days keep the split leakage-safe.
+
+    ``nrows_per_file`` is a smoke lever (caps rows per source CSV); ``None`` is
+    the full streaming load.
+    """
+    logger.info("Loading CIC-DDoS2019 (day-disjoint: train=01-12, test=03-11)")
+    schema = list(_CSE_FLOW_FEATURE_SCHEMA)
+
+    # F4: assert the in-code label map matches the FROZEN prereg receipt
+    # (experiments/1/ddos2019_label_map.json). The committed file is the §8.4
+    # prereg record; a divergence between it and the runtime constant would mean
+    # the scored run used an unfrozen map — raise before loading a single row.
+    _frozen_map_path = (
+        Path(__file__).resolve().parents[2] / "experiments" / "1" / "ddos2019_label_map.json"
+    )
+    if not _frozen_map_path.exists():
+        raise FileNotFoundError(
+            f"DDoS2019 frozen label-map receipt missing: {_frozen_map_path}. "
+            f"Commit the frozen map before any scored run (F4)."
+        )
+    with open(_frozen_map_path) as _fmh:
+        _frozen_map = json.load(_fmh).get("label_normalize", {})
+    if _frozen_map != dict(_DDOS2019_LABEL_NORMALIZE):
+        raise ValueError(
+            "DDoS2019 label-normalization map DRIFT: in-code "
+            "_DDOS2019_LABEL_NORMALIZE != frozen receipt "
+            f"{_frozen_map_path}. Re-freeze (update the JSON) as a disclosed "
+            "amendment before scoring."
+        )
+
+    cap_env = os.environ.get("PA_DDOS2019_PER_CLASS_CAP")
+    if cap_env is not None:
+        per_class_cap = None if cap_env.strip().lower() in ("", "none", "0") else int(cap_env)
+    else:
+        per_class_cap = 150_000
+
+    X_tr_raw, y_tr_raw, tr_diag = _ddos2019_load_day(
+        config, "01-12", schema, per_class_cap, nrows_per_file
+    )
+    X_te_raw, y_te_raw, te_diag = _ddos2019_load_day(
+        config, "03-11", schema, per_class_cap, nrows_per_file
+    )
+
+    manifest: dict = {
+        "dataset": "cicddos2019",
+        "split_mode": "leakage_safe",
+        "split_type": "day_disjoint",
+        "train_day": "01-12",
+        "test_day": "03-11",
+        "feature_schema": "cse_family_aligned",
+        "n_features": len(schema),
+        "feature_align_by_name": len(schema),
+        "label_normalization": dict(_DDOS2019_LABEL_NORMALIZE),
+        "per_class_cap": per_class_cap,
+    }
+    if nrows_per_file is not None:
+        manifest["smoke_nrows_per_file"] = int(nrows_per_file)
+
+    # Assert schema resolved (Protocol is the PA-map anchor; every feature must
+    # be present after the rename+projection).
+    assert "Protocol" in schema, "DDoS2019: Protocol not in aligned schema"
+    assert "Dst Port" in schema, "DDoS2019: Dst Port not in aligned schema"
+
+    # Exact-row dedup within each day (features only; identical flows collapse).
+    def _dedup(X, y):
+        view = np.ascontiguousarray(X).view(
+            np.dtype((np.void, X.dtype.itemsize * X.shape[1]))
+        ).ravel()
+        _, first = np.unique(view, return_index=True)
+        first.sort()
+        return X[first], y[first]
+
+    n_tr0, n_te0 = len(y_tr_raw), len(y_te_raw)
+    X_tr, y_tr_str = _dedup(X_tr_raw, y_tr_raw)
+    X_te, y_te_str = _dedup(X_te_raw, y_te_raw)
+    manifest["train_dedup_removed"] = int(n_tr0 - len(y_tr_str))
+    manifest["test_dedup_removed"] = int(n_te0 - len(y_te_str))
+
+    # 0-crossover guard: drop any train row whose (features,label) also occurs on
+    # the test day, so no exact record straddles the split. Test rows are kept
+    # intact (the evaluation set).
+    le = LabelEncoder()
+    le.fit(np.concatenate([y_tr_str, y_te_str]))
+    y_tr = le.transform(y_tr_str)
+    y_te = le.transform(y_te_str)
+    h_tr = _row_hashes(X_tr, y_tr)
+    h_te = _row_hashes(X_te, y_te)
+    te_set = set(h_te.tolist())
+    cross = np.array([hh in te_set for hh in h_tr], dtype=bool)
+    n_cross = int(cross.sum())
+    if n_cross:
+        keep = ~cross
+        X_tr, y_tr, y_tr_str = X_tr[keep], y_tr[keep], y_tr_str[keep]
+        h_tr = h_tr[keep]
+    manifest["train_test_exact_crossover_removed"] = n_cross
+    overlap = len(set(h_tr.tolist()) & te_set)
+    manifest["exact_dup_crossover_after"] = int(overlap)
+    if overlap != 0:
+        raise ValueError(
+            f"cicddos2019: {overlap} exact (features,label) rows straddle the "
+            f"day split after dedup - NOT leakage-safe"
+        )
+
+    # Class-coverage gate: every scored (both-day) attack must have nonzero rows
+    # on BOTH days. Disclose train-only / test-only classes.
+    tr_classes = {le.classes_[c]: int(n) for c, n in zip(*np.unique(y_tr, return_counts=True))}
+    te_classes = {le.classes_[c]: int(n) for c, n in zip(*np.unique(y_te, return_counts=True))}
+    manifest["class_counts"] = {"train": tr_classes, "test": te_classes}
+    manifest["train_only_classes"] = sorted(set(tr_classes) - set(te_classes))
+    manifest["test_only_classes"] = sorted(set(te_classes) - set(tr_classes))
+    manifest["scored_attacks"] = list(_DDOS2019_SCORED_ATTACKS)
+    missing_cov = [
+        a for a in _DDOS2019_SCORED_ATTACKS
+        if tr_classes.get(a, 0) == 0 or te_classes.get(a, 0) == 0
+    ]
+    if nrows_per_file is None and missing_cov:
+        raise ValueError(
+            f"cicddos2019: scored attacks {missing_cov} lack nonzero rows on "
+            f"both days (train={ {a: tr_classes.get(a, 0) for a in missing_cov} }, "
+            f"test={ {a: te_classes.get(a, 0) for a in missing_cov} })"
+        )
+    manifest["scored_coverage_incomplete"] = missing_cov
+
+    # Carve a stratified validation slice from the (train-day) pool only.
+    X_train, X_val, y_train, y_val = train_test_split(
+        X_tr, y_tr, test_size=config.val_split,
+        random_state=config.random_state, stratify=y_tr,
+    )
+    logger.info(
+        f"  DDoS2019 split: train={len(X_train)} val={len(X_val)} test={len(X_te)}"
+    )
+
+    scaler = MinMaxScaler()
+    X_train = scaler.fit_transform(X_train)
+    X_val = scaler.transform(X_val)
+    X_test = scaler.transform(X_te)
+
+    if config.apply_smote:
+        logger.info("  Applying SMOTE (batched per-class)...")
+        X_train, y_train = _apply_smote_batched(X_train, y_train, config.random_state)
+
+    manifest["split_sizes"] = {
+        "train": int(len(X_train)), "val": int(len(X_val)), "test": int(len(X_test))
+    }
+    return DatasetBundle(
+        X_train=X_train.astype(np.float32),
+        X_val=X_val.astype(np.float32),
+        X_test=X_test.astype(np.float32),
+        y_train=y_train, y_val=y_val, y_test=y_te,
+        feature_names=schema, label_encoder=le, scaler=scaler,
+        dataset_name="cicddos2019", num_classes=len(le.classes_),
+        split_info=manifest,
+    )
+
+
 def load_dataset(name: str, config: DataConfig) -> DatasetBundle:
     """Load and preprocess a single dataset by name."""
     logger.info(f"=== Loading dataset: {name} ===")
@@ -1486,6 +1926,11 @@ def load_dataset(name: str, config: DataConfig) -> DatasetBundle:
 
     elif name == "cic-iiot-2025":
         bundle = _load_and_preprocess_cic_iiot_2025_streaming(config, name)
+
+    elif name == "cicddos2019":
+        # Day-disjoint by construction (train=01-12, test=03-11); returns a
+        # fully-built bundle like the cse/iiot streaming loaders.
+        bundle = _load_cicddos2019(config)
 
     else:
         raise ValueError(f"Unknown dataset: {name}")

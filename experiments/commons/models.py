@@ -534,6 +534,59 @@ def train_xgb(
     return model, wrapper, metrics
 
 
+def write_split_meta(model_dir: Path, split_mode: str | None) -> None:
+    """Record the split protocol the models in ``model_dir`` were trained on.
+
+    Lets downstream phases / experiments (exp2/3/4) assert they are not
+    evaluating legacy-split models against a leakage-safe dataset bundle (or
+    vice-versa). No-op when ``split_mode`` is None (caller has nothing to
+    record). Append-safe: only writes ``split_meta.json``; never touches model
+    files.
+    """
+    if split_mode is None:
+        return
+    model_dir.mkdir(parents=True, exist_ok=True)
+    with open(model_dir / "split_meta.json", "w") as f:
+        json.dump({"split_mode": split_mode}, f, indent=2)
+
+
+def read_split_meta(model_dir: Path) -> str | None:
+    """Return the recorded training split_mode, or None if unrecorded."""
+    meta_path = model_dir / "split_meta.json"
+    if not meta_path.exists():
+        return None
+    with open(meta_path) as f:
+        return json.load(f).get("split_mode")
+
+
+def verify_split_mode(
+    output_dir: Path, dataset_name: str, expected: str | None
+) -> None:
+    """Raise if saved models were trained under a different split than ``expected``.
+
+    Guards the exp2/3/4 foot-gun of loading legacy-split models against a
+    leakage-safe dataset bundle. Unrecorded metadata (legacy models with no
+    split_meta.json) only WARNS (fail-open) so existing workflows do not
+    hard-break, but a recorded MISMATCH raises a clear ValueError.
+    """
+    if expected is None:
+        return
+    model_dir = output_dir / "models" / dataset_name
+    recorded = read_split_meta(model_dir)
+    if recorded is None:
+        logger.warning(
+            f"  {dataset_name}: models in {model_dir} carry no split_meta.json; "
+            f"cannot verify they match the '{expected}' split. Retrain to stamp."
+        )
+        return
+    if recorded != expected:
+        raise ValueError(
+            f"{dataset_name}: models in {model_dir} were trained under split "
+            f"'{recorded}' but the loaded data uses '{expected}'. Point the "
+            f"models/output dir at the matching results root (or retrain)."
+        )
+
+
 def save_models(
     dnn_model: nn.Module | None,
     rf_model: RandomForestClassifier | None,
@@ -541,12 +594,14 @@ def save_models(
     dataset_name: str,
     xgb_model=None,
     xgb_label_map: np.ndarray | None = None,
+    split_mode: str | None = None,
 ) -> None:
     """Save trained models to disk."""
     import joblib
 
     model_dir = output_dir / "models" / dataset_name
     model_dir.mkdir(parents=True, exist_ok=True)
+    write_split_meta(model_dir, split_mode)
 
     # Save DNN
     if dnn_model is not None:
@@ -573,9 +628,20 @@ def load_models(
     num_classes: int,
     dnn_config: DNNConfig,
     device: torch.device,
+    expected_split_mode: str | None = None,
 ) -> tuple:
-    """Load previously trained models from disk."""
+    """Load previously trained models from disk.
+
+    When ``expected_split_mode`` is provided (the split_mode of the dataset
+    bundle being loaded, from ``DatasetBundle.split_info``), verify the models on
+    disk were trained under the same protocol before using them. Raises
+    ValueError on a recorded mismatch; warns (fail-open) only for legacy dirs
+    with no split_meta.json. This closes the exp2/3/4 foot-gun of silently
+    evaluating legacy-split models on a leakage-safe split (or vice-versa).
+    """
     import joblib
+
+    verify_split_mode(output_dir, dataset_name, expected_split_mode)
 
     model_dir = output_dir / "models" / dataset_name
 
@@ -598,9 +664,23 @@ def load_models(
     # Load RF
     rf = joblib.load(model_dir / "rf.joblib")
 
-    # Load XGBoost (if available)
+    # Load XGBoost (if available). A booster saved with a CUDA device fails to
+    # deserialize when no GPU is visible (CUDA_VISIBLE_DEVICES=""); degrade to
+    # None so CPU-only consumers that do not need XGB (e.g. exp3 consensus, which
+    # uses DNN+RF only) can still run instead of hard-crashing on load.
+    from xgboost.core import XGBoostError
     xgb_path = model_dir / "xgb.joblib"
-    xgb_model = joblib.load(xgb_path) if xgb_path.exists() else None
+    xgb_model = None
+    if xgb_path.exists():
+        try:
+            xgb_model = joblib.load(xgb_path)
+        except XGBoostError as e:
+            logger.warning(
+                f"XGBoost model at {xgb_path} could not be loaded "
+                f"(likely no CUDA device for a GPU-saved booster): {e}. "
+                f"Continuing with xgb=None."
+            )
+            xgb_model = None
     xgb_label_map_path = model_dir / "xgb_label_map.npy"
     xgb_label_map = np.load(xgb_label_map_path) if xgb_label_map_path.exists() else None
 

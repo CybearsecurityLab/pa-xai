@@ -1,0 +1,17 @@
+{
+  "_receipt": "FROZEN CIC-DDoS2019 label-normalization map (SCORED_WAVE_PLAN §8.4 prereg receipt, F4).",
+  "_rationale": "CIC-DDoS2019 spells the same attack differently across capture days: the train day (01-12) tags reflection floods 'DrDoS_<PROTO>' and the UDP-lag class 'UDP-lag'; the test day (03-11) drops the 'DrDoS_' prefix ('LDAP','UDP',...) and spells UDP-lag 'UDPLag'. Without a shared label space the two days carry disjoint classes and the day-disjoint split is non-functional. This map canonicalizes to the test-day spelling. The DrDoS_X->X merges are the same attack generators per Sharafaldin CCST'19. Frozen BEFORE any scored run; the loader asserts the in-code _DDOS2019_LABEL_NORMALIZE equals this file (fail-loud on drift).",
+  "_source": "experiments/commons/data_loader.py:_DDOS2019_LABEL_NORMALIZE",
+  "label_normalize": {
+    "DrDoS_LDAP": "LDAP",
+    "DrDoS_MSSQL": "MSSQL",
+    "DrDoS_NetBIOS": "NetBIOS",
+    "DrDoS_UDP": "UDP",
+    "DrDoS_DNS": "DNS",
+    "DrDoS_NTP": "NTP",
+    "DrDoS_SNMP": "SNMP",
+    "DrDoS_SSDP": "SSDP",
+    "UDP-lag": "UDPLag"
+  },
+  "scored_attacks": ["UDP", "UDPLag", "MSSQL", "NetBIOS", "LDAP", "Syn"]
+}

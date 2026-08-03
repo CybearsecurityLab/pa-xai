@@ -640,6 +640,7 @@ def load_models(
     dnn_config: DNNConfig,
     device: torch.device,
     models: list[str] | None = None,
+    expected_split_mode: str | None = None,
 ) -> tuple:
     """Load previously trained models from disk.
 
@@ -647,8 +648,16 @@ def load_models(
     disk are loaded; missing ones are returned as None. This lets a CPU-only
     tree job (models=["rf","xgb"]) run without a trained DNN present, so the
     tree and DNN halves of the workload can be trained/explained separately.
+
+    When ``expected_split_mode`` is provided (the split_mode of the dataset
+    bundle being loaded), verify the models on disk were trained under the same
+    protocol first; raises ValueError on a recorded mismatch (fail-open on
+    unstamped legacy dirs). Guards exp2 (which imports this module) from
+    silently evaluating legacy-split models against a leakage-safe split.
     """
     import joblib
+
+    verify_split_mode(output_dir, dataset_name, expected_split_mode)
 
     want = set(models) if models is not None else {"dnn", "rf", "xgb"}
     model_dir = output_dir / "models" / dataset_name

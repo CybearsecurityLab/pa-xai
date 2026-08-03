@@ -103,7 +103,16 @@ def _band_of(value: float, bands: dict) -> str:
 # ladder — an impossible-MASS value must never be scored on the validity-rate bands).
 _BAND_KEYS = {
     "query_validity_full": "_bands",
+    "reference_validity": "_bands",
     "impossible_mass": "_mass_bands",
+}
+
+# The prereg token key can differ from the key the table/records store a cell under.
+# reference validity is predicted per-method under "reference_validity" (prereg.py) but the
+# record cell is rendered under "reference_validity_full" (COLUMNS) — map the prereg token to
+# the record cell so the DeepAID headline cell actually reaches the gate (R2 fix).
+_REC_CELL_KEY = {
+    "reference_validity": "reference_validity_full",
 }
 
 
@@ -125,7 +134,7 @@ def diff_prereg(records: list[dict], calibration: dict | None = None) -> dict:
         if not pred:
             continue
         for rkey, bands_name in _BAND_KEYS.items():
-            cell = rec.get(rkey)
+            cell = rec.get(_REC_CELL_KEY.get(rkey, rkey))
             if not isinstance(cell, dict) or cell.get("na") or cell.get("value") is None:
                 continue
             val = cell["value"]

@@ -72,9 +72,12 @@ from models import (
     RFWrapper,
     SoftmaxModel,
     load_models,
+    read_split_meta,
     save_models,
     train_dnn,
     train_rf,
+    verify_split_mode,
+    write_split_meta,
 )
 # Import pa_explainers from exp1 via importlib (exp1_dir is NOT on sys.path
 # to avoid config.py conflicts between exp3 and exp1).
@@ -199,8 +202,12 @@ def phase_train(
     exp1_model_dir = config.exp1_output_dir / "models" / dataset.dataset_name
     exp3_model_dir = config.output_dir / "models" / dataset.dataset_name
 
+    split_mode = dataset.split_info.get("split_mode")
     if (exp1_model_dir / "dnn.pt").exists() and (exp1_model_dir / "rf.joblib").exists():
         logger.info(f"  Reusing pre-trained models from {exp1_model_dir}")
+        # Verify the exp1 models match the split of the loaded data before
+        # reusing them (raises on a recorded mismatch; warns on legacy dirs).
+        verify_split_mode(config.exp1_output_dir, dataset.dataset_name, split_mode)
         # Copy model references by setting output_dir temporarily
         exp3_model_dir.mkdir(parents=True, exist_ok=True)
         import shutil
@@ -208,6 +215,8 @@ def phase_train(
             shutil.copy2(exp1_model_dir / "dnn.pt", exp3_model_dir / "dnn.pt")
         if not (exp3_model_dir / "rf.joblib").exists():
             shutil.copy2(exp1_model_dir / "rf.joblib", exp3_model_dir / "rf.joblib")
+        # Carry the split stamp forward so the exp3 copy is not left unstamped.
+        write_split_meta(exp3_model_dir, read_split_meta(exp1_model_dir))
         return
 
     if (exp3_model_dir / "dnn.pt").exists() and (exp3_model_dir / "rf.joblib").exists():
@@ -223,7 +232,10 @@ def phase_train(
 
     rf_model, rf_wrapper, rf_metrics = train_rf(dataset, config.rf)
 
-    save_models(dnn_model, rf_model, config.output_dir, dataset.dataset_name)
+    save_models(
+        dnn_model, rf_model, config.output_dir, dataset.dataset_name,
+        split_mode=split_mode,
+    )
 
     # Save training metrics
     output_dir = config.output_dir / dataset.dataset_name
@@ -360,6 +372,7 @@ def phase_explain(
             config.exp1_output_dir, dataset.dataset_name,
             dataset.X_train.shape[1], dataset.num_classes,
             config.dnn, device,
+            expected_split_mode=dataset.split_info.get("split_mode"),
         )
         dnn_wrapper = DNNWrapper(dnn_model, device)
         rf_wrapper = RFWrapper(rf_model, num_classes=dataset.num_classes)
@@ -605,6 +618,7 @@ def phase_interactions(
         config.exp1_output_dir, dataset.dataset_name,
         dataset.X_train.shape[1], dataset.num_classes,
         config.dnn, device,
+        expected_split_mode=dataset.split_info.get("split_mode"),
     )
 
     X_explain = dataset.X_test[explain_indices]
@@ -1007,7 +1021,7 @@ def parse_args():
         "--datasets",
         nargs="+",
         default=None,
-        choices=["nsl-kdd", "cic-ids-2017", "unsw-nb15", "cse-cic-ids2018"],
+        choices=["nsl-kdd", "cic-ids-2017", "unsw-nb15", "cse-cic-ids2018", "cic-iiot-2025"],
         help="Datasets to process (default: from YAML config)",
     )
     parser.add_argument(

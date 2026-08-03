@@ -73,7 +73,7 @@ def build_handles(dataset_bundle, cfg, models=("dnn", "rf", "xgb"), device=None)
     dnn_model, rf_model, xgb_model, xgb_label_map = load_models(
         cfg.models_dir, dataset_bundle.dataset_name,
         dataset_bundle.X_train.shape[1], dataset_bundle.num_classes,
-        cfg.dnn, device, models=want,
+        cfg.dnn, device, models=want, expected_split_mode=dataset_bundle.split_info.get("split_mode"),
     )
     handles: dict[str, ModelHandle] = {}
     if "dnn" in want and dnn_model is not None:
