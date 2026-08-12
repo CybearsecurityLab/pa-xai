@@ -8,6 +8,7 @@ import time
 from dataclasses import dataclass
 
 import numpy as np
+from joblib import parallel_backend
 from scipy import stats
 from sklearn.decomposition import PCA
 from sklearn.feature_selection import chi2, mutual_info_classif
@@ -209,7 +210,15 @@ def information_gain_selection(
     else:
         X_sub, y_sub = X_train, y_train
 
-    mi_scores = mutual_info_classif(X_sub, y_sub, random_state=42, n_jobs=-1)
+    # Computed on a THREAD pool, not a process pool. sklearn's default
+    # process backend asks joblib for a memmapping executor, which returns the
+    # reusable loky pool this project already holds for the protocol-aware
+    # explainers; that pool carries none of the memmapping attributes joblib
+    # then expects, and the run dies with an AttributeError partway through the
+    # dataset. The estimator's inner work is numpy and releases the GIL, so a
+    # thread pool keeps most of the parallelism without touching that pool.
+    with parallel_backend("threading", n_jobs=-1):
+        mi_scores = mutual_info_classif(X_sub, y_sub, random_state=42, n_jobs=-1)
 
     ranked_indices = np.argsort(mi_scores)[::-1]
     selected = ranked_indices[:n_select]

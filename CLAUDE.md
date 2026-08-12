@@ -25,6 +25,13 @@ being restated.
 
 ## Review
 
+- **Never review or submit a paper with a missing experiment.** An empty cell, a
+  "not evaluated" row, or a number awaiting a rerun means the paper is not ready
+  for a review pass. Finish the run, certify the artifact, install the number,
+  and review after. A verdict on a draft with pending runs describes a paper that
+  will not exist once they land, and it invites filling the cell with whatever is
+  on disk. If a run cannot be completed, cut the experiment and every claim
+  resting on it rather than shipping the gap.
 - Have a **Fable reviewer** (`Agent` with `model: fable`) check plans and
   implementations for gaps and errors BEFORE running expensive work or presenting
   conclusions. Use fresh reviewers for successive passes.

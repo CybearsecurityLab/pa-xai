@@ -163,6 +163,7 @@ def run_dataset(ds: str, cfg, device, expert_sets: dict, max_per_attack: int,
     # Which (attack, expert-set) pairs have enough protocol-mismatched flows?
     selected: dict[str, np.ndarray] = {}
     populations: dict[str, int] = {}
+    claimed_classes: dict[int, str] = {}
     lookup = class_lookup(ds, classes)
     print(f"[{ds}] class vocabulary: {[str(c) for c in classes][:12]}", flush=True)
     if ds in CLASS_ALIASES:
@@ -175,6 +176,14 @@ def run_dataset(ds: str, cfg, device, expert_sets: dict, max_per_attack: int,
         if attack not in lookup:
             continue
         cls_id = lookup[attack]
+        # The class vocabulary carries plural aliases, so two expert-set keys can
+        # resolve to ONE class ("Backdoor" and "Backdoors"). Scoring both counts
+        # the same population twice and inflates any population-count claim built
+        # on this output. Keep the first key that resolves to a class.
+        if cls_id in claimed_classes:
+            print(f"[{ds}/{attack}] duplicate of {claimed_classes[cls_id]} "
+                  f"(same class {cls_id}); skipped", flush=True)
+            continue
         rows = np.where(in_arm & (bundle.y_test == cls_id))[0]
         if len(rows) < MIN_FLOWS:
             continue
@@ -188,6 +197,7 @@ def run_dataset(ds: str, cfg, device, expert_sets: dict, max_per_attack: int,
             rows.sort()
         selected[attack] = rows
         populations[attack] = population
+        claimed_classes[cls_id] = attack
     if not selected:
         print(f"[{ds}] no attack meets the UDP-population threshold", flush=True)
         return []

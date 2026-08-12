@@ -148,12 +148,19 @@ def load_experiment_config(yaml_path: str | Path | None = None) -> ExperimentCon
     if "xai_modes" in exp4_raw:
         config.xai_modes = exp4_raw["xai_modes"]
 
-    # Exp1 output dir
+    # Exp1 output dir. PA_EXP1_RESULTS_ROOT must WIN over any YAML value, the
+    # same precedence experiment 1 uses: this is where the trained models come
+    # from, and a YAML default silently pointing at a superseded campaign is how
+    # a run ends up explaining models trained on a different split than the data
+    # it loads. The split-mode guard catches that, but only after the work.
     exp1_raw = raw.get("experiment_1", {})
     if "output_dir" in exp1_raw:
         config.exp1_output_dir = Path(exp1_raw["output_dir"])
     if "exp1_output_dir" in exp4_raw:
         config.exp1_output_dir = Path(exp4_raw["exp1_output_dir"])
+    env_root = os.environ.get("PA_EXP1_RESULTS_ROOT")
+    if env_root:
+        config.exp1_output_dir = Path(env_root)
 
     # CNN config (exp4-specific)
     cnn_raw = exp4_raw.get("cnn", {})
