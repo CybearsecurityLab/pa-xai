@@ -93,6 +93,8 @@ _ADAPTERS = {
     "CHILLI":      ("chilli", "ChilliAdapter"),
     "TRUSTEE":     ("trustee_adapter", "TrusteeAdapter"),
     "DeepAID":     ("deepaid", "DeepAIDAdapter"),
+    "LEMNA":       ("lemna", "LemnaAdapter"),
+    "xNIDS":       ("xnids", "XnidsAdapter"),
 }
 # Which classifier handle each method attaches to (DeepAID's AE arm ignores it).
 _MODEL_FOR = {"PA-IG": "DNN", "PA-DeepLIFT": "DNN", "DeepAID": "DNN"}

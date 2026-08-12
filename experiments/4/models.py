@@ -28,6 +28,9 @@ _spec = _ilu.spec_from_file_location("commons_models", _commons_models_path)
 _commons_models = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_commons_models)
 SoftmaxModel = _commons_models.SoftmaxModel
+# Re-export the split-mode guard so exp4 verifies loaded models match the split.
+verify_split_mode = _commons_models.verify_split_mode
+read_split_meta = _commons_models.read_split_meta
 
 from config import CNNConfig, DNNConfig, RFConfig, SVMConfig
 
@@ -363,8 +366,12 @@ def train_all_downstream(
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
 
+    # The benchmark CNN is a tiny 1D-CNN (3 conv blocks, <1M params) — DataParallel's
+    # per-batch scatter/gather on 2 GPUs adds ~1s of pure overhead per batch on
+    # small NIDS feature sets, dominating training time on the L40. Force single-GPU
+    # for the CNN benchmark; DNN stays untouched (it scales up with hidden_layers).
     _, cnn_wrap, cnn_time = train_cnn(
-        X_train, y_train, X_val, y_val, num_classes, cnn_config, device, num_gpus)
+        X_train, y_train, X_val, y_val, num_classes, cnn_config, device, 1)
     results["CNN"] = (cnn_wrap, cnn_time)
 
     if torch.cuda.is_available():

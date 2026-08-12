@@ -12,6 +12,7 @@ import torch
 
 from pa_xai import get_schema
 from pa_xai.core.constraints import ConstraintEnforcer
+from pa_xai.core.alignment import align_schema, tcp_label_value_for
 
 logger = logging.getLogger(__name__)
 
@@ -20,16 +21,21 @@ DATASET_SCHEMA_MAP = {
     "cic-ids-2017": "CIC-IDS-2017",
     "unsw-nb15": "UNSW-NB15-CICFlowMeter",
     "cse-cic-ids2018": "CSE-CIC-IDS2018",
+    "cic-iiot-2025": "CIC-IIoT-2025",
 }
 
 
-def make_pa_constraint_projector(dataset_name, scaler, device):
+def make_pa_constraint_projector(dataset_name, scaler, device, feature_names=None):
     """Create a constraint projection closure for use in FGSM/PGD attacks.
 
     Args:
         dataset_name: Dataset key (e.g., "nsl-kdd").
         scaler: Fitted sklearn MinMaxScaler used during preprocessing.
         device: Torch device for the returned tensor.
+        feature_names: Actual data column order.  When provided, the schema is
+            aligned BY NAME so constraints map onto reordered / one-hot-expanded
+            columns (e.g. NSL-KDD) instead of trusting positional index;
+            constraints referencing absent columns are dropped.
 
     Returns:
         callable(X_adv: Tensor, X_original: Tensor, epsilon: float) -> Tensor
@@ -43,7 +49,11 @@ def make_pa_constraint_projector(dataset_name, scaler, device):
         return None
 
     schema = get_schema(DATASET_SCHEMA_MAP[dataset_name])
+    if feature_names is not None:
+        schema = align_schema(schema, feature_names)
     enforcer = ConstraintEnforcer(schema)
+    # String-encoded protocols (NSL-KDD) map TCP to 0; integer encodings use 6.
+    tcp_label = tcp_label_value_for(schema)
 
     # Precompute scaler parameters as float64 for precision
     data_min = scaler.data_min_.astype(np.float64)
@@ -54,6 +64,9 @@ def make_pa_constraint_projector(dataset_name, scaler, device):
 
     protocol_idx = schema.protocol_index
     protocol_enc = schema.protocol_encoding
+    # Only override the TCP label when the encoding requires it (string -> 0);
+    # None means "use the enforcer's integer default (6)".
+    tcp_kwargs = {} if tcp_label is None else {"tcp_label_value": tcp_label}
 
     def projector(
         X_adv: torch.Tensor,
@@ -80,6 +93,7 @@ def make_pa_constraint_projector(dataset_name, scaler, device):
                     group,
                     protocol_value=float(pval),
                     protocol_encoding=protocol_enc,
+                    **tcp_kwargs,
                 )
                 adv_orig[mask] = group
         else:
@@ -87,6 +101,7 @@ def make_pa_constraint_projector(dataset_name, scaler, device):
                 adv_orig,
                 protocol_value=None,
                 protocol_encoding=protocol_enc,
+                **tcp_kwargs,
             )
 
         # 4. Re-scale back to [0,1]

@@ -4,12 +4,14 @@ version = "0.1.0"
 description = "SoK: Experimental Design for Modeling and Evaluating Explainable AI in NIDS"
 readme = "README.md"
 requires-python = ">=3.13"
-# CUDA policy: the gpu-queue nodes are Tesla P100 (sm_60) and V100 (sm_70),
-# driver 570 / CUDA 12.8 max. torch cu128 dropped Pascal and cu130 needs a newer
-# driver, so we target cu126 — it ships sm_50/60/70/75/80/86/90, covering both
-# P100 and V100. RAPIDS (cuml/cudf) needs sm_70+ and cannot run on P100, so it is
-# intentionally NOT depended on here. torch pulls the matching nvidia-*-cu12
-# runtime libs itself, so we don't pin them.
+# CUDA policy: the compute node is an NVIDIA L40 (sm_89 Ada), driver 580 /
+# CUDA 13.0 toolkit. We target torch cu128 — the latest CUDA-12 line, which
+# fully supports Ada (sm_89) and stays on the cu12 runtime that RAPIDS
+# (cuml-cu12/cudf-cu12) ships for, so torch + RAPIDS coexist for experiment 4.
+# torch bundles its own nvidia-*-cu12 runtime libs (the system nvcc being 13.0
+# does not require a cu130 build; only the driver, 580, must be new enough), so
+# we don't pin them. cu130 is available on this driver but is avoided to keep the
+# RAPIDS cu12 pairing mature before the submission deadline.
 dependencies = [
     "torch>=2.2.0",
     "numpy>=2.1",
@@ -29,26 +31,42 @@ dependencies = [
     "xgboost>=3.2.0",
     "stackforge>=0.7.3",
     "cupy-cuda12x>=13.6.0 ; sys_platform == 'linux'",
+    "scapy>=2.7.0",
+    # RAPIDS for experiment 4 (cuML RandomForest/SVC). Needs sm_70+ (the L40 is
+    # sm_89); cu12 line pairs with torch cu128. Linux-only from the NVIDIA index.
+    "cuml-cu12>=25.0 ; sys_platform == 'linux'",
+    "cudf-cu12>=25.0 ; sys_platform == 'linux'",
+    "asgl>=2.2.0",
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0.0"]
 
 [[tool.uv.index]]
-name = "pytorch-cu126"
-url = "https://download.pytorch.org/whl/cu126"
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "nvidia-pypi"
+url = "https://pypi.nvidia.com"
 explicit = true
 
 [tool.uv.sources]
 torch = [
-    { index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
 ]
 torchvision = [
-    { index = "pytorch-cu126", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+    { index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
 ]
+cuml-cu12 = [{ index = "nvidia-pypi", marker = "sys_platform == 'linux'" }]
+cudf-cu12 = [{ index = "nvidia-pypi", marker = "sys_platform == 'linux'" }]
 
 [dependency-groups]
-dev = ["pytest>=9.0.2"]
+dev = [
+    "maturin>=1.14.1",
+    "pytest>=9.0.2",
+]
 
 [build-system]
 requires = ["hatchling"]

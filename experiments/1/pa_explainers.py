@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 def _allocated_cpus() -> int:
     """CPUs actually allocated to this job, not the whole host.
 
-    os.cpu_count() reports all physical cores (e.g. 48 on a Kodiak regular node),
+    os.cpu_count() reports all physical cores (e.g. 48 on a typical multi-core node),
     so deriving worker counts from it over-subscribes a smaller PBS allocation
     (ncpus=36). Prefer PBS's $NCPUS, then the cpuset affinity mask.
     """
@@ -81,12 +81,28 @@ DATASET_SCHEMA_MAP = {
     "cic-ids-2017": "CIC-IDS-2017",
     "unsw-nb15": "UNSW-NB15-CICFlowMeter",
     "cse-cic-ids2018": "CSE-CIC-IDS2018",
+    "cic-iiot-2025": "CIC-IIoT-2025",
 }
 
 
 def _get_schema(dataset_name: str):
     from pa_xai import get_schema
     return get_schema(DATASET_SCHEMA_MAP[dataset_name])
+
+
+def _aligned_schema(dataset_name: str, feature_names=None):
+    """Schema aligned BY NAME to the data's actual column order.
+
+    Falls back to the raw built-in schema when feature_names is None.  Name
+    alignment maps constraints onto reordered / one-hot-expanded columns (e.g.
+    NSL-KDD) instead of trusting positional index, and drops constraints whose
+    features are absent from the data.
+    """
+    schema = _get_schema(dataset_name)
+    if feature_names is None:
+        return schema
+    from pa_xai.core.alignment import align_schema
+    return align_schema(schema, feature_names)
 
 
 def _clone_model_to_device(model: torch.nn.Module, target_device: torch.device):
@@ -125,20 +141,30 @@ def pa_explain_shap_dnn(
     device: torch.device,
     config,
     checkpoint_dir=None,
+    feature_names=None,
+    scaler=None,
 ) -> ExplanationResult:
     """Protocol-Aware SHAP for DNN using batched DeepExplainer."""
     from pa_xai import ProtocolAwareSHAP
+    from pa_xai.core.alignment import tcp_label_value_for
+    from pa_xai.core.schemas import TCP_PROTOCOL_INT
 
-    schema = _get_schema(dataset_name)
+    schema = _aligned_schema(dataset_name, feature_names)
     n = len(X_explain)
     logger.info(f"  PA-SHAP (DeepExplainer) on {n} samples [batched]")
 
     base_model = model.module if isinstance(model, torch.nn.DataParallel) else model
     base_model.eval()
 
+    # scaler lets the explainer round-trip to RAW units for per-protocol
+    # enforcement; tcp_label_value=0 for string-encoded protocols (else default 6).
+    tlv = tcp_label_value_for(schema)
+    tcp_label_value = TCP_PROTOCOL_INT if tlv is None else tlv
     explainer = ProtocolAwareSHAP(
         schema, base_model, X_train, y_train,
         backend="deep", n_background=config.shap_background_samples,
+        tcp_label_value=tcp_label_value,
+        scaler=scaler,
         background_summary_k=getattr(config, "shap_background_summary_k", None),
     )
 
@@ -169,22 +195,37 @@ def pa_explain_shap_tree(
     config,
     model_name: str = "RF",
     n_jobs: int | None = None,
+    feature_names=None,
+    scaler=None,
 ) -> ExplanationResult:
     """Protocol-Aware SHAP for tree models using batched TreeExplainer."""
     from pa_xai import ProtocolAwareSHAP
+    from pa_xai.core.alignment import tcp_label_value_for
+    from pa_xai.core.schemas import TCP_PROTOCOL_INT
 
     n = len(X_explain)
-    schema = _get_schema(dataset_name)
+    schema = _aligned_schema(dataset_name, feature_names)
     logger.info(f"  PA-SHAP (TreeExplainer) on {n} samples for {model_name} [batched]")
 
+    # scaler lets the explainer round-trip to RAW units for per-protocol
+    # enforcement; tcp_label_value=0 for string-encoded protocols (else default 6).
+    tlv = tcp_label_value_for(schema)
+    tcp_label_value = TCP_PROTOCOL_INT if tlv is None else tlv
     explainer = ProtocolAwareSHAP(
         schema, model, X_train, y_train,
         backend="tree", n_background=config.shap_background_samples,
+        tcp_label_value=tcp_label_value,
+        scaler=scaler,
         background_summary_k=getattr(config, "shap_background_summary_k", None),
     )
 
+    if n_jobs is None:
+        total_cpus = _allocated_cpus()
+        frac = getattr(config, "cpu_fraction", 0.9)
+        n_jobs = max(1, int(total_cpus * frac))
+
     start = time.time()
-    attributions = explainer.explain_batch_tree(X_explain)
+    attributions = explainer.explain_batch_tree(X_explain, n_jobs=n_jobs)
     elapsed = time.time() - start
 
     return ExplanationResult(
@@ -209,12 +250,15 @@ def pa_explain_lime(
     config,
     checkpoint_dir=None,
     n_jobs: int | None = None,
+    feature_names=None,
+    scaler=None,
 ) -> ExplanationResult:
-    """Protocol-Aware LIME with auto backend selection and checkpointing.
+    """Protocol-Aware LIME with checkpointing.
 
-    Backend selection:
-      - ``loky`` (process-based) for tree models (RF/XGB) to bypass the GIL.
-      - ``threading`` for neural-net models whose predict_fn forwards to GPU.
+    Parallelism:
+      loky process workers for neighborhood generation + surrogate fits (all
+      models — the batched predict stays in the parent process, so a GPU-backed
+      predict_fn is never pickled); threading fallback on pickling failure.
 
     Checkpointing:
       Every CHECKPOINT_BATCH_SIZE instances the accumulated attributions are
@@ -222,12 +266,30 @@ def pa_explain_lime(
       so only the remaining instances are computed.
     """
     from pa_xai import ProtocolAwareLIME
+    from pa_xai.core.alignment import tcp_label_value_for
 
-    schema = _get_schema(dataset_name)
+    schema = _aligned_schema(dataset_name, feature_names)
     n = len(X_explain)
     logger.info(f"  PA-LIME on {n} samples for {model_name}")
 
-    explainer = ProtocolAwareLIME(schema, X_train=X_train)
+    # The fuzzer copies X_train-derived arrays (protocol column + per-protocol
+    # discrete value pools) into every loky shard pickle.  For CSE-CIC-IDS2018
+    # (12.4M SMOTE'd rows) that is 100+ MB per task.  The fuzzer uses X_train only
+    # for empirical sampling distributions, so a seeded 100k subsample is
+    # statistically indistinguishable — mirror explainers.py::explain_lime.
+    if X_train.shape[0] > 200_000:
+        _rng = np.random.default_rng(0)
+        X_train = X_train[_rng.choice(X_train.shape[0], 100_000, replace=False)]
+        logger.info(f"  PA-LIME: subsampled X_train to {X_train.shape[0]} rows for fuzzer distributions")
+
+    # X_train / X_explain are MinMax-scaled (model space); pass the scaler so the
+    # fuzzer enforces protocol constraints in RAW units.  tcp_label_value=0 for
+    # string-encoded protocols (NSL-KDD).
+    explainer = ProtocolAwareLIME(
+        schema, X_train=X_train,
+        tcp_label_value=tcp_label_value_for(schema),
+        scaler=scaler,
+    )
 
     lime_num_samples = config.lime_num_samples
     if getattr(config, "lime_auto_tune", False):
@@ -262,7 +324,8 @@ def pa_explain_lime(
     predict_batch_size = getattr(config, "lime_predict_batch_size", 32768)
     logger.info(
         f"  PA-LIME {model_name}: batched predict "
-        f"({lime_batch_instances} instances/call, {n_jobs} CPU threads)"
+        f"({lime_batch_instances} instances/call, up to {n_jobs} shards "
+        f"into shared loky pool)"
     )
 
     # ── Resume from checkpoint if one exists ──
@@ -340,18 +403,31 @@ def pa_explain_ig(
     config,
     model_name: str = "DNN",
     checkpoint_dir=None,
+    feature_names=None,
+    scaler=None,
 ) -> ExplanationResult:
     """Protocol-Aware Integrated Gradients."""
     from pa_xai import ProtocolAwareIG
+    from pa_xai.core.alignment import tcp_label_value_for
+    from pa_xai.core.schemas import TCP_PROTOCOL_INT
 
-    schema = _get_schema(dataset_name)
+    schema = _aligned_schema(dataset_name, feature_names)
     n = len(X_explain)
     logger.info(f"  PA-IG on {n} samples for {model_name}")
 
     base_model = model.module if isinstance(model, torch.nn.DataParallel) else model
     base_model.eval()
 
-    explainer = ProtocolAwareIG(schema, base_model, X_train)
+    # scaler lets the explainer round-trip the protocol column to RAW units so the
+    # baseline-hardening (baseline == instance on protocol-impossible coords) picks
+    # the correct impossible-index set; tcp_label_value=0 for string-encoded.
+    tlv = tcp_label_value_for(schema)
+    tcp_label_value = TCP_PROTOCOL_INT if tlv is None else tlv
+    explainer = ProtocolAwareIG(
+        schema, base_model, X_train,
+        scaler=scaler,
+        tcp_label_value=tcp_label_value,
+    )
 
     # Resume from checkpoint
     n_features = X_explain.shape[1]
@@ -422,18 +498,29 @@ def pa_explain_deeplift(
     config,
     model_name: str = "DNN",
     checkpoint_dir=None,
+    feature_names=None,
+    scaler=None,
 ) -> ExplanationResult:
     """Protocol-Aware DeepLIFT."""
     from pa_xai import ProtocolAwareDeepLIFT
+    from pa_xai.core.alignment import tcp_label_value_for
+    from pa_xai.core.schemas import TCP_PROTOCOL_INT
 
-    schema = _get_schema(dataset_name)
+    schema = _aligned_schema(dataset_name, feature_names)
     n = len(X_explain)
     logger.info(f"  PA-DeepLIFT on {n} samples for {model_name}")
 
     base_model = model.module if isinstance(model, torch.nn.DataParallel) else model
     base_model.eval()
 
-    explainer = ProtocolAwareDeepLIFT(schema, base_model, X_train)
+    # scaler round-trips protocol to RAW units for baseline-hardening (see PA-IG).
+    tlv = tcp_label_value_for(schema)
+    tcp_label_value = TCP_PROTOCOL_INT if tlv is None else tlv
+    explainer = ProtocolAwareDeepLIFT(
+        schema, base_model, X_train,
+        scaler=scaler,
+        tcp_label_value=tcp_label_value,
+    )
 
     # Resume from checkpoint
     n_features = X_explain.shape[1]
@@ -483,6 +570,101 @@ def pa_explain_deeplift(
     return ExplanationResult(
         attributions=attributions,
         method_name="DeepLIFT",
+        model_name=model_name,
+        time_per_sample_ms=(elapsed / n) * 1000,
+        total_time_s=elapsed,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Protocol-Aware Occlusion (perturbation-based)
+# ---------------------------------------------------------------------------
+
+def pa_explain_occlusion(
+    predict_fn,
+    X_explain: np.ndarray,
+    dataset_name: str,
+    model_name: str,
+    config,
+    feature_names=None,
+    scaler=None,
+) -> ExplanationResult:
+    """Protocol-Aware feature occlusion.
+
+    Occluded vectors are projected through the shared constraint projector so
+    occlusion is scored only over protocol-valid network states.  The scaler is
+    threaded through so that projection happens in RAW units (occluded inputs
+    arrive MinMax-scaled).
+    """
+    from pa_xai.occlusion import ProtocolAwareOcclusion
+
+    schema = _aligned_schema(dataset_name, feature_names)
+    n = len(X_explain)
+    logger.info(f"  PA-Occlusion on {n} samples for {model_name}")
+
+    explainer = ProtocolAwareOcclusion(schema, predict_fn, scaler=scaler)
+
+    start = time.time()
+    attributions = explainer.explain_batch(X_explain)
+    elapsed = time.time() - start
+
+    return ExplanationResult(
+        attributions=attributions,
+        method_name="Occlusion",
+        model_name=model_name,
+        time_per_sample_ms=(elapsed / n) * 1000,
+        total_time_s=elapsed,
+    )
+
+
+# ---------------------------------------------------------------------------
+# Protocol-Aware Gradient x Input
+# ---------------------------------------------------------------------------
+
+def pa_explain_gradient_input(
+    model: torch.nn.Module,
+    X_explain: np.ndarray,
+    X_train: np.ndarray,
+    dataset_name: str,
+    device: torch.device,
+    config,
+    model_name: str = "DNN",
+    feature_names=None,
+    scaler=None,
+) -> ExplanationResult:
+    """Protocol-Aware Gradient x Input.
+
+    Uses the PA-IG protocol-valid, per-class decision-boundary prototype as the
+    attribution reference instead of a raw-zero baseline.
+    """
+    from pa_xai.gradient_input import ProtocolAwareGradientInput
+    from pa_xai.core.alignment import tcp_label_value_for
+    from pa_xai.core.schemas import TCP_PROTOCOL_INT
+
+    schema = _aligned_schema(dataset_name, feature_names)
+    n = len(X_explain)
+    logger.info(f"  PA-GradInput on {n} samples for {model_name}")
+
+    base_model = model.module if isinstance(model, torch.nn.DataParallel) else model
+    base_model.eval()
+
+    tlv = tcp_label_value_for(schema)
+    tcp_label_value = TCP_PROTOCOL_INT if tlv is None else tlv
+    explainer = ProtocolAwareGradientInput(
+        schema, base_model, X_train,
+        use_softmax=True, batch_size=config.ig_internal_batch_size,
+        scaler=scaler,
+        tcp_label_value=tcp_label_value,
+    )
+
+    start = time.time()
+    with _disable_cudnn_for_rnn(base_model):
+        attributions = explainer.explain_batch(X_explain)
+    elapsed = time.time() - start
+
+    return ExplanationResult(
+        attributions=attributions,
+        method_name="GradInput",
         model_name=model_name,
         time_per_sample_ms=(elapsed / n) * 1000,
         total_time_s=elapsed,
@@ -547,23 +729,15 @@ def pa_generate_all_explanations(
         clone_pool.shutdown(wait=False)
 
     # ── Phase 1: DNN SHAP + All LIMEs + tree SHAPs (concurrent) ────────
-    lime_job_count = sum([
-        dnn_wrapper is not None,
-        rf_wrapper is not None,
-        xgb_wrapper is not None,
-    ])
-    # Tree SHAPs and DNN SHAP are now batched (single vectorised call) —
-    # only LIMEs need parallel CPU workers.
-    total_cpus = _allocated_cpus()
-    frac = getattr(config, "cpu_fraction", 0.9)
-    usable_cpus = max(1, int(total_cpus * frac))
-    n_jobs_each = max(1, usable_cpus // max(1, lime_job_count))
-
+    # All loky users share ONE fixed-width process pool (pa_xai.core.parallel);
+    # do NOT divide cores across concurrent LIMEs — each LIME/SHAP fans across
+    # the full shared pool, and identical kwargs keep loky from ever shutting
+    # the singleton down under a sibling thread's in-flight futures.
     if xgb_model is not None:
         _fix_xgb_base_score(xgb_model)
 
-    # +3 headroom: 1 for DNN SHAP + 2 for tree SHAPs that finish quickly
-    max_workers = max(1, lime_job_count + 3)
+    # 3 LIMEs + DNN SHAP + 2 tree SHAPs (occlusion shares slots after LIMEs finish)
+    max_workers = 6
     futures: dict[str, object] = {}
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         if dnn_model is not None and dnn_wrapper is not None:
@@ -572,6 +746,7 @@ def pa_generate_all_explanations(
                 pa_explain_shap_dnn,
                 dnn_model, X_explain, dataset.X_train, dataset.y_train,
                 ds_name, device, config, checkpoint_dir,
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
 
         if dnn_wrapper is not None:
@@ -579,34 +754,57 @@ def pa_generate_all_explanations(
                 pa_explain_lime, dnn_wrapper.predict_proba,
                 X_explain, dataset.X_train, ds_name, "DNN", config,
                 checkpoint_dir,
-                n_jobs_each if lime_job_count > 1 else None,
+                None,  # full shared-pool budget; see pa_xai.core.parallel
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
+            if not os.environ.get("PA_SKIP_OCCL_GRADINPUT"):
+                futures["PA-Occlusion DNN"] = pool.submit(
+                    pa_explain_occlusion, dnn_wrapper.predict_proba,
+                    X_explain, ds_name, "DNN", config,
+                    feature_names=dataset.feature_names, scaler=dataset.scaler,
+                )
 
         if rf_model is not None and rf_wrapper is not None:
             logger.info("--- RF PA-Explanations ---")
             futures["PA-SHAP RF"] = pool.submit(
                 pa_explain_shap_tree, rf_model, X_explain,
                 dataset.X_train, dataset.y_train, ds_name, config, "RF",
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
             futures["PA-LIME RF"] = pool.submit(
                 pa_explain_lime, rf_wrapper.predict_proba,
                 X_explain, dataset.X_train, ds_name, "RF", config,
                 checkpoint_dir,
-                n_jobs_each if lime_job_count > 1 else None,
+                None,  # full shared-pool budget; see pa_xai.core.parallel
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
+            if not os.environ.get("PA_SKIP_OCCL_GRADINPUT"):
+                futures["PA-Occlusion RF"] = pool.submit(
+                    pa_explain_occlusion, rf_wrapper.predict_proba,
+                    X_explain, ds_name, "RF", config,
+                    feature_names=dataset.feature_names, scaler=dataset.scaler,
+                )
 
         if xgb_model is not None and xgb_wrapper is not None:
             logger.info("--- XGBoost PA-Explanations ---")
             futures["PA-SHAP XGB"] = pool.submit(
                 pa_explain_shap_tree, xgb_model, X_explain,
                 dataset.X_train, dataset.y_train, ds_name, config, "XGB",
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
             futures["PA-LIME XGB"] = pool.submit(
                 pa_explain_lime, xgb_wrapper.predict_proba,
                 X_explain, dataset.X_train, ds_name, "XGB", config,
                 checkpoint_dir,
-                n_jobs_each if lime_job_count > 1 else None,
+                None,  # full shared-pool budget; see pa_xai.core.parallel
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
+            if not os.environ.get("PA_SKIP_OCCL_GRADINPUT"):
+                futures["PA-Occlusion XGB"] = pool.submit(
+                    pa_explain_occlusion, xgb_wrapper.predict_proba,
+                    X_explain, ds_name, "XGB", config,
+                    feature_names=dataset.feature_names, scaler=dataset.scaler,
+                )
 
     for name, future in futures.items():
         try:
@@ -628,12 +826,14 @@ def pa_generate_all_explanations(
                     dataset.X_train, dataset.y_train,
                     ds_name, torch.device("cuda:1"), config,
                     checkpoint_dir=checkpoint_dir,
+                    feature_names=dataset.feature_names, scaler=dataset.scaler,
                 )
                 dl_future = pool.submit(
                     pa_explain_deeplift, dl_clone, X_explain,
                     dataset.X_train, dataset.y_train,
                     ds_name, torch.device("cuda:2"), config,
                     checkpoint_dir=checkpoint_dir,
+                    feature_names=dataset.feature_names, scaler=dataset.scaler,
                 )
             try:
                 results.append(ig_future.result())
@@ -654,12 +854,14 @@ def pa_generate_all_explanations(
                     dataset.X_train, dataset.y_train,
                     ds_name, device, config,
                     checkpoint_dir=checkpoint_dir,
+                    feature_names=dataset.feature_names, scaler=dataset.scaler,
                 )
                 dl_future = pool.submit(
                     pa_explain_deeplift, dl_clone, X_explain,
                     dataset.X_train, dataset.y_train,
                     ds_name, torch.device("cuda:1"), config,
                     checkpoint_dir=checkpoint_dir,
+                    feature_names=dataset.feature_names, scaler=dataset.scaler,
                 )
             try:
                 results.append(ig_future.result())
@@ -677,15 +879,28 @@ def pa_generate_all_explanations(
             for name, fn, args in [
                 ("PA-IG DNN", pa_explain_ig, (
                     dnn_model, X_explain, dataset.X_train, dataset.y_train,
-                    ds_name, device, config, "DNN", checkpoint_dir)),
+                    ds_name, device, config, "DNN", checkpoint_dir,
+                    dataset.feature_names, dataset.scaler)),
                 ("PA-DeepLIFT DNN", pa_explain_deeplift, (
                     dnn_model, X_explain, dataset.X_train, dataset.y_train,
-                    ds_name, device, config, "DNN", checkpoint_dir)),
+                    ds_name, device, config, "DNN", checkpoint_dir,
+                    dataset.feature_names, dataset.scaler)),
             ]:
                 try:
                     results.append(fn(*args))
                 except Exception as e:
                     logger.error(f"{name} failed: {e}")
+
+        # PA-Gradient x Input: fast single backward pass on GPU 0.
+        if not os.environ.get("PA_SKIP_OCCL_GRADINPUT"):
+            try:
+                results.append(pa_explain_gradient_input(
+                    dnn_model, X_explain, dataset.X_train,
+                    ds_name, device, config, "DNN",
+                    feature_names=dataset.feature_names, scaler=dataset.scaler,
+                ))
+            except Exception as e:
+                logger.error(f"PA-GradInput DNN failed: {e}")
 
     logger.info(f"Generated {len(results)} PA explanation sets")
     return results, indices
@@ -727,23 +942,27 @@ def pa_generate_cnn_explanations(
                     pa_explain_shap_dnn, shap_clone, X_explain,
                     dataset.X_train, dataset.y_train,
                     ds_name, gpus[0], config, checkpoint_dir,
+                    dataset.feature_names, dataset.scaler,
                 ),
                 "PA-LIME": pool.submit(
                     pa_explain_lime, wrapper.predict_proba,
                     X_explain, dataset.X_train, ds_name, model_name, config,
                     checkpoint_dir,
+                    feature_names=dataset.feature_names, scaler=dataset.scaler,
                 ),
                 "PA-IG": pool.submit(
                     pa_explain_ig, ig_clone, X_explain,
                     dataset.X_train, dataset.y_train,
                     ds_name, gpus[1], config, model_name,
                     checkpoint_dir,
+                    dataset.feature_names, dataset.scaler,
                 ),
                 "PA-DeepLIFT": pool.submit(
                     pa_explain_deeplift, dl_clone, X_explain,
                     dataset.X_train, dataset.y_train,
                     ds_name, gpus[2], config, model_name,
                     checkpoint_dir,
+                    dataset.feature_names, dataset.scaler,
                 ),
             }
 
@@ -764,6 +983,7 @@ def pa_generate_cnn_explanations(
             r = pa_explain_shap_dnn(
                 flat_model, X_explain, dataset.X_train, dataset.y_train,
                 ds_name, device, config, checkpoint_dir=checkpoint_dir,
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
             r.model_name = model_name
             results.append(r)
@@ -774,6 +994,7 @@ def pa_generate_cnn_explanations(
             r = pa_explain_lime(
                 wrapper.predict_proba, X_explain, dataset.X_train, ds_name, model_name, config,
                 checkpoint_dir=checkpoint_dir,
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
             r.model_name = model_name
             results.append(r)
@@ -790,12 +1011,14 @@ def pa_generate_cnn_explanations(
                 dataset.X_train, dataset.y_train,
                 ds_name, device, config, model_name,
                 checkpoint_dir,
+                dataset.feature_names, dataset.scaler,
             )
             dl_future = pool.submit(
                 pa_explain_deeplift, dl_clone, X_explain,
                 dataset.X_train, dataset.y_train,
                 ds_name, gpu1, config, model_name,
                 checkpoint_dir,
+                dataset.feature_names, dataset.scaler,
             )
 
         try:
@@ -819,16 +1042,19 @@ def pa_generate_cnn_explanations(
         for mname, fn, args in [
             ("PA-SHAP", pa_explain_shap_dnn, (
                 flat_model, X_explain, dataset.X_train, dataset.y_train,
-                ds_name, device, config, checkpoint_dir)),
+                ds_name, device, config, checkpoint_dir,
+                dataset.feature_names, dataset.scaler)),
             ("PA-LIME", pa_explain_lime, (
                 wrapper.predict_proba, X_explain, dataset.X_train, ds_name, model_name, config,
-                checkpoint_dir)),
+                checkpoint_dir, None, dataset.feature_names, dataset.scaler)),
             ("PA-IG", pa_explain_ig, (
                 flat_model, X_explain, dataset.X_train, dataset.y_train,
-                ds_name, device, config, model_name, checkpoint_dir)),
+                ds_name, device, config, model_name, checkpoint_dir,
+                dataset.feature_names, dataset.scaler)),
             ("PA-DeepLIFT", pa_explain_deeplift, (
                 flat_model, X_explain, dataset.X_train, dataset.y_train,
-                ds_name, device, config, model_name, checkpoint_dir)),
+                ds_name, device, config, model_name, checkpoint_dir,
+                dataset.feature_names, dataset.scaler)),
         ]:
             try:
                 r = fn(*args)
@@ -836,6 +1062,26 @@ def pa_generate_cnn_explanations(
                 results.append(r)
             except Exception as e:
                 logger.warning(f"  {mname} failed for {model_name}: {e}")
+
+    # PA-GradInput + PA-Occlusion (added for all GPU-count branches; fast).
+    try:
+        r = pa_explain_gradient_input(
+            flat_model, X_explain, dataset.X_train, ds_name, device, config, model_name,
+            feature_names=dataset.feature_names, scaler=dataset.scaler,
+        )
+        r.model_name = model_name
+        results.append(r)
+    except Exception as e:
+        logger.warning(f"  PA-GradInput failed for {model_name}: {e}")
+    try:
+        r = pa_explain_occlusion(
+            wrapper.predict_proba, X_explain, ds_name, model_name, config,
+            feature_names=dataset.feature_names, scaler=dataset.scaler,
+        )
+        r.model_name = model_name
+        results.append(r)
+    except Exception as e:
+        logger.warning(f"  PA-Occlusion failed for {model_name}: {e}")
 
 
 # ---------------------------------------------------------------------------
@@ -860,6 +1106,7 @@ def pa_make_explain_fn(
             r = pa_explain_shap_dnn(
                 dnn_model, X, dataset.X_train, dataset.y_train,
                 ds_name, device, config,
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
             return r.attributions
     elif method_name == "SHAP" and model_type in ("RF", "XGB"):
@@ -867,12 +1114,14 @@ def pa_make_explain_fn(
             r = pa_explain_shap_tree(
                 rf_model, X, dataset.X_train, dataset.y_train,
                 ds_name, config, model_name=model_type,
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
             return r.attributions
     elif method_name == "LIME":
         def fn(X):
             r = pa_explain_lime(
                 wrapper.predict_proba, X, dataset.X_train, ds_name, model_type, config,
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
             return r.attributions
     elif method_name == "IG":
@@ -880,6 +1129,7 @@ def pa_make_explain_fn(
             r = pa_explain_ig(
                 dnn_model, X, dataset.X_train, dataset.y_train,
                 ds_name, device, config, model_name=model_type,
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
             return r.attributions
     elif method_name == "DeepLIFT":
@@ -887,6 +1137,22 @@ def pa_make_explain_fn(
             r = pa_explain_deeplift(
                 dnn_model, X, dataset.X_train, dataset.y_train,
                 ds_name, device, config, model_name=model_type,
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
+            )
+            return r.attributions
+    elif method_name == "GradInput":
+        def fn(X):
+            r = pa_explain_gradient_input(
+                dnn_model, X, dataset.X_train,
+                ds_name, device, config, model_name=model_type,
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
+            )
+            return r.attributions
+    elif method_name == "Occlusion":
+        def fn(X):
+            r = pa_explain_occlusion(
+                wrapper.predict_proba, X, ds_name, model_type, config,
+                feature_names=dataset.feature_names, scaler=dataset.scaler,
             )
             return r.attributions
     else:

@@ -131,8 +131,11 @@ def ensure_models_trained(
     """Load pre-trained models from Experiment 1, or train if not available."""
     model_dir = exp1_results_dir / "models" / dataset.dataset_name
 
+    split_mode = dataset.split_info.get("split_mode")
     if (model_dir / "dnn.pt").exists() and (model_dir / "rf.joblib").exists():
         logger.info(f"  Loading pre-trained models from {model_dir}")
+        # Verify the pre-trained models match the split of the loaded data
+        # (raises on a recorded mismatch; warns on unstamped legacy dirs).
         dnn_model, rf_model, _, _ = load_models(
             exp1_results_dir,
             dataset.dataset_name,
@@ -140,6 +143,7 @@ def ensure_models_trained(
             dataset.num_classes,
             DNNConfig(),
             device,
+            expected_split_mode=split_mode,
         )
         dnn_wrapper = DNNWrapper(dnn_model, device)
         rf_wrapper = RFWrapper(rf_model, num_classes=dataset.num_classes)
@@ -149,7 +153,10 @@ def ensure_models_trained(
     logger.info("  Models not found. Training DNN and RF...")
     dnn_model, dnn_wrapper, _ = train_dnn(dataset, DNNConfig(), device, num_gpus)
     rf_model, rf_wrapper, _ = train_rf(dataset, RFConfig())
-    save_models(dnn_model, rf_model, exp1_results_dir, dataset.dataset_name)
+    save_models(
+        dnn_model, rf_model, exp1_results_dir, dataset.dataset_name,
+        split_mode=split_mode,
+    )
     return dnn_model, dnn_wrapper, rf_wrapper
 
 
@@ -852,7 +859,7 @@ def parse_args():
         "--datasets",
         nargs="+",
         default=None,
-        choices=["nsl-kdd", "cic-ids-2017", "unsw-nb15", "cse-cic-ids2018", "cic-iov-2024"],
+        choices=["nsl-kdd", "cic-ids-2017", "unsw-nb15", "cse-cic-ids2018", "cic-iov-2024", "cic-iiot-2025"],
         help="Datasets to process (default: all)",
     )
     parser.add_argument(

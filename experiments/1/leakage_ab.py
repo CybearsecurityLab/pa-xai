@@ -148,6 +148,32 @@ def run_cic_ab(cfg: DataConfig, rf_cfg: RFConfig) -> dict:
     print(f"  legacy_random: acc={lr_agg['accuracy']:.4f} "
           f"macroF1={lr_agg['f1_macro']:.4f}; exact tr<->te overlap={overlap}")
 
+    # ---- COMMON-CLASS-SET macro-F1 (the honest CIC headline) ----
+    # sklearn's average="macro" averages over each arm's own present labels, so
+    # the safe arm (Heartbleed train-only -> absent from test) is a 14-class
+    # macro while the legacy arm is a 15-class macro that includes Heartbleed at
+    # F1=1.0 on support=2. That asymmetry is the entire +1.72pp macro artifact
+    # (Fable RR4). Recompute both arms over ONLY the classes present in BOTH
+    # test sets so the comparison is apples-to-apples; this yields the honest
+    # ~0/negative CIC delta. Uses the already-fit per-class F1 (no refit).
+    common = sorted(
+        int(c) for c in classes
+        if ls_pc[c]["support"] > 0 and lr_pc[c]["support"] > 0
+    )
+    excluded = sorted(
+        class_names[int(c)] for c in classes
+        if not (ls_pc[c]["support"] > 0 and lr_pc[c]["support"] > 0)
+    )
+    ls_macro_common = (
+        float(np.mean([ls_pc[c]["f1"] for c in common])) if common else 0.0)
+    lr_macro_common = (
+        float(np.mean([lr_pc[c]["f1"] for c in common])) if common else 0.0)
+    inflation_macro_common_pp = round((lr_macro_common - ls_macro_common) * 100, 3)
+    print(f"  common-class-set ({len(common)} classes): "
+          f"legacy macroF1={lr_macro_common:.4f} vs "
+          f"safe macroF1={ls_macro_common:.4f} -> "
+          f"{inflation_macro_common_pp:+.3f} pp")
+
     entry = {
         "source": "TrafficLabelling (same source both arms)",
         "model": "RandomForest",
@@ -155,10 +181,19 @@ def run_cic_ab(cfg: DataConfig, rf_cfg: RFConfig) -> dict:
         "legacy_random": lr_agg,
         "inflation_accuracy_pp": round(
             (lr_agg["accuracy"] - ls_agg["accuracy"]) * 100, 3),
+        # Per-arm macro over each arm's OWN present classes — retained for
+        # provenance but NOT the headline: it is a class-set artifact (RR4).
         "inflation_f1_macro_pp": round(
             (lr_agg["f1_macro"] - ls_agg["f1_macro"]) * 100, 3),
         "inflation_f1_weighted_pp": round(
             (lr_agg["f1_weighted"] - ls_agg["f1_weighted"]) * 100, 3),
+        # Common-class-set macro (both arms over the classes present in BOTH
+        # test sets) — the honest, quotable CIC macro comparison.
+        "common_class_set": [class_names[c] for c in common],
+        "common_class_set_excluded": excluded,
+        "leakage_safe_f1_macro_common": round(ls_macro_common, 4),
+        "legacy_random_f1_macro_common": round(lr_macro_common, 4),
+        "inflation_f1_macro_common_pp": inflation_macro_common_pp,
         "legacy_train_test_exact_overlap": int(overlap),
     }
     per_class = {
@@ -201,9 +236,13 @@ def main():
         json.dump(existing_pc, f, indent=2)
 
     print(f"\nInflation (legacy_random - leakage_safe):")
-    print(f"  accuracy   : {entry['inflation_accuracy_pp']:+.3f} pp")
-    print(f"  macro-F1   : {entry['inflation_f1_macro_pp']:+.3f} pp")
-    print(f"  weighted-F1: {entry['inflation_f1_weighted_pp']:+.3f} pp")
+    print(f"  accuracy         : {entry['inflation_accuracy_pp']:+.3f} pp")
+    print(f"  macro-F1 (own set): {entry['inflation_f1_macro_pp']:+.3f} pp "
+          f"(class-set artifact — NOT the headline)")
+    print(f"  macro-F1 (common) : {entry['inflation_f1_macro_common_pp']:+.3f} pp "
+          f"over {len(entry['common_class_set'])} shared classes "
+          f"(excludes {', '.join(entry['common_class_set_excluded']) or 'none'})")
+    print(f"  weighted-F1      : {entry['inflation_f1_weighted_pp']:+.3f} pp")
     print(f"  legacy exact tr<->te overlap: {entry['legacy_train_test_exact_overlap']}")
     print(f"Wrote {ab_path} and {pc_path}")
 

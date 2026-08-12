@@ -1,0 +1,19 @@
+{
+  "dataset_name": "cic-iiot-2025",
+  "schema_name": "CIC-IIoT-2025",
+  "label_column": "label2",
+  "num_classes": 7,
+  "num_features": 71,
+  "protocol_feature": null,
+  "protocol_encoding": "integer",
+  "num_non_negative": 65,
+  "num_tcp_only": 0,
+  "num_discrete": 28,
+  "num_hierarchical": 11,
+  "num_bounded_range": 12,
+  "num_cross_feature": 0,
+  "num_std_range": 11,
+  "control_valid_rate_real_benign": 0.9799,
+  "control_tier1_valid_rate": 1.0,
+  "control_tier2_valid_rate": 0.9799
+}

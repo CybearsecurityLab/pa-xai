@@ -81,13 +81,29 @@ def test_baseline_median_k_strategy():
     assert baseline[1] == 110.0
 
 
-def test_baseline_raises_when_no_matching_benign():
+def test_baseline_falls_back_when_no_matching_protocol_benign():
+    """When no benign sample shares the target protocol, the baseline now WARNS
+    and falls back to the nearest benign across all protocols (behaviour changed
+    in a6f2a81 from raising).  It only raises when there is NO benign at all."""
     from pa_xai.core.baseline import get_protocol_valid_baseline
     schema = _make_schema()
     X_train, y_train = _make_training_data()
     x_icmp = np.array([1.0, 50.0, 100.0])
-    with pytest.raises(ValueError, match="No benign samples"):
-        get_protocol_valid_baseline(x_icmp, X_train, y_train, schema)
+    with pytest.warns(UserWarning, match="No benign samples with matching protocol"):
+        baseline = get_protocol_valid_baseline(x_icmp, X_train, y_train, schema)
+    # Fallback returns an actual benign sample (label 0) from the training pool.
+    benign = X_train[y_train == 0]
+    assert any(np.allclose(baseline, b) for b in benign)
+
+
+def test_baseline_raises_when_no_benign_at_all():
+    from pa_xai.core.baseline import get_protocol_valid_baseline
+    schema = _make_schema()
+    X_train, y_train = _make_training_data()
+    y_all_attack = np.ones_like(y_train)  # label 0 == benign, so no benign anywhere
+    x_icmp = np.array([1.0, 50.0, 100.0])
+    with pytest.raises(ValueError, match="No benign samples found in training data at all"):
+        get_protocol_valid_baseline(x_icmp, X_train, y_all_attack, schema)
 
 
 def test_baseline_custom_benign_label():

@@ -21,6 +21,15 @@ Outputs (written to docs/paper/figures/):
   * protocol_valid_region_tcp_udp.png / .pdf   -- 3-panel figure
   * protocol_valid_region_tcp_udp.json         -- anchors, sigma, N, validity %
 
+The anchor samples are cut from the real benign Monday capture; regenerate them
+with (paths relative to the CIC-IDS-2017 data root):
+
+  mkdir -p /tmp/pa_pcap_sample
+  tcpdump -r Monday-WorkingHours.pcap -w /tmp/pa_pcap_sample/tcp_sample.pcap \
+          -c 5000 'tcp and greater 400'
+  tcpdump -r Monday-WorkingHours.pcap -w /tmp/pa_pcap_sample/udp_sample.pcap \
+          -c 5000 'udp and greater 200'
+
 Run:
   uv run --no-sync python experiments/1/plot_protocol_valid_region.py
 

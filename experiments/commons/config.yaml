@@ -3,8 +3,11 @@
 
 seed: 42
 
-# Fraction of CPU cores to use for parallel jobs (0.0–1.0)
-cpu_fraction: 0.9
+# Fraction of CPU cores to use for parallel jobs (0.0–1.0).
+# Lowered to 0.2 (~12 of 64 cores/job) so up to ~5 experiments can run
+# concurrently on the L40 box without oversubscribing the 64 cores — LIME uses
+# the loky process backend, so n_jobs maps to real cores.
+cpu_fraction: 0.2
 
 datasets:
   - nsl-kdd
@@ -13,7 +16,7 @@ datasets:
   - cse-cic-ids2018
 
 data:
-  data_root: /data/orojoa
+  data_root: /home/resbears/Downloads/data/cicresearch.ca
   nsl_kdd_dir: NSL-KDD-Dataset
   cic_ids_2017_dir: CICDataset/CIC-IDS-2017
   unsw_nb15_dir: CIC-UNSW
@@ -76,7 +79,7 @@ explainer:
   shap_background_samples: 100
   lime_num_features: 10
   lime_num_samples: 2000
-  ig_n_steps: 50
+  ig_n_steps: 200
   ig_internal_batch_size: 8192
   num_explain_samples: 5000
   lime_auto_tune: false

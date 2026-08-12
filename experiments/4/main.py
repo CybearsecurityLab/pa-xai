@@ -56,6 +56,7 @@ from models import (
     NNWrapper,
     SKLearnWrapper,
     train_all_downstream,
+    verify_split_mode,
 )
 from visualization import generate_all_plots, generate_summary_csv
 from xai_selection import run_xai_pipeline
@@ -129,6 +130,12 @@ def load_or_train_baseline_models(
 
     if dnn_path.exists() and rf_path.exists():
         logger.info(f"  Loading Experiment 1 models from {exp1_model_dir}")
+        # Verify the exp1 baseline models match the split of the loaded data
+        # (raises on a recorded mismatch; warns on unstamped legacy dirs).
+        verify_split_mode(
+            config.exp1_output_dir, dataset.dataset_name,
+            dataset.split_info.get("split_mode"),
+        )
         dnn = NIDSNet(
             input_dim=input_dim,
             num_classes=dataset.num_classes,
@@ -261,33 +268,69 @@ def phase_benchmark(
     output_dir = config.output_dir / dataset.dataset_name
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    all_benchmarks = []
+    # Per-method checkpoint: benchmark on a large dataset (e.g. cse-cic-ids2018,
+    # 12.4M SMOTE'd rows) runs 10+ hours across ~23 selection methods, and the
+    # final JSON is written only at the end — a single crash lost everything.
+    # Append each completed method's metrics to a JSONL sidecar and skip methods
+    # already recorded there on resume, so a re-run continues where it died.
+    partial_path = output_dir / "benchmark_partial.jsonl"
+    all_benchmarks: list[dict] = []
+    full_feature_metrics: dict[str, dict] = {}
+    done_methods: set[str] = set()
+    if partial_path.exists():
+        with open(partial_path) as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                rec = json.loads(line)
+                done_methods.add(rec["method"])
+                for m in rec["metrics"]:
+                    all_benchmarks.append(m)
+                    if rec["method"] == "Full":
+                        full_feature_metrics[m["model"]] = m
+        logger.info(
+            f"  Resuming benchmark: {len(done_methods)} method(s) already "
+            f"checkpointed, skipping: {sorted(done_methods)}"
+        )
+
+    def _checkpoint_method(method_name: str, metrics_list: list[dict]) -> None:
+        with open(partial_path, "a") as f:
+            f.write(json.dumps(
+                {"method": method_name, "metrics": metrics_list},
+                default=_json_serialize,
+            ) + "\n")
 
     # --- Baseline: full feature set ---
-    logger.info("  --- Full feature baseline ---")
-    full_models = train_all_downstream(
-        dataset.X_train, dataset.y_train,
-        dataset.X_val, dataset.y_val,
-        dataset.num_classes,
-        config.dnn, config.cnn, config.rf, config.svm,
-        device, num_gpus,
-    )
-
-    full_feature_metrics = {}
-    for model_name, (wrapper, train_time) in full_models.items():
-        metrics = evaluate_downstream_model(
-            wrapper, dataset.X_test, dataset.y_test,
-            dataset.num_classes, model_name, "Full",
-            dataset.X_train.shape[1], train_time,
+    if "Full" not in done_methods:
+        logger.info("  --- Full feature baseline ---")
+        full_models = train_all_downstream(
+            dataset.X_train, dataset.y_train,
+            dataset.X_val, dataset.y_val,
+            dataset.num_classes,
+            config.dnn, config.cnn, config.rf, config.svm,
+            device, num_gpus,
         )
-        all_benchmarks.append(metrics)
-        full_feature_metrics[model_name] = metrics
 
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
+        method_metrics = []
+        for model_name, (wrapper, train_time) in full_models.items():
+            metrics = evaluate_downstream_model(
+                wrapper, dataset.X_test, dataset.y_test,
+                dataset.num_classes, model_name, "Full",
+                dataset.X_train.shape[1], train_time,
+            )
+            all_benchmarks.append(metrics)
+            full_feature_metrics[model_name] = metrics
+            method_metrics.append(metrics)
+
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+        _checkpoint_method("Full", method_metrics)
 
     # --- Reduced feature subsets ---
     for sel in selections:
+        if sel.method_name in done_methods:
+            continue
         logger.info(f"  --- {sel.method_name} ({sel.n_selected} features) ---")
         idx = sel.selected_indices
 
@@ -303,6 +346,7 @@ def phase_benchmark(
             device, num_gpus,
         )
 
+        method_metrics = []
         for model_name, (wrapper, train_time) in reduced_models.items():
             metrics = evaluate_downstream_model(
                 wrapper, X_test_reduced, dataset.y_test,
@@ -320,9 +364,11 @@ def phase_benchmark(
                 metrics["reduction_summary"] = reduction
 
             all_benchmarks.append(metrics)
+            method_metrics.append(metrics)
 
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
+        _checkpoint_method(sel.method_name, method_metrics)
 
     # Save benchmarks
     bench_path = output_dir / "benchmark_results.json"
@@ -528,7 +574,7 @@ def parse_args():
     )
     parser.add_argument(
         "--datasets", nargs="+", default=None,
-        choices=["nsl-kdd", "cic-ids-2017", "unsw-nb15", "cse-cic-ids2018"],
+        choices=["nsl-kdd", "cic-ids-2017", "unsw-nb15", "cse-cic-ids2018", "cic-iiot-2025"],
         help="Datasets to process (default: all)",
     )
     parser.add_argument(

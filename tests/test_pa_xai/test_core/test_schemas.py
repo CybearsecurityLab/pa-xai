@@ -77,7 +77,13 @@ def test_cic_ids_2017_schema_exists():
     assert CIC_IDS_2017.protocol_feature == "Protocol"
     assert CIC_IDS_2017.protocol_encoding == "integer"
     assert "FIN Flag Count" in CIC_IDS_2017.tcp_only_features
-    assert "Init_Win_bytes_forward" in CIC_IDS_2017.tcp_only_features
+    # Init_Win_bytes_* are intentionally NOT tcp_only-gated: they carry the
+    # CICFlowMeter -1 "undefined" sentinel on non-TCP benign flows (recalibrated
+    # from real benign telemetry), so they stay in bounded_range (with the
+    # sentinel) instead.
+    assert "Init_Win_bytes_forward" not in CIC_IDS_2017.tcp_only_features
+    _br = {brc.feature: brc for brc in CIC_IDS_2017.bounded_range_constraints}
+    assert -1.0 in _br["Init_Win_bytes_forward"].sentinels
 
 
 def test_cse_cic_ids2018_schema_exists():
@@ -88,7 +94,11 @@ def test_cse_cic_ids2018_schema_exists():
     assert CSE_CIC_IDS2018.protocol_feature == "Protocol"
     assert CSE_CIC_IDS2018.protocol_encoding == "integer"
     assert "FIN Flag Cnt" in CSE_CIC_IDS2018.tcp_only_features
-    assert "Init Fwd Win Byts" in CSE_CIC_IDS2018.tcp_only_features
+    # Init Fwd/Bwd Win Byts carry the -1 sentinel on non-TCP benign flows, so
+    # they are excluded from tcp_only-gating and kept in bounded_range instead.
+    assert "Init Fwd Win Byts" not in CSE_CIC_IDS2018.tcp_only_features
+    _br = {brc.feature: brc for brc in CSE_CIC_IDS2018.bounded_range_constraints}
+    assert -1.0 in _br["Init Fwd Win Byts"].sentinels
 
 
 def test_nsl_kdd_schema_exists():
@@ -295,7 +305,11 @@ def test_cic_2017_has_std_range_constraints():
     from pa_xai.core.schemas import CIC_IDS_2017
     stds = [src.std_feature for src in CIC_IDS_2017.std_range_constraints]
     assert "Fwd Packet Length Std" in stds
-    assert len(stds) == 8
+    # "Idle Std" was DROPPED in recalibration: CICFlowMeter reports Idle Std >>
+    # (Idle Max - Idle Min) on ~1.5% of real benign flows (below the 99.5% keep
+    # gate), so the remaining std<=range triples number 7.
+    assert "Idle Std" not in stds
+    assert len(stds) == 7
 
 
 def test_cic_2017_has_duplicate_features():

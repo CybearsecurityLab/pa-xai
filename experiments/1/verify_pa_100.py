@@ -233,13 +233,13 @@ def verify_shap(ds, bundle, schema, models, device, args, results, timings):
         new_attr = expl.explain_batch_tree(X_udp)
         new_ms = (time.time() - t0) / len(X_udp) * 1000
         new_max = _per_row_max_mass(new_attr, imp_udp)
-        new_mean, new_top = impossible_mass(new_attr, imp_udp)
+        new_mean, new_top, _, _ = impossible_mass(new_attr, imp_udp)
 
         # OLD impossible mass + timing (native, unenforced background, no projection)
         t0 = time.time()
         old_attr = _shap_tree_native(model, expl._background, X_udp, expl)
         old_ms = (time.time() - t0) / len(X_udp) * 1000
-        old_mean, old_top = impossible_mass(old_attr, imp_udp)
+        old_mean, old_top, _, _ = impossible_mass(old_attr, imp_udp)
 
         status = "PASS" if (new_max < MASS_TOL and new_top == 0.0) else "FAIL"
         results.append((status, f"{ds}/SHAP-{mname}",
@@ -291,12 +291,12 @@ def verify_shap(ds, bundle, schema, models, device, args, results, timings):
     new_attr = expl.explain_batch_deep(X_udp)
     new_ms = (time.time() - t0) / len(X_udp) * 1000
     new_max = _per_row_max_mass(new_attr, imp_udp)
-    new_mean, new_top = impossible_mass(new_attr, imp_udp)
+    new_mean, new_top, _, _ = impossible_mass(new_attr, imp_udp)
 
     t0 = time.time()
     old_attr = _shap_deep_native(expl, X_udp, device)
     old_ms = (time.time() - t0) / len(X_udp) * 1000
-    old_mean, old_top = impossible_mass(old_attr, imp_udp)
+    old_mean, old_top, _, _ = impossible_mass(old_attr, imp_udp)
 
     status = "PASS" if (new_max < MASS_TOL and new_top == 0.0) else "FAIL"
     results.append((status, f"{ds}/SHAP-DNN",

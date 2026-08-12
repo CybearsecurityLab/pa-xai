@@ -106,6 +106,35 @@ def score_method(dataset, model_name, adapter, ao, tap, bundle, idx, wrapper) ->
             rec["query_validity_tier1"] = _val(vr.tier1_rate, n=int(vr.n_rows),
                                                 kind=ao.query_semantics)
 
+    # ---- is a zero impossible mass a guarantee, or a dead column? -----------
+    # Two methods can both report exactly 0 mass on protocol-impossible features
+    # for entirely different reasons. For a UDP flow those features are already
+    # zero, so a neighborhood built by zero-masking never varies them; a constant
+    # column carries no signal and any linear surrogate gives it exactly zero
+    # weight. That zero says nothing about the method. A construction-level
+    # guarantee is the other case: the protocol-aware fuzzer RESAMPLES protocol,
+    # so those columns DO vary in its neighborhood and the surrogate still cannot
+    # place mass on them. Recording the variance the method's own tapped
+    # neighborhood shows on those columns separates the two without touching any
+    # method: near-zero variance means a reported zero is vacuous.
+    if schema.protocol_index is None or not schema.tcp_only_indices:
+        rec["impossible_feature_variance"] = _na("no protocol split / no tcp_only features")
+    elif ao.query_semantics == "none":
+        rec["impossible_feature_variance"] = _na("no perturbation neighborhood")
+    else:
+        raw_q = tap.sampled_matrix_raw()
+        if raw_q.size == 0:
+            rec["impossible_feature_variance"] = _na("no queries captured")
+        else:
+            cols = np.asarray(schema.tcp_only_indices, dtype=int)
+            var = np.var(raw_q[:, cols], axis=0)
+            rec["impossible_feature_variance"] = _val(
+                float(np.max(var)) if var.size else 0.0,
+                n=int(raw_q.shape[0]),
+                mean_variance=float(np.mean(var)) if var.size else 0.0,
+                n_columns=int(cols.size),
+            )
+
     # ---- reference validity -------------------------------------------------
     if ao.references is None:
         # B5: a method may PROMISE a reference cell it cannot yet surface (PA-SHAP/IG/

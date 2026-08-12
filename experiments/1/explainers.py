@@ -3,16 +3,32 @@
 import io
 import json
 import logging
+import sys
 import time
 import warnings
 from contextlib import contextmanager
 from dataclasses import dataclass, field
+from pickle import PicklingError
 
 import numpy as np
 import torch
 from tqdm import tqdm
 
-from config import ExplainerConfig
+# Load THIS package's own `config` by explicit file path under a unique module
+# name so it never collides with another experiment's config.py that shadows
+# sys.path (exp2/config lacks ExplainerConfig, etc.). `models` is NOT shadow-
+# fragile: only exp1/models and exp4/models exist, and exp4/models deliberately
+# re-exports SoftmaxModel, so `from models import SoftmaxModel` resolves under
+# either dir order.
+import importlib.util as _ilu
+import os as _os
+def _load_sibling(_name, _fname):
+    _spec = _ilu.spec_from_file_location(
+        _name, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), _fname))
+    _mod = _ilu.module_from_spec(_spec)
+    _spec.loader.exec_module(_mod)
+    return _mod
+ExplainerConfig = _load_sibling("_exp1_config_expl", "config.py").ExplainerConfig
 from models import SoftmaxModel
 
 logger = logging.getLogger(__name__)
@@ -311,7 +327,9 @@ def explain_shap_rf(
             import cupy as cp
             dm = xgb.DMatrix(cp.asarray(X_explain))
         except ImportError:
-            dm = xgb.DMatrix(X_explain)
+            dm = xgb.DMatrix(X_explain)  # cupy not installed — CPU DMatrix
+        except cp.cuda.runtime.CUDARuntimeError:
+            dm = xgb.DMatrix(X_explain)  # no GPU / driver mismatch — CPU DMatrix
         raw = model.get_booster().predict(dm)
         if raw.ndim == 1:
             preds = (raw > 0.5).astype(np.intp)
@@ -418,6 +436,18 @@ def explain_lime(
     total_cpus = os.cpu_count() or 1
     frac = getattr(config, "cpu_fraction", 0.9)
     n_jobs = max(1, int(total_cpus * frac))
+    # LIME uses X_train ONLY to compute per-feature statistics (means/stds/quantiles)
+    # for its perturbation neighbourhood. A huge training set (e.g. CSE-CIC-IDS2018's
+    # 12.4M SMOTE'd rows) both bloats every pickled loky worker and trips the
+    # memory-safety cap below, collapsing LIME to 4 workers (~2h for one dataset).
+    # A 100k-row seeded subsample is statistically indistinguishable for these
+    # first/second-moment + quantile estimates, so subsample before sizing the pool.
+    # (Same fix as experiments/commons/explainers.py; exp2 imports THIS module.)
+    if X_train.shape[0] > 200_000:
+        _rng = np.random.default_rng(0)
+        _idx = _rng.choice(X_train.shape[0], 100_000, replace=False)
+        X_train = X_train[_idx]
+        logger.info(f"  LIME: subsampled X_train to {X_train.shape[0]} rows for surrogate statistics")
     n_train = X_train.shape[0]
     if n_train > 5_000_000:
         n_jobs = min(n_jobs, 4)
@@ -432,11 +462,39 @@ def explain_lime(
         discretize_continuous=True,
     )
 
+    # Seeding is PER INSTANCE, and it has to be, for a reason specific to running
+    # this under loky.  Left unseeded, the explainer takes numpy's global
+    # RandomState; loky pickles the closure into each worker and pickling COPIES
+    # that state, so every worker replays the identical perturbation stream.  The
+    # population is then explained with ONE draw rather than n, which shows up as
+    # per-flow scores that are an exact function of the predicted class with zero
+    # within-class variance, and makes a run's result a lottery ticket rather than
+    # an estimate.  Deriving a stream per instance from (run_seed, i) makes the
+    # output independent of backend, worker count and task scheduling.
+    #
+    # All three attributes must be rebound: pickling preserves their shared
+    # identity, so rebinding one leaves the others pointing at the old state.
+    run_seed = int(getattr(config, "lime_seed", 0) or 0)
+
+    # Capture only PRIMITIVES in the closure below — never the `config` dataclass.
+    # loky pickles the closure into each worker, and a dataclass instance fails to
+    # un-pickle there ("Can't get attribute 'ExplainerConfig.__eq__'") because its
+    # auto-generated methods can't be resolved in the worker's module namespace.
+    lime_num_features = config.lime_num_features
+
     def _explain_one(i):
+        rs = np.random.RandomState(
+            np.random.SeedSequence([run_seed, int(i)]).generate_state(4)
+        )
+        explainer.random_state = rs
+        if getattr(explainer, "discretizer", None) is not None:
+            explainer.discretizer.random_state = rs
+        if getattr(explainer, "base", None) is not None:
+            explainer.base.random_state = rs
         exp = explainer.explain_instance(
             X_explain[i],
             predict_fn,
-            num_features=config.lime_num_features,
+            num_features=lime_num_features,
             num_samples=lime_num_samples,
             labels=(int(preds[i]),),
         )
@@ -450,16 +508,137 @@ def explain_lime(
             row[feat_idx] = weight
         return row
 
+    # LIME parallelism uses the loky (process) backend for TRUE parallelism —
+    # LIME's per-sample Ridge-surrogate fit is CPU-bound Python, so the threading
+    # backend would be GIL-bound and starve the box. loky workers must un-pickle
+    # the captured model wrapper, which re-imports `models`/`config`; under exp2/
+    # exp4 those dirs shadow experiments/1's `config.py` and the worker raises
+    # ImportError ("A task has failed to un-serialize"). We run a per-worker
+    # initializer (_lime_loky_worker_init) that fixes each worker's sys.path and
+    # evicts stale collided modules, and force a fresh executor (reuse=False) so no
+    # worker created under a caller's wrong path is reused.
+    # loky (process) backend for TRUE CPU parallelism — LIME's per-sample Ridge
+    # fit is CPU-bound Python, so threading would be GIL-bound and starve the box.
+    # Worker un-pickling is now robust: exp1's shadow-fragile `config` imports are
+    # loaded by explicit file path (module top), so no sys.path juggling is needed.
+    from sklearn.utils.parallel import Parallel, delayed
     start = time.time()
-    results = Parallel(n_jobs=n_jobs, backend="loky", verbose=1)(
-        delayed(_explain_one)(i) for i in range(len(X_explain))
-    )
+    try:
+        # NOTE: joblib loky here evicts the shared PA executor (pa_xai/core/parallel.py);
+        # never run this concurrently with PA explainers.
+        results = Parallel(n_jobs=n_jobs, backend="loky", verbose=1)(
+            delayed(_explain_one)(i) for i in range(len(X_explain))
+        )
+    except (PicklingError, AttributeError, TypeError, ImportError, RuntimeError) as exc:
+        # Fallback for loky worker pickling failures (observed on L40 in some
+        # setups), so LIME still returns data instead of silently dropping the
+        # method (which had been hiding the PA-LIME contamination).
+        #
+        # The fallback is SERIAL, not threaded. `_explain_one` rebinds
+        # random_state on the SHARED explainer, which is safe across processes
+        # because each holds its own copy, and a race across threads: concurrent
+        # instances would overwrite one another's stream and silently destroy the
+        # per-instance determinism this seeding exists to guarantee. Slower and
+        # correct beats faster and unreproducible.
+        logger.warning(
+            "LIME loky backend failed (%s: %s); falling back to SERIAL execution. "
+            "This is slower but keeps per-instance seeding exact.",
+            type(exc).__name__, exc,
+        )
+        results = [_explain_one(i) for i in range(len(X_explain))]
     attributions = np.array(results)
     elapsed = time.time() - start
 
     return ExplanationResult(
         attributions=attributions,
         method_name="LIME",
+        model_name=model_name,
+        time_per_sample_ms=(elapsed / len(X_explain)) * 1000,
+        total_time_s=elapsed,
+    )
+
+
+def explain_chilli(
+    predict_fn,
+    X_explain: np.ndarray,
+    X_train: np.ndarray,
+    feature_names: list[str],
+    num_classes: int,
+    model_name: str,
+    config: ExplainerConfig,
+) -> ExplanationResult:
+    """Generate CHILLI explanations (Anwar et al., arXiv:2407.07521).
+
+    Drop-in for ``explain_lime``: data-context-aware perturbations (interpolation
+    toward proximity-sampled REAL training points) + the Eq. 2 contextual kernel.
+    Deliberately schema-blind — no protocol constraints are passed (the honesty
+    bar; see docs/CHILLI_IMPL_SPEC.md).
+    """
+    from pa_xai.lime.chilli import CHILLIExplainer, select_chilli_sigma
+
+    logger.info(f"  CHILLI on {len(X_explain)} samples for {model_name}")
+
+    # Same data budget as the LIME arm: seeded 100k subsample of huge training
+    # pools (CHILLIExplainer would also cap internally; do it here so the log is
+    # explicit and parity with the other arms is visible).
+    if X_train.shape[0] > 200_000:
+        _rng = np.random.default_rng(0)
+        _idx = _rng.choice(X_train.shape[0], 100_000, replace=False)
+        X_train = X_train[_idx]
+        logger.info(
+            f"  CHILLI: subsampled X_train to {X_train.shape[0]} rows for the proximity pool"
+        )
+
+    # sigma selection (per-(dataset, model)): sweep for best mean weighted proxy R^2.
+    num_samples = config.chilli_num_samples
+    if getattr(config, "chilli_sigma_auto", True):
+        probe_n = getattr(config, "lime_tune_probe_samples", 10)
+        probe_idx = np.random.RandomState(42).choice(
+            len(X_explain), size=min(probe_n, len(X_explain)), replace=False,
+        )
+        grid = tuple(getattr(config, "chilli_sigma_grid", (0.05, 0.1, 0.25, 0.5, 1.0, 2.0)))
+        sigma, probe_r2s = select_chilli_sigma(
+            X_train, X_explain[probe_idx], predict_fn,
+            grid=grid, num_samples=num_samples, seed=42,
+        )
+        logger.info(
+            f"  CHILLI sigma selected: {sigma} (grid={list(grid)}, probe R2s={probe_r2s})"
+        )
+    else:
+        sigma = config.chilli_sigma
+        logger.info(f"  CHILLI sigma (fixed): {sigma}")
+
+    # Built ONCE (proximity pool + ranges precomputed once).
+    explainer = CHILLIExplainer(X_train, sigma=sigma)
+
+    batch_n = getattr(config, "lime_batch_instances", 128)
+    predict_bs = getattr(config, "lime_predict_batch_size", 32768)
+
+    # C2: two-phase loky explain_batch (proximity + fits parallel; rng draws stay
+    # serial in the parent so output is bit-identical). Shard count from the wave's
+    # PA_LOKY_MAX_WORKERS, else a 0.9*cpu default; n_jobs<=1 keeps the serial path.
+    _env_workers = _os.environ.get("PA_LOKY_MAX_WORKERS")
+    if _env_workers:
+        chilli_n_jobs = max(1, int(_env_workers))
+    else:
+        chilli_n_jobs = max(1, int((_os.cpu_count() or 1) * 0.9))
+
+    start = time.time()
+    rows = []
+    for b0 in range(0, len(X_explain), batch_n):
+        chunk = X_explain[b0:b0 + batch_n]
+        results = explainer.explain_batch(
+            chunk, predict_fn, num_samples=num_samples,
+            class_to_explain=None, predict_batch_size=predict_bs,
+            feature_names=list(feature_names), n_jobs=chilli_n_jobs,
+        )
+        rows.extend(np.asarray(r.attributions) for r in results)
+    attributions = np.array(rows)
+    elapsed = time.time() - start
+
+    return ExplanationResult(
+        attributions=attributions,
+        method_name="CHILLI",
         model_name=model_name,
         time_per_sample_ms=(elapsed / len(X_explain)) * 1000,
         total_time_s=elapsed,
@@ -569,6 +748,65 @@ def explain_deeplift(
     )
 
 
+def explain_occlusion(
+    predict_fn,
+    X_explain: np.ndarray,
+    model_name: str,
+    config: ExplainerConfig,
+    baseline: np.ndarray | None = None,
+) -> ExplanationResult:
+    """Standard feature-occlusion attribution (model-agnostic).
+
+    Replaces each feature with a baseline value (default 0) and records the
+    drop in the predicted-class score as that feature's importance.
+    """
+    from pa_xai.occlusion import OcclusionExplainer
+
+    logger.info(f"  Occlusion on {len(X_explain)} samples for {model_name}")
+    explainer = OcclusionExplainer(predict_fn, baseline=baseline)
+
+    start = time.time()
+    attributions = explainer.explain_batch(X_explain)
+    elapsed = time.time() - start
+
+    return ExplanationResult(
+        attributions=attributions,
+        method_name="Occlusion",
+        model_name=model_name,
+        time_per_sample_ms=(elapsed / len(X_explain)) * 1000,
+        total_time_s=elapsed,
+    )
+
+
+def explain_gradient_input(
+    model: torch.nn.Module,
+    X_explain: np.ndarray,
+    device: torch.device,
+    config: ExplainerConfig,
+    model_name: str = "DNN",
+) -> ExplanationResult:
+    """Standard Gradient x Input attribution for a differentiable model."""
+    from pa_xai.gradient_input import GradientInputExplainer
+
+    logger.info(f"  Gradient x Input on {len(X_explain)} samples for {model_name}")
+    base_model = model.module if isinstance(model, torch.nn.DataParallel) else model
+    explainer = GradientInputExplainer(
+        base_model, use_softmax=True, batch_size=config.ig_internal_batch_size,
+    )
+
+    start = time.time()
+    attributions = explainer.explain_batch(X_explain)
+    elapsed = time.time() - start
+
+    return ExplanationResult(
+        attributions=attributions,
+        method_name="GradInput",
+        model_name=model_name,
+        time_per_sample_ms=(elapsed / len(X_explain)) * 1000,
+        total_time_s=elapsed,
+    )
+
+
 def generate_all_explanations(
     dnn_model: torch.nn.Module,
     rf_model,
@@ -611,6 +849,16 @@ def generate_all_explanations(
             logger.error(f"LIME DNN failed: {e}")
 
         try:
+            results.append(
+                explain_chilli(
+                    dnn_wrapper.predict_proba, X_explain, dataset.X_train,
+                    dataset.feature_names, dataset.num_classes, "DNN", config,
+                )
+            )
+        except (ValueError, RuntimeError, MemoryError) as e:
+            logger.warning(f"  CHILLI failed for DNN: {e}")
+
+        try:
             results.append(explain_ig(dnn_model, X_explain, device, config))
         except Exception as e:
             logger.error(f"IG failed: {e}")
@@ -619,6 +867,16 @@ def generate_all_explanations(
             results.append(explain_deeplift(dnn_model, X_explain, device, config))
         except Exception as e:
             logger.error(f"DeepLIFT failed: {e}")
+
+        try:
+            results.append(explain_gradient_input(dnn_model, X_explain, device, config, "DNN"))
+        except Exception as e:
+            logger.error(f"GradInput DNN failed: {e}")
+
+        try:
+            results.append(explain_occlusion(dnn_wrapper.predict_proba, X_explain, "DNN", config))
+        except Exception as e:
+            logger.error(f"Occlusion DNN failed: {e}")
 
     # === RF explanations ===
     if rf_model is not None and rf_wrapper is not None:
@@ -637,6 +895,21 @@ def generate_all_explanations(
             )
         except Exception as e:
             logger.error(f"LIME RF failed: {e}")
+
+        try:
+            results.append(
+                explain_chilli(
+                    rf_wrapper.predict_proba, X_explain, dataset.X_train,
+                    dataset.feature_names, dataset.num_classes, "RF", config,
+                )
+            )
+        except (ValueError, RuntimeError, MemoryError) as e:
+            logger.warning(f"  CHILLI failed for RF: {e}")
+
+        try:
+            results.append(explain_occlusion(rf_wrapper.predict_proba, X_explain, "RF", config))
+        except Exception as e:
+            logger.error(f"Occlusion RF failed: {e}")
 
     # === XGBoost explanations ===
     if xgb_model is not None and xgb_wrapper is not None:
@@ -658,6 +931,21 @@ def generate_all_explanations(
             )
         except Exception as e:
             logger.error(f"LIME XGB failed: {e}")
+
+        try:
+            results.append(
+                explain_chilli(
+                    xgb_wrapper.predict_proba, X_explain, dataset.X_train,
+                    dataset.feature_names, dataset.num_classes, "XGB", config,
+                )
+            )
+        except (ValueError, RuntimeError, MemoryError) as e:
+            logger.warning(f"  CHILLI failed for XGB: {e}")
+
+        try:
+            results.append(explain_occlusion(xgb_wrapper.predict_proba, X_explain, "XGB", config))
+        except Exception as e:
+            logger.error(f"Occlusion XGB failed: {e}")
 
     logger.info(f"Generated {len(results)} explanation sets")
     return results, indices

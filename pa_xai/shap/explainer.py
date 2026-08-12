@@ -4,19 +4,57 @@ from __future__ import annotations
 
 import copy
 import json
+import logging
+import pickle
 import warnings
 
 import numpy as np
+from joblib.externals.loky.process_executor import (
+    BrokenProcessPool,
+    TerminatedWorkerError,
+)
 import torch
 import torch.nn as nn
 
-from pa_xai.core.constraints import ConstraintEnforcer
+from pa_xai.core.constraints import ConstraintEnforcer, impossible_indices_for
 from pa_xai.core.result import ExplanationResult
 from pa_xai.core.schemas import (
     DatasetSchema,
     TCP_PROTOCOL_INT,
+    UDP_PROTOCOL_INT,
+    ICMP_PROTOCOL_INT,
     detect_protocol_encoding,
 )
+
+logger = logging.getLogger(__name__)
+
+
+def _pa_shap_tree_shard(model, background, X_shard):
+    """loky worker: rebuild a TreeExplainer locally and explain a shard of rows.
+
+    The guarantee (exact-0 on protocol-impossible features) lives entirely in
+    ``background`` (per-protocol enforced, built in the parent) and in the
+    already-projected ``X_shard`` — the worker only runs the DETERMINISTIC
+    interventional SHAP computation, so the sharded result is bit-identical to
+    the serial path.  The TreeExplainer wraps C/C++ state and is NOT pickled;
+    it is rebuilt here (construction is milliseconds).  ``.values`` is returned
+    (a plain ndarray/list) so nothing shap-specific crosses back.
+    """
+    import shap
+    # A fresh worker has NOT applied the parent's SHAP-XGB base_score patch;
+    # re-apply it (idempotent) or TreeExplainer fails on XGBoost's vector
+    # base_score string ("could not convert string to float: '[...]'").
+    if hasattr(model, "get_booster"):
+        ProtocolAwareSHAP._patch_shap_xgb_loader()
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore")
+        explainer = shap.TreeExplainer(
+            model, data=background, feature_perturbation="interventional",
+        )
+        sv = explainer.shap_values(X_shard, check_additivity=False)
+    if hasattr(sv, "values"):
+        sv = sv.values
+    return sv
 
 
 def _subsample_background(
@@ -28,9 +66,12 @@ def _subsample_background(
     """Subsample benign training data for SHAP background.
 
     Filters to benign samples so SHAP values answer "what makes this
-    flow different from normal traffic?"  No protocol filtering — the
-    background includes all protocols so SHAP can attribute to
-    protocol differences.
+    flow different from normal traffic?"  The subsample spans all
+    protocols at sampling time; PA-ness is applied downstream, where the
+    master background is PROJECTED per-protocol at explanation time (each
+    protocol-impossible feature is held at its protocol-mandated value),
+    so a mismatched flow gets exactly zero attribution on those features.
+    Explanations are therefore conditional on the flow's protocol.
     """
     candidates = X_train[y_train == benign_label]
     if len(candidates) == 0:
@@ -125,10 +166,22 @@ class _ConstrainedKernelExplainer:
 class ProtocolAwareSHAP:
     """SHAP explainer for NIDS (multi-backend: kernel, deep, tree).
 
-    Background is a subsample of benign training data across all
-    protocols.  No protocol filtering — so SHAP can attribute to
-    protocol differences.  Benign-only so SHAP values answer
-    "what makes this flow different from normal traffic?"
+    Background is a benign-only subsample of the training data across all
+    protocols (so SHAP answers "what makes this flow different from normal
+    traffic?").  For the guarantee, the master background is PROJECTED
+    per-protocol at explanation time: every protocol-impossible feature (e.g.
+    a TCP-only handshake feature on a UDP flow) is held at its protocol-
+    mandated value in BOTH the enforced per-protocol background and the
+    explained instance.  In interventional TreeSHAP / DeepSHAP / expected
+    gradients a feature equal across instance and every reference receives
+    exactly zero attribution, so protocol-impossible features get 0 mass at
+    native backend speed (no KernelSHAP fallback, no per-sample deepcopy).
+
+    Consequence: explanations become conditional on the flow's protocol (the
+    protocol column is constant within a protocol group), matching the
+    protocol-matched IG/DeepLIFT baselines.  Datasets without a protocol
+    column (CIC-IIoT-2025, key ``None``) keep the original single-background
+    behaviour bit-for-bit.
     """
 
     def __init__(
@@ -141,6 +194,9 @@ class ProtocolAwareSHAP:
         backend: str = "kernel",
         n_background: int = 100,
         tcp_label_value: int = TCP_PROTOCOL_INT,
+        udp_label_value: int = UDP_PROTOCOL_INT,
+        icmp_label_value: int = ICMP_PROTOCOL_INT,
+        scaler=None,
         background_summary_k: int | None = None,
     ) -> None:
         if backend not in ("kernel", "deep", "tree"):
@@ -149,18 +205,38 @@ class ProtocolAwareSHAP:
         self.model = model
         self.backend = backend
         self.tcp_label_value = tcp_label_value
+        self.udp_label_value = udp_label_value
+        self.icmp_label_value = icmp_label_value
         self.enforcer = ConstraintEnforcer(schema)
+
+        # Optional MinMax scaler.  When set, the (model-space) background is
+        # round-tripped to RAW units for protocol enforcement, then re-scaled —
+        # identical bookkeeping to DomainConstraintFuzzer.__init__ (fuzzer.py).
+        self.scaler = scaler
+        if scaler is not None:
+            self._data_min = scaler.data_min_.astype(np.float64)
+            data_range = (scaler.data_max_ - scaler.data_min_).astype(np.float64)
+            self._data_range = data_range
+            safe = data_range.copy()
+            safe[safe < 1e-12] = 1.0
+            self._data_range_safe = safe
+
         self._background = _subsample_background(X_train, y_train, n_background, benign_label)
         # Summarise to k protocol-valid medoids: interventional SHAP cost is
         # linear in background rows, so this is a direct latency lever.
         self._background = _summarize_background_medoids(self._background, background_summary_k)
-        self._tree_explainer: object | None = None
-        # Cached explainers/clones — built once, reused across every call so we
-        # never pay per-sample copy.deepcopy(model) + explainer reconstruction.
-        self._deep_explainer: object | None = None
+
+        # Per-protocol caches — everything keyed by the flow's RAW protocol value
+        # (int) or ``None`` when the schema has no protocol column.  All setup is
+        # O(#protocols): built once on first use, reused across every sample.
+        self._enforced_backgrounds: dict = {}   # key -> scaled enforced background
+        self._tree_explainers: dict = {}        # key -> shap.TreeExplainer
+        self._deep_explainers: dict = {}        # key -> (Deep/Gradient explainer, bg tensor)
+        self._mandated_scaled: dict = {}         # key -> (imp_idx ndarray, scaled mandated vals)
+        self._encoding_cache: str | None = None
+        # The single deep model clone (deepcopy paid once, not per protocol/sample).
         self._deep_base_model: object | None = None
         self._deep_use_gradient: bool = False
-        self._deep_bg_tensor: object | None = None
         self._kernel_explainers: dict = {}
         # Patch SHAP's XGBTreeModelLoader to handle vector base_score
         if backend == "tree" and hasattr(model, 'get_booster'):
@@ -323,12 +399,175 @@ class ProtocolAwareSHAP:
         protocol_value = None
         tcp_val = self.tcp_label_value
         if self.schema.protocol_index is not None:
-            protocol_value = x_row[self.schema.protocol_index]
+            pidx = self.schema.protocol_index
+            # Convert the SCALED protocol value to RAW units before
+            # detecting/comparing — reading the scaled value directly was a
+            # latent bug for the kernel/single-instance paths in the scaled
+            # pipeline (a scaled protocol of e.g. 6/max never equals 6).
+            raw_row = x_row
+            if self.scaler is not None:
+                raw_row = x_row.astype(np.float64) * self._data_range + self._data_min
+            protocol_value = raw_row[pidx]
             if encoding == "auto":
                 encoding = detect_protocol_encoding(
-                    x_row, self.schema.protocol_feature, self.schema.feature_names
+                    raw_row, self.schema.protocol_feature, self.schema.feature_names
                 )
         return protocol_value, encoding, tcp_val
+
+    # ------------------------------------------------------------------
+    # Per-protocol enforcement helpers (the guarantee)
+    # ------------------------------------------------------------------
+
+    def _encoding(self) -> str:
+        """Resolve the protocol encoding once (detect on a raw background row)."""
+        if self._encoding_cache is not None:
+            return self._encoding_cache
+        enc = self.schema.protocol_encoding
+        if enc == "auto" and self.schema.protocol_index is not None:
+            row = self._background[0]
+            if self.scaler is not None:
+                row = row.astype(np.float64) * self._data_range + self._data_min
+            enc = detect_protocol_encoding(
+                row, self.schema.protocol_feature, self.schema.feature_names,
+            )
+        self._encoding_cache = enc
+        return enc
+
+    def _raw_protocol(self, X: np.ndarray) -> np.ndarray:
+        """RAW-unit protocol column (rounded int) for every row of ``X``."""
+        pidx = self.schema.protocol_index
+        col = X[:, pidx]
+        if self.scaler is not None:
+            col = col.astype(np.float64) * self._data_range[pidx] + self._data_min[pidx]
+        return np.round(col).astype(np.int64)
+
+    def _instance_key(self, x_row: np.ndarray):
+        """Per-protocol cache key for a single instance (``None`` if no protocol)."""
+        if self.schema.protocol_index is None:
+            return None
+        return int(self._raw_protocol(x_row.reshape(1, -1))[0])
+
+    def _mandated_for(self, key):
+        """Cached ``(impossible_indices, scaled mandated values)`` for a protocol.
+
+        The mandated RAW value on every protocol-impossible feature is 0 (enforce
+        steps 8-10b), so its scaled representation uses the SAME MinMax formula as
+        the enforced background — instance and background then match bit-exactly on
+        those coordinates and the ``(x_i - r_i)`` factor is a hard 0.
+        """
+        cached = self._mandated_scaled.get(key)
+        if cached is not None:
+            return cached
+        if key is None or self.schema.protocol_index is None:
+            res = (np.empty(0, dtype=np.intp), None)
+        else:
+            imp_idx = impossible_indices_for(
+                self.schema, float(key), self._encoding(),
+                self.tcp_label_value, self.udp_label_value, self.icmp_label_value,
+            )
+            if len(imp_idx) == 0:
+                mandated = np.empty(0, dtype=self._background.dtype)
+            elif self.scaler is not None:
+                mandated = (
+                    (0.0 - self._data_min[imp_idx]) / self._data_range_safe[imp_idx]
+                ).astype(self._background.dtype)
+            else:
+                mandated = np.zeros(len(imp_idx), dtype=self._background.dtype)
+            res = (imp_idx, mandated)
+        self._mandated_scaled[key] = res
+        return res
+
+    def _enforced_background(self, key) -> np.ndarray:
+        """Build-once, cached per-protocol enforced background (the crux).
+
+        A UDP flow's background is projected into the UDP-valid region: TCP-only
+        features (etc.) are held at their protocol-mandated value.  One vectorised
+        ``enforce`` pass over the (<=~100)xD medoid background per protocol, cached.
+        Key ``None`` (no protocol column) returns the master background unchanged —
+        preserving the pre-change single-background behaviour bit-for-bit.
+        """
+        cached = self._enforced_backgrounds.get(key)
+        if cached is not None:
+            return cached
+        if key is None:
+            self._enforced_backgrounds[key] = self._background
+            self._mandated_for(key)
+            return self._background
+
+        bg = self._background.copy()
+        if self.scaler is not None:
+            raw = bg.astype(np.float64) * self._data_range + self._data_min
+        else:
+            raw = bg.astype(np.float64)
+        # Full enforce: project every medoid into the instance-protocol region so
+        # each background row is a VALID member of that region (flags zeroed AND
+        # derived rates recomputed coherently).  Idempotent + vectorised -> one
+        # O(n_background x D) pass, done once and cached.
+        self.enforcer.enforce(
+            raw, protocol_value=float(key), protocol_encoding=self._encoding(),
+            tcp_label_value=self.tcp_label_value,
+            udp_label_value=self.udp_label_value,
+            icmp_label_value=self.icmp_label_value,
+        )
+        if self.scaler is not None:
+            scaled = (raw - self._data_min) / self._data_range_safe
+        else:
+            scaled = raw
+        enforced = scaled.astype(self._background.dtype)
+        # Pin the impossible coordinates to the mandated scaled value so the
+        # background matches the projected instance BIT-exactly there (airtight
+        # regardless of any downstream enforce step touching those columns).
+        imp_idx, mandated = self._mandated_for(key)
+        if len(imp_idx):
+            enforced[:, imp_idx] = mandated
+        self._enforced_backgrounds[key] = enforced
+        return enforced
+
+    def _project_instances(self, X: np.ndarray, key) -> np.ndarray:
+        """TARGETED instance projection: zero ONLY the protocol-impossible indices.
+
+        NOT a full ``enforce`` — full repair (rounding/clamping/cross-feature
+        recompute) could alter legitimate attack features and flip predictions,
+        corrupting the explanation target.  The guarantee only needs equality on
+        the impossible indices, and real non-TCP flows already carry the mandated
+        values there, so this is a numerical no-op on real evaluation data
+        (asserted by verify_pa_100.py) and a defensive guarantee otherwise.
+        """
+        imp_idx, mandated = self._mandated_for(key)
+        if len(imp_idx) == 0:
+            return X
+        X = X.copy()
+        X[:, imp_idx] = mandated
+        return X
+
+    @staticmethod
+    def _extract_batch(shap_values, preds: np.ndarray, n: int) -> np.ndarray:
+        """Vectorised per-sample predicted-class extraction (list / 3-D handling)."""
+        if hasattr(shap_values, "values"):
+            shap_values = shap_values.values
+        if isinstance(shap_values, list):
+            stacked = np.stack(shap_values, axis=0)  # (classes, N, D)
+            return stacked[preds, np.arange(n)]
+        elif isinstance(shap_values, np.ndarray) and shap_values.ndim == 3:
+            return shap_values[np.arange(n), :, preds]
+        else:
+            return np.asarray(shap_values)
+
+    def _predict_classes_tree(self, X: np.ndarray) -> np.ndarray:
+        """Single class-prediction pass for the tree backend (cupy/DMatrix aware)."""
+        if hasattr(self.model, "get_booster"):
+            import xgboost as xgb
+            try:
+                import cupy as cp
+                dm = xgb.DMatrix(cp.asarray(X))
+            except (ImportError, RuntimeError):
+                # no GPU (CPU compute node) or cupy CUDA init failure — CPU path
+                dm = xgb.DMatrix(X)
+            raw = self.model.get_booster().predict(dm)
+            if raw.ndim == 1:
+                return (raw > 0.5).astype(np.intp)
+            return np.argmax(raw, axis=1).astype(np.intp)
+        return self.model.predict(X)
 
     def _predict_target(self, x_row):
         if self.backend == "tree":
@@ -376,21 +615,16 @@ class ProtocolAwareSHAP:
         expected_value = float(ev[target]) if isinstance(ev, (list, np.ndarray)) else float(ev)
         return attributions, expected_value
 
-    def _get_deep_explainer(self):
-        """Build (once) and cache the Deep/Gradient explainer + model clone.
+    def _get_deep_model(self):
+        """Build (once) and cache the single deep model clone + RNN detection.
 
-        Previously every explain_instance / explain_batch_deep call ran
-        copy.deepcopy(model) and reconstructed the explainer (which forward-
-        passes the entire background in __init__) — pure per-call setup cost.
-        We build it a single time and reuse it for every sample.
+        The ``copy.deepcopy(model)`` is paid exactly once per explainer lifetime
+        (it keeps SHAP's forward hooks off the caller's model, which concurrent
+        IG/DeepLIFT threads may use).  Shared by every per-protocol explainer.
         """
-        if self._deep_explainer is not None:
-            return self._deep_explainer, self._deep_base_model, self._deep_use_gradient
-        import shap
-
+        if self._deep_base_model is not None:
+            return self._deep_base_model, self._deep_use_gradient
         device = next(self.model.parameters()).device
-        # deepcopy keeps SHAP's forward hooks off the caller's model (which
-        # concurrent IG/DeepLIFT threads may be using); we pay it once, not per sample.
         model_clone = copy.deepcopy(self.model).to(device)
         base_model = (
             model_clone.module
@@ -398,8 +632,26 @@ class ProtocolAwareSHAP:
             else model_clone
         )
         base_model.eval()
-        use_gradient = _has_rnn_modules(base_model)
-        bg_tensor = torch.tensor(self._background, dtype=torch.float32).to(device)
+        self._deep_base_model = base_model
+        self._deep_use_gradient = _has_rnn_modules(base_model)
+        return base_model, self._deep_use_gradient
+
+    def _get_deep_explainer(self, key):
+        """Get/build the per-protocol Deep/Gradient explainer (+ its bg tensor).
+
+        Init cost per protocol = one forward pass of the (<=~100)-row enforced
+        background — O(#protocols) total, no per-sample cost.
+        """
+        cached = self._deep_explainers.get(key)
+        if cached is not None:
+            return cached
+        import shap
+
+        base_model, use_gradient = self._get_deep_model()
+        device = next(base_model.parameters()).device
+        bg_tensor = torch.tensor(
+            self._enforced_background(key), dtype=torch.float32,
+        ).to(device)
         # Disable cuDNN for RNN models — fused kernels don't support backward in eval mode
         prev_cudnn = torch.backends.cudnn.enabled
         if use_gradient:
@@ -415,22 +667,22 @@ class ProtocolAwareSHAP:
             if use_gradient:
                 torch.backends.cudnn.enabled = prev_cudnn
 
-        self._deep_explainer = explainer
-        self._deep_base_model = base_model
-        self._deep_use_gradient = use_gradient
-        self._deep_bg_tensor = bg_tensor
-        return explainer, base_model, use_gradient
+        self._deep_explainers[key] = (explainer, bg_tensor)
+        return explainer, bg_tensor
 
     def _explain_deep(self, x_row, target):
-        device = next(self.model.parameters()).device
-        explainer, base_model, use_gradient = self._get_deep_explainer()
+        base_model, use_gradient = self._get_deep_model()
+        device = next(base_model.parameters()).device
+        key = self._instance_key(x_row)
+        explainer, bg_tensor = self._get_deep_explainer(key)
+        x_proj = self._project_instances(x_row.reshape(1, -1), key)
         prev_cudnn = torch.backends.cudnn.enabled
         if use_gradient:
             torch.backends.cudnn.enabled = False
         try:
             with warnings.catch_warnings():
                 warnings.filterwarnings("ignore")
-                x_tensor = torch.tensor(x_row, dtype=torch.float32).unsqueeze(0).to(device)
+                x_tensor = torch.tensor(x_proj, dtype=torch.float32).to(device)
                 if use_gradient:
                     shap_values = explainer.shap_values(x_tensor)
                 else:
@@ -443,29 +695,37 @@ class ProtocolAwareSHAP:
         if use_gradient:
             # GradientExplainer does not set expected_value — compute manually
             with torch.no_grad():
-                ev = base_model(self._deep_bg_tensor).mean(0).cpu().numpy()
+                ev = base_model(bg_tensor).mean(0).cpu().numpy()
         else:
             ev = explainer.expected_value
         expected_value = float(ev[target]) if isinstance(ev, (list, np.ndarray)) else float(ev)
         return attributions, expected_value
 
-    def _get_tree_explainer(self):
-        """Get or create a cached TreeExplainer."""
+    def _get_tree_explainer(self, key):
+        """Get or create the per-protocol cached TreeExplainer.
+
+        One ``shap.TreeExplainer`` per protocol over that protocol's enforced
+        background — construction is milliseconds, done once, cached.
+        """
         import shap
-        if self._tree_explainer is None:
+        explainer = self._tree_explainers.get(key)
+        if explainer is None:
             with warnings.catch_warnings():
                 warnings.filterwarnings("ignore")
-                self._tree_explainer = shap.TreeExplainer(
-                    self.model, data=self._background,
+                explainer = shap.TreeExplainer(
+                    self.model, data=self._enforced_background(key),
                     feature_perturbation="interventional",
                 )
-        return self._tree_explainer
+            self._tree_explainers[key] = explainer
+        return explainer
 
     def _explain_tree(self, x_row, target):
-        explainer = self._get_tree_explainer()
+        key = self._instance_key(x_row)
+        explainer = self._get_tree_explainer(key)
+        x_proj = self._project_instances(x_row.reshape(1, -1), key)
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore")
-            shap_values = explainer.shap_values(x_row.reshape(1, -1), check_additivity=False)
+            shap_values = explainer.shap_values(x_proj, check_additivity=False)
         n_features = len(x_row)
         attributions = _extract_class_attributions(shap_values, target, n_features)
         ev = explainer.expected_value
@@ -501,17 +761,45 @@ class ProtocolAwareSHAP:
     # Batch methods — process all samples in a single vectorised call
     # ------------------------------------------------------------------
 
+    def _protocol_groups(self, X_explain: np.ndarray):
+        """Yield ``(key, row_indices)`` protocol groups for a batch.
+
+        Single ``None`` group when the schema has no protocol column (IIoT) —
+        preserving the original single-call path bit-for-bit.
+        """
+        n = len(X_explain)
+        if self.schema.protocol_index is None:
+            return [(None, np.arange(n))]
+        raw_p = self._raw_protocol(X_explain)
+        return [(int(k), np.where(raw_p == int(k))[0]) for k in np.unique(raw_p)]
+
     def explain_batch_deep(
         self,
         X_explain: np.ndarray,
     ) -> np.ndarray:
-        """Batch Deep/GradientExplainer: one explainer, one shap_values call.
+        """Batch Deep/GradientExplainer, grouped per protocol.
 
-        Returns attributions array of shape (N, D) with each row containing
-        the SHAP values for the predicted class of that sample.
+        Each protocol group is projected (impossible features pinned to the
+        mandated value) and explained against that protocol's enforced
+        background, so protocol-impossible features get exactly 0.  Total
+        shap_values work is unchanged (same #instances x #background rows); the
+        class-prediction forward is a single pass on the full projected batch.
+
+        Returns attributions array of shape (N, D) with each row containing the
+        SHAP values for the predicted class of that sample.
         """
-        explainer, base_model, use_gradient = self._get_deep_explainer()
-        device = next(self.model.parameters()).device
+        base_model, use_gradient = self._get_deep_model()
+        device = next(base_model.parameters()).device
+
+        n = len(X_explain)
+        groups = self._protocol_groups(X_explain)
+        # Assemble the projected full batch (one prediction pass over it).
+        if self.schema.protocol_index is None:
+            X_proj = X_explain
+        else:
+            X_proj = np.empty_like(X_explain)
+            for key, rows in groups:
+                X_proj[rows] = self._project_instances(X_explain[rows], key)
 
         prev_cudnn = torch.backends.cudnn.enabled
         if use_gradient:
@@ -519,85 +807,128 @@ class ProtocolAwareSHAP:
         try:
             with warnings.catch_warnings():
                 warnings.filterwarnings("ignore")
-                explain_tensor = torch.tensor(
-                    X_explain, dtype=torch.float32,
-                ).to(device)
-
-                if use_gradient:
-                    shap_values = explainer.shap_values(explain_tensor)
-                else:
-                    shap_values = explainer.shap_values(
-                        explain_tensor, check_additivity=False,
-                    )
-
-                # Reuse the same input tensor for the class-prediction forward.
+                # Single class-prediction forward on the full projected batch.
+                full_tensor = torch.tensor(X_proj, dtype=torch.float32).to(device)
                 with torch.no_grad():
-                    preds = torch.argmax(
-                        base_model(explain_tensor), dim=1,
-                    ).cpu().numpy()
+                    preds = torch.argmax(base_model(full_tensor), dim=1).cpu().numpy()
+
+                out: np.ndarray | None = None
+                for key, rows in groups:
+                    explainer, _bg = self._get_deep_explainer(key)
+                    x_tensor = torch.tensor(
+                        X_proj[rows], dtype=torch.float32,
+                    ).to(device)
+                    if use_gradient:
+                        sv = explainer.shap_values(x_tensor)
+                    else:
+                        sv = explainer.shap_values(x_tensor, check_additivity=False)
+                    attn = self._extract_batch(sv, preds[rows], len(rows))
+                    if out is None:
+                        out = np.zeros((n, attn.shape[1]), dtype=attn.dtype)
+                    out[rows] = attn
         finally:
             if use_gradient:
                 torch.backends.cudnn.enabled = prev_cudnn
 
-        # Extract per-sample attributions for predicted class (vectorised)
-        n = len(X_explain)
-        # Handle shap.Explanation objects
-        if hasattr(shap_values, "values"):
-            shap_values = shap_values.values
-        if isinstance(shap_values, list):
-            stacked = np.stack(shap_values, axis=0)  # (classes, N, D)
-            attributions = stacked[preds, np.arange(n)]
-        elif isinstance(shap_values, np.ndarray) and shap_values.ndim == 3:
-            attributions = shap_values[np.arange(n), :, preds]
-        else:
-            attributions = np.asarray(shap_values)
-
-        return attributions
+        return out
 
     def explain_batch_tree(
         self,
         X_explain: np.ndarray,
+        *,
+        n_jobs: int | None = None,
     ) -> np.ndarray:
-        """Batch TreeExplainer: one shap_values call for all samples.
+        """Batch TreeExplainer, grouped per protocol.
 
-        Returns attributions array of shape (N, D) with each row containing
-        the SHAP values for the predicted class of that sample.
+        Each protocol group is projected and explained against that protocol's
+        enforced interventional background (exact 0 on impossible features).
+        The class-prediction pass is issued once on the full projected batch
+        (single cupy/DMatrix forward for XGB).
+
+        Interventional SHAP is CPU-bound (~seconds/sample for XGB) and released
+        from the GIL only in its C extension; when ``n_jobs > 1`` each protocol
+        group's rows are sharded across loky WORKER PROCESSES, each rebuilding a
+        local TreeExplainer from the pickled booster + that group's enforced
+        background (both picklable; the TreeExplainer itself wraps C/C++ state
+        and is never pickled).  The result is deterministic, so it is
+        bit-identical to the serial path.  Falls back to serial on any pickling
+        or worker failure.
+
+        Returns attributions array of shape (N, D) with each row containing the
+        SHAP values for the predicted class of that sample.
         """
-        explainer = self._get_tree_explainer()
-        with warnings.catch_warnings():
-            warnings.filterwarnings("ignore")
-            shap_values = explainer.shap_values(X_explain, check_additivity=False)
-
-        # Predict classes
-        if hasattr(self.model, "get_booster"):
-            import xgboost as xgb
-            try:
-                import cupy as cp
-                dm = xgb.DMatrix(cp.asarray(X_explain))
-            except (ImportError, RuntimeError):
-                # no GPU (CPU compute node) or cupy CUDA init failure — CPU path
-                dm = xgb.DMatrix(X_explain)
-            raw = self.model.get_booster().predict(dm)
-            if raw.ndim == 1:
-                preds = (raw > 0.5).astype(np.intp)
-            else:
-                preds = np.argmax(raw, axis=1).astype(np.intp)
-        else:
-            preds = self.model.predict(X_explain)
-
-        # Extract per-sample attributions for predicted class (vectorised)
         n = len(X_explain)
-        if hasattr(shap_values, "values"):
-            shap_values = shap_values.values
-        if isinstance(shap_values, list):
-            stacked = np.stack(shap_values, axis=0)  # (classes, N, D)
-            attributions = stacked[preds, np.arange(n)]
-        elif isinstance(shap_values, np.ndarray) and shap_values.ndim == 3:
-            attributions = shap_values[np.arange(n), :, preds]
+        groups = self._protocol_groups(X_explain)
+        if self.schema.protocol_index is None:
+            X_proj = X_explain
         else:
-            attributions = np.asarray(shap_values)
+            X_proj = np.empty_like(X_explain)
+            for key, rows in groups:
+                X_proj[rows] = self._project_instances(X_explain[rows], key)
 
-        return attributions
+        # Single class-prediction pass on the full projected batch (GPU-aware).
+        preds = self._predict_classes_tree(X_proj)
+
+        if n_jobs and n_jobs > 1 and n > 1:
+            try:
+                return self._explain_batch_tree_loky(
+                    X_proj, groups, preds, n, n_jobs,
+                )
+            except (pickle.PicklingError, BrokenProcessPool,
+                    TerminatedWorkerError, ImportError) as exc:
+                logger.warning(
+                    "PA-SHAP tree loky path failed (%s: %s); falling back to serial.",
+                    type(exc).__name__, exc,
+                )
+                # fall through to the serial path below
+
+        out: np.ndarray | None = None
+        for key, rows in groups:
+            explainer = self._get_tree_explainer(key)
+            with warnings.catch_warnings():
+                warnings.filterwarnings("ignore")
+                sv = explainer.shap_values(X_proj[rows], check_additivity=False)
+            attn = self._extract_batch(sv, preds[rows], len(rows))
+            if out is None:
+                out = np.zeros((n, attn.shape[1]), dtype=attn.dtype)
+            out[rows] = attn
+
+        return out
+
+    def _explain_batch_tree_loky(self, X_proj, groups, preds, n, n_jobs):
+        """Shard each protocol group's rows across loky workers.
+
+        The enforced background per protocol is built ONCE in the parent (the
+        guarantee-bearing artifact) and shipped to workers, which rebuild their
+        own TreeExplainer and run the deterministic interventional SHAP over
+        their row shard.  ``_extract_batch`` (predicted-class selection) runs in
+        the parent so ``preds`` never crosses the boundary.
+
+        The executor is the process-wide shared pool from
+        ``pa_xai.core.parallel``; ``n_jobs`` only controls shard count.
+        """
+        from pa_xai.core.parallel import get_pa_executor
+
+        ex = get_pa_executor()
+
+        # Submit one task per (group, shard); track where each result belongs.
+        futs = []       # (rows_slice, future)
+        for key, rows in groups:
+            bg = self._enforced_background(key)
+            rows = np.asarray(rows)
+            n_shards = min(n_jobs, len(rows))
+            shards = [s for s in np.array_split(rows, n_shards) if len(s)]
+            for s in shards:
+                futs.append((s, ex.submit(_pa_shap_tree_shard, self.model, bg, X_proj[s])))
+
+        out: np.ndarray | None = None
+        for s, fut in futs:
+            sv = fut.result()
+            attn = self._extract_batch(sv, preds[s], len(s))
+            if out is None:
+                out = np.zeros((n, attn.shape[1]), dtype=attn.dtype)
+            out[s] = attn
+        return out
 
     def explain_pcap(
         self,

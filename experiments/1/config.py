@@ -143,6 +143,7 @@ class ExplainerConfig:
     shap_background_summary_k: int | None = None
     lime_num_features: int = 10
     lime_num_samples: int = 2000
+    lime_seed: int = 0          # per-instance stream base; see explainers.explain_lime
     # PA-LIME batching: explain this many instances per batched predict_fn call.
     # Batching amortises the per-call model-invocation overhead (GPU launch +
     # transfer for NNs) that dominates per-instance LIME latency.

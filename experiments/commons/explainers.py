@@ -412,6 +412,17 @@ def explain_lime(
     total_cpus = os.cpu_count() or 1
     frac = getattr(config, "cpu_fraction", 0.9)
     n_jobs = max(1, int(total_cpus * frac))
+    # LIME uses X_train ONLY to compute per-feature statistics (means/stds/quantiles)
+    # for its perturbation neighbourhood. A huge training set (e.g. CSE-CIC-IDS2018's
+    # 12.4M SMOTE'd rows) both bloats every pickled loky worker and trips the
+    # memory-safety cap below, collapsing LIME to 4 workers (~2h for one dataset).
+    # A 100k-row seeded subsample is statistically indistinguishable for these
+    # first/second-moment + quantile estimates, so subsample before sizing the pool.
+    if X_train.shape[0] > 200_000:
+        _rng = np.random.default_rng(0)
+        _idx = _rng.choice(X_train.shape[0], 100_000, replace=False)
+        X_train = X_train[_idx]
+        logger.info(f"  LIME: subsampled X_train to {X_train.shape[0]} rows for surrogate statistics")
     n_train = X_train.shape[0]
     if n_train > 5_000_000:
         n_jobs = min(n_jobs, 4)
@@ -426,12 +437,19 @@ def explain_lime(
         discretize_continuous=True,
     )
 
+    # Capture only PRIMITIVES in the closure below — never the `config` dataclass.
+    # loky pickles the closure into each worker, and a dataclass instance fails to
+    # un-pickle there because its auto-generated methods can't be resolved in the
+    # worker's module namespace. (Same fix validated in experiments/1/explainers.py.)
+    lime_num_features = config.lime_num_features
+    lime_num_samples = config.lime_num_samples
+
     def _explain_one(i):
         exp = explainer.explain_instance(
             X_explain[i],
             predict_fn,
-            num_features=config.lime_num_features,
-            num_samples=config.lime_num_samples,
+            num_features=lime_num_features,
+            num_samples=lime_num_samples,
             labels=(int(preds[i]),),
         )
         row = np.zeros(n_features)
@@ -444,10 +462,22 @@ def explain_lime(
             row[feat_idx] = weight
         return row
 
+    # loky (process) backend for TRUE CPU parallelism — LIME's per-sample Ridge
+    # fit is CPU-bound Python, so the threading backend is GIL-bound and starves
+    # the box (this is exactly why exp3's consensus regeneration was crawling).
+    # ExplainerConfig is loaded by explicit file path at module top, so worker
+    # un-pickling is robust; the try/except falls back to threading if loky pickling
+    # ever fails, so LIME still returns data instead of silently dropping the method.
     start = time.time()
-    results = Parallel(n_jobs=n_jobs, backend="threading", verbose=1)(
-        delayed(_explain_one)(i) for i in range(len(X_explain))
-    )
+    try:
+        results = Parallel(n_jobs=n_jobs, backend="loky", verbose=1)(
+            delayed(_explain_one)(i) for i in range(len(X_explain))
+        )
+    except Exception:
+        logger.warning("LIME loky failed; falling back to threading backend.")
+        results = Parallel(n_jobs=n_jobs, backend="threading", verbose=1)(
+            delayed(_explain_one)(i) for i in range(len(X_explain))
+        )
     attributions = np.array(results)
     elapsed = time.time() - start
 

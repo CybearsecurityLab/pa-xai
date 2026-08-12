@@ -11,8 +11,15 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+from pa_xai.core.constraints import impossible_indices_for
 from pa_xai.core.result import ExplanationResult
-from pa_xai.core.schemas import DatasetSchema
+from pa_xai.core.schemas import (
+    DatasetSchema,
+    ICMP_PROTOCOL_INT,
+    TCP_PROTOCOL_INT,
+    UDP_PROTOCOL_INT,
+    detect_protocol_encoding,
+)
 
 
 _DEEPLIFT_SUPPORTED = (
@@ -70,6 +77,10 @@ class ProtocolAwareDeepLIFT:
         multiply_by_inputs: bool = True,
         eps: float = 1e-10,
         batch_size: int = 512,
+        scaler=None,
+        tcp_label_value: int | float | None = None,
+        udp_label_value: int | float | None = None,
+        icmp_label_value: int | float | None = None,
     ) -> None:
         self.schema = schema
         self.model = model
@@ -85,6 +96,16 @@ class ProtocolAwareDeepLIFT:
             )
         self.multiply_by_inputs = multiply_by_inputs
         self.eps = eps
+        # Optional MinMax scaler.  The protocol-impossible index set is defined on
+        # RAW units, so round-trip the protocol column to raw before classifying
+        # the flow's protocol (mirrors DomainConstraintFuzzer / ProtocolAwareLIME).
+        self._scaler = scaler
+        self._tcp_label_value = tcp_label_value
+        self._udp_label_value = udp_label_value
+        self._icmp_label_value = icmp_label_value
+        if scaler is not None:
+            self._data_min = scaler.data_min_.astype(np.float64)
+            self._data_range = (scaler.data_max_ - scaler.data_min_).astype(np.float64)
         # Thread-local DeepLift (+ its model clone). captum registers/removes
         # hooks on the model inside attribute(), so a single clone shared across
         # the harness's worker threads would race; a per-thread clone is built
@@ -117,34 +138,101 @@ class ProtocolAwareDeepLIFT:
     def _precompute_baselines(
         self, X_train: np.ndarray, batch_size: int,
     ) -> dict[int, np.ndarray]:
-        """Forward-pass all training samples and keep one per class.
-
-        For each output class, stores the training sample whose logit
-        for that class is closest to zero.
+        """Keep the decision-boundary prototype (min |logit|) per class AND per
+        (class, protocol), so the reference can be PROTOCOL-MATCHED to the
+        explained flow (a UDP flow against a UDP prototype, not a TCP one).
         """
         device = self._get_device()
         self.model.eval()
+        pidx = self.schema.protocol_index
 
         n = len(X_train)
-        # Accumulate per-class best: {class_idx: (min_abs_logit, sample)}
         best: dict[int, tuple[float, np.ndarray]] = {}
+        best_cp: dict[tuple[int, float], tuple[float, np.ndarray]] = {}
 
         for start in range(0, n, batch_size):
             batch_np = X_train[start : start + batch_size]
             batch_t = torch.tensor(batch_np, dtype=torch.float32, device=device)
-            logits = self.model(batch_t)  # (B, num_classes)
-            abs_logits = logits.abs().cpu().numpy()
+            abs_logits = self.model(batch_t).abs().cpu().numpy()
+            protos = batch_np[:, pidx] if pidx is not None else None
 
             num_classes = abs_logits.shape[1]
             for c in range(num_classes):
                 col = abs_logits[:, c]
-                local_best_idx = int(col.argmin())
-                local_best_val = float(col[local_best_idx])
-                if c not in best or local_best_val < best[c][0]:
-                    best[c] = (local_best_val, batch_np[local_best_idx].copy())
+                i = int(col.argmin())
+                if c not in best or float(col[i]) < best[c][0]:
+                    best[c] = (float(col[i]), batch_np[i].copy())
+                if protos is not None:
+                    for p in np.unique(protos):
+                        cand = np.where(protos == p)[0]
+                        j = int(cand[int(col[cand].argmin())])
+                        key = (c, float(p))
+                        if key not in best_cp or float(col[j]) < best_cp[key][0]:
+                            best_cp[key] = (float(col[j]), batch_np[j].copy())
 
-        baselines = {c: sample for c, (_, sample) in best.items()}
-        return baselines
+        self._baselines_cp = {k: s for k, (_, s) in best_cp.items()}
+        return {c: sample for c, (_, sample) in best.items()}
+
+    def _resolve_encoding(self, x_row: np.ndarray):
+        """Resolve protocol encoding and TCP/UDP/ICMP label values (raw units).
+
+        Mirrors ``DomainConstraintFuzzer._resolve_encoding``.
+        """
+        encoding = self.schema.protocol_encoding
+        tcp_val = TCP_PROTOCOL_INT
+        udp_val = UDP_PROTOCOL_INT
+        icmp_val = ICMP_PROTOCOL_INT
+        if self.schema.protocol_index is not None:
+            if encoding == "auto":
+                encoding = detect_protocol_encoding(
+                    x_row, self.schema.protocol_feature, self.schema.feature_names,
+                )
+            if encoding == "string":
+                if self._tcp_label_value is not None:
+                    tcp_val = self._tcp_label_value
+                if self._udp_label_value is not None:
+                    udp_val = self._udp_label_value
+                if self._icmp_label_value is not None:
+                    icmp_val = self._icmp_label_value
+        return encoding, tcp_val, udp_val, icmp_val
+
+    def _impossible_indices(self, x_row: np.ndarray) -> np.ndarray:
+        """Protocol-impossible feature indices for ``x_row`` (RAW-unit protocol)."""
+        s = self.schema
+        if s.protocol_index is None:
+            return np.empty(0, dtype=np.intp)
+        raw_row = x_row
+        if self._scaler is not None:
+            raw_row = np.asarray(x_row, dtype=np.float64) * self._data_range + self._data_min
+        encoding, tcp_val, udp_val, icmp_val = self._resolve_encoding(raw_row)
+        raw_proto = float(raw_row[s.protocol_index])
+        return impossible_indices_for(s, raw_proto, encoding, tcp_val, udp_val, icmp_val)
+
+    def _select_baseline(self, x_row: np.ndarray, target: int) -> np.ndarray:
+        """Protocol-matched decision-boundary baseline; per-class fallback.
+
+        HARDENING (full-PA guarantee): force the selected baseline to agree with
+        the instance on every protocol-impossible index
+        (``baseline[imp] = x_row[imp]``), so ``(x - baseline) == 0`` on those
+        features for EVERY baseline — including the per-class fallback (often a
+        TCP flow), which would otherwise leak nonzero attribution onto TCP-only
+        features of a non-TCP flow.  DeepLIFT attribution is
+        ``multiplier * (x - baseline)``, so this guarantees exact 0 there.  A
+        numerical no-op on protocol-matched hits.
+        """
+        pidx = self.schema.protocol_index
+        cp = getattr(self, "_baselines_cp", None)
+        baseline = None
+        if pidx is not None and cp:
+            baseline = cp.get((int(target), float(x_row[pidx])))
+        if baseline is None:
+            baseline = self._baselines[target]
+
+        imp = self._impossible_indices(x_row)
+        if imp.size:
+            baseline = baseline.copy()
+            baseline[imp] = np.asarray(x_row, dtype=baseline.dtype)[imp]
+        return baseline
 
     def explain_instance(
         self,
@@ -161,7 +249,7 @@ class ProtocolAwareDeepLIFT:
                 logits = self.model(x_tensor)
                 target = int(torch.argmax(logits, dim=1).item())
 
-        baseline = self._baselines[target]
+        baseline = self._select_baseline(x_row, target)
         baseline_tensor = torch.tensor(baseline, dtype=torch.float32, device=device).unsqueeze(0).requires_grad_(True)
 
         dl = self._get_deeplift()
