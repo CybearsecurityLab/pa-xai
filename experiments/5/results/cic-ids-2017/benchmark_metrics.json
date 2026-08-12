@@ -1,0 +1,856 @@
+[
+  {
+    "dataset": "cic-ids-2017",
+    "model": "RF",
+    "method": "PA-LIME",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1398,
+    "n_scored_rows": 1398,
+    "extras": {},
+    "query_validity_full": {
+      "value": 0.2566,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.93554,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "impossible_feature_variance": {
+      "value": 0.200988681775,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 0.048006667687500004,
+      "n_columns": 12
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.49165750226992666,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.0007868951239339284,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 51.068452294804
+      },
+      "na": null
+    },
+    "hardware": "device=cpu, OMP=8"
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "RF",
+    "method": "PA-SHAP",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1398,
+    "n_scored_rows": 1398,
+    "extras": {
+      "reference_kind": "pa-protocol-matched-prototypes",
+      "reference_na_reason": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "query_validity_full": {
+      "value": null,
+      "na": "no perturbation neighborhood"
+    },
+    "query_validity_tier1": {
+      "value": null,
+      "na": "no perturbation neighborhood"
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.8504976011380532,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.013080617727836086,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 358.8261675834656,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 358.8261675834656
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "DNN",
+    "method": "PA-IG",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "gradient",
+    "provenance": "in-repo",
+    "family": "gradient",
+    "n_explained": 1398,
+    "n_scored_rows": 1398,
+    "extras": {
+      "path_capture": "deferred-to-scored-run (needs explainer hook)",
+      "reference_na_reason": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "query_validity_full": {
+      "value": null,
+      "na": "no queries captured"
+    },
+    "query_validity_tier1": {
+      "value": null,
+      "na": "no queries captured"
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.15160548685747788,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.050055648927805785,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 2781.9212341308594,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 2781.9212341308594
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "DNN",
+    "method": "PA-DeepLIFT",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "gradient",
+    "provenance": "in-repo",
+    "family": "gradient",
+    "n_explained": 1398,
+    "n_scored_rows": 1398,
+    "extras": {
+      "path_capture": "deferred-to-scored-run (needs explainer hook)",
+      "reference_na_reason": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "query_validity_full": {
+      "value": null,
+      "na": "no queries captured"
+    },
+    "query_validity_tier1": {
+      "value": null,
+      "na": "no queries captured"
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.810693818229829,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.14564908373909924,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 2773.8209795951843,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 2773.8209795951843
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "RF",
+    "method": "std-LIME",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1398,
+    "n_scored_rows": 1398,
+    "extras": {
+      "query_capture": "in-parent-regen",
+      "n_capture_anchors": 16,
+      "num_samples": 2000
+    },
+    "query_validity_full": {
+      "value": 3.125e-05,
+      "na": null,
+      "n": 32000,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.0005,
+      "na": null,
+      "n": 32000,
+      "kind": "perturbation"
+    },
+    "impossible_feature_variance": {
+      "value": 0.193608327680409,
+      "na": null,
+      "n": 32000,
+      "mean_variance": 0.04586899184968557,
+      "n_columns": 12
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.2930616709589958,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 1.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.4284144315181207,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": -0.0013551437791501364,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 177.1922324689502
+      },
+      "na": null
+    },
+    "hardware": "device=cpu, OMP=8"
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "RF",
+    "method": "std-SHAP",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1398,
+    "n_scored_rows": 1398,
+    "extras": {
+      "reference_kind": "shap-background",
+      "n_background": 100
+    },
+    "query_validity_full": {
+      "value": null,
+      "na": "no perturbation neighborhood"
+    },
+    "query_validity_tier1": {
+      "value": null,
+      "na": "no perturbation neighborhood"
+    },
+    "reference_validity_full": {
+      "value": 0.17,
+      "na": null,
+      "n": 100
+    },
+    "reference_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 100
+    },
+    "impossible_mass": {
+      "value": 0.07575370006263256,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.994,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.8309293489016658,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": -0.0013844398594431429,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 55.980355739593506,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 55.980355739593506
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "RF",
+    "method": "CHILLI",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "our-impl",
+    "family": "perturbation",
+    "n_explained": 1398,
+    "n_scored_rows": 1398,
+    "extras": {
+      "sigma_selected": 1.0,
+      "sigma_grid_r2": {
+        "0.05": 0.533978235270615,
+        "0.1": 0.5216111780757364,
+        "0.25": 0.6532078458045215,
+        "0.5": 0.6851088002725698,
+        "1.0": 0.6932573340407061,
+        "2.0": 0.6856932967189191
+      },
+      "sigma_at_grid_edge": false,
+      "sigma_curve_flat": false,
+      "data_budget_rows": 100000,
+      "mean_local_r2": 0.6671498459056572,
+      "num_samples": 2000
+    },
+    "query_validity_full": {
+      "value": 0.000275,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.08494,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "impossible_feature_variance": {
+      "value": 0.13784779888429347,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 0.03500656961902636,
+      "n_columns": 12
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.1343201927021146,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.976,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.5269874539040167,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.037756103379001926,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 126.37955879789905
+      },
+      "na": null
+    },
+    "hardware": "device=cpu, OMP=8"
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "RF",
+    "method": "TRUSTEE",
+    "attr_semantics": "path-count",
+    "guarantee": "none",
+    "locality": "global-surrogate",
+    "model_access": "black-box",
+    "provenance": "public-code",
+    "family": "surrogate",
+    "n_explained": 1398,
+    "n_scored_rows": 1398,
+    "extras": {
+      "fidelity_reward": 1.0,
+      "mean_agreement": 0.8628898995871888,
+      "distill_s": 11.925328969955444,
+      "surrogate_depth": 8,
+      "surrogate_leaves": 23,
+      "pruned_depth": 6,
+      "pruned_leaves": 10,
+      "path_walked": "pruned surrogate (spec \u00a72.5)",
+      "distill_pool_kind": "real-unsmote",
+      "n_distill_pool": 3358,
+      "mapping": "our-construction: weighted-impurity-decrease along PRUNED decision path",
+      "vendored": "trustee-1.1.6 (GPL-3.0), pandas<2 pin relaxed"
+    },
+    "query_validity_full": {
+      "value": 0.24165408598621596,
+      "na": null,
+      "n": 152350,
+      "kind": "distill"
+    },
+    "query_validity_tier1": {
+      "value": 0.944023629799803,
+      "na": null,
+      "n": 152350,
+      "kind": "distill"
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": null,
+      "na": "path-count: magnitude context-only",
+      "context_value": 0.0,
+      "n_udp": 500
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": null,
+      "na": "path-count: context only",
+      "context_value": 0.16706596061430293
+    },
+    "faithfulness_f1drop": {
+      "value": null,
+      "na": "path-count: context only",
+      "context_value": -0.015542179234871223
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 0.008308665776286854,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "scored-pass two-part (distill_s + per-instance walk)"
+        },
+        "distill_s": 11.925328969955444
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "AE (native)",
+    "method": "DeepAID",
+    "attr_semantics": "difference",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "gradient",
+    "provenance": "our-impl",
+    "family": "reference-search",
+    "n_explained": 1398,
+    "n_scored_rows": 259,
+    "extras": {
+      "arm": "A",
+      "arm_label": "AE (native)",
+      "explains_model": "AE (native)",
+      "detector": "benign-only-MLP-AE",
+      "ae_info": {
+        "n_benign_train": 1493048,
+        "n_benign_val": 165893,
+        "val_err_mean": 0.0022509403061121702,
+        "val_err_p95": 0.005469033494591713,
+        "thres": 0.005469033494591713,
+        "threshold_pct": 95.0,
+        "thres_units": "rmse (sqrt mean squared error; matches interpreter MSELoss)"
+      },
+      "k_sparse": 5,
+      "n_interpreted": 259,
+      "n_searched": 259,
+      "n_flagged_by_ae": 259,
+      "flagged_fallback_topk": false,
+      "ref_box_bounds": [
+        0.0,
+        1.0
+      ],
+      "note_unbounded_default": "upstream TabularAID defaults MIN/MAX=-inf/inf; primary cell uses authors' [0,1] box",
+      "faithfulness_cells": "different model \u2014 context only",
+      "reimpl_note": "reference-search reimplemented from arXiv:2109.11495 + repo (dormant torch-1.7); verified vs upstream forward() 2026-08-02"
+    },
+    "query_validity_full": {
+      "value": 0.057666214382632294,
+      "na": null,
+      "n": 1474,
+      "kind": "trajectory"
+    },
+    "query_validity_tier1": {
+      "value": 0.8310719131614654,
+      "na": null,
+      "n": 1474,
+      "kind": "trajectory"
+    },
+    "reference_validity_full": {
+      "value": 0.015444015444015444,
+      "na": null,
+      "n": 259
+    },
+    "reference_validity_tier1": {
+      "value": 0.4092664092664093,
+      "na": null,
+      "n": 259
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 2,
+      "footnote": "difference-semantics"
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 2
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": null,
+      "na": "different model (AE) \u2014 context only"
+    },
+    "faithfulness_f1drop": {
+      "value": null,
+      "na": "different model (AE) \u2014 context only"
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 13.107900619506836,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 13.107900619506836
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "RF",
+    "method": "LEMNA",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "our-impl",
+    "family": "perturbation",
+    "n_explained": 1398,
+    "n_scored_rows": 1398,
+    "extras": {
+      "num_samples": 2000,
+      "n_components": 3,
+      "neighborhood": "zero-masking of a random-sized random subset (reference implementation)",
+      "estimator": "mixture regression with fused lasso, reimplemented (reference uses R genlasso via rpy2)",
+      "penalties": "lam_fused=0.1, lam_l1=0.01, re-tuned for min-max features; the reference reads coefficients at sqrt(n log p) on a token-valued design matrix"
+    },
+    "query_validity_full": {
+      "value": 0.006095,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.061,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "impossible_feature_variance": {
+      "value": 0.13274854360000002,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 0.031805457579166675,
+      "n_columns": 12
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.13904830652475358,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.004,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.497707696323161,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": -0.014538601654697336,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 103.52731620804946
+      },
+      "na": null
+    },
+    "hardware": "device=cpu, OMP=8"
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "RF",
+    "method": "xNIDS",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "our-impl",
+    "family": "perturbation",
+    "n_explained": 1398,
+    "n_scored_rows": 1398,
+    "extras": {
+      "num_samples": 2000,
+      "n_groups": 58,
+      "n_multi_feature_groups": 10,
+      "neighborhood": "zero-restore of a weighted random subset (reference implementation, single-record case)",
+      "estimator": "sparse group lasso via asgl (the reference solver), fixed lambda1 as a fraction of lambda_max and fixed alpha; the reference cross-validates both",
+      "scope": "run outside its sequential setting; the history search is a no-op for single-flow classifiers"
+    },
+    "query_validity_full": {
+      "value": 0.0,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.0,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "impossible_feature_variance": {
+      "value": 0.03423975,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 0.007978429608333334,
+      "n_columns": 12
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.46719381419059774,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.013080617727836086,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 7827.59133906494
+      },
+      "na": null
+    },
+    "hardware": "device=cpu, OMP=8"
+  }
+]

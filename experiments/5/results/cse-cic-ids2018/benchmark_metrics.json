@@ -1,0 +1,955 @@
+[
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "RF",
+    "method": "PA-LIME",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1689,
+    "n_scored_rows": 1689,
+    "extras": {},
+    "query_validity_full": {
+      "value": 0.00926,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.01425,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "impossible_feature_variance": {
+      "value": 0.24999681377499994,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 0.08185863459166667,
+      "n_columns": 12
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 845,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 845
+    },
+    "rra15": {
+      "value": 0.3222543352601156,
+      "na": null,
+      "n": 346,
+      "expert_idx": [
+        0,
+        2,
+        3,
+        9,
+        15,
+        16
+      ]
+    },
+    "faithfulness_corr": {
+      "value": 0.4828607917025055,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.005324115695354847,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 17.782057722056667
+      },
+      "na": null
+    },
+    "hardware": "device=cpu, OMP=8"
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "RF",
+    "method": "PA-SHAP",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1689,
+    "n_scored_rows": 1689,
+    "extras": {
+      "reference_kind": "pa-protocol-matched-prototypes",
+      "reference_na_reason": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "query_validity_full": {
+      "value": null,
+      "na": "no perturbation neighborhood"
+    },
+    "query_validity_tier1": {
+      "value": null,
+      "na": "no perturbation neighborhood"
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 845,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 845
+    },
+    "rra15": {
+      "value": 0.6392100192678228,
+      "na": null,
+      "n": 346,
+      "expert_idx": [
+        0,
+        2,
+        3,
+        9,
+        15,
+        16
+      ]
+    },
+    "faithfulness_corr": {
+      "value": 0.6754381727358292,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.13577786705966532,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 1891.0894989967346,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 1891.0894989967346
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "DNN",
+    "method": "PA-IG",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "gradient",
+    "provenance": "in-repo",
+    "family": "gradient",
+    "n_explained": 1689,
+    "n_scored_rows": 1689,
+    "extras": {
+      "path_capture": "deferred-to-scored-run (needs explainer hook)",
+      "reference_na_reason": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "query_validity_full": {
+      "value": null,
+      "na": "no queries captured"
+    },
+    "query_validity_tier1": {
+      "value": null,
+      "na": "no queries captured"
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 845,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 845
+    },
+    "rra15": {
+      "value": 0.6459537572254336,
+      "na": null,
+      "n": 346,
+      "expert_idx": [
+        0,
+        2,
+        3,
+        9,
+        15,
+        16
+      ]
+    },
+    "faithfulness_corr": {
+      "value": 0.6511276123541845,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.14852740468480463,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 14207.491631507874,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 14207.491631507874
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "DNN",
+    "method": "PA-DeepLIFT",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "gradient",
+    "provenance": "in-repo",
+    "family": "gradient",
+    "n_explained": 1689,
+    "n_scored_rows": 1689,
+    "extras": {
+      "path_capture": "deferred-to-scored-run (needs explainer hook)",
+      "reference_na_reason": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "query_validity_full": {
+      "value": null,
+      "na": "no queries captured"
+    },
+    "query_validity_tier1": {
+      "value": null,
+      "na": "no queries captured"
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "protocol-matched prototype vectors not surfaced by pa_explainers (ExplanationResult exposes attributions only); reference-validity measurement deferred to the prototype hook. Exact-zero guarantee is structural (proof)."
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 845,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 845
+    },
+    "rra15": {
+      "value": 0.655587668593449,
+      "na": null,
+      "n": 346,
+      "expert_idx": [
+        0,
+        2,
+        3,
+        9,
+        15,
+        16
+      ]
+    },
+    "faithfulness_corr": {
+      "value": 0.8777424890944237,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.13826706990739246,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 13683.018946647644,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 13683.018946647644
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "RF",
+    "method": "std-LIME",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1689,
+    "n_scored_rows": 1689,
+    "extras": {
+      "query_capture": "in-parent-regen",
+      "n_capture_anchors": 16,
+      "num_samples": 2000
+    },
+    "query_validity_full": {
+      "value": 9.375e-05,
+      "na": null,
+      "n": 32000,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.00040625,
+      "na": null,
+      "n": 32000,
+      "kind": "perturbation"
+    },
+    "impossible_feature_variance": {
+      "value": 0.24874948367156746,
+      "na": null,
+      "n": 32000,
+      "mean_variance": 0.08134029848636441,
+      "n_columns": 12
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.2495381627079601,
+      "na": null,
+      "n_udp": 845,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.727810650887574,
+      "na": null,
+      "n_udp": 845
+    },
+    "rra15": {
+      "value": 0.45279383429672443,
+      "na": null,
+      "n": 346,
+      "expert_idx": [
+        0,
+        2,
+        3,
+        9,
+        15,
+        16
+      ]
+    },
+    "faithfulness_corr": {
+      "value": 0.40853262621191955,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.08378065783808386,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 37.08596014990617
+      },
+      "na": null
+    },
+    "hardware": "device=cpu, OMP=8"
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "RF",
+    "method": "std-SHAP",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1689,
+    "n_scored_rows": 1689,
+    "extras": {
+      "reference_kind": "shap-background",
+      "n_background": 100
+    },
+    "query_validity_full": {
+      "value": null,
+      "na": "no perturbation neighborhood"
+    },
+    "query_validity_tier1": {
+      "value": null,
+      "na": "no perturbation neighborhood"
+    },
+    "reference_validity_full": {
+      "value": 0.0,
+      "na": null,
+      "n": 100
+    },
+    "reference_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 100
+    },
+    "impossible_mass": {
+      "value": 0.07667408532479547,
+      "na": null,
+      "n_udp": 845,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.5798816568047337,
+      "na": null,
+      "n_udp": 845
+    },
+    "rra15": {
+      "value": 0.6502890173410405,
+      "na": null,
+      "n": 346,
+      "expert_idx": [
+        0,
+        2,
+        3,
+        9,
+        15,
+        16
+      ]
+    },
+    "faithfulness_corr": {
+      "value": 0.6107004492524398,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.0860159247033323,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 63.005967140197754,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 63.005967140197754
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "RF",
+    "method": "CHILLI",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "our-impl",
+    "family": "perturbation",
+    "n_explained": 1689,
+    "n_scored_rows": 1689,
+    "extras": {
+      "sigma_selected": 0.05,
+      "sigma_grid_r2": {
+        "0.05": 0.42651160088892615,
+        "0.1": 0.4082176508761012,
+        "0.25": 0.3930197570022763,
+        "0.5": 0.3948299456558348,
+        "1.0": 0.4177504187234929,
+        "2.0": 0.4060427276804376
+      },
+      "sigma_at_grid_edge": true,
+      "sigma_curve_flat": false,
+      "data_budget_rows": 100000,
+      "mean_local_r2": 0.4305835208509541,
+      "num_samples": 2000
+    },
+    "query_validity_full": {
+      "value": 0.0012,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.07695,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "impossible_feature_variance": {
+      "value": 0.20846031835725026,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 0.05868708897976432,
+      "n_columns": 12
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.10876901298320506,
+      "na": null,
+      "n_udp": 845,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.5349112426035503,
+      "na": null,
+      "n_udp": 845
+    },
+    "rra15": {
+      "value": 0.325626204238921,
+      "na": null,
+      "n": 346,
+      "expert_idx": [
+        0,
+        2,
+        3,
+        9,
+        15,
+        16
+      ]
+    },
+    "faithfulness_corr": {
+      "value": 0.22019957530108733,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.08152149862486346,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 54.95142597923482
+      },
+      "na": null
+    },
+    "hardware": "device=cpu, OMP=8"
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "RF",
+    "method": "TRUSTEE",
+    "attr_semantics": "path-count",
+    "guarantee": "none",
+    "locality": "global-surrogate",
+    "model_access": "black-box",
+    "provenance": "public-code",
+    "family": "surrogate",
+    "n_explained": 1689,
+    "n_scored_rows": 1689,
+    "extras": {
+      "fidelity_reward": 1.0,
+      "mean_agreement": 0.9060190346880267,
+      "distill_s": 10.604642868041992,
+      "surrogate_depth": 11,
+      "surrogate_leaves": 26,
+      "pruned_depth": 7,
+      "pruned_leaves": 12,
+      "path_walked": "pruned surrogate (spec \u00a72.5)",
+      "distill_pool_kind": "real-unsmote",
+      "n_distill_pool": 3358,
+      "mapping": "our-construction: weighted-impurity-decrease along PRUNED decision path",
+      "vendored": "trustee-1.1.6 (GPL-3.0), pandas<2 pin relaxed"
+    },
+    "query_validity_full": {
+      "value": 0.1406432556613062,
+      "na": null,
+      "n": 152350,
+      "kind": "distill"
+    },
+    "query_validity_tier1": {
+      "value": 0.9002428618313095,
+      "na": null,
+      "n": 152350,
+      "kind": "distill"
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": null,
+      "na": "path-count: magnitude context-only",
+      "context_value": 0.0,
+      "n_udp": 845
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 845
+    },
+    "rra15": {
+      "value": 0.5,
+      "na": null,
+      "n": 346,
+      "expert_idx": [
+        0,
+        2,
+        3,
+        9,
+        15,
+        16
+      ]
+    },
+    "faithfulness_corr": {
+      "value": null,
+      "na": "path-count: context only",
+      "context_value": 0.3401665490856637
+    },
+    "faithfulness_f1drop": {
+      "value": null,
+      "na": "path-count: context only",
+      "context_value": 0.06642387310699105
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 0.008291009617247052,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "scored-pass two-part (distill_s + per-instance walk)"
+        },
+        "distill_s": 10.604642868041992
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "AE (native)",
+    "method": "DeepAID",
+    "attr_semantics": "difference",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "gradient",
+    "provenance": "our-impl",
+    "family": "reference-search",
+    "n_explained": 1689,
+    "n_scored_rows": 494,
+    "extras": {
+      "arm": "A",
+      "arm_label": "AE (native)",
+      "explains_model": "AE (native)",
+      "detector": "benign-only-MLP-AE",
+      "ae_info": {
+        "n_benign_train": 7324981,
+        "n_benign_val": 813887,
+        "val_err_mean": 0.0005527313915081322,
+        "val_err_p95": 0.0008330836426466703,
+        "thres": 0.0008330836426466703,
+        "threshold_pct": 95.0,
+        "thres_units": "rmse (sqrt mean squared error; matches interpreter MSELoss)"
+      },
+      "k_sparse": 5,
+      "n_interpreted": 494,
+      "n_searched": 494,
+      "n_flagged_by_ae": 494,
+      "flagged_fallback_topk": false,
+      "ref_box_bounds": [
+        0.0,
+        1.0
+      ],
+      "note_unbounded_default": "upstream TabularAID defaults MIN/MAX=-inf/inf; primary cell uses authors' [0,1] box",
+      "faithfulness_cells": "different model \u2014 context only",
+      "reimpl_note": "reference-search reimplemented from arXiv:2109.11495 + repo (dormant torch-1.7); verified vs upstream forward() 2026-08-02"
+    },
+    "query_validity_full": {
+      "value": 0.011904761904761904,
+      "na": null,
+      "n": 12264,
+      "kind": "trajectory"
+    },
+    "query_validity_tier1": {
+      "value": 0.026418786692759294,
+      "na": null,
+      "n": 12264,
+      "kind": "trajectory"
+    },
+    "reference_validity_full": {
+      "value": 0.0020242914979757085,
+      "na": null,
+      "n": 494
+    },
+    "reference_validity_tier1": {
+      "value": 0.020242914979757085,
+      "na": null,
+      "n": 494
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 373,
+      "footnote": "difference-semantics"
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 373
+    },
+    "rra15": {
+      "value": 0.5358527131782945,
+      "na": null,
+      "n": 344,
+      "expert_idx": [
+        0,
+        2,
+        3,
+        9,
+        15,
+        16
+      ]
+    },
+    "faithfulness_corr": {
+      "value": null,
+      "na": "different model (AE) \u2014 context only"
+    },
+    "faithfulness_f1drop": {
+      "value": null,
+      "na": "different model (AE) \u2014 context only"
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 12.985436916351318,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 12,
+          "hardware": "device=cuda, OMP=12",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 12.985436916351318
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=12"
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "RF",
+    "method": "LEMNA",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "our-impl",
+    "family": "perturbation",
+    "n_explained": 1689,
+    "n_scored_rows": 1689,
+    "extras": {
+      "num_samples": 2000,
+      "n_components": 3,
+      "neighborhood": "zero-masking of a random-sized random subset (reference implementation)",
+      "estimator": "mixture regression with fused lasso, reimplemented (reference uses R genlasso via rpy2)",
+      "penalties": "lam_fused=0.1, lam_l1=0.01, re-tuned for min-max features; the reference reads coefficients at sqrt(n log p) on a token-valued design matrix"
+    },
+    "query_validity_full": {
+      "value": 0.00403,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.064545,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "impossible_feature_variance": {
+      "value": 0.1370502336,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 0.03327107219166667,
+      "n_columns": 12
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.0628078874648112,
+      "na": null,
+      "n_udp": 845,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.005917159763313609,
+      "na": null,
+      "n_udp": 845
+    },
+    "rra15": {
+      "value": 0.2914258188824663,
+      "na": null,
+      "n": 346,
+      "expert_idx": [
+        0,
+        2,
+        3,
+        9,
+        15,
+        16
+      ]
+    },
+    "faithfulness_corr": {
+      "value": 0.14178347578397793,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.050106453982414534,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 281.6005776519956
+      },
+      "na": null
+    },
+    "hardware": "device=cpu, OMP=8"
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "RF",
+    "method": "xNIDS",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "our-impl",
+    "family": "perturbation",
+    "n_explained": 1689,
+    "n_scored_rows": 1689,
+    "extras": {
+      "num_samples": 2000,
+      "n_groups": 57,
+      "n_multi_feature_groups": 10,
+      "neighborhood": "zero-restore of a weighted random subset (reference implementation, single-record case)",
+      "estimator": "sparse group lasso via asgl (the reference solver), fixed lambda1 as a fraction of lambda_max and fixed alpha; the reference cross-validates both",
+      "scope": "run outside its sequential setting; the history search is a no-op for single-flow classifiers"
+    },
+    "query_validity_full": {
+      "value": 0.0,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.0,
+      "na": null,
+      "n": 200000,
+      "kind": "perturbation"
+    },
+    "impossible_feature_variance": {
+      "value": 0.03614462197499999,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 0.008355098377083332,
+      "n_columns": 12
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 845,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 845
+    },
+    "rra15": {
+      "value": 0.5447976878612717,
+      "na": null,
+      "n": 346,
+      "expert_idx": [
+        0,
+        2,
+        3,
+        9,
+        15,
+        16
+      ]
+    },
+    "faithfulness_corr": {
+      "value": 0.6942758230977581,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.09937086250693505,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 6778.076176250947
+      },
+      "na": null
+    },
+    "hardware": "device=cpu, OMP=8"
+  }
+]
