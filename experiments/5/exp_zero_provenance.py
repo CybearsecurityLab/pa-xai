@@ -83,6 +83,8 @@ def fill_impossible(X: np.ndarray, imp: np.ndarray, donors: np.ndarray,
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default="unsw-nb15")
+    ap.add_argument("--only", nargs="*", default=None,
+                    help="score only these methods and merge into the artifact")
     ap.add_argument("--out", default="experiments/5/results/zero_provenance.json")
     args = ap.parse_args()
 
@@ -100,7 +102,12 @@ def main() -> int:
 
     raw = bundle.scaler.inverse_transform(bundle.X_test)[:, schema.protocol_index]
     is_tcp = np.array([_is_tcp(float(p), schema.protocol_encoding) for p in raw])
+    # Shuffled once under a fixed seed. The methods below stop when the mean is
+    # pinned down, and they consume flows in order, so an unshuffled list would
+    # make every stopping prefix the first n flows of the test split: the interval
+    # would bound precision while saying nothing about representativeness.
     rows = np.where(~is_tcp)[0]
+    np.random.default_rng(0).shuffle(rows)
     donors = bundle.X_test[np.where(is_tcp)[0]].astype(np.float64)
     imp = impossible_indices_for(schema, float(raw[rows[0]]), schema.protocol_encoding)
     X = bundle.X_test[rows].astype(np.float64)
@@ -126,6 +133,11 @@ def main() -> int:
             return float("inf")
         return float(1.96 * a.std(ddof=1) / np.sqrt(len(a)))
 
+    wanted = set(args.only) if args.only else None
+
+    def skip(name: str) -> bool:
+        return wanted is not None and name not in wanted
+
     def record(name: str, a_asis: np.ndarray, a_probe: np.ndarray,
                n_used: int | None = None, hw: float | None = None) -> None:
         m0 = float(np.mean([impossible_mass(a, imp) for a in np.atleast_2d(a_asis)]))
@@ -149,11 +161,15 @@ def main() -> int:
     from pa_explainers import pa_explain_deeplift, pa_explain_ig  # noqa: E402
 
     for label, fn in (("std-IG", explain_ig), ("std-DeepLIFT", explain_deeplift)):
+        if skip(label):
+            continue
         a0 = fn(dnn, X.astype(np.float32), device, cfg.explainer).attributions
         a1 = fn(dnn, Xv.astype(np.float32), device, cfg.explainer).attributions
         record(label, a0, a1)
 
     for label, fn in (("PA-IG", pa_explain_ig), ("PA-DeepLIFT", pa_explain_deeplift)):
+        if skip(label):
+            continue
         a0 = fn(dnn, X.astype(np.float32), bundle.X_train, bundle.y_train,
                 bundle.dataset_name, device, cfg.explainer, model_name="DNN",
                 feature_names=list(bundle.feature_names), scaler=bundle.scaler).attributions
@@ -172,6 +188,8 @@ def main() -> int:
     MIN_FLOWS_P = 100
     n_p = min(len(X), 400)
     for label in ("PA-LIME", "PA-SHAP"):
+        if skip(label):
+            continue
         a0, a1, per_flow = [], [], []
         for k in range(0, n_p, 50):
             sl = slice(k, min(k + 50, n_p))
@@ -223,6 +241,8 @@ def main() -> int:
     TARGET_HW = 0.01
     MIN_FLOWS = 100
     for name, ex in surrogates.items():
+        if skip(name):
+            continue
         a0, a1, per_flow_probe = [], [], []
         for k, (x0, x1) in enumerate(zip(X, Xv), start=1):
             for src, dest in ((x0, a0), (x1, a1)):
@@ -238,6 +258,39 @@ def main() -> int:
         record(name, np.array(a0), np.array(a1), n_used=len(per_flow_probe),
                hw=half_width(per_flow_probe))
 
+    # ---- the remaining table rows ----------------------------------------
+    # These do not report a zero, so there is no zero to defend, but the column
+    # asks a question that is defined for any attribution: how much mass lands on
+    # the impossible coordinates once those coordinates carry values a real flow
+    # could take. Leaving them blank would put an unexplained dash next to a
+    # measured one.
+    from explainers import explain_chilli, explain_lime, explain_shap_rf  # noqa: E402
+
+    for label in ("std-LIME", "std-SHAP", "CHILLI"):
+        if skip(label):
+            continue
+        a0, a1, per_flow = [], [], []
+        for k in range(0, min(len(X), 400), 50):
+            sl = slice(k, min(k + 50, len(X)))
+            if label == "std-SHAP":
+                r0 = explain_shap_rf(rf_wrap.model, X[sl].astype(np.float32), cfg.explainer)
+                r1 = explain_shap_rf(rf_wrap.model, Xv[sl].astype(np.float32), cfg.explainer)
+            else:
+                fn = explain_lime if label == "std-LIME" else explain_chilli
+                r0 = fn(rf_wrap.predict_proba, X[sl].astype(np.float32), bundle.X_train,
+                        list(bundle.feature_names), bundle.num_classes, "RF", cfg.explainer)
+                r1 = fn(rf_wrap.predict_proba, Xv[sl].astype(np.float32), bundle.X_train,
+                        list(bundle.feature_names), bundle.num_classes, "RF", cfg.explainer)
+            a0.extend(np.atleast_2d(r0.attributions))
+            a1.extend(np.atleast_2d(r1.attributions))
+            per_flow.extend(impossible_mass(a, imp) for a in np.atleast_2d(r1.attributions))
+            hw = half_width(per_flow)
+            print(f"  {label}: n={len(per_flow)}, half-width {hw:.4f}", flush=True)
+            if len(per_flow) >= 100 and hw < 0.01:
+                break
+        record(label, np.array(a0), np.array(a1), n_used=len(per_flow),
+               hw=half_width(per_flow))
+
     # ---- DeepAID, which also reports a zero -------------------------------
     # Its attribution is |x - x*| restricted to the K selected coordinates, so the
     # zero could come from the search never selecting an impossible coordinate, or
@@ -249,11 +302,16 @@ def main() -> int:
     from vendor.deepaid_tabular import TabularReferenceSearch  # noqa: E402
 
     bp = BenchmarkConfig().deepaid
-    ae, thres, _ = build_benign_ae(bundle, bp, seed=0)
-    searcher = TabularReferenceSearch(ae, thres, X.shape[1], steps=bp.steps, lr=bp.lr,
-                                      k=bp.k, eps=bp.eps, lbd=bp.lbd, device=device)
+    if skip("DeepAID"):
+        ae = thres = searcher = None
+    else:
+        ae, thres, _ = build_benign_ae(bundle, bp, seed=0)
+        # The autoencoder is built on the device its own config names, which is not
+        # necessarily the one this script chose for the gradient methods.
+        searcher = TabularReferenceSearch(ae, thres, X.shape[1], steps=bp.steps, lr=bp.lr,
+                                          k=bp.k, eps=bp.eps, lbd=bp.lbd, device=bp.device)
     da0, da1, per_flow_da = [], [], []
-    n_da = min(len(X), 400)
+    n_da = 0 if searcher is None else min(len(X), 400)
     for i in range(n_da):
         for src, dest in ((X[i], da0), (Xv[i], da1)):
             out = searcher.forward(np.asarray(src, dtype=np.float32),
@@ -266,10 +324,18 @@ def main() -> int:
         if (i + 1) >= 100 and hw < 0.01:
             print(f"  DeepAID: stopped at n={i + 1}, 95% half-width {hw:.4f}", flush=True)
             break
-    record("DeepAID", np.array(da0), np.array(da1), n_used=len(per_flow_da),
-           hw=half_width(per_flow_da))
+    if searcher is not None:
+        record("DeepAID", np.array(da0), np.array(da1), n_used=len(per_flow_da),
+               hw=half_width(per_flow_da))
 
-    Path(args.out).write_text(json.dumps(results, indent=2))
+    out_path = Path(args.out)
+    if out_path.exists() and wanted is not None:
+        # Adding a method must not discard the ones already measured.
+        prior = json.loads(out_path.read_text())
+        prior.setdefault("methods", {}).update(results["methods"])
+        prior["n_flows_available"] = results["n_flows_available"]
+        results = prior
+    out_path.write_text(json.dumps(results, indent=2))
     print(f"\nwrote {args.out}", flush=True)
     print("ZERO_PROVENANCE_DONE", flush=True)
     return 0

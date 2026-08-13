@@ -66,14 +66,16 @@ def main() -> int:
 \\centering
 \\caption{{Datasets, splits and the quality of the classifiers being explained.
 Macro F1 weights every class equally and is the figure to read here: the weighted
-score on these distributions is carried by the majority class.}}
+score on these distributions is carried by the majority class. Test counts are
+flows; training counts are the training set after per-class oversampling. On
+CIC-IDS-2017 one of the fifteen classes occurs only in training.}}
 \\label{{tab:model_split}}
 \\small
 \\begin{{tabular}}{{@{{}}l rr rr l ccc@{{}}}}
 \\toprule
-& \\multicolumn{{2}}{{c}}{{Flows}} & & & & \\multicolumn{{3}}{{c}}{{Test macro F1}} \\\\
+& \\multicolumn{{2}}{{c}}{{Size}} & & & & \\multicolumn{{3}}{{c}}{{Test macro F1}} \\\\
 \\cmidrule(lr){{2-3}}\\cmidrule(lr){{7-9}}
-\\textbf{{Dataset}} & Train & Test & Feat. & Cls. & Split unit & DNN & RF & XGB \\\\
+\\textbf{{Dataset}} & Train & Test & Feat. & Cls. & Split & DNN & RF & XGB \\\\
 \\midrule
 {body}
 \\bottomrule

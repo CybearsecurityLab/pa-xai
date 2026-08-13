@@ -41,7 +41,7 @@ class StdLimeAdapter:
     family = "perturbation"
     supported_models = frozenset({"DNN", "RF", "XGB"})
 
-    def explain(self, model, bundle, indices, seed, query_tap, capture_anchors: int = 16):
+    def explain(self, model, bundle, indices, seed, query_tap, capture_anchors: int | None = None):
         from explainers import explain_lime
         cfg = load_exp1_config().explainer
         X = bundle.X_test[indices]
@@ -53,10 +53,14 @@ class StdLimeAdapter:
         )
 
         # In-parent query capture: regenerate the identical sampler through the tap.
+        # Every anchor, not a subset: the neighborhood validity of sixteen anchors
+        # was standing in for all 1,396, and the flows left out are not a random
+        # slice of the audit's population once the rate is weighted per flow.
         expl = _lime_explainer(bundle.X_train, bundle.feature_names, bundle.num_classes)
         preds = np.argmax(model.wrapper.predict_proba(X), axis=1)
-        n_cap = min(capture_anchors, len(X))
-        cap_idx = np.random.RandomState(seed).choice(len(X), size=n_cap, replace=False)
+        n_cap = len(X) if capture_anchors is None else min(capture_anchors, len(X))
+        cap_idx = (np.arange(len(X)) if n_cap == len(X) else
+                   np.random.RandomState(seed).choice(len(X), size=n_cap, replace=False))
         for i in cap_idx:
             expl.explain_instance(
                 X[i], query_tap, num_features=cfg.lime_num_features,
@@ -73,7 +77,7 @@ class StdLimeAdapter:
             guarantee="none",
             provenance="in-repo",
             query_semantics="perturbation",
-            extras={"query_capture": "in-parent-regen", "n_capture_anchors": int(n_cap),
+            extras={"query_capture": "in-parent-regen over every anchor", "n_capture_anchors": int(n_cap),
                     "num_samples": int(cfg.lime_num_samples)},
         )
 

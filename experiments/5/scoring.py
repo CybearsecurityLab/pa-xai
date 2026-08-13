@@ -125,7 +125,15 @@ def score_method(dataset, model_name, adapter, ao, tap, bundle, idx, wrapper) ->
     raw_q = tap.sampled_matrix_raw()
     if raw_q.size:
         r = _rate(raw_q)
-        components.append(("synthesized_points", r[0], r[1] / n_flows, r[1]))
+        # The reservoir is a SAMPLE, used to estimate the rate. The weight must be
+        # the number of points the method actually generated per flow, which is the
+        # stream the reservoir sampled from. Weighting by the sample size instead
+        # capped every heavy method at capacity/n_flows and made the weight a
+        # property of the harness: 200 integration steps read as 143, and a
+        # 2,000-sample neighborhood read as 23.
+        n_seen = int(getattr(tap, "n_rows_seen", 0)) or int(r[1])
+        components.append(("synthesized_points", r[0], n_seen / n_flows, r[1]))
+        sources_extra = {"n_points_generated": n_seen, "n_points_sampled": int(r[1])}
 
     if ao.references is not None and len(ao.references):
         refs = np.atleast_2d(np.asarray(ao.references, dtype=np.float64))
@@ -139,6 +147,10 @@ def score_method(dataset, model_name, adapter, ao, tap, bundle, idx, wrapper) ->
 
     sources = {name: {"valid_rate": rate, "points_per_flow": w, "n_rows": n}
                for name, rate, w, n in components}
+    if "synthesized_points" in sources:
+        # Record the population alongside the sample, so a truncated stream is
+        # visible in the artifact rather than implied by a round number.
+        sources["synthesized_points"].update(sources_extra)
     total_w = sum(w for _, _, w, _ in components)
     if total_w <= 0:
         rec["query_validity_full"] = _na("no evaluation points captured")
@@ -197,7 +209,12 @@ def score_method(dataset, model_name, adapter, ao, tap, bundle, idx, wrapper) ->
             rec["reference_validity_full"] = _na("no searched rows")
             rec["reference_validity_tier1"] = _na("no searched rows")
         else:
-            vr = validity_report(refs, schema, protocol_encoding=schema.protocol_encoding)
+            # Same tolerance as the evaluation-point column: scoring the references
+            # with no float32 slack while the points beside them get it reported
+            # real training flows as invalid. Measured directly, the protocol-matched
+            # references are valid at 1.000.
+            vr = validity_report(refs, schema, protocol_encoding=schema.protocol_encoding,
+                                 feature_steps=quantization_steps(bundle.scaler))
             rec["reference_validity_full"] = _val(vr.valid_rate, n=int(vr.n_rows))
             rec["reference_validity_tier1"] = _val(vr.tier1_rate, n=int(vr.n_rows))
 

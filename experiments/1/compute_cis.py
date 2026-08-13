@@ -1203,6 +1203,18 @@ def item_paper_ranges(args):
     # The LIME repeatability span quoted in the results text is over per-dataset,
     # per-classifier cells, not over their means, because that is the spread a reader
     # of one run faces. Read it from the summary files directly.
+    # The macro-F1 span the scope paragraph quotes, from the certified split table.
+    try:
+        rows = json.loads((RESULTS / "model_split_table.json").read_text())
+        macros = [m["f1_macro"] for r in rows for m in r["models"].values() if m]
+        if macros:
+            add("range.modelMacro.min", estimate=min(macros), n=len(macros),
+                method="minimum over dataset x model cells", macro="modelMacroMin")
+            add("range.modelMacro.max", estimate=max(macros), n=len(macros),
+                method="maximum over dataset x model cells", macro="modelMacroMax")
+    except (FileNotFoundError, KeyError, ValueError):
+        pending("range.modelMacro", "model_split_table.json missing or malformed")
+
     lime_cells = []
     for ds in DATASETS:
         for row in read_summary_csv(NORMAL / ds / "summary.csv"):

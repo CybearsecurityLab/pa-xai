@@ -92,10 +92,13 @@ def main() -> int:
     # deployed setting and the question is whether the rescued rows sit inside it.
     deployed = curve.get(1.0)
     quarter = curve.get(0.25)
+    # The plateau alone is not the test: a curve that flattened at 0.99 would also
+    # be flat. The rescued rows must actually be gone at one step.
     verdict = (
         "encoding artifact: the rescued rows sit inside one propagated float32 "
         "step, and the curve is flat above it"
         if deployed is not None and curve.get(2.0) is not None
+        and int(still_bad.sum()) == 0 and deployed >= 1.0 - 1e-12
         and (curve[2.0] - deployed) < 1e-5 else
         "NOT purely encoding: rows keep being rescued past one propagated step, "
         "so the tolerance is admitting violations larger than the round trip"
