@@ -91,29 +91,30 @@ class DeepAIDAdapter:
         )
 
         X = np.asarray(bundle.X_test[indices], dtype=np.float32)
-        # AE flags anomalies (recon error > thres); interpret those, else top-error rows.
+        # The reference search runs on every explained flow, so DeepAID's cells are measured
+        # on the same population as every other method's.  Restricting it to the rows the
+        # detector happens to flag would score this row of the table on a different, smaller
+        # and non-random set of flows, and a column read across such rows compares methods to
+        # each other only by accident.  The flag decides whether an operator would ASK for an
+        # explanation; it is not a precondition of the search, which needs only a starting
+        # point and the detector's decision boundary.  The flag rate is recorded below.
         # Per-flow RMSE, matching train_benign_ae's threshold statistic (B1).
         ae.eval()
         with torch.no_grad():
             recon = ae(torch.tensor(X).to(dev)).cpu().numpy()
         err = np.sqrt(((recon - X) ** 2).mean(axis=1))
-        flagged = np.where(err > thres)[0]
-        cap = max_interpret if max_interpret is not None else len(X)
-        used_topk_fallback = len(flagged) == 0
-        if used_topk_fallback:
-            flagged = np.argsort(err)[::-1][: min(cap, len(X))]
-        else:
-            flagged = flagged[np.argsort(err[flagged])[::-1][:cap]]
-
-        # B2: score metrics ONLY over the rows DeepAID actually interpreted.  Non-searched
-        # rows get NaN references + zero attributions and are EXCLUDED via scored_row_mask
-        # (never padded with self-references, which would inflate reference validity and turn
-        # top-10 argsort into noise).
+        flagged_by_ae = np.where(err > thres)[0]
+        searched = np.arange(len(X))
+        if max_interpret is not None:
+            raise ValueError(
+                "max_interpret caps DeepAID at an arbitrary subset of the explained flows "
+                "and makes its row incomparable with the rest of the table; remove the flag."
+            )
         attrs = np.zeros((len(X), d), dtype=np.float32)
         references = np.full((len(X), d), np.nan, dtype=np.float64)
         scored_mask = np.zeros(len(X), dtype=bool)
         times = []
-        for i in flagged:
+        for i in searched:
             out = searcher.forward(X[i], MIN=p.ref_min, MAX=p.ref_max, tap=query_tap)
             row = np.zeros(d, dtype=np.float32)
             row[out["index_inc"]] = out["dense_diff"][out["index_inc"]]
@@ -147,8 +148,10 @@ class DeepAIDAdapter:
                 "k_sparse": int(p.k),
                 "n_interpreted": int(scored_mask.sum()),
                 "n_searched": int(scored_mask.sum()),
-                "n_flagged_by_ae": int((err > thres).sum()),
-                "flagged_fallback_topk": bool(used_topk_fallback),
+                "n_flagged_by_ae": int(len(flagged_by_ae)),
+                "ae_flag_rate": float(len(flagged_by_ae) / len(X)),
+                "searched_population": "all explained flows (not only AE-flagged), so this "
+                                       "row is measured on the same flows as the others",
                 "ref_box_bounds": [p.ref_min, p.ref_max],
                 "note_unbounded_default": "upstream TabularAID defaults MIN/MAX=-inf/inf; "
                                           "primary cell uses authors' [0,1] box",

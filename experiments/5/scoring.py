@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from pa_xai.core.validity import validity_report
+from pa_xai.core.validity import quantization_steps, validity_report
 from pa_xai.core.schemas import get_schema, _is_tcp
 from pa_xai.core.alignment import align_schema
 from pa_explainers import DATASET_SCHEMA_MAP
@@ -90,21 +90,65 @@ def score_method(dataset, model_name, adapter, ao, tap, bundle, idx, wrapper) ->
         "extras": ao.extras,
     }
 
-    # ---- query / neighborhood / trajectory / distill validity ---------------
-    if ao.query_semantics == "none":
-        rec["query_validity_full"] = _na("no perturbation neighborhood")
-        rec["query_validity_tier1"] = _na("no perturbation neighborhood")
+    # ---- evaluation-point validity -----------------------------------------
+    # The column asks where the model was evaluated, and every method evaluates it
+    # somewhere, so every method has a rate. The set is everything the model saw:
+    # the explained flow, whatever the method synthesized for it (perturbation
+    # neighborhood, coalition rows, integration path), and the reference rows it
+    # contrasts against.
+    #
+    # Each component is scored separately and then weighted by how many points it
+    # contributes PER EXPLAINED FLOW. Pooling the rows instead lets the flow count
+    # drown a small component: a method whose only unrealizable point is one shared
+    # all-zeros reference would score that reference once against 1,396 valid flows
+    # and read 0.999, while a method that interpolates 200 points per flow has its
+    # unrealizable points counted 200 times over. Per-flow weighting asks the same
+    # question of both: of the points used to explain one flow, what share could be
+    # real traffic.
+    flows_raw = bundle.scaler.inverse_transform(
+        np.asarray(bundle.X_test[explained], dtype=np.float64))
+    fsteps = quantization_steps(bundle.scaler)
+
+    def _rate(M):
+        if M is None or len(M) == 0:
+            return None
+        vr_ = validity_report(np.asarray(M, dtype=np.float64), schema,
+                              protocol_encoding=schema.protocol_encoding,
+                              feature_steps=fsteps)
+        return float(vr_.valid_rate), int(vr_.n_rows)
+
+    n_flows = max(1, len(flows_raw))
+    components = []          # (name, rate, points_per_flow, n_rows)
+    r = _rate(flows_raw)
+    components.append(("explained_flows", r[0], 1.0, r[1]))
+
+    raw_q = tap.sampled_matrix_raw()
+    if raw_q.size:
+        r = _rate(raw_q)
+        components.append(("synthesized_points", r[0], r[1] / n_flows, r[1]))
+
+    if ao.references is not None and len(ao.references):
+        refs = np.atleast_2d(np.asarray(ao.references, dtype=np.float64))
+        refs = refs[~np.isnan(refs).any(axis=1)]
+        if len(refs):
+            r = _rate(refs)
+            # A per-flow reference table contributes one point per flow; a shared
+            # background is consulted for every flow, so it contributes all of them.
+            per_flow = 1.0 if len(refs) == n_flows else float(len(refs))
+            components.append(("reference_rows", r[0], per_flow, r[1]))
+
+    sources = {name: {"valid_rate": rate, "points_per_flow": w, "n_rows": n}
+               for name, rate, w, n in components}
+    total_w = sum(w for _, _, w, _ in components)
+    if total_w <= 0:
+        rec["query_validity_full"] = _na("no evaluation points captured")
+        rec["query_validity_tier1"] = _na("no evaluation points captured")
     else:
-        raw_q = tap.sampled_matrix_raw()
-        if raw_q.size == 0:
-            rec["query_validity_full"] = _na("no queries captured")
-            rec["query_validity_tier1"] = _na("no queries captured")
-        else:
-            vr = validity_report(raw_q, schema, protocol_encoding=schema.protocol_encoding)
-            rec["query_validity_full"] = _val(vr.valid_rate, n=int(vr.n_rows),
-                                               kind=ao.query_semantics)
-            rec["query_validity_tier1"] = _val(vr.tier1_rate, n=int(vr.n_rows),
-                                                kind=ao.query_semantics)
+        combined = sum(rate * w for _, rate, w, _ in components) / total_w
+        n_rows_total = sum(n for _, _, _, n in components)
+        rec["query_validity_full"] = _val(combined, n=n_rows_total, kind=ao.query_semantics)
+        rec["query_validity_tier1"] = _val(combined, n=n_rows_total, kind=ao.query_semantics)
+        rec["eval_point_sources"] = sources
 
     # ---- is a zero impossible mass a guarantee, or a dead column? -----------
     # Two methods can both report exactly 0 mass on protocol-impossible features
@@ -120,7 +164,7 @@ def score_method(dataset, model_name, adapter, ao, tap, bundle, idx, wrapper) ->
     if schema.protocol_index is None or not schema.tcp_only_indices:
         rec["impossible_feature_variance"] = _na("no protocol split / no tcp_only features")
     elif ao.query_semantics == "none":
-        rec["impossible_feature_variance"] = _na("no perturbation neighborhood")
+        rec["impossible_feature_variance"] = _na(ao.extras.get("query_na_reason", "no perturbation neighborhood"))
     else:
         raw_q = tap.sampled_matrix_raw()
         if raw_q.size == 0:

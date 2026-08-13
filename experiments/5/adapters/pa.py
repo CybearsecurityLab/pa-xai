@@ -26,9 +26,6 @@ from adapters.base import AdapterOutput
 # attributions).  Until that hook lands (deferred, same task as PA-IG/PA-DeepLIFT path
 # capture), the reference cell is HONESTLY n/a with this reason — never a silently-empty
 # promised cell.  The exact-zero GUARANTEE ("proof") is structural and independent of it.
-_PA_REF_NA = ("protocol-matched prototype vectors not surfaced by pa_explainers "
-              "(ExplanationResult exposes attributions only); reference-validity measurement "
-              "deferred to the prototype hook. Exact-zero guarantee is structural (proof).")
 
 
 class PALimeAdapter:
@@ -49,6 +46,8 @@ class PALimeAdapter:
             per_sample_ms=r.time_per_sample_ms, locality="per-flow",
             model_access="black-box", guarantee="proof", provenance="in-repo",
             query_semantics="perturbation",
+            extras={"reference_na_reason":
+                    "a local surrogate is fitted to a neighborhood and has no reference point"},
         )
 
 
@@ -76,12 +75,19 @@ class PAShapAdapter:
             )
             access = "gradient"
         return AdapterOutput(
-            attributions=r.attributions, attr_semantics="additive", references=None,
+            attributions=r.attributions, attr_semantics="additive",
+            references=(bundle.scaler.inverse_transform(
+                np.asarray(r.references, dtype=np.float64))
+                if r.references is not None else None),
             per_sample_ms=r.time_per_sample_ms, locality="per-flow",
             model_access=access, guarantee="proof", provenance="in-repo",
             query_semantics="none",
-            extras={"reference_kind": "pa-protocol-matched-prototypes",
-                    "reference_na_reason": _PA_REF_NA},
+            extras={"reference_kind": "enforced per-protocol benign background",
+                    "n_reference_rows": (0 if r.references is None else int(len(r.references))),
+                    "query_na_reason":
+                        "interventional TreeSHAP computes expectations by tree traversal and "
+                        "evaluates the model only at the flow and its reference rows; those "
+                        "rows are scored under reference validity"},
         )
 
 
@@ -94,18 +100,26 @@ class PAIGAdapter:
         from pa_explainers import pa_explain_ig
         cfg = load_exp1_config().explainer
         X = bundle.X_test[indices]
+        capture = getattr(query_tap, "capacity", 0) > 1
         r = pa_explain_ig(
             model.torch_model, X, bundle.X_train, bundle.y_train,
             bundle.dataset_name, model.device, cfg, model_name=model.name,
             feature_names=list(bundle.feature_names), scaler=bundle.scaler,
+            path_tap=(query_tap.log_raw_points if capture else None),
         )
         return AdapterOutput(
-            attributions=r.attributions, attr_semantics="additive", references=None,
+            attributions=r.attributions, attr_semantics="additive",
+            references=(bundle.scaler.inverse_transform(
+                np.asarray(r.references, dtype=np.float64))
+                if r.references is not None else None),
             per_sample_ms=r.time_per_sample_ms, locality="per-flow",
             model_access="gradient", guarantee="proof", provenance="in-repo",
             query_semantics="trajectory",
-            extras={"path_capture": "deferred-to-scored-run (needs explainer hook)",
-                    "reference_na_reason": _PA_REF_NA},
+            extras={"path_mode": getattr(cfg, "ig_path_mode", "manifold"),
+                    "path_capture": ("integration-path points, "
+                                     f"{getattr(cfg, 'ig_path_mode', 'manifold')} path, "
+                                     f"{cfg.ig_n_steps} steps" if capture else "off (latency pass)"),
+                    "reference_kind": "protocol-matched decision-boundary prototype"},
         )
 
 
@@ -124,10 +138,15 @@ class PADeepLiftAdapter:
             feature_names=list(bundle.feature_names), scaler=bundle.scaler,
         )
         return AdapterOutput(
-            attributions=r.attributions, attr_semantics="additive", references=None,
+            attributions=r.attributions, attr_semantics="additive",
+            references=(bundle.scaler.inverse_transform(
+                np.asarray(r.references, dtype=np.float64))
+                if r.references is not None else None),
             per_sample_ms=r.time_per_sample_ms, locality="per-flow",
             model_access="gradient", guarantee="proof", provenance="in-repo",
-            query_semantics="trajectory",
-            extras={"path_capture": "deferred-to-scored-run (needs explainer hook)",
-                    "reference_na_reason": _PA_REF_NA},
+            query_semantics="none",
+            extras={"reference_kind": "protocol-matched decision-boundary prototype",
+                    "query_na_reason":
+                        "a two-point method evaluates the model only at the flow and its "
+                        "reference; there is no trajectory to score"},
         )

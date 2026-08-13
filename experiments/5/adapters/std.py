@@ -90,13 +90,23 @@ class StdShapAdapter:
         if model.name in ("RF", "XGB"):
             from explainers import explain_shap_rf
             r = explain_shap_rf(model.wrapper.model, X, cfg)
-            # TreeSHAP background = the training distribution itself (path-dependent);
-            # score the anchors' own model-space reference as the SHAP reference proxy.
-            bg = bundle.X_train[: cfg.shap_background_samples]
+            # Path-dependent TreeSHAP takes no explicit background: the contrast is
+            # the training distribution recorded in the node counts. The reference
+            # population is therefore that whole distribution, and scoring a leading
+            # slice of it would report a number for rows the method never singled
+            # out. Every training row, no truncation.
+            bg = bundle.X_train
+            ref_kind = "training-distribution (path-dependent TreeSHAP)"
         else:  # DNN — DeepExplainer / GradientExplainer
             from explainers import explain_shap_dnn
-            r = explain_shap_dnn(model.torch_model, X, bundle.X_train, model.device, cfg)
-            bg = bundle.X_train[: cfg.shap_background_samples]
+            # Hand the explainer exactly the rows reported as its references, so the
+            # two cannot drift: the explainer truncates to the first
+            # shap_background_samples of whatever it is given.
+            rng = np.random.default_rng(seed)
+            n_bg = min(int(cfg.shap_background_samples), len(bundle.X_train))
+            bg = bundle.X_train[rng.choice(len(bundle.X_train), size=n_bg, replace=False)]
+            r = explain_shap_dnn(model.torch_model, X, bg, model.device, cfg)
+            ref_kind = "deep-explainer background"
 
         references = bundle.scaler.inverse_transform(np.asarray(bg, dtype=np.float64))
 
@@ -110,6 +120,99 @@ class StdShapAdapter:
             guarantee="none",
             provenance="in-repo",
             query_semantics="none",   # no perturbation neighborhood -> query validity n/a
-            extras={"reference_kind": "shap-background",
+            extras={"reference_kind": ref_kind,
                     "n_background": int(len(references))},
+        )
+
+
+class StdIGAdapter:
+    """Integrated Gradients with the all-zeros baseline, as published.
+
+    The comparison arm for PA-IG. Its evaluation points are the interpolation
+    path; the reference is the all-zeros vector, which is not a realizable flow,
+    and that is the defect the protocol-aware construction addresses.
+    """
+
+    name = "std-IG"
+    family = "gradient"
+    supported_models = frozenset({"DNN"})
+
+    def explain(self, model, bundle, indices, seed, query_tap):
+        from explainers import explain_ig
+
+        cfg = load_exp1_config().explainer
+        X = bundle.X_test[indices]
+        r = explain_ig(model.torch_model, X, model.device, cfg)
+
+        # The all-zeros baseline, expressed in raw units so it is scored on the
+        # same footing as every other reference in the table.
+        zeros = np.zeros((1, X.shape[1]), dtype=np.float64)
+        references = bundle.scaler.inverse_transform(zeros)
+
+        # Log the points this method actually evaluates the model at. PA-IG taps
+        # its integration path, and scoring one gradient method on its path while
+        # the other is scored on its endpoints alone compares two different
+        # questions. Captum evaluates the straight line at the quadrature nodes of
+        # its approximation method, which for a zero baseline are alpha * x, so
+        # the tapped points are the ones the attribution integrates over, not a
+        # reconstruction of them.
+        if getattr(query_tap, "capacity", 0) > 1:
+            from captum.attr._utils.approximation_methods import (
+                approximation_parameters,
+            )
+            _, alphas_fn = approximation_parameters("gausslegendre")
+            alphas = np.asarray(list(alphas_fn(cfg.ig_n_steps)), dtype=np.float64)
+            Xf = np.asarray(X, dtype=np.float64)
+            for a in alphas:
+                query_tap.log_raw_points(bundle.scaler.inverse_transform(a * Xf))
+
+        return AdapterOutput(
+            attributions=r.attributions,
+            attr_semantics="additive",
+            references=references,
+            per_sample_ms=r.time_per_sample_ms,
+            locality="per-flow",
+            model_access="gradient",
+            guarantee="none",
+            provenance="in-repo",
+            query_semantics="trajectory",
+            extras={"reference_kind": "all-zeros baseline",
+                    "path": f"straight line, {cfg.ig_n_steps} Gauss-Legendre nodes"},
+        )
+
+
+class StdDeepLiftAdapter:
+    """DeepLIFT with the all-zeros reference, as published.
+
+    A two-point method: the model is evaluated at the flow and at the reference,
+    and nowhere else.
+    """
+
+    name = "std-DeepLIFT"
+    family = "gradient"
+    supported_models = frozenset({"DNN"})
+
+    def explain(self, model, bundle, indices, seed, query_tap):
+        from explainers import explain_deeplift
+
+        cfg = load_exp1_config().explainer
+        X = bundle.X_test[indices]
+        r = explain_deeplift(model.torch_model, X, model.device, cfg)
+
+        zeros = np.zeros((1, X.shape[1]), dtype=np.float64)
+        references = bundle.scaler.inverse_transform(zeros)
+
+        return AdapterOutput(
+            attributions=r.attributions,
+            attr_semantics="additive",
+            references=references,
+            per_sample_ms=r.time_per_sample_ms,
+            locality="per-flow",
+            model_access="gradient",
+            guarantee="none",
+            provenance="in-repo",
+            query_semantics="none",
+            extras={"reference_kind": "all-zeros reference",
+                    "query_na_reason": "a two-point method evaluates the model only at "
+                                       "the flow and its reference"},
         )

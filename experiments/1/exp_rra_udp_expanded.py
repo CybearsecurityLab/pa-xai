@@ -214,15 +214,26 @@ def main():
     # LIME: stochastic -> only (re)generated in a full run or the LIME-only
     # refresh; NEVER redrawn in the IG-only re-certification.
     if not ig_only:
+        # LIME is stochastic, so BOTH arms are seed averages, not one draw. The
+        # averaging happens on the per-flow scores below, never on the attributions:
+        # averaging attribution vectors first would build a consensus explanation no
+        # run produced and would score better than any of them.
+        n_seeds = int(getattr(cfg.explainer, "lime_n_seeds", 5) or 5)
         lime_cfg = replace(cfg.explainer, lime_num_features=len(names))
-        print(f"[LIME] std... (num_features={lime_cfg.lime_num_features}, all features)", flush=True)
-        attrs[("LIME", "std")] = explain_lime(
-            wrapper.predict_proba, X, b.X_train, names, b.num_classes, "DNN",
-            lime_cfg).attributions
-        print("[LIME] pa...", flush=True)
-        attrs[("LIME", "pa")] = pa_explain_lime(
-            wrapper.predict_proba, X, b.X_train, DS, "DNN", cfg.explainer, CKPT, None,
-            feature_names=names, scaler=b.scaler).attributions
+        std_seeds, pa_seeds = [], []
+        for k in range(n_seeds):
+            print(f"[LIME] std seed {k + 1}/{n_seeds} "
+                  f"(num_features={lime_cfg.lime_num_features}, all features)", flush=True)
+            std_seeds.append(explain_lime(
+                wrapper.predict_proba, X, b.X_train, names, b.num_classes, "DNN",
+                replace(lime_cfg, lime_seed=k)).attributions)
+            print(f"[LIME] pa seed {k + 1}/{n_seeds}...", flush=True)
+            pa_seeds.append(pa_explain_lime(
+                wrapper.predict_proba, X, b.X_train, DS, "DNN",
+                replace(cfg.explainer, lime_seed=k), CKPT, None,
+                feature_names=names, scaler=b.scaler).attributions)
+        attrs[("LIME", "std")] = std_seeds
+        attrs[("LIME", "pa")] = pa_seeds
 
     if not lime_only and not ig_only:
         print("[SHAP] std...", flush=True)
@@ -246,16 +257,25 @@ def main():
             for mode in MODES:
                 perflow[(m, mode)] = np.load(PERUNIT / f"rra_udp_perflow_{m}_{mode}.npy")
             continue
-        std = attrs[(m, "std")]
-        pa = attrs[(m, "pa")]
-        masked = std.copy()
-        if tcp_only:
-            masked[:, tcp_only] = 0.0
-        mode_attr = {"std": std, "masked": masked, "pa": pa}
+        std_list = attrs[(m, "std")]
+        pa_list = attrs[(m, "pa")]
+        if not isinstance(std_list, list):
+            std_list, pa_list = [std_list], [pa_list]
+        per_mode = {mode: [] for mode in MODES}
+        for std, pa in zip(std_list, pa_list):
+            masked = std.copy()
+            if tcp_only:
+                masked[:, tcp_only] = 0.0
+            for mode, arr in (("std", std), ("masked", masked), ("pa", pa)):
+                per_mode[mode].append(rra_per_flow(arr, eidx))
         for mode in MODES:
-            pf = rra_per_flow(mode_attr[mode], eidx)
+            # Per-seed scores, then the mean: one number per flow, averaged over seeds.
+            pf = np.mean(np.vstack(per_mode[mode]), axis=0)
             perflow[(m, mode)] = pf
             np.save(PERUNIT / f"rra_udp_perflow_{m}_{mode}.npy", pf)
+            if len(per_mode[mode]) > 1:
+                np.save(PERUNIT / f"rra_udp_perseed_{m}_{mode}.npy",
+                        np.vstack(per_mode[mode]))
 
     # ---- Consistency guard (regression check vs the n=1 result) ----
     guard = {"masking_is_noop": bool(len(tcp_only) == 0)}

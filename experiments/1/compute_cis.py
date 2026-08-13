@@ -324,6 +324,7 @@ def item_table1_faithfulness(args):
 # --------------------------------------------------------------------------------------
 
 def item_faithfulness_ablation(args):
+    across: dict[tuple[str, str, str], list[float]] = {}
     for ds in DATASETS:
         rows = read_json(RESULTS / f"faithfulness_ablation_{ds}.json")
         if not rows:
@@ -342,6 +343,16 @@ def item_faithfulness_ablation(args):
                 add(key, estimate=r, ci_low=lo, ci_high=hi,
                     method="Fisher-z 95% CI on per-closure-group Pearson r", n=n,
                     p_value=p, test="Pearson (stored p-value)", macro=macro)
+                across.setdefault((row["model"], row["method"], arm), []).append(r)
+
+    # The prose quotes the across-dataset mean of this ablation, which previously
+    # had no macro and was therefore retyped by hand and went stale. Emit it.
+    for (model, method, arm), vals in sorted(across.items()):
+        mean, sd, k = across_dataset_sd(vals)
+        add(f"ablation_faith_mean.{model}.{method}.{arm}",
+            estimate=mean, ci_low=mean - sd, ci_high=mean + sd,
+            method="mean +/- sd ACROSS datasets (sd not CI)", n=k,
+            macro=f"ablFaithMean{model}{method}{arm}")
 
 
 # --------------------------------------------------------------------------------------
@@ -354,14 +365,19 @@ def item_table2_across_datasets(args):
     for ds in DATASETS:
         for row in read_summary_csv(NORMAL / ds / "summary.csv"):
             key = (row["model"], row["method"])
-            groups.setdefault(key, {"faith": [], "stab": [], "eff": []})
+            groups.setdefault(key, {"faith": [], "stab": [], "eff": [],
+                                    "spars": [], "compl": []})
             groups[key]["faith"].append(float(row["faithfulness_correlation"]))
             groups[key]["stab"].append(float(row["stability_jaccard_mean"]))
             groups[key]["eff"].append(float(row["time_per_sample_ms"]))
+            groups[key]["spars"].append(float(row["sparsity_mean"]))
+            groups[key]["compl"].append(float(row["complexity_normalized"]))
     for (model, method), v in sorted(groups.items()):
         for metric, tag, lname in (("faith", "faith", "Faith"),
                                    ("stab", "stab", "Stab"),
-                                   ("eff", "eff", "Eff")):
+                                   ("eff", "eff", "Eff"),
+                                   ("spars", "spars", "Spars"),
+                                   ("compl", "compl", "Compl")):
             mean, sd, k = across_dataset_sd(v[metric])
             note = None
             if metric == "stab" and sd == 0.0:
@@ -380,14 +396,19 @@ def item_table2_across_datasets(args):
         for ds in DATASETS:
             for row in read_summary_csv(PA / ds / "summary.csv"):
                 key = (row["model"], row["method"])
-                pa_groups.setdefault(key, {"faith": [], "stab": [], "eff": []})
+                pa_groups.setdefault(key, {"faith": [], "stab": [], "eff": [],
+                                           "spars": [], "compl": []})
                 pa_groups[key]["faith"].append(float(row["faithfulness_correlation"]))
                 pa_groups[key]["stab"].append(float(row["stability_jaccard_mean"]))
                 pa_groups[key]["eff"].append(float(row["time_per_sample_ms"]))
+                pa_groups[key]["spars"].append(float(row["sparsity_mean"]))
+                pa_groups[key]["compl"].append(float(row["complexity_normalized"]))
         for (model, method), v in sorted(pa_groups.items()):
             for metric, tag, lname in (("faith", "faith", "Faith"),
                                        ("stab", "stab", "Stab"),
-                                       ("eff", "eff", "Eff")):
+                                       ("eff", "eff", "Eff"),
+                                       ("spars", "spars", "Spars"),
+                                       ("compl", "compl", "Compl")):
                 mean, sd, k = across_dataset_sd(v[metric])
                 key = f"tableII_pa.{model}.{method}.{tag}"
                 macro = f"avg{lname}PA{model}{method}"
@@ -697,7 +718,13 @@ def item_surface_downstream(args):
                                 ("ov_std_proj", "overlapStdProj"),
                                 ("meanp_std", "meanpStd"), ("meanp_pa", "meanpPa"),
                                 ("flip_std", "flipStd"), ("flip_pa", "flipPa"),
-                                ("js_std_pa", "jsStdPa")):
+                                ("js_std_pa", "jsStdPa"),
+                                # The surrogate-coefficient cosines are quoted in the
+                                # results prose and had no macro, so they were typed by
+                                # hand and could not follow a regeneration.
+                                ("cos_std_pa", "cosStdPa"),
+                                ("cos_std_proj", "cosStdProj"),
+                                ("cos_proj_pa", "cosProjPa")):
                 ci = row.get(f"ci_{field}")
                 est = row.get(field)
                 if ci is None or est is None:
@@ -1147,6 +1174,64 @@ def _fmt(x):
     return f"{x:.4g}"
 
 
+
+# --------------------------------------------------------------------------------------
+# Range macros. The abstract and the contributions quote spans ("3% to 68%"), which have
+# no single artifact behind them and were therefore typed by hand and went stale. Derive
+# each span from the same records the per-cell macros come from.
+# --------------------------------------------------------------------------------------
+
+def item_paper_ranges(args):
+    def span(prefix, *, pct, exclude=(), include=()):
+        # Macro names in the registry carry no est/ci suffix; that is appended when
+        # the file is written, so match on the prefix alone.
+        vals = [rec["estimate"] for rec in REGISTRY.values()
+                if str(rec.get("macro", "")).startswith(prefix)
+                and not any(x in str(rec.get("macro", "")) for x in exclude)
+                and (not include or any(x in str(rec.get("macro", "")) for x in include))
+                and rec.get("estimate") is not None]
+        if not vals:
+            return None
+        lo, hi = min(vals), max(vals)
+        return (lo * 100.0, hi * 100.0) if pct else (lo, hi)
+
+    # The impossible-mass span the paper quotes is the perturbation family: the
+    # gradient cells are zero by degeneracy against a zero baseline, and folding
+    # them in would print a range starting at 0 for a claim about SHAP and LIME.
+    # The LIME repeatability span, over every dataset and classifier, is quoted in the
+    # results text; it had no macro and was the number the frozen-RNG defect corrupted.
+    # The LIME repeatability span quoted in the results text is over per-dataset,
+    # per-classifier cells, not over their means, because that is the spread a reader
+    # of one run faces. Read it from the summary files directly.
+    lime_cells = []
+    for ds in DATASETS:
+        for row in read_summary_csv(NORMAL / ds / "summary.csv"):
+            if row["method"] == "LIME":
+                lime_cells.append(float(row["stability_jaccard_mean"]))
+    if lime_cells:
+        add("range.limeStab.min", estimate=min(lime_cells),
+            method="minimum over dataset x classifier cells", n=len(lime_cells),
+            macro="limeStabMin")
+        add("range.limeStab.max", estimate=max(lime_cells),
+            method="maximum over dataset x classifier cells", n=len(lime_cells),
+            macro="limeStabMax")
+    else:
+        pending("range.limeStab", "no standard LIME summary rows")
+
+    for prefix, name, pct, inc in (("gradOverlap", "gradOverlap", True, ()),
+                                   ("impMassStd", "impMassStd", True, ("LIME", "SHAP")),
+                                   ("epvStd", "epvStd", True, ())):
+        got = span(prefix, pct=pct, include=inc)
+        if got is None:
+            pending(f"range.{name}", f"no {prefix} items to span")
+            continue
+        lo, hi = got
+        tag = "Pct" if pct else ""
+        add(f"range.{name}.min", estimate=lo, method="minimum over the per-cell items",
+            macro=f"{name}Min{tag}", emit_macro=True)
+        add(f"range.{name}.max", estimate=hi, method="maximum over the per-cell items",
+            macro=f"{name}Max{tag}", emit_macro=True)
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pa-ready", action="store_true",
@@ -1170,6 +1255,7 @@ def main():
     item_exp2_evasion(args)            # exp2 tab:evasion_rates Wilson CIs + 2-prop diff test
     item_exp2_cosine(args)             # exp2 fig CosSim normal-approx CIs + std-vs-PA diffs
     item_exact_by_construction(args)   # 2, 18
+    item_paper_ranges(args)            # abstract/contribution spans
 
     n_ci, n_pending, n_exact = write_outputs()
     print_summary(args, n_ci, n_pending, n_exact)

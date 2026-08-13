@@ -26,6 +26,7 @@ import os
 import sys
 import time
 import warnings
+from dataclasses import replace as dc_replace
 from functools import partial
 from pathlib import Path
 
@@ -355,6 +356,50 @@ def phase_explain(
     return results, indices
 
 
+# A stochastic explainer reported from one seeded stream is a sample, not a result:
+# the next seed moves every metric it feeds. The LIME-family explainers are the only
+# stochastic ones here, so their cells are averaged over independent seeds and the
+# spread is recorded alongside. The averaging is over SCORES, never over
+# attributions: averaging attributions first would manufacture a consensus
+# explanation that no run produced and would flatter every metric computed from it.
+LIME_SEED_METHODS = ("LIME", "PA-LIME", "CHILLI")
+
+
+def _evaluate_possibly_averaged(*, method_name, predict_fn, explain_fn,
+                                explanation_result, dataset, explain_indices, config):
+    """Metrics for one cell, averaged across seeds when the explainer is stochastic."""
+    base = dict(
+        predict_fn=predict_fn, explain_fn=explain_fn,
+        X_test=dataset.X_test, y_test=dataset.y_test,
+        explain_indices=explain_indices, num_classes=dataset.num_classes,
+        config=config.metric,
+    )
+    n_seeds = int(getattr(config.explainer, "lime_n_seeds", 1) or 1)
+    if method_name not in LIME_SEED_METHODS or n_seeds <= 1:
+        return evaluate_all_metrics(explanation_result=explanation_result, **base)
+
+    base_seed = int(getattr(config.explainer, "lime_seed", 0) or 0)
+    X_explain = dataset.X_test[explain_indices]
+    per_seed = []
+    for k in range(n_seeds):
+        config.explainer.lime_seed = base_seed + k
+        result = (explanation_result if k == 0 else
+                  dc_replace(explanation_result, attributions=explain_fn(X_explain)))
+        per_seed.append(evaluate_all_metrics(explanation_result=result, **base))
+    config.explainer.lime_seed = base_seed
+
+    merged = dict(per_seed[0])
+    for key in per_seed[0]:
+        vals = [m.get(key) for m in per_seed]
+        if all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in vals):
+            arr = np.asarray(vals, dtype=np.float64)
+            merged[key] = float(arr.mean())
+            merged[f"{key}_sd_over_seeds"] = float(arr.std(ddof=1)) if len(arr) > 1 else 0.0
+    merged["n_seeds"] = n_seeds
+    merged["seed_averaging"] = "per-seed scores averaged; attributions never averaged"
+    return merged
+
+
 def phase_evaluate(
     dataset: DatasetBundle,
     config: ExperimentConfig,
@@ -462,15 +507,14 @@ def phase_evaluate(
         # must NOT abort the whole dataset's persistence and wipe the other
         # eleven cells.  Record the failure and move on.
         try:
-            metrics = evaluate_all_metrics(
+            metrics = _evaluate_possibly_averaged(
+                method_name=exp_result.method_name,
                 predict_fn=predict_fn,
                 explain_fn=explain_fn,
                 explanation_result=exp_result,
-                X_test=dataset.X_test,
-                y_test=dataset.y_test,
+                dataset=dataset,
                 explain_indices=explain_indices,
-                num_classes=dataset.num_classes,
-                config=config.metric,
+                config=config,
             )
         except Exception as e:
             logger.error(
@@ -737,6 +781,11 @@ def _save_summary_table(all_metrics: list[dict], path: Path) -> None:
         "faithfulness_correlation", "sparsity_mean",
         "complexity_normalized", "time_per_sample_ms",
         "stability_jaccard_mean", "completeness_success_rate",
+        # How many seeds the row averages, and the spread of the two metrics a
+        # stochastic explainer moves most. A reader can then see whether a cell is
+        # one draw or a mean, without opening the JSON.
+        "n_seeds", "faithfulness_correlation_sd_over_seeds",
+        "stability_jaccard_mean_sd_over_seeds",
     ]
 
     def _row_key(row: dict) -> tuple:

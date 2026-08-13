@@ -90,6 +90,8 @@ _ADAPTERS = {
     "PA-DeepLIFT": ("pa", "PADeepLiftAdapter"),
     "std-LIME":    ("std", "StdLimeAdapter"),
     "std-SHAP":    ("std", "StdShapAdapter"),
+    "std-IG":      ("std", "StdIGAdapter"),
+    "std-DeepLIFT": ("std", "StdDeepLiftAdapter"),
     "CHILLI":      ("chilli", "ChilliAdapter"),
     "TRUSTEE":     ("trustee_adapter", "TrusteeAdapter"),
     "DeepAID":     ("deepaid", "DeepAIDAdapter"),
@@ -97,7 +99,8 @@ _ADAPTERS = {
     "xNIDS":       ("xnids", "XnidsAdapter"),
 }
 # Which classifier handle each method attaches to (DeepAID's AE arm ignores it).
-_MODEL_FOR = {"PA-IG": "DNN", "PA-DeepLIFT": "DNN", "DeepAID": "DNN"}
+_MODEL_FOR = {"PA-IG": "DNN", "PA-DeepLIFT": "DNN", "DeepAID": "DNN",
+              "std-IG": "DNN", "std-DeepLIFT": "DNN"}
 _GPU_METHODS = {"PA-IG", "PA-DeepLIFT", "DeepAID"}   # gradient / AE — route to GPU when free
 
 
@@ -167,7 +170,7 @@ def run_dataset(dataset, methods, models, device_req, limit, out_dir, seed, min_
     from scoring import score_method, schema_for
     from assemble_table import write_outputs
     from prereg import write_prereg
-    from pa_xai.core.validity import validity_report
+    from pa_xai.core.validity import quantization_steps, validity_report
 
     cfg = BenchmarkConfig()
     # Freeze receipt must already exist (B5) — write it if missing (idempotent copy of §3).
@@ -187,13 +190,25 @@ def run_dataset(dataset, methods, models, device_req, limit, out_dir, seed, min_
     timing_idx = idx["timing_set"]
     print(f"[indices] explained={len(explained)} timing={len(timing_idx)}")
 
-    # Calibration ceiling (§1.5).
+    # Calibration ceiling (§1.5).  Two populations, both uncapped: the flows the
+    # methods are actually scored on, which is the row that belongs beside them in
+    # the table, and the whole test split, which is the dataset-level ceiling.
+    # Scoring the ceiling on a leading slice of the test set put a number from a
+    # different set of flows next to the per-method cells.
     schema = schema_for(dataset, bundle)
-    raw_test = bundle.scaler.inverse_transform(bundle.X_test[:2000])
-    cal_vr = validity_report(raw_test, schema, protocol_encoding=schema.protocol_encoding)
+    raw_anchor = bundle.scaler.inverse_transform(bundle.X_test[explained])
+    fsteps = quantization_steps(bundle.scaler)
+    cal_vr = validity_report(raw_anchor, schema, protocol_encoding=schema.protocol_encoding,
+                             feature_steps=fsteps)
+    raw_all = bundle.scaler.inverse_transform(bundle.X_test)
+    all_vr = validity_report(raw_all, schema, protocol_encoding=schema.protocol_encoding,
+                             feature_steps=fsteps)
     calibration = {"dataset": dataset, "full": cal_vr.valid_rate, "tier1": cal_vr.tier1_rate,
-                   "n": int(cal_vr.n_rows)}
-    print(f"[calibration] ceiling full={cal_vr.valid_rate:.4f}")
+                   "n": int(cal_vr.n_rows), "population": "explained anchors",
+                   "test_split_full": all_vr.valid_rate, "test_split_tier1": all_vr.tier1_rate,
+                   "test_split_n": int(all_vr.n_rows)}
+    print(f"[calibration] anchors full={cal_vr.valid_rate:.4f} (n={cal_vr.n_rows})  "
+          f"whole test split full={all_vr.valid_rate:.4f} (n={all_vr.n_rows})")
 
     # One-time shared artifacts (loaded/trained ONCE, reused across methods).
     real_pool = None
@@ -257,17 +272,28 @@ def main() -> int:
                     help="comma list, e.g. PA-LIME,std-LIME,DeepAID,TRUSTEE")
     ap.add_argument("--models", default="rf", help="comma list of classifier models (rf,dnn,xgb)")
     ap.add_argument("--device", default="auto", choices=("cpu", "gpu", "auto"))
-    ap.add_argument("--limit", type=int, default=None, help="cap index-set sizes (smoke)")
+    ap.add_argument("--limit", type=int, default=None,
+                    help="cap index-set sizes; wiring smoke only, and the results are "
+                         "written to a _smoke directory that the paper never reads")
     ap.add_argument("--out-dir", default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--min-free-gb", type=float, default=60.0, help="RAM gate threshold")
     ap.add_argument("--threads", type=int, default=8, help="pinned CPU thread budget")
-    ap.add_argument("--max-interpret", type=int, default=None, help="DeepAID: cap searched rows")
+    ap.add_argument("--max-interpret", type=int, default=None,
+                    help="rejected: capping DeepAID's searched rows scores its row on a "
+                         "different population from the rest of the table")
     ap.add_argument("--no-latency", action="store_true", help="skip the §2.8 timing pass")
     args = ap.parse_args()
 
     from bench_config import RESULTS
     out_dir = Path(args.out_dir) if args.out_dir else RESULTS
+    if args.limit is not None:
+        # A capped run is a wiring check, and its numbers have twice been inherited
+        # by a later run and reported as if measured at full scale. It writes to its
+        # own directory so that cannot happen again.
+        out_dir = out_dir.parent / f"{out_dir.name}_smoke_limit{args.limit}" \
+            if out_dir.name != "results" else out_dir / f"_smoke_limit{args.limit}"
+        print(f"[smoke] --limit {args.limit}: writing to {out_dir}, which the paper never reads")
     methods = [m.strip() for m in args.methods.split(",") if m.strip()]
     unknown = [m for m in methods if m not in _ADAPTERS]
     if unknown:

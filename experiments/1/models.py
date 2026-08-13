@@ -255,6 +255,10 @@ def _evaluate_model(wrapper, X_test: np.ndarray, y_test: np.ndarray, num_classes
 
     acc = accuracy_score(y_test, y_pred)
     f1 = f1_score(y_test, y_pred, average="weighted", zero_division=0)
+    # Macro F1 alongside weighted: with class counts this skewed, a weighted score
+    # is carried by the majority class and says little about the attack classes an
+    # explanation is asked about.
+    f1_macro = f1_score(y_test, y_pred, average="macro", zero_division=0)
 
     try:
         unique_classes = np.unique(y_test)
@@ -283,7 +287,7 @@ def _evaluate_model(wrapper, X_test: np.ndarray, y_test: np.ndarray, num_classes
     except ValueError:
         auc = float("nan")
 
-    return {"accuracy": acc, "f1_weighted": f1, "auc_roc": auc}
+    return {"accuracy": acc, "f1_weighted": f1, "f1_macro": f1_macro, "auc_roc": auc}
 
 
 def train_dnn(

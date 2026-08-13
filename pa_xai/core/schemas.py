@@ -454,6 +454,14 @@ _CIC_2017_HIERARCHICAL = [
 # Init_Win_bytes_* admit the CICFlowMeter -1 "undefined" sentinel in addition to
 # the 16-bit window range; ~44%/58% of benign rows carry -1 (validated on 200k).
 _CIC_2017_BOUNDED_RANGE = [
+    # A flow record exists because packets were observed, so a record with zero
+    # forward packets describes nothing. Measured across three independent
+    # captures and 25.4 million real flows (CIC-IDS-2017 5,661,486;
+    # CSE-CIC-IDS2018 16,232,943; UNSW-NB15 CICFlowMeter export 3,540,241) the
+    # minimum is 1 and no flow carries 0; see min_packet_invariant.json. Without
+    # this the all-zeros gradient reference passes the feature-level check, and
+    # the audit scores a vector that no capture could produce as a valid flow.
+    BoundedRangeConstraint("Total Fwd Packets", 1.0, float("inf")),
     BoundedRangeConstraint("Destination Port", 0.0, 65535.0),
     BoundedRangeConstraint("Init_Win_bytes_forward", 0.0, 65535.0, sentinels=(-1.0,)),
     BoundedRangeConstraint("Init_Win_bytes_backward", 0.0, 65535.0, sentinels=(-1.0,)),
@@ -620,6 +628,14 @@ _CIC_2018_HIERARCHICAL = [
 
 # Init Fwd/Bwd Win Byts admit the -1 sentinel (~28%/48% of benign carry it).
 _CIC_2018_BOUNDED_RANGE = [
+    # A flow record exists because packets were observed, so a record with zero
+    # forward packets describes nothing. Measured across three independent
+    # captures and 25.4 million real flows (CIC-IDS-2017 5,661,486;
+    # CSE-CIC-IDS2018 16,232,943; UNSW-NB15 CICFlowMeter export 3,540,241) the
+    # minimum is 1 and no flow carries 0; see min_packet_invariant.json. Without
+    # this the all-zeros gradient reference passes the feature-level check, and
+    # the audit scores a vector that no capture could produce as a valid flow.
+    BoundedRangeConstraint("Tot Fwd Pkts", 1.0, float("inf")),
     BoundedRangeConstraint("Dst Port", 0.0, 65535.0),
     BoundedRangeConstraint("Init Fwd Win Byts", 0.0, 65535.0, sentinels=(-1.0,)),
     BoundedRangeConstraint("Init Bwd Win Byts", 0.0, 65535.0, sentinels=(-1.0,)),
@@ -945,6 +961,14 @@ _UNSW_CIC_HIERARCHICAL = [
 ]
 
 _UNSW_CIC_BOUNDED_RANGE = [
+    # A flow record exists because packets were observed, so a record with zero
+    # forward packets describes nothing. Measured across three independent
+    # captures and 25.4 million real flows (CIC-IDS-2017 5,661,486;
+    # CSE-CIC-IDS2018 16,232,943; UNSW-NB15 CICFlowMeter export 3,540,241) the
+    # minimum is 1 and no flow carries 0; see min_packet_invariant.json. Without
+    # this the all-zeros gradient reference passes the feature-level check, and
+    # the audit scores a vector that no capture could produce as a valid flow.
+    BoundedRangeConstraint("Total Fwd Packet", 1.0, float("inf")),
     BoundedRangeConstraint("FWD Init Win Bytes", 0.0, 65535.0),
     BoundedRangeConstraint("Bwd Init Win Bytes", 0.0, 65535.0),
 ]

@@ -184,6 +184,32 @@ def _proto_label_values(encoding: str) -> tuple[int, int, int]:
     return TCP_PROTOCOL_INT, UDP_PROTOCOL_INT, ICMP_PROTOCOL_INT
 
 
+def quantization_steps(scaler, *, dtype_bits: int = 24, safety: float = 1.0) -> np.ndarray:
+    """Per-feature slack absorbed by a float32 round trip through ``scaler``.
+
+    A raw value is min-max scaled to [0, 1], stored as float32 and inverse
+    transformed. float32 carries 24 bits of mantissa, so a scaled value is
+    resolved to about ``2**-24`` and the raw value to ``range * 2**-24``. On a
+    feature spanning 1e8 that is roughly 6 whole units, which is why an exactly
+    enforced vector can fail an exact check after a round trip. The safety
+    factor is 1 by default because each check now sums the steps of the features
+    it actually compares, which is where the propagation belongs; raising it above
+    1 widens the tolerance beyond the storage format and is not a thing to do
+    quietly.
+
+    Args:
+        scaler: a fitted scaler exposing ``data_min_`` and ``data_max_``.
+        dtype_bits: mantissa bits of the storage type (24 for float32).
+        safety: multiplier on the single-rounding bound.
+
+    Returns:
+        (D,) array of absolute slacks in raw units.
+    """
+    lo = np.asarray(scaler.data_min_, dtype=np.float64)
+    hi = np.asarray(scaler.data_max_, dtype=np.float64)
+    return np.abs(hi - lo) * (2.0 ** -dtype_bits) * float(safety)
+
+
 def validity_report(
     X: np.ndarray,
     schema: DatasetSchema,
@@ -193,6 +219,7 @@ def validity_report(
     atol_derived: float = DEFAULT_ATOL_DERIVED,
     discrete_atol: float = DEFAULT_DISCRETE_ATOL,
     protocol_encoding: str | None = None,
+    feature_steps: np.ndarray | None = None,
 ) -> ValidityReport:
     """Validate every row of ``X`` against ``schema``'s constraints.
 
@@ -206,6 +233,14 @@ def validity_report(
             (cross-feature) checks via ``np.isclose``.
         atol: absolute slack for exact/ordering checks.
         discrete_atol: max distance from an integer for a discrete feature.
+        feature_steps: (D,) per-feature absolute slack in the units of ``X``,
+            added to every comparison for that feature. Its purpose is the
+            float32 round trip: a vector scaled to [0, 1], stored as float32 and
+            inverse-transformed carries an error of about ``range * 2**-24``,
+            which for a feature spanning 1e8 is several whole units. Without
+            this the checks report a constraint violation where the only defect
+            is the encoding, and a method whose generator is exact by
+            construction reads as invalid. Use ``quantization_steps``.
         protocol_encoding: override schema.protocol_encoding ("integer"/"string"
             /"auto"); None uses the schema's own value.
 
@@ -215,13 +250,22 @@ def validity_report(
     X = np.asarray(X, dtype=np.float64)
     if X.ndim != 2:
         raise ValueError(f"X must be 2-D (N, D); got shape {X.shape}")
-    if _backend.use_rust():
+    if _backend.use_rust() and feature_steps is None:
         return _validity_report_rust(
             X, schema, rtol=rtol, atol=atol, atol_derived=atol_derived,
             discrete_atol=discrete_atol, protocol_encoding=protocol_encoding,
         )
     n, d = X.shape
     s = schema
+    if feature_steps is None:
+        steps = np.zeros(d, dtype=np.float64)
+    else:
+        steps = np.asarray(feature_steps, dtype=np.float64).reshape(-1)
+        if steps.shape[0] != d:
+            raise ValueError(
+                f"feature_steps has {steps.shape[0]} entries for {d} columns")
+        if np.any(steps < 0) or not np.all(np.isfinite(steps)):
+            raise ValueError("feature_steps must be finite and non-negative")
 
     # violation_mask[category] -> bool[N]  (True = row violates this category)
     vmask: dict[str, np.ndarray] = {c: np.zeros(n, dtype=bool) for c in ALL_CATEGORIES}
@@ -238,7 +282,7 @@ def validity_report(
         idx = s.non_negative_indices
         instances["non_negativity"] = len(idx)
         sub = X[:, idx]
-        viol_cols = sub < -atol  # (N, k)
+        viol_cols = sub < -(atol + steps[idx])  # (N, k)
         _accumulate_per_col("non_negativity", viol_cols, vmask, per_row_violations)
 
     # --- 3. Hierarchical ordering (min <= mean <= max) --------------------
@@ -247,7 +291,11 @@ def validity_report(
         lo = X[:, min_i]
         mid = X[:, mean_i]
         hi = X[:, max_i]
-        viol = (mid < lo - atol) | (hi < mid - atol)
+        # A comparison between two stored features carries BOTH their rounding
+        # errors, so the bound is their sum, not the larger of the two.
+        t_lo = atol + steps[min_i] + steps[mean_i]
+        t_hi = atol + steps[mean_i] + steps[max_i]
+        viol = (mid < lo - t_lo) | (hi < mid - t_hi)
         _accumulate("hierarchical_order", viol)
 
     # --- 4. Std <= range --------------------------------------------------
@@ -255,7 +303,8 @@ def validity_report(
         instances["std_le_range"] += 1
         rng = X[:, max_i] - X[:, min_i]
         std = X[:, std_i]
-        viol = (std < -atol) | (std > rng + atol)
+        t = atol + steps[std_i] + steps[max_i] + steps[min_i]
+        viol = (std < -(atol + steps[std_i])) | (std > rng + t)
         _accumulate("std_le_range", viol)
 
     # --- 5. Cross-feature arithmetic --------------------------------------
@@ -279,7 +328,9 @@ def validity_report(
                 expected = np.where(np.abs(den) > _DIV_EPS, scale * (a + b) / den, 0.0)
         else:  # pragma: no cover - schema validation should prevent this
             raise ValueError(f"Unknown cross-feature relation: {relation!r}")
-        ok = np.isclose(derived, expected, rtol=rtol, atol=atol_derived)
+        t_der = atol_derived + steps[derived_i] + sum(
+            float(steps[o]) for o in operand_indices)
+        ok = np.isclose(derived, expected, rtol=rtol, atol=t_der)
         _accumulate("cross_feature_arithmetic", ~ok)
 
     # --- 6. Bounded range -------------------------------------------------
@@ -287,7 +338,8 @@ def validity_report(
         instances["bounded_range"] = len(s.bounded_range_index_bounds)
         for feat_i, lower, upper in s.bounded_range_index_bounds:
             col = X[:, feat_i]
-            viol = (col < lower - atol) | (col > upper + atol)
+            t = atol + steps[feat_i]
+            viol = (col < lower - t) | (col > upper + t)
             # A value equal (within atol) to a declared sentinel satisfies the
             # bound even though it lies outside [lower, upper] (e.g. the
             # CICFlowMeter -1 "undefined" Init_Win sentinel).
@@ -295,7 +347,7 @@ def validity_report(
             if sentinels:
                 is_sentinel = np.zeros(col.shape, dtype=bool)
                 for sv in sentinels:
-                    is_sentinel |= np.abs(col - sv) <= atol
+                    is_sentinel |= np.abs(col - sv) <= t
                 viol &= ~is_sentinel
             _accumulate("bounded_range", viol)
 
@@ -304,7 +356,8 @@ def validity_report(
         idx = s.discrete_indices
         instances["discrete"] = len(idx)
         sub = X[:, idx]
-        viol_cols = np.abs(sub - np.round(sub)) > discrete_atol
+        d_tol = discrete_atol + np.minimum(steps[idx], 0.49)
+        viol_cols = np.abs(sub - np.round(sub)) > d_tol
         _accumulate_per_col("discrete", viol_cols, vmask, per_row_violations)
 
     # --- 8/9/10/10b. Protocol-gated zeroing -------------------------------
@@ -320,22 +373,22 @@ def validity_report(
         if s.tcp_only_indices:
             instances["tcp_only_zeroing"] = len(s.tcp_only_indices)
             gate = ~is_tcp
-            viol_cols = (np.abs(X[:, s.tcp_only_indices]) > atol) & gate[:, None]
+            viol_cols = (np.abs(X[:, s.tcp_only_indices]) > (atol + steps[s.tcp_only_indices])) & gate[:, None]
             _accumulate_per_col("tcp_only_zeroing", viol_cols, vmask, per_row_violations)
         if s.udp_only_indices:
             instances["udp_only_zeroing"] = len(s.udp_only_indices)
             gate = ~is_udp
-            viol_cols = (np.abs(X[:, s.udp_only_indices]) > atol) & gate[:, None]
+            viol_cols = (np.abs(X[:, s.udp_only_indices]) > (atol + steps[s.udp_only_indices])) & gate[:, None]
             _accumulate_per_col("udp_only_zeroing", viol_cols, vmask, per_row_violations)
         if s.icmp_only_indices:
             instances["icmp_only_zeroing"] = len(s.icmp_only_indices)
             gate = ~is_icmp
-            viol_cols = (np.abs(X[:, s.icmp_only_indices]) > atol) & gate[:, None]
+            viol_cols = (np.abs(X[:, s.icmp_only_indices]) > (atol + steps[s.icmp_only_indices])) & gate[:, None]
             _accumulate_per_col("icmp_only_zeroing", viol_cols, vmask, per_row_violations)
         if s.connection_only_indices:
             instances["connection_only_zeroing"] = len(s.connection_only_indices)
             gate = is_icmp  # connection features zeroed WHEN protocol IS icmp
-            viol_cols = (np.abs(X[:, s.connection_only_indices]) > atol) & gate[:, None]
+            viol_cols = (np.abs(X[:, s.connection_only_indices]) > (atol + steps[s.connection_only_indices])) & gate[:, None]
             _accumulate_per_col(
                 "connection_only_zeroing", viol_cols, vmask, per_row_violations
             )
