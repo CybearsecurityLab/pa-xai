@@ -658,7 +658,7 @@ def item_planted_signal(args):
     planted_ds = ["cic-ids-2017", "nsl-kdd", "unsw-nb15"]
     for field, tag in metrics:
         pooled_std, pooled_pa = [], []
-        dropped_cells = []
+        dropped_cells, partial_cells = [], []
         for ds in planted_ds:
             rows = read_json(RESULTS / f"planted_ground_truth_{ds}.json")
             if not rows:
@@ -674,22 +674,28 @@ def item_planted_signal(args):
                 cells[cell]["std"].append(s)
                 cells[cell]["pa"].append(p)
             for cell, v in cells.items():
-                sm, pm = float(np.mean(v["std"])), float(np.mean(v["pa"]))
-                if not (np.isfinite(sm) and np.isfinite(pm)):
-                    # A cell whose arm could not be computed has no paired
-                    # difference. Dropping it explicitly keeps the pool a mean over
-                    # measured cells; leaving it in makes the pooled estimate NaN
-                    # and the paper reports nothing at all.
+                # Average over the seeds that produced a value. A single failed seed
+                # is not a reason to discard the other four, and np.mean would turn
+                # the whole cell, and then the whole pool, into NaN.
+                std_arr = np.asarray(v["std"], dtype=float)
+                pa_arr = np.asarray(v["pa"], dtype=float)
+                usable = np.isfinite(std_arr) & np.isfinite(pa_arr)
+                if not usable.any():
                     dropped_cells.append((ds, cell))
                     continue
+                if not usable.all():
+                    partial_cells.append((ds, cell, int(usable.sum()), int(usable.size)))
+                sm = float(std_arr[usable].mean())
+                pm = float(pa_arr[usable].mean())
                 pooled_std.append(sm)
                 pooled_pa.append(pm)
                 add(f"planted_cell.{ds}.{cell[0]}.{cell[1]}.{tag}",
                     estimate=pm - sm,
-                    method="per-cell mean delta (PA-std) over 5 seeds; sd reported",
-                    n=len(v["std"]),
-                    note=f"std_mean={sm:.4f} sd={np.std(v['std'], ddof=1):.4f}; "
-                         f"pa_mean={pm:.4f} sd={np.std(v['pa'], ddof=1):.4f}",
+                    method="per-cell mean delta (PA-std) over the seeds that produced "
+                           "a value; sd reported",
+                    n=int(usable.sum()),
+                    note=f"std_mean={sm:.4f} sd={np.std(std_arr[usable], ddof=1):.4f}; "
+                         f"pa_mean={pm:.4f} sd={np.std(pa_arr[usable], ddof=1):.4f}",
                     emit_macro=False)
         if len(pooled_std) >= 2:
             deltas = np.array(pooled_pa) - np.array(pooled_std)
