@@ -656,8 +656,18 @@ def item_planted_signal(args):
     metrics = [("recall_at_S", "recall"), ("spearman_impVSw", "spearman"),
                ("precision_at_S", "precision")]
     planted_ds = ["cic-ids-2017", "nsl-kdd", "unsw-nb15"]
+    set_sizes = set()
     for field, tag in metrics:
         pooled_std, pooled_pa = [], []
+        # The gated subset and the seed-level pairing are quoted in the paper beside
+        # the cell-level test, and both were literals until they disagreed with a
+        # rerun. Collect them here so all three units come from one pass.
+        gated_std, gated_pa = [], []
+        seed_std, seed_pa = [], []
+        # The bias control is a cell of the study, not an adjudicating cell. When it
+        # fires, the quantity a reader needs is what is left once it is removed.
+        noctl_std, noctl_pa = [], []
+        gate_rows = []
         dropped_cells, partial_cells = [], []
         for ds in planted_ds:
             rows = read_json(RESULTS / f"planted_ground_truth_{ds}.json")
@@ -666,13 +676,29 @@ def item_planted_signal(args):
             cells = {}
             for row in rows:
                 cell = (row["model"], row["method"])
+                profile = row.get("proxy_profile")
+                if isinstance(profile, dict) and profile:
+                    set_sizes.add(len(profile))
                 s = row.get(f"std__{field}")
                 p = row.get(f"pa__{field}")
                 if s is None or p is None:
                     continue
-                cells.setdefault(cell, {"std": [], "pa": []})
+                if row["model"] != "LogReg" and math.isfinite(float(s)) \
+                        and math.isfinite(float(p)):
+                    noctl_std.append(float(s))
+                    noctl_pa.append(float(p))
+                cells.setdefault(cell, {"std": [], "pa": [], "gated": False})
                 cells[cell]["std"].append(s)
                 cells[cell]["pa"].append(p)
+                # The gate is a property of the trained classifier, not of the
+                # explainer, so a cell qualifies when any of its seeds cleared it.
+                if row.get("model_valid"):
+                    cells[cell]["gated"] = True
+                if math.isfinite(float(s)) and math.isfinite(float(p)):
+                    seed_std.append(float(s))
+                    seed_pa.append(float(p))
+                    if row.get("model_valid"):
+                        gate_rows.append((float(s), float(p)))
             for cell, v in cells.items():
                 # Average over the seeds that produced a value. A single failed seed
                 # is not a reason to discard the other four, and np.mean would turn
@@ -689,6 +715,9 @@ def item_planted_signal(args):
                 pm = float(pa_arr[usable].mean())
                 pooled_std.append(sm)
                 pooled_pa.append(pm)
+                if v["gated"]:
+                    gated_std.append(sm)
+                    gated_pa.append(pm)
                 add(f"planted_cell.{ds}.{cell[0]}.{cell[1]}.{tag}",
                     estimate=pm - sm,
                     method="per-cell mean delta (PA-std) over the seeds that produced "
@@ -714,6 +743,91 @@ def item_planted_signal(args):
                       if (not sig) or (lo <= 0 <= hi) else
                       "SIGNIFICANT pooled difference -- author should verify wording"),
                 macro=f"plantedPooled{tag.title()}")
+            add(f"planted_pooled.{tag}.p",
+                estimate=wp,
+                method="paired Wilcoxon signed-rank p-value, unit = cell mean",
+                n=len(deltas), macro=f"plantedPooled{tag.title()}P")
+
+        # Same comparison with the seed record as the pairing unit. It is the
+        # sensitivity check the null rests on, and it does not agree with the
+        # cell-level test, which is the reason the paper reports both.
+        if len(seed_std) >= 2:
+            sd = np.array(seed_pa) - np.array(seed_std)
+            slo, shi = bootstrap_mean_ci(sd)
+            try:
+                sp = float(stats.wilcoxon(seed_pa, seed_std).pvalue)
+            except ValueError:
+                sp = float("nan")
+            add(f"planted_seed.{tag}", estimate=float(sd.mean()),
+                ci_low=slo, ci_high=shi,
+                method="pooled delta (PA-std) with the seed record as the pairing "
+                       "unit: 2000-bootstrap 95% CI",
+                n=len(sd), p_value=sp, test="paired Wilcoxon signed-rank",
+                macro=f"plantedSeed{tag.title()}")
+            add(f"planted_seed.{tag}.p", estimate=sp,
+                method="paired Wilcoxon signed-rank p-value, unit = seed record",
+                n=len(sd), macro=f"plantedSeed{tag.title()}P")
+
+        if len(noctl_std) >= 2:
+            nd = np.array(noctl_pa) - np.array(noctl_std)
+            nlo, nhi = bootstrap_mean_ci(nd)
+            try:
+                np_ = float(stats.wilcoxon(noctl_pa, noctl_std).pvalue)
+            except ValueError:
+                np_ = float("nan")
+            add(f"planted_seed_noctrl.{tag}", estimate=float(nd.mean()),
+                ci_low=nlo, ci_high=nhi,
+                method="seed-paired delta (PA-std) excluding the bias-control cell: "
+                       "2000-bootstrap 95% CI",
+                n=len(nd), p_value=np_, test="paired Wilcoxon signed-rank",
+                macro=f"plantedNoCtrl{tag.title()}")
+            add(f"planted_seed_noctrl.{tag}.p", estimate=np_,
+                method="paired Wilcoxon signed-rank p-value, unit = seed record, "
+                       "bias-control cell excluded",
+                n=len(nd), macro=f"plantedNoCtrl{tag.title()}P")
+            if tag == "recall":
+                share = float(abs(sd.sum() - nd.sum()) / abs(sd.sum())) * 100.0 \
+                    if len(seed_std) >= 2 and sd.sum() != 0 else float("nan")
+                add("planted_control.share_pct", estimate=share,
+                    method="share of the seed-level summed delta contributed by the "
+                           "bias-control cell",
+                    n=len(sd) - len(nd), macro="plantedCtrlShare")
+
+        # Restricted to cells whose classifier demonstrably relied on S. Aggregated
+        # exactly as the full pool is: cell means first, then the paired difference.
+        if len(gated_std) >= 2:
+            gd = np.array(gated_pa) - np.array(gated_std)
+            glo, ghi = bootstrap_mean_ci(gd)
+            add(f"planted_gated.{tag}", estimate=float(gd.mean()),
+                ci_low=glo, ci_high=ghi,
+                method="pooled cell-mean delta (PA-std) over reliance-gated cells: "
+                       "2000-bootstrap 95% CI",
+                n=len(gd), macro=f"plantedGated{tag.title()}")
+            if tag == "recall":
+                add("planted_gated.n_cells", estimate=float(len(gd)),
+                    method="cells clearing the reliance gate on at least one seed",
+                    n=len(gd), macro="plantedGatedCells")
+                # A mean over 13 records hides that most of them are exact ties, and
+                # a win count that folds ties into one side reads as a verdict.
+                wins = sum(1 for s, p in gate_rows if p > s)
+                losses = sum(1 for s, p in gate_rows if p < s)
+                ties = sum(1 for s, p in gate_rows if p == s)
+                for nm, val in (("plantedGateWinsPA", wins),
+                                ("plantedGateWinsStd", losses),
+                                ("plantedGateTies", ties),
+                                ("plantedGateRecords", len(gate_rows))):
+                    add(f"planted_gate_records.{nm}", estimate=float(val),
+                        method="gate-passing seed records: PA wins / standard wins / "
+                               "exact ties / total",
+                        n=len(gate_rows), macro=nm)
+
+    if set_sizes:
+        # A rerun that changes the proxy screen changes |S|, and the paper states it
+        # in prose; emit it so the two cannot drift apart.
+        add("planted.set_size", estimate=float(max(set_sizes)),
+            method="size of the planted signal set S recorded in the artifact",
+            note=f"sizes seen across datasets: {sorted(set_sizes)}",
+            macro="plantedSetSize")
 
 
 # --------------------------------------------------------------------------------------

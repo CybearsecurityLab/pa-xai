@@ -90,14 +90,25 @@ def choose_S(X_train, feature_names, seed, k=8, max_intra=0.5, max_proxy=0.5):
             chosen.append(j)
         if len(chosen) == k:
             break
-    if len(chosen) < k:  # relaxed fallback: fill with the most proxy-free remaining
+    if len(chosen) < k:
+        # Fill from the most proxy-free remaining, but the proxy guard still holds.
+        # It used to be dropped here, which admitted features correlated up to 0.59
+        # with something outside S and quietly voided the property that makes this a
+        # ground truth: importance can route onto the near-duplicate instead, and a
+        # method that ties duplicates is penalised for it. A smaller S is a weaker
+        # experiment; a leaky S is a wrong one.
         for j in sorted(range(len(valid)), key=lambda j: max_off[j]):
-            if j in chosen:
+            if j in chosen or max_off[j] > max_proxy:
                 continue
             if all(C[j, c] <= max_intra for c in chosen):
                 chosen.append(j)
             if len(chosen) == k:
                 break
+        if len(chosen) < k:
+            logger.warning(
+                "[seed %s] only %d of %d features clear the proxy guard "
+                "(max|r| <= %.2f); planting the smaller set rather than relaxing it",
+                seed, len(chosen), k, max_proxy)
     S = [valid[j] for j in chosen]
     proxy_profile = {feature_names[valid[j]]: round(float(max_off[j]), 3) for j in chosen}
     return S, proxy_profile
