@@ -658,6 +658,7 @@ def item_planted_signal(args):
     planted_ds = ["cic-ids-2017", "nsl-kdd", "unsw-nb15"]
     for field, tag in metrics:
         pooled_std, pooled_pa = [], []
+        dropped_cells = []
         for ds in planted_ds:
             rows = read_json(RESULTS / f"planted_ground_truth_{ds}.json")
             if not rows:
@@ -674,6 +675,13 @@ def item_planted_signal(args):
                 cells[cell]["pa"].append(p)
             for cell, v in cells.items():
                 sm, pm = float(np.mean(v["std"])), float(np.mean(v["pa"]))
+                if not (np.isfinite(sm) and np.isfinite(pm)):
+                    # A cell whose arm could not be computed has no paired
+                    # difference. Dropping it explicitly keeps the pool a mean over
+                    # measured cells; leaving it in makes the pooled estimate NaN
+                    # and the paper reports nothing at all.
+                    dropped_cells.append((ds, cell))
+                    continue
                 pooled_std.append(sm)
                 pooled_pa.append(pm)
                 add(f"planted_cell.{ds}.{cell[0]}.{cell[1]}.{tag}",
@@ -841,7 +849,12 @@ def item_pending_perunit(args):
                     "-> results/perunit/) reading saved attributions.")
 
     # ---- S5: LIME-stability per-sample Jaccard bootstrap CI (n=15) ----
-    ls = read_json(RESULTS / "lime_stability_remeasure.json")
+    # The standalone seeded remeasure (15 instances, 5 runs) is superseded by the
+    # pipeline's own per-instance seeding over the full explain set, and the two
+    # disagree because they measure different populations. Emitting both put two
+    # generated answers to one question inside the same submission, which is how a
+    # stale number ships. The pipeline measurement is the one the paper reports.
+    ls = None
     if ls:
         found_ls = False
         for row in ls:
