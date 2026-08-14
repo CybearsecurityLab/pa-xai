@@ -70,7 +70,11 @@ def main() -> int:
                     counts[m][1] += 1
                     if d > 0:
                         counts[m][0] += 1
-                    cells.append(f"${d:+.2f}$")
+                    # A rounded +0.00 hides which side of zero a cell fell on, and
+                    # the sign count in the caption turns on exactly that.
+                    cells.append("$0$" if d == 0 else
+                                 (f"${d:+.2f}$" if abs(d) >= 0.005 else
+                                  ("$>0$" if d > 0 else "$<0$")))
                 rows.append((arm.upper(), DS.get(r.get("dataset"), r.get("dataset")),
                              esc(str(attack)), int(r.get("n_flows") or 0), cells))
 
