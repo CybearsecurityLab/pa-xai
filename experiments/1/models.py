@@ -148,6 +148,9 @@ class SoftmaxModel(nn.Module):
         return torch.softmax(self.model(x), dim=1)
 
 
+DNN_INFER_BATCH_SIZE = 65536
+
+
 class DNNWrapper:
     """Wrapper to provide a unified predict/predict_proba interface for the DNN."""
 
@@ -158,11 +161,25 @@ class DNNWrapper:
         self.base_model = model.module if isinstance(model, nn.DataParallel) else model
 
     def predict_proba(self, X: np.ndarray) -> np.ndarray:
+        """Batched forward pass.
+
+        A single pass over a full test split allocates activations proportional to
+        the whole input: 500k rows through a 1024-unit layer is about 2GB, which
+        succeeds on an idle GPU and fails on a shared one. The CNN wrapper has
+        always batched; this one did not, so the failure appeared as an
+        out-of-memory error in an experiment rather than as a scaling limit.
+        """
         self.model.eval()
+        X = np.asarray(X, dtype=np.float32)
+        outs = []
         with torch.no_grad():
-            tensor = torch.tensor(X, dtype=torch.float32).to(self.device)
-            logits = self.model(tensor)
-            return torch.softmax(logits, dim=1).cpu().numpy()
+            for start in range(0, len(X), DNN_INFER_BATCH_SIZE):
+                chunk = torch.tensor(X[start : start + DNN_INFER_BATCH_SIZE],
+                                     dtype=torch.float32).to(self.device)
+                outs.append(torch.softmax(self.model(chunk), dim=1).cpu().numpy())
+        if not outs:
+            return np.zeros((0, 0), dtype=np.float32)
+        return np.concatenate(outs, axis=0)
 
     def predict(self, X: np.ndarray) -> np.ndarray:
         probs = self.predict_proba(X)

@@ -177,7 +177,12 @@ def run_seed(base, cfg, device, seed, n_explain=500):
     bundle = make_planted_bundle(base, S, w, seed)
     logger.info(f"[seed {seed}] planted class balance train={np.bincount(bundle.y_train).tolist()}")
 
-    dnn_model, dnn_wrapper, _ = train_dnn(bundle, cfg.dnn, device)
+    # A smaller batch than the main pipeline's: this experiment trains a fresh model
+    # per seed on a shared box, and an 8192-row batch needs ~2GB of activations that
+    # are not always there. The batch is identical for both regimes, which is what
+    # the paired comparison requires.
+    dnn_cfg = replace(cfg.dnn, batch_size=1024)
+    dnn_model, dnn_wrapper, _ = train_dnn(bundle, dnn_cfg, device)
     rf_model, rf_wrapper, _ = train_rf(bundle, cfg.rf)
     # XGBoost was the one tree family the inventory left empty. An empty cell in a
     # seven-cell design is a gap whether or not it is disclosed, so it is filled.
