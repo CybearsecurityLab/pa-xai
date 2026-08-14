@@ -26,6 +26,7 @@ from pathlib import Path
 from _results_root import results_root
 
 import numpy as np
+from dataclasses import replace
 import torch
 from scipy import stats
 from sklearn.linear_model import LogisticRegression
@@ -36,7 +37,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from config import load_config                       # noqa: E402
 from data_loader import load_dataset, DatasetBundle  # noqa: E402
-from models import train_dnn, train_rf, DNNWrapper, RFWrapper  # noqa: E402
+from models import train_dnn, train_rf, train_xgb, DNNWrapper, RFWrapper  # noqa: E402
 from main import _make_explain_fn                     # noqa: E402
 from pa_explainers import pa_make_explain_fn          # noqa: E402
 
@@ -178,9 +179,16 @@ def run_seed(base, cfg, device, seed, n_explain=500):
 
     dnn_model, dnn_wrapper, _ = train_dnn(bundle, cfg.dnn, device)
     rf_model, rf_wrapper, _ = train_rf(bundle, cfg.rf)
+    # XGBoost was the one tree family the inventory left empty. An empty cell in a
+    # seven-cell design is a gap whether or not it is disclosed, so it is filled.
+    # On CPU: the planted bundle is 1.8M rows and the GPU is shared, so a CUDA
+    # allocation failure here would drop the cell rather than slow it down.
+    xgb_cfg = replace(cfg.xgb, device="cpu")
+    xgb_model, xgb_wrapper, _ = train_xgb(bundle, xgb_cfg)
 
     san_dnn = sanity(dnn_wrapper, bundle.X_test, bundle.y_test, S)
     san_rf = sanity(rf_wrapper, bundle.X_test, bundle.y_test, S)
+    san_xgb = sanity(xgb_wrapper, bundle.X_test, bundle.y_test, S)
     logger.info(f"[seed {seed}] DNN sanity {san_dnn} | RF sanity {san_rf}")
 
     idx = rng.choice(len(bundle.X_test), size=min(n_explain, len(bundle.X_test)), replace=False)
@@ -190,6 +198,7 @@ def run_seed(base, cfg, device, seed, n_explain=500):
     plan = [
         ("DNN", dnn_model, dnn_wrapper, None, ["SHAP", "LIME", "IG", "DeepLIFT"]),
         ("RF", None, rf_wrapper, rf_model, ["SHAP", "LIME"]),
+        ("XGB", None, xgb_wrapper, xgb_model, ["SHAP", "LIME"]),
     ]
     for model_type, dmodel, wrap, rfm, methods in plan:
         for method in methods:
@@ -232,7 +241,8 @@ def run_seed(base, cfg, device, seed, n_explain=500):
     def gate(san):
         return bool(san["test_acc"] > 0.85 and (san["test_acc"] - san["test_acc_permuted_S"]) > 0.30)
     san_lr = sanity(lrw, bundle.X_test, bundle.y_test, S)
-    valid_by_model = {"DNN": gate(san_dnn), "RF": gate(san_rf), "LogReg": gate(san_lr)}
+    valid_by_model = {"DNN": gate(san_dnn), "RF": gate(san_rf), "XGB": gate(san_xgb),
+                      "LogReg": gate(san_lr)}
     logger.info(f"[seed {seed}] gate valid_by_model={valid_by_model} "
                 f"(DNN {san_dnn['test_acc']:.3f}->{san_dnn['test_acc_permuted_S']:.3f}, "
                 f"RF {san_rf['test_acc']:.3f}->{san_rf['test_acc_permuted_S']:.3f})")
@@ -240,6 +250,7 @@ def run_seed(base, cfg, device, seed, n_explain=500):
         r["model_valid"] = valid_by_model.get(r["model"], False)
         r["sanity_dnn"] = san_dnn
         r["sanity_rf"] = san_rf
+        r["sanity_xgb"] = san_xgb
         r["sanity_lr"] = san_lr
         r["proxy_profile"] = proxy_profile
     return rows

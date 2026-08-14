@@ -202,13 +202,19 @@ class XGBWrapper:
         # label_map[compact_label] = original_label
         self.label_map = label_map
 
-    @staticmethod
-    def _to_gpu(X):
+    def _to_gpu(self, X):
         """Move input to GPU via cupy for XGBoost GPU inference.
 
         No-op fallback on CPU compute nodes (no GPU / cupy CUDA init fails), so
-        XGB inference works when this job is routed to the CPU `batch` queue.
+        XGB inference works when this job is routed to the CPU `batch` queue, and
+        no-op for a model whose own device is cpu: pushing its inputs to the GPU
+        anyway is what turned a busy GPU into a dropped experiment cell.
         """
+        try:
+            if str(self.model.get_params().get("device", "")).lower().startswith("cpu"):
+                return X
+        except (AttributeError, TypeError):
+            pass
         try:
             import cupy as cp
         except ImportError:
@@ -528,6 +534,12 @@ def train_xgb(
     )
     train_time = time.time() - train_start
     logger.info(f"  XGBoost training completed in {train_time:.1f}s")
+
+    if str(getattr(config, "device", "cuda")).lower().startswith("cpu"):
+        # A CPU-configured model must also infer on CPU. The wrapper otherwise
+        # pushes inputs through cupy, which fails on a busy GPU and takes the whole
+        # cell with it: the model trains, then the evaluation that follows dies.
+        model.set_params(device="cpu")
 
     # Keep model on GPU — XGBWrapper moves inputs to GPU via cupy.
     # set_params(device="cpu") is NOT called so inference stays on GPU.
