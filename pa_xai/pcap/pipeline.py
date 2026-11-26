@@ -51,22 +51,25 @@ class PcapPipeline:
     def generate_neighborhood_from_packets(
         self, packets: list[ParsedPacket], num_samples: int, sigma: float,
     ) -> list[ParsedPacket]:
-        valid = []
+        if not packets:
+            raise ValueError("No packets found in PCAP")
+        # Neighbourhood is built around the first packet (the instance being
+        # explained); the unperturbed original is row 0, as in the tabular
+        # fuzzer, so explainers can use index 0 as the query.
+        pkt = packets[0]
+        valid = [pkt.copy()]
         total_attempts = 0
         max_total = self.max_retries * num_samples
 
         while len(valid) < num_samples and total_attempts < max_total:
             remaining = num_samples - len(valid)
-            for pkt in packets:
-                batch = self.packet_perturbator.perturb(pkt, sigma, remaining)
-                for p in batch:
-                    self.packet_enforcer.enforce(p, pkt)
-                    if self.checker.check_packet(p):
-                        valid.append(p)
-                        if len(valid) >= num_samples:
-                            break
-                if len(valid) >= num_samples:
-                    break
+            batch = self.packet_perturbator.perturb(pkt, sigma, remaining)
+            for p in batch:
+                self.packet_enforcer.enforce(p, pkt)
+                if self.checker.check_packet(p):
+                    valid.append(p)
+                    if len(valid) >= num_samples:
+                        break
             total_attempts += remaining
 
         if len(valid) < num_samples:
@@ -79,7 +82,7 @@ class PcapPipeline:
     def generate_neighborhood_from_flow(
         self, flow: ParsedFlow, num_samples: int, sigma: float,
     ) -> list[ParsedFlow]:
-        valid = []
+        valid = [flow]  # unperturbed original is row 0
         total_attempts = 0
         max_total = self.max_retries * num_samples
 

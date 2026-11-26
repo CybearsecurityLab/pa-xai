@@ -168,6 +168,13 @@ class RFWrapper:
         return self.model.predict(X)
 
 
+def _xgb_device(requested: str) -> str:
+    """Use CPU XGBoost when CUDA is requested but unavailable (e.g. macOS)."""
+    if str(requested).startswith("cuda") and not torch.cuda.is_available():
+        return "cpu"
+    return requested
+
+
 class XGBWrapper:
     """Wrapper to provide a unified interface for XGBoost.
 
@@ -184,7 +191,10 @@ class XGBWrapper:
     @staticmethod
     def _to_gpu(X):
         """Move input to GPU via cupy for XGBoost GPU inference."""
-        import cupy as cp
+        try:
+            import cupy as cp
+        except ImportError:  # CPU-only platform (e.g. macOS)
+            return X
         if isinstance(X, np.ndarray):
             return cp.asarray(X)
         return X
@@ -473,7 +483,7 @@ def train_xgb(
         colsample_bytree=config.colsample_bytree,
         n_jobs=config.n_jobs,
         tree_method=config.tree_method,
-        device=config.device,
+        device=_xgb_device(config.device),
         random_state=42,
         objective=objective,
         eval_metric=eval_metric,

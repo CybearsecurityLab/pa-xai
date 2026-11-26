@@ -14,7 +14,6 @@ from pa_xai.core.constraints import ConstraintEnforcer
 from pa_xai.core.result import ExplanationResult
 from pa_xai.core.schemas import (
     DatasetSchema,
-    TCP_PROTOCOL_INT,
     detect_protocol_encoding,
 )
 
@@ -66,13 +65,16 @@ def _extract_class_attributions(shap_values, target: int, n_features: int) -> np
 
 class _ConstrainedKernelExplainer:
     def __init__(self, predict_fn, background, schema, enforcer,
-                 protocol_value, protocol_encoding, tcp_label_value):
+                 protocol_value, protocol_encoding, tcp_label_value,
+                 udp_label_value=None, icmp_label_value=None):
         import shap
         self._schema = schema
         self._enforcer = enforcer
         self._protocol_value = protocol_value
         self._protocol_encoding = protocol_encoding
         self._tcp_label_value = tcp_label_value
+        self._udp_label_value = udp_label_value
+        self._icmp_label_value = icmp_label_value
 
         original_predict = predict_fn
         def constrained_predict(X):
@@ -82,6 +84,7 @@ class _ConstrainedKernelExplainer:
             self._enforcer.enforce(
                 X_clamped, self._protocol_value,
                 self._protocol_encoding, self._tcp_label_value,
+                self._udp_label_value, self._icmp_label_value,
             )
             return original_predict(X_clamped)
 
@@ -113,7 +116,9 @@ class ProtocolAwareSHAP:
         benign_label: int = 0,
         backend: str = "kernel",
         n_background: int = 100,
-        tcp_label_value: int = TCP_PROTOCOL_INT,
+        tcp_label_value: int | float | None = None,
+        udp_label_value: int | float | None = None,
+        icmp_label_value: int | float | None = None,
     ) -> None:
         if backend not in ("kernel", "deep", "tree"):
             raise ValueError(f"backend must be 'kernel', 'deep', or 'tree', got {backend!r}")
@@ -121,6 +126,8 @@ class ProtocolAwareSHAP:
         self.model = model
         self.backend = backend
         self.tcp_label_value = tcp_label_value
+        self.udp_label_value = udp_label_value
+        self.icmp_label_value = icmp_label_value
         self.enforcer = ConstraintEnforcer(schema)
         self._background = _subsample_background(X_train, y_train, n_background, benign_label)
         self._tree_explainer: object | None = None
@@ -296,8 +303,11 @@ class ProtocolAwareSHAP:
         if self.backend == "tree":
             X = x_row.reshape(1, -1)
             if hasattr(self.model, 'get_booster'):
-                import cupy as cp
-                X = cp.asarray(X)
+                try:
+                    import cupy as cp
+                    X = cp.asarray(X)
+                except ImportError:
+                    pass  # CPU-only platform (e.g. macOS): predict on numpy
             return int(self.model.predict(X)[0])
         elif self.backend == "kernel":
             preds = self.model(x_row.reshape(1, -1))
@@ -314,6 +324,7 @@ class ProtocolAwareSHAP:
         explainer = _ConstrainedKernelExplainer(
             self.model, self._background, self.schema, self.enforcer,
             protocol_value, encoding, tcp_val,
+            self.udp_label_value, self.icmp_label_value,
         )
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore")

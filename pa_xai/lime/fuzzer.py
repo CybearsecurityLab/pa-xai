@@ -20,10 +20,8 @@ import numpy as np
 from pa_xai.core.constraints import ConstraintEnforcer
 from pa_xai.core.schemas import (
     DatasetSchema,
-    TCP_PROTOCOL_INT,
-    UDP_PROTOCOL_INT,
-    ICMP_PROTOCOL_INT,
     detect_protocol_encoding,
+    resolve_protocol_labels,
 )
 
 
@@ -41,8 +39,9 @@ class DomainConstraintFuzzer:
         X_train: Training data for protocol and discrete feature sampling.
             If None, all discrete features (including protocol) are held
             fixed at the input value.
-        tcp_label_value: For string-encoded protocol columns, the integer
-            label representing TCP.
+        tcp_label_value, udp_label_value, icmp_label_value: Override the
+            numeric protocol labels.  Defaults depend on the schema's
+            protocol encoding (6/17/1 for integer, 0/1/2 for string).
     """
 
     def __init__(
@@ -106,20 +105,15 @@ class DomainConstraintFuzzer:
     def _resolve_encoding(self, x_row: np.ndarray):
         """Resolve protocol encoding and label values."""
         encoding = self.schema.protocol_encoding
-        tcp_val = TCP_PROTOCOL_INT
-        udp_val = UDP_PROTOCOL_INT
-        icmp_val = ICMP_PROTOCOL_INT
-
-        if self.schema.protocol_index is not None:
-            if encoding == "auto":
-                encoding = detect_protocol_encoding(
-                    x_row, self.schema.protocol_feature, self.schema.feature_names
-                )
-            if encoding == "string":
-                tcp_val = self.tcp_label_value if self.tcp_label_value is not None else TCP_PROTOCOL_INT
-                udp_val = self.udp_label_value if self.udp_label_value is not None else UDP_PROTOCOL_INT
-                icmp_val = self.icmp_label_value if self.icmp_label_value is not None else ICMP_PROTOCOL_INT
-
+        if self.schema.protocol_index is not None and encoding == "auto":
+            encoding = detect_protocol_encoding(
+                x_row, self.schema.protocol_feature, self.schema.feature_names
+            )
+        # Defaults follow the encoding (6/17/1 integer, 0/1/2 string);
+        # explicit constructor values override them.
+        tcp_val, udp_val, icmp_val = resolve_protocol_labels(
+            encoding, self.tcp_label_value, self.udp_label_value, self.icmp_label_value,
+        )
         return encoding, tcp_val, udp_val, icmp_val
 
     def generate(

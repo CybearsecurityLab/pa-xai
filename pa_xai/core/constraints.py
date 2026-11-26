@@ -4,12 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from pa_xai.core.schemas import (
-    DatasetSchema,
-    TCP_PROTOCOL_INT,
-    UDP_PROTOCOL_INT,
-    ICMP_PROTOCOL_INT,
-)
+from pa_xai.core.schemas import DatasetSchema, resolve_protocol_labels
 
 
 class ConstraintEnforcer:
@@ -29,20 +24,22 @@ class ConstraintEnforcer:
         neighborhood: np.ndarray,
         protocol_value: float | None,
         protocol_encoding: str,
-        tcp_label_value: int | float = TCP_PROTOCOL_INT,
-        udp_label_value: int | float = UDP_PROTOCOL_INT,
-        icmp_label_value: int | float = ICMP_PROTOCOL_INT,
+        tcp_label_value: int | float | None = None,
+        udp_label_value: int | float | None = None,
+        icmp_label_value: int | float | None = None,
     ) -> np.ndarray:
         """Apply all constraints in-place and return the neighborhood.
 
         Constraint order:
           1. Fix protocol column to original value
           2. Non-negativity clamping
+          2b. Discrete rounding (before any derived feature reads a
+              discrete operand, so derived values match the rounded inputs)
           3. Hierarchical ordering (min <= mean <= max)
           4. Std <= range (std clamped to max - min)
           5. Cross-feature arithmetic (ratio, sum_ratio, square, equal)
           6. Bounded range clamping
-          7. Discrete rounding
+          7. Discrete rounding again (derived discrete features, e.g. subflow counts)
           8. Protocol-gated TCP feature zeroing
           9. UDP-specific zeroing
           10. ICMP-specific zeroing
@@ -53,14 +50,20 @@ class ConstraintEnforcer:
             neighborhood: Shape (N, D) matrix of perturbed samples.
             protocol_value: The original instance's protocol value, or None.
             protocol_encoding: 'integer' or 'string'.
-            tcp_label_value: The numeric value representing TCP.
-            udp_label_value: The numeric value representing UDP.
-            icmp_label_value: The numeric value representing ICMP.
+            tcp_label_value: Numeric value representing TCP.  Defaults to 6
+                for "integer" encoding and 0 for "string" encoding.
+            udp_label_value: Numeric value representing UDP (17 / 1).
+            icmp_label_value: Numeric value representing ICMP (1 / 2).
 
         Returns:
             The constrained neighborhood (modified in-place).
         """
         s = self.schema
+        tcp_label_value, udp_label_value, icmp_label_value = resolve_protocol_labels(
+            protocol_encoding,
+            tcp_label_value, udp_label_value, icmp_label_value,
+            protocol_value=protocol_value,
+        )
 
         # 1. Fix protocol column
         if s.protocol_index is not None and protocol_value is not None:
@@ -70,6 +73,13 @@ class ConstraintEnforcer:
         if s.non_negative_indices:
             idx = s.non_negative_indices
             neighborhood[:, idx] = np.maximum(0, neighborhood[:, idx])
+
+        # 2b. Round discrete features first so ratios/equalities derived from
+        #     them (e.g. packets/s from packet counts) are computed on the
+        #     values that will actually be emitted.
+        if s.discrete_indices:
+            idx = s.discrete_indices
+            neighborhood[:, idx] = np.round(neighborhood[:, idx])
 
         # 3. Hierarchical: sort so min <= mean <= max (unbiased)
         for max_i, mean_i, min_i in s.hierarchical_index_triples:

@@ -34,10 +34,13 @@ class ProtocolAwareLIME:
         X_train: np.ndarray | None = None,
         tcp_label_value: int | float | None = None,
         ridge_alpha: float = 1.0,
+        udp_label_value: int | float | None = None,
+        icmp_label_value: int | float | None = None,
     ) -> None:
         self.schema = schema
         self.fuzzer = DomainConstraintFuzzer(
             schema, X_train=X_train, tcp_label_value=tcp_label_value,
+            udp_label_value=udp_label_value, icmp_label_value=icmp_label_value,
         )
         self.ridge_alpha = ridge_alpha
 

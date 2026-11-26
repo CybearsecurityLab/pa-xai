@@ -197,6 +197,44 @@ def detect_protocol_encoding(
     return "integer"
 
 
+# Label-encoded (alphabetical) protocol values used by NSL-KDD / UNSW-NB15 native.
+STRING_TCP_LABEL: int = 0
+STRING_UDP_LABEL: int = 1
+STRING_ICMP_LABEL: int = 2
+
+
+def resolve_protocol_labels(
+    encoding: str,
+    tcp: float | None = None,
+    udp: float | None = None,
+    icmp: float | None = None,
+    protocol_value: float | None = None,
+) -> tuple[float, float, float]:
+    """Return the (tcp, udp, icmp) numeric labels for a protocol encoding.
+
+    Explicit ``tcp``/``udp``/``icmp`` values win.  Otherwise the defaults
+    follow the encoding: IANA numbers (6, 17, 1) for "integer" and the
+    alphabetical label-encoding (0, 1, 2) for "string".  For "auto" the
+    encoding is guessed from ``protocol_value`` with the same rule as
+    :func:`detect_protocol_encoding`.
+    """
+    if encoding == "auto":
+        encoding = (
+            "string"
+            if protocol_value is not None and float(protocol_value) in _STRING_ENCODED_PROTOCOL_SENTINEL
+            else "integer"
+        )
+    if encoding == "string":
+        defaults = (STRING_TCP_LABEL, STRING_UDP_LABEL, STRING_ICMP_LABEL)
+    else:
+        defaults = (TCP_PROTOCOL_INT, UDP_PROTOCOL_INT, ICMP_PROTOCOL_INT)
+    return (
+        defaults[0] if tcp is None else tcp,
+        defaults[1] if udp is None else udp,
+        defaults[2] if icmp is None else icmp,
+    )
+
+
 def _is_tcp(protocol_value: float, encoding: str, tcp_int: int = TCP_PROTOCOL_INT) -> bool:
     """Return True if the given protocol value represents TCP.
 

@@ -44,18 +44,12 @@ def get_protocol_valid_baseline(
 
     candidates = X_train[mask]
     if len(candidates) == 0:
-        # Fall back to all benign samples regardless of protocol
-        import warnings
-        warnings.warn(
-            "No benign samples with matching protocol found. "
-            "Falling back to nearest benign sample across all protocols.",
-            stacklevel=2,
+        # A baseline from another protocol is not protocol-valid (e.g. a UDP
+        # flow paired with a TCP reference), so refuse rather than fall back.
+        raise ValueError(
+            "No benign samples with a matching protocol found in the "
+            "training data; cannot build a protocol-valid baseline."
         )
-        candidates = X_train[benign_mask]
-        if len(candidates) == 0:
-            raise ValueError(
-                "No benign samples found in training data at all."
-            )
 
     if len(candidates) < 10:
         import warnings
@@ -80,11 +74,11 @@ def get_protocol_valid_baseline(
         protocol_value = None
         if schema.protocol_index is not None:
             protocol_value = baseline[schema.protocol_index]
-        enforcer.enforce(
+        baseline = enforcer.enforce(
             baseline.reshape(1, -1),
             protocol_value=protocol_value,
             protocol_encoding=schema.protocol_encoding,
-        )
+        )[0]
         return baseline
     else:
         raise ValueError(f"Unknown strategy: {strategy!r}. Use 'nearest' or 'median_k'.")

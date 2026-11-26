@@ -167,7 +167,11 @@ class ProtocolAwareIG:
         forward_model = self._get_forward_model()
 
         attributions = torch.zeros_like(x_tensor)
-        disc_indices = self.schema.discrete_indices
+        # The protocol column is categorical even if a custom schema does not
+        # list it under discrete_features; never interpolate through it.
+        disc_indices = sorted(set(self.schema.discrete_indices) | (
+            {self.schema.protocol_index} if self.schema.protocol_index is not None else set()
+        ))
         cont_indices = [i for i in range(len(x_row)) if i not in disc_indices]
 
         # ==================================================
@@ -213,7 +217,7 @@ class ProtocolAwareIG:
             discrete_diff = F_input - F_mixed
             changed = [
                 idx for idx in disc_indices
-                if x_row[idx] != baseline_tensor[idx].item()
+                if x_tensor[idx].item() != baseline_tensor[idx].item()
             ]
             if changed:
                 per_feature = discrete_diff / len(changed)

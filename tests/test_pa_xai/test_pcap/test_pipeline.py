@@ -72,3 +72,21 @@ def test_pipeline_generate_flow_neighborhood():
     for f in results:
         assert isinstance(f, ParsedFlow)
         assert f.protocol == "tcp"
+
+
+def test_packet_neighborhood_row0_is_the_original():
+    from pa_xai.pcap.pipeline import PcapPipeline
+
+    pkt = _make_tcp_packet()
+    results = PcapPipeline().generate_neighborhood_from_packets([pkt], num_samples=20, sigma=5.0)
+    assert results[0].tcp_seq == pkt.tcp_seq
+    assert results[0].tcp_flags == pkt.tcp_flags
+    assert results[0].ip_ttl == pkt.ip_ttl
+
+
+def test_flow_neighborhood_row0_is_the_original():
+    from pa_xai.pcap.pipeline import PcapPipeline
+
+    flow = _make_flow()
+    results = PcapPipeline().generate_neighborhood_from_flow(flow, num_samples=5, sigma=5.0)
+    assert [p.tcp_seq for p in results[0].packets] == [p.tcp_seq for p in flow.packets]
