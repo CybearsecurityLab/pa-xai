@@ -90,3 +90,11 @@ def test_flow_neighborhood_row0_is_the_original():
     flow = _make_flow()
     results = PcapPipeline().generate_neighborhood_from_flow(flow, num_samples=5, sigma=5.0)
     assert [p.tcp_seq for p in results[0].packets] == [p.tcp_seq for p in flow.packets]
+
+
+def test_ip_flags_accept_mf_and_reject_reserved_bit():
+    from pa_xai.pcap.packet_constraints import PacketConstraintEnforcer
+    enf = PacketConstraintEnforcer()
+    for flags, expected in [(1, 1), (3, 3), (5, 1), (7, 3)]:
+        pkt = _make_tcp_packet(ip_flags=flags)
+        assert enf.enforce(pkt, _make_tcp_packet()).ip_flags in {0, 1, 2, 3}

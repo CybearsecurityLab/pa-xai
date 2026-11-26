@@ -98,6 +98,7 @@ class ProtocolAwareIG:
         self.multiply_by_inputs = multiply_by_inputs
         self.use_softmax = use_softmax
 
+        schema.check_width(np.asarray(X_train).shape[1])
         self._baselines = self._precompute_baselines(X_train, batch_size)
 
     def _get_device(self) -> torch.device:

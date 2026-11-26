@@ -116,6 +116,20 @@ class DatasetSchema:
     connection_only_indices: list[int] = field(init=False)
     duplicate_index_pairs: list[tuple[int, int]] = field(init=False)
 
+    def check_width(self, n_columns: int) -> None:
+        """Raise if data has a different number of columns than the schema.
+
+        Schemas index columns positionally, so data whose layout differs
+        (e.g. a one-hot encoded NSL-KDD) would silently have the wrong
+        columns constrained.
+        """
+        if n_columns != len(self.feature_names):
+            raise ValueError(
+                f"Schema {self.name!r} describes {len(self.feature_names)} features "
+                f"but the data has {n_columns} columns; the column layout must "
+                f"match the schema's feature_names exactly."
+            )
+
     def __post_init__(self) -> None:
         valid_encodings = {"integer", "string", "auto"}
         if self.protocol_encoding not in valid_encodings:

@@ -132,7 +132,19 @@ An audit of the engine after the experiments were run fixed these defects (regre
 - **Protocol-valid baseline.** `get_protocol_valid_baseline` fell back to a benign flow of a different protocol when none matched, contrary to its documentation. It now raises `ValueError`. The `median_k` strategy also returned the unconstrained median; it now returns the enforced vector.
 - **Integrated Gradients.** The protocol column is always treated as discrete, so IG never interpolates through it, even when a custom schema omits it from `discrete_features`.
 - **PCAP neighbourhoods.** The unperturbed packet or flow is now row 0, which the LIME surrogate uses as the query, and the neighbourhood is built around the explained packet rather than all packets.
+- **Schema/column mismatch.** Schemas index columns positionally. Enforcers and IG/DeepLIFT now raise `ValueError` when the data width differs from the schema, instead of silently constraining the wrong columns (the one-hot NSL-KDD layout produced by `experiments/commons/data_loader.py` is 100+ columns against a 41-column schema).
+- **PCAP parsing.** Flow packet indices from stackforge were applied to a filtered packet list, so flows could pick up the wrong packets when the capture held non-IPv4 or non-TCP/UDP/ICMP packets. IPv4 flag validation now allows MF and treats only the reserved bit as invalid. A 0-d NumPy `sigma` no longer crashes the fuzzer, and a single-output `predict_fn` no longer breaks kernel-SHAP target selection.
 - **Tree SHAP on CPU.** `_predict_target` imported CuPy unconditionally and failed without a GPU.
+
+## Known limitations of the current code
+
+These were found in an engine audit and are not fixed yet; they affect how far the invariance claim holds for each method.
+
+- The experiment scripts pass MinMax-scaled features to the PA explainers, while the constraint enforcer assumes raw units (rounding, ratios, protocol numbers). The PA methods need raw-space inputs with a scaler wrapped around the model.
+- The NSL-KDD experiments use a one-hot layout that does not match the 41-column `NSL_KDD` schema (the new width check makes this fail loudly).
+- PA-IG and PA-DeepLIFT choose a minimum-logit baseline over all protocols and interpolate continuous features without enforcing constraints, so intermediate path points can be rule-invalid. `get_protocol_valid_baseline` exists but is not wired in.
+- The tree and deep SHAP backends do not enforce constraints; only the kernel backend does, and it fixes the protocol column to the explained flow's value.
+- `Init_Win_bytes_*` are clamped to [0, 65535] and zeroed for non-TCP flows, whereas CICFlowMeter encodes "absent" as -1.
 
 ## Scope
 

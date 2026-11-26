@@ -62,13 +62,21 @@ class PcapParser:
     """Read a PCAP file using stackforge and produce ParsedPacket/ParsedFlow objects."""
 
     def parse_packets(self, pcap_path: str) -> list[ParsedPacket]:
-        """Read PCAP, return list of ParsedPacket (one per IP packet)."""
+        """Read PCAP, return list of ParsedPacket (one per TCP/UDP/ICMP-over-IPv4 packet)."""
+        return list(self._parse_indexed(pcap_path).values())
+
+    def _parse_indexed(self, pcap_path: str) -> dict[int, ParsedPacket]:
+        """Parse a PCAP, keyed by each packet's index in the raw capture.
+
+        Packets that are skipped (non-IPv4, non TCP/UDP/ICMP) leave gaps, so
+        stackforge's raw flow indices can be mapped without drifting.
+        """
         import stackforge
         LK = stackforge.LayerKind
 
         raw_packets = stackforge.rdpcap(pcap_path)
-        result = []
-        for pcap_pkt in raw_packets:
+        result: dict[int, ParsedPacket] = {}
+        for raw_idx, pcap_pkt in enumerate(raw_packets):
             inner = pcap_pkt.packet
             if not inner.has_layer(LK.Ipv4):
                 continue
@@ -112,7 +120,7 @@ class PcapParser:
             else:
                 continue  # Skip non-TCP/UDP/ICMP
 
-            result.append(ParsedPacket(
+            result[raw_idx] = ParsedPacket(
                 raw_packet=inner,
                 protocol=protocol,
                 ip_ttl=ip_ttl,
@@ -125,14 +133,14 @@ class PcapParser:
                 icmp_code=icmp_code,
                 timestamp=timestamp,
                 payload_size=payload_size,
-            ))
+            )
         return result
 
     def parse_flows(self, pcap_path: str) -> list[ParsedFlow]:
         """Read PCAP, extract bidirectional flows, return list of ParsedFlow."""
         import stackforge
 
-        packets = self.parse_packets(pcap_path)
+        packets = self._parse_indexed(pcap_path)
         convos = stackforge.extract_flows(pcap_path)
 
         result = []
@@ -140,8 +148,9 @@ class PcapParser:
             proto = conv.protocol.lower()
             flow_pkts = []
             for idx in conv.packet_indices:
-                if idx < len(packets):
-                    flow_pkts.append(packets[idx])
+                pkt = packets.get(idx)
+                if pkt is not None:
+                    flow_pkts.append(pkt)
             if not flow_pkts:
                 continue
 

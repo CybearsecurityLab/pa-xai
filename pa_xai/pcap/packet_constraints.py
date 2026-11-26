@@ -16,7 +16,8 @@ VALID_ICMP_CODES: dict[int, set[int]] = {
     12: {0, 1, 2},
 }
 
-VALID_IP_FLAGS = {0, 2, 4}
+# 3-bit IPv4 flags field: bit0 MF (1), bit1 DF (2), bit2 reserved (must be 0).
+VALID_IP_FLAGS = {0, 1, 2, 3}
 
 # TCP flag bits
 FIN = 0x01

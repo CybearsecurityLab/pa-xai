@@ -59,6 +59,7 @@ class ConstraintEnforcer:
             The constrained neighborhood (modified in-place).
         """
         s = self.schema
+        s.check_width(neighborhood.shape[1])
         tcp_label_value, udp_label_value, icmp_label_value = resolve_protocol_labels(
             protocol_encoding,
             tcp_label_value, udp_label_value, icmp_label_value,

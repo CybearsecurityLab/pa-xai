@@ -87,6 +87,7 @@ class ProtocolAwareDeepLIFT:
 
         # Precompute one baseline per output class: the training sample
         # whose logit for that class is closest to zero.
+        schema.check_width(np.asarray(X_train).shape[1])
         self._baselines = self._precompute_baselines(X_train, batch_size)
 
     def _get_device(self) -> torch.device:

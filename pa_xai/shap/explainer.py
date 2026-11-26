@@ -310,7 +310,9 @@ class ProtocolAwareSHAP:
                     pass  # CPU-only platform (e.g. macOS): predict on numpy
             return int(self.model.predict(X)[0])
         elif self.backend == "kernel":
-            preds = self.model(x_row.reshape(1, -1))
+            preds = np.asarray(self.model(x_row.reshape(1, -1)))
+            if preds.ndim == 1 or preds.shape[-1] == 1:
+                return 0  # single-output predict_fn: only one column to explain
             return int(np.argmax(preds[0]))
         else:
             with torch.no_grad():

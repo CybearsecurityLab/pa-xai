@@ -68,3 +68,19 @@ def test_ig_never_interpolates_protocol_column():
     protos = torch.cat(seen).unique().tolist()
     assert set(protos) <= {6.0, 17.0}, protos
     assert abs(res.convergence_delta) < 1e-3
+
+
+def test_schema_width_mismatch_raises():
+    """A layout that differs from the schema (e.g. one-hot NSL-KDD) must not be silently constrained."""
+    enf = ConstraintEnforcer(NSL_KDD)
+    wrong = np.zeros((3, len(NSL_KDD.feature_names) + 80))
+    with pytest.raises(ValueError, match="columns"):
+        enf.enforce(wrong, 0, "string")
+
+
+def test_fuzzer_accepts_zero_dim_sigma():
+    from pa_xai.lime.fuzzer import DomainConstraintFuzzer
+    x = np.full(len(CIC_IDS_2017.feature_names), 3.0)
+    x[CIC_IDS_2017.protocol_index] = 6
+    out = DomainConstraintFuzzer(CIC_IDS_2017).generate(x, 5, np.array(0.1))
+    assert out.shape == (5, len(x))

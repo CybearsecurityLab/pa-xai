@@ -155,8 +155,8 @@ class DomainConstraintFuzzer:
 
         # --- Continuous features: Gaussian perturbation ---
         if cont_indices:
-            if np.isscalar(sigma):
-                noise = np.random.normal(0, sigma, (num_samples, len(cont_indices)))
+            if np.ndim(sigma) == 0:
+                noise = np.random.normal(0, float(sigma), (num_samples, len(cont_indices)))
             else:
                 sigma_arr = np.asarray(sigma)
                 noise = np.random.normal(0, sigma_arr[cont_indices], (num_samples, len(cont_indices)))
