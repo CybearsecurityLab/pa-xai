@@ -155,3 +155,34 @@ class ConstraintEnforcer:
             neighborhood[:, idx_b] = neighborhood[:, idx_a]
 
         return neighborhood
+
+    def enforce_by_row_protocol(
+        self,
+        neighborhood: np.ndarray,
+        protocol_encoding: str,
+        tcp_label_value: int | float | None = None,
+        udp_label_value: int | float | None = None,
+        icmp_label_value: int | float | None = None,
+    ) -> np.ndarray:
+        """Enforce constraints in place, each row under its own protocol.
+
+        Unlike :meth:`enforce`, the protocol column is not overwritten: rows
+        that mix protocols (SHAP coalitions, perturbations) are repaired with
+        the rules of the protocol they carry.
+        """
+        s = self.schema
+        if s.protocol_index is None:
+            return self.enforce(
+                neighborhood, None, protocol_encoding,
+                tcp_label_value, udp_label_value, icmp_label_value,
+            )
+        col = neighborhood[:, s.protocol_index].copy()
+        for proto in np.unique(col):
+            mask = col == proto
+            group = neighborhood[mask]
+            self.enforce(
+                group, proto, protocol_encoding,
+                tcp_label_value, udp_label_value, icmp_label_value,
+            )
+            neighborhood[mask] = group
+        return neighborhood

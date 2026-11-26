@@ -11,6 +11,8 @@ import torch
 import torch.nn as nn
 
 from pa_xai.core.result import ExplanationResult
+from pa_xai.core.baseline import get_protocol_valid_baseline
+from pa_xai.core.scaling import RawSpace
 from pa_xai.core.schemas import DatasetSchema
 
 
@@ -57,8 +59,13 @@ class ProtocolAwareDeepLIFT:
     DeepLIFT paper's guidance on near-zero-output baselines).  This
     is deterministic and requires no per-explanation forward passes.
 
-    DeepLIFT evaluates only two points (baseline and input), so no
-    path interpolation or constraint enforcement is needed.
+    DeepLIFT evaluates only two points (baseline and input), so no path
+    interpolation is needed.  By default the baseline is the min-logit
+    training row over all protocols, which may belong to a different
+    protocol than the explained flow.  With ``protocol_valid=True`` (needs
+    ``y_train``) the baseline is instead the nearest benign training flow of
+    the explained flow's protocol, so both evaluated points are rule-valid.
+    Pass the fitted ``scaler`` if the model was trained on scaled inputs.
     """
 
     def __init__(
@@ -69,9 +76,21 @@ class ProtocolAwareDeepLIFT:
         multiply_by_inputs: bool = True,
         eps: float = 1e-10,
         batch_size: int = 512,
+        y_train: np.ndarray | None = None,
+        protocol_valid: bool = False,
+        scaler=None,
+        benign_label: int = 0,
     ) -> None:
         self.schema = schema
         self.model = model
+        self.protocol_valid = protocol_valid
+        self.space = RawSpace(scaler)
+        self.benign_label = benign_label
+        if protocol_valid:
+            if y_train is None:
+                raise ValueError("protocol_valid=True requires y_train")
+            self._X_train_raw = self.space.to_raw(X_train)
+            self._y_train = np.asarray(y_train)
         unsupported = [
             type(m).__name__ for m in model.modules()
             if isinstance(m, _DEEPLIFT_UNSUPPORTED_COMMON)
@@ -143,7 +162,15 @@ class ProtocolAwareDeepLIFT:
                 logits = self.model(x_tensor)
                 target = int(torch.argmax(logits, dim=1).item())
 
-        baseline = self._baselines[target]
+        if self.protocol_valid:
+            x_raw = self.space.to_raw(np.asarray(x_row)[None, :])[0]
+            base_raw = get_protocol_valid_baseline(
+                x_raw, self._X_train_raw, self._y_train, self.schema,
+                benign_label=self.benign_label,
+            )
+            baseline = self.space.to_scaled(base_raw[None, :])[0].astype(np.float32)
+        else:
+            baseline = self._baselines[target]
         baseline_tensor = torch.tensor(baseline, dtype=torch.float32, device=device).unsqueeze(0).requires_grad_(True)
 
         model_clone = copy.deepcopy(self.model).to(device)

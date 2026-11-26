@@ -9,6 +9,7 @@ from sklearn.preprocessing import StandardScaler
 
 from pa_xai.lime.fuzzer import DomainConstraintFuzzer
 from pa_xai.core.result import ExplanationResult
+from pa_xai.core.scaling import RawSpace
 from pa_xai.core.schemas import DatasetSchema
 
 
@@ -26,6 +27,12 @@ class ProtocolAwareLIME:
         tcp_label_value: For string-encoded protocol columns, the label-encoded
             integer representing TCP.
         ridge_alpha: Regularization strength for the Ridge surrogate.
+        scaler: Optional fitted affine scaler (e.g. ``MinMaxScaler``) the model
+            was trained with.  If given, ``x_row``, ``X_train`` and
+            ``predict_fn`` are in scaled space: the neighbourhood is fuzzed and
+            constrained in raw units, then scaled before prediction, and
+            ``sigma`` is in scaled units.  Without it, inputs are assumed to
+            already be in raw units, which the constraint rules require.
     """
 
     def __init__(
@@ -36,8 +43,12 @@ class ProtocolAwareLIME:
         ridge_alpha: float = 1.0,
         udp_label_value: int | float | None = None,
         icmp_label_value: int | float | None = None,
+        scaler=None,
     ) -> None:
         self.schema = schema
+        self.space = RawSpace(scaler)
+        if X_train is not None:
+            X_train = self.space.to_raw(X_train)
         self.fuzzer = DomainConstraintFuzzer(
             schema, X_train=X_train, tcp_label_value=tcp_label_value,
             udp_label_value=udp_label_value, icmp_label_value=icmp_label_value,
@@ -67,9 +78,18 @@ class ProtocolAwareLIME:
             ExplanationResult with attributions, fidelity, feature names.
         """
         d = len(x_row)
+        self.schema.check_width(d)
 
-        # 1. Generate constrained neighborhood
-        neighborhood = self.fuzzer.generate(x_row, num_samples, sigma)
+        # 1. Generate constrained neighborhood (raw units), then map to the
+        #    model's space so prediction, distances and the surrogate all use
+        #    the same scaled coordinates.
+        sigma_raw = sigma
+        if self.space.active:
+            sigma_raw = np.asarray(sigma, dtype=np.float64) * self.space.raw_per_scaled_unit(d)
+        neighborhood_raw = self.fuzzer.generate(
+            self.space.to_raw(x_row), num_samples, sigma_raw,
+        )
+        neighborhood = self.space.to_scaled(neighborhood_raw)
 
         # 2. Get black-box predictions
         raw_preds = predict_fn(neighborhood)

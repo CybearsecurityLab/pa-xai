@@ -12,6 +12,7 @@ import torch.nn as nn
 
 from pa_xai.core.constraints import ConstraintEnforcer
 from pa_xai.core.result import ExplanationResult
+from pa_xai.core.scaling import RawSpace
 from pa_xai.core.schemas import (
     DatasetSchema,
     detect_protocol_encoding,
@@ -66,8 +67,9 @@ def _extract_class_attributions(shap_values, target: int, n_features: int) -> np
 class _ConstrainedKernelExplainer:
     def __init__(self, predict_fn, background, schema, enforcer,
                  protocol_value, protocol_encoding, tcp_label_value,
-                 udp_label_value=None, icmp_label_value=None):
+                 udp_label_value=None, icmp_label_value=None, space=None):
         import shap
+        space = space or RawSpace()
         self._schema = schema
         self._enforcer = enforcer
         self._protocol_value = protocol_value
@@ -78,15 +80,18 @@ class _ConstrainedKernelExplainer:
 
         original_predict = predict_fn
         def constrained_predict(X):
-            X_clamped = X.copy()
-            if len(X_clamped.shape) == 1:
-                X_clamped = X_clamped.reshape(1, -1)
-            self._enforcer.enforce(
-                X_clamped, self._protocol_value,
-                self._protocol_encoding, self._tcp_label_value,
+            X_arr = np.asarray(X, dtype=np.float64)
+            if X_arr.ndim == 1:
+                X_arr = X_arr.reshape(1, -1)
+            # Coalition rows mix x with background rows: repair each row under
+            # the protocol it carries (the protocol column is not overwritten),
+            # in raw units, then hand the model scaled values.
+            X_raw = space.to_raw(X_arr).copy()
+            self._enforcer.enforce_by_row_protocol(
+                X_raw, self._protocol_encoding, self._tcp_label_value,
                 self._udp_label_value, self._icmp_label_value,
             )
-            return original_predict(X_clamped)
+            return original_predict(space.to_scaled(X_raw))
 
         self._explainer = shap.KernelExplainer(constrained_predict, background)
 
@@ -119,12 +124,30 @@ class ProtocolAwareSHAP:
         tcp_label_value: int | float | None = None,
         udp_label_value: int | float | None = None,
         icmp_label_value: int | float | None = None,
+        scaler=None,
+        protocol_matched_background: bool = False,
     ) -> None:
         if backend not in ("kernel", "deep", "tree"):
             raise ValueError(f"backend must be 'kernel', 'deep', or 'tree', got {backend!r}")
         self.schema = schema
+        schema.check_width(np.asarray(X_train).shape[1])
+        self.space = RawSpace(scaler)
+        self.protocol_matched_background = protocol_matched_background
+        self._X_train = np.asarray(X_train)
+        self._y_train = np.asarray(y_train)
+        self._benign_label = benign_label
         self.model = model
         self.backend = backend
+        if backend in ("tree", "deep"):
+            import warnings
+            warnings.warn(
+                f"ProtocolAwareSHAP backend {backend!r} does not enforce protocol "
+                "constraints on the coalition points it evaluates; only the "
+                "'kernel' backend confines queries to the rule-valid set. Use "
+                "protocol_matched_background=True to at least keep the "
+                "background in the explained flow's protocol.",
+                stacklevel=2,
+            )
         self.tcp_label_value = tcp_label_value
         self.udp_label_value = udp_label_value
         self.icmp_label_value = icmp_label_value
@@ -287,15 +310,44 @@ class ProtocolAwareSHAP:
         XGBTreeModelLoader._base_score_patched = True
         XGBTreeModelLoader.__init__ = _patched_init
 
+    def _background_for(self, x_row) -> np.ndarray:
+        """Background for one explanation.
+
+        With ``protocol_matched_background`` the benign background is drawn
+        from flows of the same protocol as ``x_row``, so x/background hybrids
+        never cross protocols.  Falls back to an error if none exist.
+        """
+        s = self.schema
+        if not self.protocol_matched_background or s.protocol_index is None:
+            return self._background
+        proto = np.asarray(x_row)[s.protocol_index]
+        key = float(proto)
+        cache = self.__dict__.setdefault("_matched_bg", {})
+        if key not in cache:
+            mask = (self._y_train == self._benign_label) & (self._X_train[:, s.protocol_index] == proto)
+            cand = self._X_train[mask]
+            if len(cand) == 0:
+                raise ValueError(
+                    "No benign training flows share the explained flow's protocol; "
+                    "cannot build a protocol-matched SHAP background."
+                )
+            n_bg = len(self._background)
+            if len(cand) > n_bg:
+                idx = np.random.RandomState(42).choice(len(cand), size=n_bg, replace=False)
+                cand = cand[idx]
+            cache[key] = cand
+        return cache[key]
+
     def _resolve_protocol_params(self, x_row):
         encoding = self.schema.protocol_encoding
         protocol_value = None
         tcp_val = self.tcp_label_value
         if self.schema.protocol_index is not None:
-            protocol_value = x_row[self.schema.protocol_index]
+            x_raw = self.space.to_raw(np.asarray(x_row)[None, :])[0]
+            protocol_value = x_raw[self.schema.protocol_index]
             if encoding == "auto":
                 encoding = detect_protocol_encoding(
-                    x_row, self.schema.protocol_feature, self.schema.feature_names
+                    x_raw, self.schema.protocol_feature, self.schema.feature_names
                 )
         return protocol_value, encoding, tcp_val
 
@@ -324,9 +376,9 @@ class ProtocolAwareSHAP:
     def _explain_kernel(self, x_row, target, nsamples):
         protocol_value, encoding, tcp_val = self._resolve_protocol_params(x_row)
         explainer = _ConstrainedKernelExplainer(
-            self.model, self._background, self.schema, self.enforcer,
+            self.model, self._background_for(x_row), self.schema, self.enforcer,
             protocol_value, encoding, tcp_val,
-            self.udp_label_value, self.icmp_label_value,
+            self.udp_label_value, self.icmp_label_value, space=self.space,
         )
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore")
@@ -341,7 +393,7 @@ class ProtocolAwareSHAP:
         import shap
         device = next(self.model.parameters()).device
         model_clone = copy.deepcopy(self.model).to(device)
-        bg_tensor = torch.tensor(self._background, dtype=torch.float32).to(device)
+        bg_tensor = torch.tensor(self._background_for(x_row), dtype=torch.float32).to(device)
         base_model = model_clone.module if isinstance(model_clone, torch.nn.DataParallel) else model_clone
         base_model.eval()
         use_gradient = _has_rnn_modules(base_model)
@@ -376,20 +428,29 @@ class ProtocolAwareSHAP:
         expected_value = float(ev[target]) if isinstance(ev, (list, np.ndarray)) else float(ev)
         return attributions, expected_value
 
-    def _get_tree_explainer(self):
-        """Get or create a cached TreeExplainer."""
+    def _get_tree_explainer(self, x_row=None):
+        """Get or create a cached TreeExplainer (one per protocol if matched)."""
         import shap
-        if self._tree_explainer is None:
-            with warnings.catch_warnings():
-                warnings.filterwarnings("ignore")
-                self._tree_explainer = shap.TreeExplainer(
-                    self.model, data=self._background,
-                    feature_perturbation="interventional",
-                )
-        return self._tree_explainer
+        matched = x_row is not None and self.protocol_matched_background \
+            and self.schema.protocol_index is not None
+        key = float(np.asarray(x_row)[self.schema.protocol_index]) if matched else None
+        cache = self.__dict__.setdefault("_tree_cache", {})
+        if key in cache:
+            return cache[key]
+        background = self._background_for(x_row) if matched else self._background
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore")
+            explainer = shap.TreeExplainer(
+                self.model, data=background,
+                feature_perturbation="interventional",
+            )
+        cache[key] = explainer
+        if key is None:
+            self._tree_explainer = explainer
+        return explainer
 
     def _explain_tree(self, x_row, target):
-        explainer = self._get_tree_explainer()
+        explainer = self._get_tree_explainer(x_row)
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore")
             shap_values = explainer.shap_values(x_row.reshape(1, -1), check_additivity=False)

@@ -50,8 +50,15 @@ def semantic_robustness(
 
     scores = []
     for _ in range(n_iter):
-        mutated = fuzzer.generate(x_row, num_samples=2, sigma=epsilon)
-        x_mut = mutated[1]
+        space = getattr(explainer, "space", None)
+        if space is not None and space.active:
+            # Mutate in raw units (where the rules live), hand back scaled.
+            sigma_raw = epsilon * space.raw_per_scaled_unit(len(x_row))
+            mutated = fuzzer.generate(space.to_raw(x_row), num_samples=2, sigma=sigma_raw)
+            x_mut = space.to_scaled(mutated[1])
+        else:
+            mutated = fuzzer.generate(x_row, num_samples=2, sigma=epsilon)
+            x_mut = mutated[1]
 
         mut_result = explainer.explain_instance(x_mut, **explain_kwargs)
         corr, _ = spearmanr(base_attr, mut_result.attributions)

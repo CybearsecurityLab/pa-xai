@@ -136,15 +136,30 @@ An audit of the engine after the experiments were run fixed these defects (regre
 - **PCAP parsing.** Flow packet indices from stackforge were applied to a filtered packet list, so flows could pick up the wrong packets when the capture held non-IPv4 or non-TCP/UDP/ICMP packets. IPv4 flag validation now allows MF and treats only the reserved bit as invalid. A 0-d NumPy `sigma` no longer crashes the fuzzer, and a single-output `predict_fn` no longer breaks kernel-SHAP target selection.
 - **Tree SHAP on CPU.** `_predict_target` imported CuPy unconditionally and failed without a GPU.
 
-## Known limitations of the current code
+## Raw-space and protocol-valid modes
 
-These were found in an engine audit and are not fixed yet; they affect how far the invariance claim holds for each method.
+The constraint rules are in raw feature units. The experiment scripts, however, train on MinMax-scaled features, so the engine now accepts the fitted scaler and works in raw space internally. The new options are opt-in and default to the previous behaviour, so existing calls and the published results are unchanged.
 
-- The experiment scripts pass MinMax-scaled features to the PA explainers, while the constraint enforcer assumes raw units (rounding, ratios, protocol numbers). The PA methods need raw-space inputs with a scaler wrapped around the model.
-- The NSL-KDD experiments use a one-hot layout that does not match the 41-column `NSL_KDD` schema (the new width check makes this fail loudly).
-- PA-IG and PA-DeepLIFT choose a minimum-logit baseline over all protocols and interpolate continuous features without enforcing constraints, so intermediate path points can be rule-invalid. `get_protocol_valid_baseline` exists but is not wired in.
-- The tree and deep SHAP backends do not enforce constraints; only the kernel backend does, and it fixes the protocol column to the explained flow's value.
+```python
+from pa_xai import ProtocolAwareLIME, ProtocolAwareSHAP, ProtocolAwareIG, ProtocolAwareDeepLIFT
+
+lime = ProtocolAwareLIME(schema, X_train=X_scaled, scaler=scaler)             # sigma in scaled units
+shap = ProtocolAwareSHAP(schema, predict_fn, X_scaled, y, backend="kernel", scaler=scaler)
+ig   = ProtocolAwareIG(schema, model, X_scaled, y_train=y, protocol_valid=True, scaler=scaler)
+dl   = ProtocolAwareDeepLIFT(schema, model, X_scaled, y_train=y, protocol_valid=True, scaler=scaler)
+```
+
+- `scaler`: any fitted affine scaler. Neighbourhoods and paths are repaired in raw units and the model sees scaled values.
+- `protocol_valid=True` (IG, DeepLIFT): the baseline is the nearest benign flow of the explained flow's protocol, and IG repairs every path point with the constraint enforcer. Completeness then holds only approximately; `convergence_delta` reports the residual.
+- Kernel SHAP repairs each coalition row under its own protocol instead of overwriting the protocol column, so the protocol feature can receive attribution.
+- `protocol_matched_background=True` (SHAP): restricts the background to benign flows of the explained flow's protocol. The tree and deep backends do not enforce constraints and now warn about it; only the kernel backend confines queries to the rule-valid set.
+
+## Known limitations
+
+- The experiment scripts still use the old call pattern (scaled inputs, default baselines), so the stored results correspond to it.
+- The NSL-KDD experiments use a one-hot layout that does not match the 41-column `NSL_KDD` schema. The new width check makes this fail loudly instead of constraining the wrong columns; a one-hot schema is still needed.
 - `Init_Win_bytes_*` are clamped to [0, 65535] and zeroed for non-TCP flows, whereas CICFlowMeter encodes "absent" as -1.
+- LIME's kernel uses Euclidean distance in the explainer's coordinates; on unscaled raw features with large ranges almost all weights underflow. Use the `scaler` option (scaled coordinates) in that case.
 
 ## Scope
 

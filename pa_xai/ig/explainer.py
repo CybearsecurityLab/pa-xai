@@ -22,6 +22,9 @@ import torch
 import torch.nn as nn
 
 from pa_xai.core.result import ExplanationResult
+from pa_xai.core.baseline import get_protocol_valid_baseline
+from pa_xai.core.constraints import ConstraintEnforcer
+from pa_xai.core.scaling import RawSpace
 from pa_xai.core.schemas import DatasetSchema
 
 
@@ -82,6 +85,19 @@ class ProtocolAwareIG:
     This avoids evaluating the model on impossible intermediate states
     (e.g. protocol_type=2.6, SYN_flag=0.4) and guarantees the
     completeness axiom: ``sum(attributions) == F(input) - F(baseline)``.
+
+    **Protocol-valid mode** (``protocol_valid=True``, needs ``y_train``):
+    the baseline is the nearest benign training flow *of the explained
+    flow's protocol* (``get_protocol_valid_baseline``), and every model
+    query on the path (continuous interpolation and the mixed point) is
+    first repaired by the ConstraintEnforcer in raw units, so no rule-invalid
+    point is evaluated.  Gradients are taken at the repaired points, so
+    completeness then holds only approximately; ``convergence_delta`` reports
+    the residual.  The default (``False``) keeps the original min-logit
+    baselines and unconstrained paths.
+
+    If the model was trained on scaled inputs, pass the fitted ``scaler`` so
+    repairs happen in raw units.
     """
 
     def __init__(
@@ -92,11 +108,24 @@ class ProtocolAwareIG:
         multiply_by_inputs: bool = True,
         use_softmax: bool = True,
         batch_size: int = 512,
+        y_train: np.ndarray | None = None,
+        protocol_valid: bool = False,
+        scaler=None,
+        benign_label: int = 0,
     ) -> None:
         self.schema = schema
         self.model = model
         self.multiply_by_inputs = multiply_by_inputs
         self.use_softmax = use_softmax
+        self.protocol_valid = protocol_valid
+        self.space = RawSpace(scaler)
+        self.benign_label = benign_label
+        self._enforcer = ConstraintEnforcer(schema)
+        if protocol_valid:
+            if y_train is None:
+                raise ValueError("protocol_valid=True requires y_train")
+            self._X_train_raw = self.space.to_raw(X_train)
+            self._y_train = np.asarray(y_train)
 
         schema.check_width(np.asarray(X_train).shape[1])
         self._baselines = self._precompute_baselines(X_train, batch_size)
@@ -145,6 +174,14 @@ class ProtocolAwareIG:
         m.eval()
         return m
 
+    def _repair(self, points: torch.Tensor) -> torch.Tensor:
+        """Project model-space points onto the rule-valid set (raw-unit rules)."""
+        raw = self.space.to_raw(points.detach().cpu().numpy()).copy()
+        self._enforcer.enforce_by_row_protocol(raw, self.schema.protocol_encoding)
+        return torch.tensor(
+            self.space.to_scaled(raw), dtype=torch.float32, device=points.device,
+        )
+
     def _compute_ig(self, x_tensor, baseline_tensor, x_row, target, n_steps):
         """Compute IG using Sequential Path to guarantee completeness.
 
@@ -185,6 +222,8 @@ class ProtocolAwareIG:
                 baseline_tensor[cont_indices]
                 + alphas_t * (x_tensor[cont_indices] - baseline_tensor[cont_indices])
             )
+            if self.protocol_valid:
+                path = self._repair(path)
 
             total_grads = torch.zeros_like(x_tensor)
             for i, step_size in enumerate(step_sizes):
@@ -208,6 +247,8 @@ class ProtocolAwareIG:
         x_mixed = x_tensor.clone()
         if disc_indices:
             x_mixed[disc_indices] = baseline_tensor[disc_indices]
+        if self.protocol_valid:
+            x_mixed = self._repair(x_mixed.unsqueeze(0))[0]
 
         with torch.no_grad():
             F_baseline = forward_model(baseline_tensor.unsqueeze(0))[0, target].item()
@@ -249,7 +290,15 @@ class ProtocolAwareIG:
                 logits = self.model(x_tensor.unsqueeze(0))
                 target = int(torch.argmax(logits, dim=1).item())
 
-        baseline = self._baselines[target]
+        if self.protocol_valid:
+            x_raw = self.space.to_raw(np.asarray(x_row)[None, :])[0]
+            base_raw = get_protocol_valid_baseline(
+                x_raw, self._X_train_raw, self._y_train, self.schema,
+                benign_label=self.benign_label,
+            )
+            baseline = self.space.to_scaled(base_raw[None, :])[0].astype(np.float32)
+        else:
+            baseline = self._baselines[target]
         baseline_tensor = torch.tensor(baseline, dtype=torch.float32, device=device)
 
         with _disable_cudnn_for_rnn(self.model):
