@@ -1,0 +1,145 @@
+# PA-XAI: Protocol-Aware Auditing of Domain-Blind Feature Attribution in Network Intrusion Detection
+
+Code, configurations and result files for the paper
+
+> **Protocol-Aware Auditing of Domain-Blind Feature Attribution in Network Intrusion Detection**
+> Emmanuelli El-Mahmoud, Abanisenioluwa Kolawole Orojo, Pablo Rivas, Erika Leal.
+> Latinx in AI (LXAI) Workshop at NeurIPS 2026.
+> [OpenReview](https://openreview.net/forum?id=r2H8a949cn) · [PDF](https://openreview.net/pdf?id=r2H8a949cn)
+
+## Overview
+
+Feature-attribution methods query a model on points the data never contains: perturbed neighbours (LIME), coalitions and background references (SHAP), interpolation paths (Integrated Gradients) and reference activations (DeepLIFT). In network intrusion detection (NIDS) many of those points break protocol rules, such as a UDP flow with TCP flags or a mean packet size above the maximum. The model's behaviour there is unconstrained, so the explanation, and any metric computed from it, can depend on regions that real traffic never reaches. The paper calls this failure mode *domain blindness*.
+
+PA-XAI adds one query-control principle to four attribution methods. Each method is confined to a declared rule-valid set, and the paper proves that its output is then invariant to how the model behaves outside that set. This repository contains:
+
+- **`pa_xai/`**: a library with protocol-aware versions of LIME, SHAP, Integrated Gradients and DeepLIFT, a declarative constraint layer, dataset schemas, and a PCAP pipeline that builds rule-valid perturbed neighbourhoods from raw packets.
+- **`experiments/`**: the audit code and the result files for four NIDS datasets and three classifier families.
+- **`tests/`**: unit tests for the library.
+
+Headline numbers from the paper (see the paper for settings and caveats):
+
+- In six settings where standard LIME reports perfect top-feature repeatability, PA-LIME shows a mean of 0.575.
+- After FGSM followed by protocol repair, PA-DeepLIFT and PA-IG reach the largest attribution-similarity curve areas (0.452 and 0.413), and mean within-PA rank agreement rises from 0.217 to 0.366.
+
+## Repository layout
+
+```
+pa_xai/
+  core/        schemas, constraint enforcement, protocol-valid baselines, result type
+  lime/        ProtocolAwareLIME and its fuzzer
+  shap/        ProtocolAwareSHAP
+  ig/          ProtocolAwareIG
+  deeplift/    ProtocolAwareDeepLIFT
+  pcap/        packet and flow parsing, perturbation, constraints, semantic checker
+experiments/
+  commons/     shared config.yaml, data loading, models, standard explainers
+  1/           benchmarking explanation quality: standard vs protocol-aware methods
+  2/           adversarial robustness and explanation-aware attacks (FGSM/PGD, scaffolding)
+  3/           feature interactions, cross-method consensus, expert alignment
+  4/           XAI-driven feature selection vs statistical baselines
+tests/
+```
+
+Each experiment folder has a `results/` directory with the summaries, metrics and plots we produced.
+
+## Installation
+
+Python 3.13 and [uv](https://docs.astral.sh/uv/) are the tested setup.
+
+```bash
+git clone https://github.com/CybearsecurityLab/pa-xai.git
+cd pa-xai
+uv sync
+```
+
+`pyproject.toml` pins CUDA 13 builds of PyTorch, CuPy and cuML on Linux. On macOS or CPU-only machines, uv installs the generic wheels, though `cuml-cu13` may need to be removed from the dependency list if it does not resolve for your platform.
+
+Run the unit tests with:
+
+```bash
+uv run pytest
+```
+
+## Using the library
+
+```python
+import numpy as np
+import torch
+from pa_xai import ProtocolAwareLIME, ProtocolAwareIG, get_schema
+
+schema = get_schema("CIC-IDS-2017")   # also NSL-KDD, UNSW-NB15, CSE-CIC-IDS2018
+
+# `model` is a torch.nn.Module, `X_train` the training matrix, `x` one flow.
+lime = ProtocolAwareLIME(schema)
+res = lime.explain_instance(
+    x,
+    lambda X: torch.softmax(model(torch.tensor(X, dtype=torch.float32)), 1).detach().numpy(),
+    num_samples=500,
+    sigma=1.0,
+)
+print(res.attributions)
+
+ig = ProtocolAwareIG(schema, model, X_train)
+print(ig.explain_instance(x, n_steps=50).attributions)
+```
+
+For a custom feature set, build a `DatasetSchema` with a protocol feature, non-negative and protocol-specific features, discrete features and `HierarchicalConstraint`s (for example `pkt_max >= pkt_mean >= pkt_min`). `tests/test_pa_xai/test_integration.py` has a complete worked example for all four methods.
+
+## Reproducing the experiments
+
+### Data
+
+The datasets are not redistributed. Download them from their original sources and place them under one directory:
+
+| Dataset | Folder name expected by default |
+|---|---|
+| NSL-KDD | `nsl-kdd/` |
+| CIC-IDS-2017 (`MachineLearningCVE` CSVs) | `cic-ids-2017/csv/MachineLearningCVE/` |
+| UNSW-NB15 (CIC-augmented, `Data.csv` and `Label.csv`) | `cic_unsw-nb15_augmented_dataset/` |
+| CSE-CIC-IDS2018 (processed traffic for ML) | `cse-cic-ids2018/Processed Traffic Data for ML Algorithms/` |
+
+Set `data.data_root` in `experiments/commons/config.yaml` to that directory (default `data/`). The same file holds the global seed (42), model hyper-parameters and dataset list.
+
+### Running
+
+Each experiment is a resumable pipeline with phases:
+
+```bash
+uv run python experiments/1/main.py --datasets nsl-kdd                # train, explain, evaluate
+uv run python experiments/2/main.py --phase adversarial               # scaffolding | adversarial | robustness
+uv run python experiments/3/main.py --phase consensus
+uv run python experiments/4/main.py --xai-mode both
+```
+
+Pass `--num-explain-samples 100` (experiments 1 and 3) or `--num-attack-samples` / `--num-robustness-samples` (experiment 2) for a quick smoke run. Experiment 1 writes standard-XAI results to `results/normal/` and PA-XAI results to `results/protocol-aware/`.
+
+### Included results
+
+The `results/` folders hold the metrics, summary tables and plots generated by our runs. Intermediate consensus checkpoints and phase markers from experiment 3 are not tracked and are regenerated on a run. Full GPU runs over all four datasets take hours; the shipped files let you inspect the numbers without re-running.
+
+## Scope
+
+- Constraints are rule-validity constraints declared by the user. The invariance result holds for the declared valid set; it does not certify that the set is complete, which is why the paper pairs PA-XAI with support modelling, raw-flow reconstruction and adaptive explanation attacks as complementary validation.
+- The experiment folders contain more material than the workshop paper reports. Treat the paper as the reference for which results are claimed.
+
+## Citation
+
+```bibtex
+@inproceedings{elmahmoud2026paxai,
+  title     = {Protocol-Aware Auditing of Domain-Blind Feature Attribution in Network Intrusion Detection},
+  author    = {El-Mahmoud, Emmanuelli and Orojo, Abanisenioluwa Kolawole and Rivas, Pablo and Leal, Erika},
+  booktitle = {Latinx in AI (LXAI) Workshop at NeurIPS 2026},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=r2H8a949cn},
+  note      = {OpenReview}
+}
+```
+
+## Authors and affiliations
+
+Baylor University (El-Mahmoud, Orojo), Marist College (Rivas), Tulane University (Leal).
+
+## License
+
+MIT, see [LICENSE](LICENSE).

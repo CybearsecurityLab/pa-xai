@@ -13,7 +13,7 @@ datasets:
   - cse-cic-ids2018
 
 data:
-  data_root: /home/resbears/Downloads/data
+  data_root: data  # override with the directory holding the four dataset folders
   test_size: 0.2
   val_split: 0.1
   apply_smote: true

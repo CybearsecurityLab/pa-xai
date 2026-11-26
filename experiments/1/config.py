@@ -17,7 +17,7 @@ import yaml
 
 @dataclass
 class DataConfig:
-    data_root: Path = Path("/home/resbears/Downloads/data")
+    data_root: Path = Path("data")
     nsl_kdd_dir: str = "nsl-kdd"
     cic_ids_2017_dir: str = "cic-ids-2017"
     unsw_nb15_dir: str = "cic_unsw-nb15_augmented_dataset"
