@@ -1,0 +1,198 @@
+{
+  "experiment": "D1.3 protocol-tier (tier-3) validity rate",
+  "dataset": "CIC-IDS-2017",
+  "tool_availability": {
+    "scapy": true,
+    "scapy_version": "2.7.0",
+    "tshark": true,
+    "tshark_version": "TShark (Wireshark) 3.4.10 (Git commit 733b3a137c2b)",
+    "validator_used": "both",
+    "tshark_note": "tshark (Wireshark) is a no-root local install under $HOME/opt/tshark; env (PATH/LD_LIBRARY_PATH/WIRESHARK_DATA_DIR/WIRESHARK_PLUGIN_DIR) exported into the tshark subprocess for correct dissection.",
+    "external_parser": "scapy (header round-trip) + tshark (Wireshark gold-standard dissector); both third-party and independent of SemanticChecker and the stackforge pipeline parser",
+    "tshark_validity_rule": "packet VALID iff (a) expected L4 token in frame.protocols, (b) _ws.malformed.expert empty, (c) no expert-info at ERROR severity (>=0x00800000). Serialized with empty transport payload so app-layer dissectors do not misfire on synthetic zero payloads; L2-L4 header bytes identical to scapy pcap. WARN/CHAT notes (e.g. SYN note, tcp.analysis out-of-order) do NOT invalidate. A flow is valid iff all its packets are."
+  },
+  "scope": "Validates PCAP-pipeline TIER-3 (protocol-parser) validity of perturbations. Does NOT concern the tabular PA-LIME variants, which remain TIER-1 validity.",
+  "method": "First-pass acceptance (perturb seed flow ONCE, count first-try passes / attempts); NOT the pipeline's rejection-sampled output (which is 100%-valid by construction).",
+  "params": {
+    "max_packets": 200000,
+    "max_flows": 40,
+    "min_pkts_per_flow": 2,
+    "max_pkts_per_flow": 8,
+    "num_attempts": 2000,
+    "sigma": 1.0,
+    "seed": 1337,
+    "validator": "both",
+    "out": "experiments/1/results/validity_protocol"
+  },
+  "runtime_sec": 316.6,
+  "results": [
+    {
+      "class": "benign_tcp",
+      "n_seed_flows": 40,
+      "n_attempts_per_arm": 2000,
+      "sigma": 1.0,
+      "std": {
+        "inhouse_first_pass_rate": 0.001,
+        "inhouse_passes": 2,
+        "attempts_per_accepted": 1000.0,
+        "mean_attempts_to_accept": 478.5,
+        "external_first_pass_rate": 0.0035,
+        "external_passes": 7,
+        "tshark_first_pass_rate": 0.0,
+        "tshark_passes": 0,
+        "tshark_invalid_reasons": {
+          "serialize_fail": 1993,
+          "missing_l4": 7
+        }
+      },
+      "pa": {
+        "inhouse_first_pass_rate": 1.0,
+        "inhouse_passes": 2000,
+        "attempts_per_accepted": 1.0,
+        "mean_attempts_to_accept": 1.0,
+        "external_first_pass_rate": 1.0,
+        "external_passes": 2000,
+        "tshark_first_pass_rate": 1.0,
+        "tshark_passes": 2000,
+        "tshark_invalid_reasons": {}
+      },
+      "note": "benign control, established TCP",
+      "pcap": "download.php?file=CIC-IDS-2017%2FPCAPs%2FMonday-WorkingHours.pcap"
+    },
+    {
+      "class": "benign_udp",
+      "n_seed_flows": 40,
+      "n_attempts_per_arm": 2000,
+      "sigma": 1.0,
+      "std": {
+        "inhouse_first_pass_rate": 0.786,
+        "inhouse_passes": 1572,
+        "attempts_per_accepted": 1.272,
+        "mean_attempts_to_accept": 1.272,
+        "external_first_pass_rate": 0.162,
+        "external_passes": 324,
+        "tshark_first_pass_rate": 0.016,
+        "tshark_passes": 32,
+        "tshark_invalid_reasons": {
+          "serialize_fail": 1676,
+          "missing_l4": 292
+        }
+      },
+      "pa": {
+        "inhouse_first_pass_rate": 1.0,
+        "inhouse_passes": 2000,
+        "attempts_per_accepted": 1.0,
+        "mean_attempts_to_accept": 1.0,
+        "external_first_pass_rate": 1.0,
+        "external_passes": 2000,
+        "tshark_first_pass_rate": 1.0,
+        "tshark_passes": 2000,
+        "tshark_invalid_reasons": {}
+      },
+      "note": "benign control, UDP (DNS/etc.) -- UDP-based class",
+      "pcap": "download.php?file=CIC-IDS-2017%2FPCAPs%2FMonday-WorkingHours.pcap"
+    },
+    {
+      "class": "portscan_tcp",
+      "n_seed_flows": 34,
+      "n_attempts_per_arm": 2000,
+      "sigma": 1.0,
+      "std": {
+        "inhouse_first_pass_rate": 0.0215,
+        "inhouse_passes": 43,
+        "attempts_per_accepted": 46.512,
+        "mean_attempts_to_accept": 46.279,
+        "external_first_pass_rate": 0.029,
+        "external_passes": 58,
+        "tshark_first_pass_rate": 0.0025,
+        "tshark_passes": 5,
+        "tshark_invalid_reasons": {
+          "serialize_fail": 1942,
+          "missing_l4": 53
+        }
+      },
+      "pa": {
+        "inhouse_first_pass_rate": 1.0,
+        "inhouse_passes": 2000,
+        "attempts_per_accepted": 1.0,
+        "mean_attempts_to_accept": 1.0,
+        "external_first_pass_rate": 1.0,
+        "external_passes": 2000,
+        "tshark_first_pass_rate": 1.0,
+        "tshark_passes": 2000,
+        "tshark_invalid_reasons": {}
+      },
+      "note": "Friday (PortScan+DDoS): short TCP scan-like flows",
+      "pcap": "download.php?file=CIC-IDS-2017%2FPCAPs%2FFriday-WorkingHours.pcap"
+    },
+    {
+      "class": "bruteforce_tcp",
+      "n_seed_flows": 40,
+      "n_attempts_per_arm": 2000,
+      "sigma": 1.0,
+      "std": {
+        "inhouse_first_pass_rate": 0.0,
+        "inhouse_passes": 0,
+        "attempts_per_accepted": null,
+        "mean_attempts_to_accept": null,
+        "external_first_pass_rate": 0.001,
+        "external_passes": 2,
+        "tshark_first_pass_rate": 0.0,
+        "tshark_passes": 0,
+        "tshark_invalid_reasons": {
+          "serialize_fail": 1998,
+          "missing_l4": 2
+        }
+      },
+      "pa": {
+        "inhouse_first_pass_rate": 1.0,
+        "inhouse_passes": 2000,
+        "attempts_per_accepted": 1.0,
+        "mean_attempts_to_accept": 1.0,
+        "external_first_pass_rate": 1.0,
+        "external_passes": 2000,
+        "tshark_first_pass_rate": 1.0,
+        "tshark_passes": 2000,
+        "tshark_invalid_reasons": {}
+      },
+      "note": "Tuesday (FTP/SSH-Patator brute-force): TCP",
+      "pcap": "download.php?file=CIC-IDS-2017%2FPCAPs%2FTuesday-WorkingHours.pcap"
+    },
+    {
+      "class": "benign_icmp",
+      "n_seed_flows": 1,
+      "n_attempts_per_arm": 2000,
+      "sigma": 1.0,
+      "std": {
+        "inhouse_first_pass_rate": 0.0,
+        "inhouse_passes": 0,
+        "attempts_per_accepted": null,
+        "mean_attempts_to_accept": null,
+        "external_first_pass_rate": 0.097,
+        "external_passes": 194,
+        "tshark_first_pass_rate": 0.0015,
+        "tshark_passes": 3,
+        "tshark_invalid_reasons": {
+          "missing_l4": 187,
+          "serialize_fail": 1806,
+          "malformed": 4
+        }
+      },
+      "pa": {
+        "inhouse_first_pass_rate": 1.0,
+        "inhouse_passes": 2000,
+        "attempts_per_accepted": 1.0,
+        "mean_attempts_to_accept": 1.0,
+        "external_first_pass_rate": 1.0,
+        "external_passes": 2000,
+        "tshark_first_pass_rate": 0.9555,
+        "tshark_passes": 1911,
+        "tshark_invalid_reasons": {
+          "malformed": 89
+        }
+      },
+      "note": "benign control, ICMP (opportunistic)",
+      "pcap": "download.php?file=CIC-IDS-2017%2FPCAPs%2FMonday-WorkingHours.pcap"
+    }
+  ]
+}

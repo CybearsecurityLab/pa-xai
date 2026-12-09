@@ -1,0 +1,1572 @@
+[
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "CHILLI",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.10343382132353834,
+    "top10_impossible_rate": 0.34946236559139787
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "DeepLIFT",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "GradInput",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "IG",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "LIME",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.06584235380614964,
+    "top10_impossible_rate": 0.9086021505376344
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "Occlusion",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "SHAP",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.3426807623834814,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "CHILLI",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.12912566541280074,
+    "top10_impossible_rate": 0.8548387096774194
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "DeepLIFT",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "GradInput",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "IG",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "LIME",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.05981110591790202,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "Occlusion",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "SHAP",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.4374477505090068,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "CHILLI",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.11663771412112822,
+    "top10_impossible_rate": 0.7508960573476703
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "GradInput",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "IG",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "LIME",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.6880085315445175,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "Occlusion",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "SHAP",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.18888660809222696,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "RF",
+    "method": "CHILLI",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.13296803481780936,
+    "top10_impossible_rate": 0.974910394265233
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "RF",
+    "method": "LIME",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.2931191186103443,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "RF",
+    "method": "Occlusion",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 2.7513853414687233e-15,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "RF",
+    "method": "SHAP",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.07593678962827495,
+    "top10_impossible_rate": 0.9910394265232975
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "CHILLI",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.11157844730704332,
+    "top10_impossible_rate": 0.8620071684587813
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "LIME",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.14158627699191778,
+    "top10_impossible_rate": 0.8978494623655914
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "Occlusion",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "SHAP",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.035488209323323326,
+    "top10_impossible_rate": 0.008960573476702509
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "DeepLIFT",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "GradInput",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "IG",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "LIME",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "Occlusion",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "SHAP",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "DeepLIFT",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "GradInput",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "IG",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "LIME",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "Occlusion",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "SHAP",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "GradInput",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "IG",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "LIME",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "Occlusion",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 1.4015645857760182e-08,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "SHAP",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "RF",
+    "method": "LIME",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "RF",
+    "method": "Occlusion",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 3.732422092437134e-15,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "RF",
+    "method": "SHAP",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "XGB",
+    "method": "LIME",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "XGB",
+    "method": "Occlusion",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 4.892045030160473e-08,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "mode": "protocol-aware",
+    "model": "XGB",
+    "method": "SHAP",
+    "n_udp_flows": 558,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "CHILLI",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.08333654737201796,
+    "top10_impossible_rate": 0.05070754716981132
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "DeepLIFT",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "GradInput",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "IG",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "LIME",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.49058674637931887,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "Occlusion",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "SHAP",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.26299290311695117,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "CHILLI",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.1349025286204176,
+    "top10_impossible_rate": 0.660377358490566
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "DeepLIFT",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "GradInput",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "IG",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "LIME",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.4379492154167516,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "Occlusion",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "SHAP",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.37539276487133844,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "CHILLI",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.1642607361591578,
+    "top10_impossible_rate": 0.7488207547169812
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "GradInput",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "IG",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "LIME",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.6085323253936805,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "Occlusion",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "SHAP",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.3325628337364751,
+    "top10_impossible_rate": 1.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "RF",
+    "method": "CHILLI",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.07428417160370444,
+    "top10_impossible_rate": 0.08018867924528301
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "RF",
+    "method": "LIME",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.41089909507694083,
+    "top10_impossible_rate": 0.9964622641509434
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "RF",
+    "method": "Occlusion",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 2.8613907230133445e-15,
+    "top10_impossible_rate": 0.009433962264150943
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "RF",
+    "method": "SHAP",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.12265069982862976,
+    "top10_impossible_rate": 0.9858490566037735
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "CHILLI",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.08273751012340864,
+    "top10_impossible_rate": 0.1792452830188679
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "LIME",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.27657306887535127,
+    "top10_impossible_rate": 0.9952830188679245
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "Occlusion",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "SHAP",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.06454138163606776,
+    "top10_impossible_rate": 0.7393867924528302
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "DeepLIFT",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "GradInput",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "IG",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "LIME",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "Occlusion",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.019400368718867463,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "SHAP",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "DeepLIFT",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "GradInput",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "IG",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "LIME",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "Occlusion",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.04106270536722209,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "SHAP",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "GradInput",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "IG",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "LIME",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "SHAP",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "RF",
+    "method": "LIME",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "RF",
+    "method": "SHAP",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "XGB",
+    "method": "LIME",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "XGB",
+    "method": "Occlusion",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.07975613742715972,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "mode": "protocol-aware",
+    "model": "XGB",
+    "method": "SHAP",
+    "n_udp_flows": 848,
+    "n_tcp_only_feats": 12,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "CHILLI",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.1643819715332589,
+    "top10_impossible_rate": 0.9471624266144814
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "DeepLIFT",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "GradInput",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "IG",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "LIME",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.07652059237125391,
+    "top10_impossible_rate": 0.9041095890410958
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "Occlusion",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-GRU",
+    "method": "SHAP",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.08682877054638542,
+    "top10_impossible_rate": 0.9608610567514677
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "CHILLI",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.19738707074464057,
+    "top10_impossible_rate": 0.9158512720156555
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "DeepLIFT",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "GradInput",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "IG",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "LIME",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.11760930442530043,
+    "top10_impossible_rate": 0.9667318982387475
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "Occlusion",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "CNN-LSTM",
+    "method": "SHAP",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.12690229303200556,
+    "top10_impossible_rate": 0.9843444227005871
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "CHILLI",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.2094042849701019,
+    "top10_impossible_rate": 0.9452054794520548
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "GradInput",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "IG",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "LIME",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.26888074825373326,
+    "top10_impossible_rate": 0.9765166340508806
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "Occlusion",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "DNN",
+    "method": "SHAP",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.2732403467532992,
+    "top10_impossible_rate": 0.9980430528375733
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "RF",
+    "method": "CHILLI",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.20580237778893698,
+    "top10_impossible_rate": 0.9628180039138943
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "RF",
+    "method": "LIME",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.17791871552494073,
+    "top10_impossible_rate": 0.9647749510763209
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "RF",
+    "method": "Occlusion",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 8.495154980710069e-16,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "RF",
+    "method": "SHAP",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.24831747558199754,
+    "top10_impossible_rate": 0.9275929549902152
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "CHILLI",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.17016659520045715,
+    "top10_impossible_rate": 0.9628180039138943
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "LIME",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0825137541598489,
+    "top10_impossible_rate": 0.7436399217221135
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "Occlusion",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "normal",
+    "model": "XGB",
+    "method": "SHAP",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.05811298725700075,
+    "top10_impossible_rate": 0.958904109589041
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "DeepLIFT",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "GradInput",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "IG",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "LIME",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "Occlusion",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 1.2866177691765352e-07,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-GRU",
+    "method": "SHAP",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "DeepLIFT",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "GradInput",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "IG",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "LIME",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "Occlusion",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 3.422698565673931e-07,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "CNN-LSTM",
+    "method": "SHAP",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "GradInput",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "IG",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "LIME",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "Occlusion",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 8.291995014950969e-08,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "DNN",
+    "method": "SHAP",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "RF",
+    "method": "LIME",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "RF",
+    "method": "Occlusion",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 1.168417915005055e-15,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "RF",
+    "method": "SHAP",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "XGB",
+    "method": "LIME",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "XGB",
+    "method": "Occlusion",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.013276394466962256,
+    "top10_impossible_rate": 0.003913894324853229
+  },
+  {
+    "dataset": "unsw-nb15",
+    "mode": "protocol-aware",
+    "model": "XGB",
+    "method": "SHAP",
+    "n_udp_flows": 511,
+    "n_tcp_only_feats": 14,
+    "impossible_mass_frac": 0.0,
+    "top10_impossible_rate": 0.0
+  }
+]

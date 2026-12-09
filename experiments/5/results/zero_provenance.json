@@ -1,0 +1,92 @@
+{
+  "dataset": "unsw-nb15",
+  "n_flows_available": 6117,
+  "n_impossible_features": 14,
+  "probe": "impossible coordinates filled from real TCP flows; the resulting rows are counterfactual and their masses are diagnostic magnitudes, not behaviour on real traffic",
+  "methods": {
+    "std-IG": {
+      "impossible_mass_as_measured": 0.0,
+      "impossible_mass_under_probe": 0.45665985197816733,
+      "verdict": "arithmetic: the zero held only while the columns were constant",
+      "n_flows_scored": 6117,
+      "probe_ci95_half_width": null
+    },
+    "std-DeepLIFT": {
+      "impossible_mass_as_measured": 0.0,
+      "impossible_mass_under_probe": 0.38670052467162513,
+      "verdict": "arithmetic: the zero held only while the columns were constant",
+      "n_flows_scored": 6117,
+      "probe_ci95_half_width": null
+    },
+    "PA-IG": {
+      "impossible_mass_as_measured": 0.0,
+      "impossible_mass_under_probe": 0.0,
+      "verdict": "guarantee: zero survives the probe",
+      "n_flows_scored": 6117,
+      "probe_ci95_half_width": null
+    },
+    "PA-DeepLIFT": {
+      "impossible_mass_as_measured": 0.0,
+      "impossible_mass_under_probe": 0.0,
+      "verdict": "guarantee: zero survives the probe",
+      "n_flows_scored": 6117,
+      "probe_ci95_half_width": null
+    },
+    "LEMNA": {
+      "impossible_mass_as_measured": 0.19184900089853335,
+      "impossible_mass_under_probe": 0.10807345227439813,
+      "verdict": "no zero to explain; mass moves with the probe",
+      "n_flows_scored": 100,
+      "probe_ci95_half_width": 0.009710582371301273
+    },
+    "xNIDS": {
+      "impossible_mass_as_measured": 0.0,
+      "impossible_mass_under_probe": 0.11161492740113024,
+      "verdict": "arithmetic: the zero held only while the columns were constant",
+      "n_flows_scored": 534,
+      "probe_ci95_half_width": 0.009993174855409716
+    },
+    "PA-LIME": {
+      "impossible_mass_as_measured": 0.0,
+      "impossible_mass_under_probe": 0.0,
+      "verdict": "guarantee: zero survives the probe",
+      "n_flows_scored": 100,
+      "probe_ci95_half_width": 0.0
+    },
+    "PA-SHAP": {
+      "impossible_mass_as_measured": 0.0,
+      "impossible_mass_under_probe": 0.0,
+      "verdict": "guarantee: zero survives the probe",
+      "n_flows_scored": 100,
+      "probe_ci95_half_width": 0.0
+    },
+    "std-LIME": {
+      "impossible_mass_as_measured": 0.18024771475067014,
+      "impossible_mass_under_probe": 0.17285145104083155,
+      "verdict": "no zero to explain; mass moves with the probe",
+      "n_flows_scored": 200,
+      "probe_ci95_half_width": 0.009982300480254483
+    },
+    "std-SHAP": {
+      "impossible_mass_as_measured": 0.23960932088978762,
+      "impossible_mass_under_probe": 0.267470569952408,
+      "verdict": "no zero to explain; mass moves with the probe",
+      "n_flows_scored": 300,
+      "probe_ci95_half_width": 0.00926936954036677
+    },
+    "CHILLI": {
+      "impossible_mass_as_measured": 0.19959595826012885,
+      "impossible_mass_under_probe": 0.19867271143867743,
+      "verdict": "no zero to explain; mass moves with the probe",
+      "n_flows_scored": 150,
+      "probe_ci95_half_width": 0.008560895176124262
+    },
+    "DeepAID": {
+      "impossible_mass_as_measured": 0.0,
+      "impossible_mass_under_probe": 0.984695617695796,
+      "verdict": "arithmetic: the zero held only while the columns were constant",
+      "n_flows_scored": 350,
+      "probe_ci95_half_width": 0.009973674492229892
+    }
+  }
+}

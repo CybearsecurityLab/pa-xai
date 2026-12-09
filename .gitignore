@@ -18,3 +18,4 @@ data/
 # MacOS
 .DS_Store
 *log*
+docs/

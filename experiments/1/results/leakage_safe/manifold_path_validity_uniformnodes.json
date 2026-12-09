@@ -1,0 +1,310 @@
+[
+  {
+    "dataset": "unsw-nb15",
+    "n_flows": 200,
+    "n_steps": 50,
+    "n_population": 61234,
+    "paths": {
+      "straight": {
+        "n_points": 10200,
+        "full_check_valid": 0.01784313725490196,
+        "per_family": {
+          "non_negativity": {
+            "valid": 1.0,
+            "n_constraints": 74
+          },
+          "bounded_range": {
+            "valid": 1.0,
+            "n_constraints": 2
+          },
+          "discrete": {
+            "valid": 1.0,
+            "n_constraints": 18
+          },
+          "tcp_only_zeroing": {
+            "valid": 1.0,
+            "n_constraints": 14
+          },
+          "cooccurrence_all_or_nothing": {
+            "valid": 1.0,
+            "n_constraints": 2
+          },
+          "cooccurrence_implication": {
+            "valid": 0.9068627450980392,
+            "n_constraints": 2
+          },
+          "hierarchical_order": {
+            "valid": 0.9059803921568628,
+            "n_constraints": 8
+          },
+          "std_le_range": {
+            "valid": 0.928921568627451,
+            "n_constraints": 8
+          },
+          "cross_feature_arithmetic": {
+            "valid": 0.025196078431372504,
+            "n_constraints": 5
+          }
+        },
+        "completeness_abs_delta_mean": 0.04213035794440657,
+        "completeness_abs_delta_max": 0.2811872884631157,
+        "impossible_mass_mean": 0.0,
+        "impossible_mass_max": 0.0
+      },
+      "manifold": {
+        "n_points": 10200,
+        "full_check_valid": 1.0,
+        "per_family": {
+          "non_negativity": {
+            "valid": 1.0,
+            "n_constraints": 74
+          },
+          "bounded_range": {
+            "valid": 1.0,
+            "n_constraints": 2
+          },
+          "discrete": {
+            "valid": 1.0,
+            "n_constraints": 18
+          },
+          "tcp_only_zeroing": {
+            "valid": 1.0,
+            "n_constraints": 14
+          },
+          "cooccurrence_all_or_nothing": {
+            "valid": 1.0,
+            "n_constraints": 2
+          },
+          "cooccurrence_implication": {
+            "valid": 1.0,
+            "n_constraints": 2
+          },
+          "hierarchical_order": {
+            "valid": 1.0,
+            "n_constraints": 8
+          },
+          "std_le_range": {
+            "valid": 1.0,
+            "n_constraints": 8
+          },
+          "cross_feature_arithmetic": {
+            "valid": 1.0,
+            "n_constraints": 5
+          }
+        },
+        "completeness_abs_delta_mean": 0.09177700203377753,
+        "completeness_abs_delta_max": 1.180734921246767,
+        "impossible_mass_mean": 0.0,
+        "impossible_mass_max": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "n_flows": 200,
+    "n_steps": 50,
+    "n_population": 499919,
+    "paths": {
+      "straight": {
+        "n_points": 10200,
+        "full_check_valid": 0.0,
+        "per_family": {
+          "non_negativity": {
+            "valid": 0.021764705882352908,
+            "n_constraints": 75
+          },
+          "bounded_range": {
+            "valid": 0.9559803921568627,
+            "n_constraints": 3
+          },
+          "discrete": {
+            "valid": 1.0,
+            "n_constraints": 19
+          },
+          "tcp_only_zeroing": {
+            "valid": 1.0,
+            "n_constraints": 12
+          },
+          "duplicate_equality": {
+            "valid": 1.0,
+            "n_constraints": 1
+          },
+          "cooccurrence_all_or_nothing": {
+            "valid": 1.0,
+            "n_constraints": 2
+          },
+          "cooccurrence_implication": {
+            "valid": 0.5980392156862745,
+            "n_constraints": 2
+          },
+          "hierarchical_order": {
+            "valid": 0.8313725490196078,
+            "n_constraints": 8
+          },
+          "std_le_range": {
+            "valid": 0.9205882352941177,
+            "n_constraints": 7
+          },
+          "cross_feature_arithmetic": {
+            "valid": 0.006960784313725488,
+            "n_constraints": 9
+          }
+        },
+        "completeness_abs_delta_mean": 0.07887021718349808,
+        "completeness_abs_delta_max": 0.6675819158554077,
+        "impossible_mass_mean": 0.0,
+        "impossible_mass_max": 0.0
+      },
+      "manifold": {
+        "n_points": 10200,
+        "full_check_valid": 1.0,
+        "per_family": {
+          "non_negativity": {
+            "valid": 1.0,
+            "n_constraints": 75
+          },
+          "bounded_range": {
+            "valid": 1.0,
+            "n_constraints": 3
+          },
+          "discrete": {
+            "valid": 1.0,
+            "n_constraints": 19
+          },
+          "tcp_only_zeroing": {
+            "valid": 1.0,
+            "n_constraints": 12
+          },
+          "duplicate_equality": {
+            "valid": 1.0,
+            "n_constraints": 1
+          },
+          "cooccurrence_all_or_nothing": {
+            "valid": 1.0,
+            "n_constraints": 2
+          },
+          "cooccurrence_implication": {
+            "valid": 1.0,
+            "n_constraints": 2
+          },
+          "hierarchical_order": {
+            "valid": 1.0,
+            "n_constraints": 8
+          },
+          "std_le_range": {
+            "valid": 1.0,
+            "n_constraints": 7
+          },
+          "cross_feature_arithmetic": {
+            "valid": 1.0,
+            "n_constraints": 9
+          }
+        },
+        "completeness_abs_delta_mean": 0.9913265676774546,
+        "completeness_abs_delta_max": 23.400676012039185,
+        "impossible_mass_mean": 0.0,
+        "impossible_mass_max": 0.0
+      }
+    }
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "n_flows": 200,
+    "n_steps": 50,
+    "n_population": 2305133,
+    "paths": {
+      "straight": {
+        "n_points": 10200,
+        "full_check_valid": 0.0008823529411764706,
+        "per_family": {
+          "non_negativity": {
+            "valid": 0.6199019607843137,
+            "n_constraints": 74
+          },
+          "bounded_range": {
+            "valid": 0.9085294117647059,
+            "n_constraints": 3
+          },
+          "discrete": {
+            "valid": 0.865,
+            "n_constraints": 19
+          },
+          "tcp_only_zeroing": {
+            "valid": 1.0,
+            "n_constraints": 12
+          },
+          "cooccurrence_all_or_nothing": {
+            "valid": 1.0,
+            "n_constraints": 2
+          },
+          "cooccurrence_implication": {
+            "valid": 0.4362745098039216,
+            "n_constraints": 2
+          },
+          "hierarchical_order": {
+            "valid": 0.2668627450980392,
+            "n_constraints": 8
+          },
+          "std_le_range": {
+            "valid": 0.8551960784313726,
+            "n_constraints": 5
+          },
+          "cross_feature_arithmetic": {
+            "valid": 0.003039215686274521,
+            "n_constraints": 9
+          }
+        },
+        "completeness_abs_delta_mean": 0.021739621188660293,
+        "completeness_abs_delta_max": 0.14642597176134586,
+        "impossible_mass_mean": 0.0,
+        "impossible_mass_max": 0.0
+      },
+      "manifold": {
+        "n_points": 10200,
+        "full_check_valid": 1.0,
+        "per_family": {
+          "non_negativity": {
+            "valid": 1.0,
+            "n_constraints": 74
+          },
+          "bounded_range": {
+            "valid": 1.0,
+            "n_constraints": 3
+          },
+          "discrete": {
+            "valid": 1.0,
+            "n_constraints": 19
+          },
+          "tcp_only_zeroing": {
+            "valid": 1.0,
+            "n_constraints": 12
+          },
+          "cooccurrence_all_or_nothing": {
+            "valid": 1.0,
+            "n_constraints": 2
+          },
+          "cooccurrence_implication": {
+            "valid": 1.0,
+            "n_constraints": 2
+          },
+          "hierarchical_order": {
+            "valid": 1.0,
+            "n_constraints": 8
+          },
+          "std_le_range": {
+            "valid": 1.0,
+            "n_constraints": 5
+          },
+          "cross_feature_arithmetic": {
+            "valid": 1.0,
+            "n_constraints": 9
+          }
+        },
+        "completeness_abs_delta_mean": 0.48169392229207686,
+        "completeness_abs_delta_max": 3.137804100289941,
+        "impossible_mass_mean": 0.0,
+        "impossible_mass_max": 0.0
+      }
+    }
+  }
+]

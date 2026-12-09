@@ -1,0 +1,5561 @@
+{
+  "config": {
+    "dataset": "unsw-nb15",
+    "model": "dnn",
+    "methods": [
+      "pa-ig",
+      "ig",
+      "mutual_info",
+      "pca"
+    ],
+    "k_values": [
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epsilon": 0.1,
+    "pgd_steps": 20,
+    "n_attack_samples": 1000,
+    "n_features_original": 77,
+    "subsample": null,
+    "smote": true,
+    "smoke": false,
+    "hidden": [
+      256,
+      128
+    ],
+    "epochs": 40
+  },
+  "full_feature_reference": {
+    "f1_weighted": 0.890159088250531,
+    "accuracy": 0.8891385645464196
+  },
+  "records": [
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8799706050461338,
+        "f1_weighted": 0.8812431105992954,
+        "f1_macro": 0.4749774945474501
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.008252774687464104,
+        "accuracy_delta": -0.009324732587572382,
+        "f1_weighted_retention": 0.9907219641777167
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.87,
+        "fgsm": {
+          "adv_accuracy": 0.374,
+          "attack_success_rate": 0.6057471264367816,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.295,
+          "attack_success_rate": 0.6609195402298851,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8809504368416755,
+        "f1_weighted": 0.8826930352508141,
+        "f1_macro": 0.4844302088697333
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.006802850035945385,
+        "accuracy_delta": -0.008344900792030652,
+        "f1_weighted_retention": 0.992352016295441
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.869,
+        "fgsm": {
+          "adv_accuracy": 0.255,
+          "attack_success_rate": 0.7387802071346375,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.086,
+          "attack_success_rate": 0.9010356731875719,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8798236302768024,
+        "f1_weighted": 0.8820195860365566,
+        "f1_macro": 0.4712421154473908
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.007476299250202878,
+        "accuracy_delta": -0.009471707356903725,
+        "f1_weighted_retention": 0.9915949029401158
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.871,
+        "fgsm": {
+          "adv_accuracy": 0.33,
+          "attack_success_rate": 0.6245694603903559,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.101,
+          "attack_success_rate": 0.8840413318025259,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8841512207071119,
+        "f1_weighted": 0.8867351194212435,
+        "f1_macro": 0.5021937656180522
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0027607658655159906,
+        "accuracy_delta": -0.005144116926594222,
+        "f1_weighted_retention": 0.996896257856633
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.866,
+        "fgsm": {
+          "adv_accuracy": 0.257,
+          "attack_success_rate": 0.7621247113163973,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.018,
+          "attack_success_rate": 0.9792147806004619,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8526496284804442,
+        "f1_weighted": 0.8482686868695261,
+        "f1_macro": 0.354247066341344
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.041227198417233435,
+        "accuracy_delta": -0.03664570915326193,
+        "f1_weighted_retention": 0.9536510521305644
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.859,
+        "fgsm": {
+          "adv_accuracy": 0.578,
+          "attack_success_rate": 0.33876600698486614,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.553,
+          "attack_success_rate": 0.3562281722933644,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Bwd Packet Length Max",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8821915571160284,
+        "f1_weighted": 0.8844233344637539,
+        "f1_macro": 0.4953627807539832
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.005072550823005617,
+        "accuracy_delta": -0.0071037805176777935,
+        "f1_weighted_retention": 0.9942972745496509
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.872,
+        "fgsm": {
+          "adv_accuracy": 0.511,
+          "attack_success_rate": 0.4724770642201835,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.214,
+          "attack_success_rate": 0.7545871559633027,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8865354780762635,
+        "f1_weighted": 0.8883613773321599,
+        "f1_macro": 0.5071761053953415
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0011345079545995729,
+        "accuracy_delta": -0.0027598595574426232,
+        "f1_weighted_retention": 0.9987245495191539
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.874,
+        "fgsm": {
+          "adv_accuracy": 0.509,
+          "attack_success_rate": 0.47368421052631576,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.36,
+          "attack_success_rate": 0.5881006864988558,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd IAT Total",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8850004082632481,
+        "f1_weighted": 0.8880394896299685,
+        "f1_macro": 0.509733789433359
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0014563956567910097,
+        "accuracy_delta": -0.004294929370458056,
+        "f1_weighted_retention": 0.9983626729691712
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.878,
+        "fgsm": {
+          "adv_accuracy": 0.185,
+          "attack_success_rate": 0.7904328018223234,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.015,
+          "attack_success_rate": 0.9829157175398633,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Bwd packets",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Packet/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8594104678696823,
+        "f1_weighted": 0.845749902666553,
+        "f1_macro": 0.46769252995076227
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.04374598262020646,
+        "accuracy_delta": -0.029884869764023825,
+        "f1_weighted_retention": 0.9508193535868876
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.84,
+        "fgsm": {
+          "adv_accuracy": 0.11,
+          "attack_success_rate": 0.8773809523809524,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.059,
+          "attack_success_rate": 0.9297619047619048,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Length of Fwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Packet Length Max",
+        "Fwd Segment Size Avg"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8804115293541276,
+        "f1_weighted": 0.8824188559504692,
+        "f1_macro": 0.47816497658984547
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.007077029336290286,
+        "accuracy_delta": -0.008883808279578576,
+        "f1_weighted_retention": 0.9920437750715296
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.868,
+        "fgsm": {
+          "adv_accuracy": 0.068,
+          "attack_success_rate": 0.9285714285714286,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.004,
+          "attack_success_rate": 0.9953917050691244,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Length of Fwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Packet Length Max",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Fwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8811627337307095,
+        "f1_weighted": 0.8825500517716841,
+        "f1_macro": 0.4732084920369378
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.006945833515075384,
+        "accuracy_delta": -0.008132603902996638,
+        "f1_weighted_retention": 0.9921912696506334
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.879,
+        "fgsm": {
+          "adv_accuracy": 0.198,
+          "attack_success_rate": 0.7861205915813424,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.056,
+          "attack_success_rate": 0.9362912400455062,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Length of Fwd Packet",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Flow IAT Mean",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8861598758879725,
+        "f1_weighted": 0.8875469928438303,
+        "f1_macro": 0.4993086848446195
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0019488924429291732,
+        "accuracy_delta": -0.0031354617457336476,
+        "f1_weighted_retention": 0.9978089921772928
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.87,
+        "fgsm": {
+          "adv_accuracy": 0.426,
+          "attack_success_rate": 0.5206896551724138,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.008,
+          "attack_success_rate": 0.9908045977011494,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Flow Duration",
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Total Length of Fwd Packet",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8777496529762391,
+        "f1_weighted": 0.8793281563722727,
+        "f1_macro": 0.4651171023331145
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.010167728914486807,
+        "accuracy_delta": -0.011545684657467081,
+        "f1_weighted_retention": 0.9885691107933469
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.877,
+        "fgsm": {
+          "adv_accuracy": 0.556,
+          "attack_success_rate": 0.37400228050171036,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.489,
+          "attack_success_rate": 0.443557582668187,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Packet Length Max",
+        "FIN Flag Count",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8803951988242018,
+        "f1_weighted": 0.8829488628656289,
+        "f1_macro": 0.48964489333933725
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.006547022421130588,
+        "accuracy_delta": -0.008900138809504354,
+        "f1_weighted_retention": 0.9926396259618223
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.867,
+        "fgsm": {
+          "adv_accuracy": 0.341,
+          "attack_success_rate": 0.635524798154556,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.316,
+          "attack_success_rate": 0.635524798154556,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8824201845349882,
+        "f1_weighted": 0.8850981191742491,
+        "f1_macro": 0.4937025807729866
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.004397766112510415,
+        "accuracy_delta": -0.006875153098718001,
+        "f1_weighted_retention": 0.9950558893129757
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.871,
+        "fgsm": {
+          "adv_accuracy": 0.439,
+          "attack_success_rate": 0.5246842709529277,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.108,
+          "attack_success_rate": 0.8760045924225028,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8872540213929943,
+        "f1_weighted": 0.8894530537785813,
+        "f1_macro": 0.5216998742765445
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -4.283150817818715e-05,
+        "accuracy_delta": -0.00204131624071191,
+        "f1_weighted_retention": 0.9999518474352871
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.873,
+        "fgsm": {
+          "adv_accuracy": 0.569,
+          "attack_success_rate": 0.3940435280641466,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.045,
+          "attack_success_rate": 0.9484536082474226,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Bwd packets",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Packets/s",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Packet/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8810157589613783,
+        "f1_weighted": 0.8825846227013756,
+        "f1_macro": 0.4825331971925796
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.008471940325077254,
+        "accuracy_delta": -0.009226749408018264,
+        "f1_weighted_retention": 0.9904922530436199
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.876,
+        "fgsm": {
+          "adv_accuracy": 0.577,
+          "attack_success_rate": 0.3801369863013699,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.428,
+          "attack_success_rate": 0.5114155251141552,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Variance",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8841675512370376,
+        "f1_weighted": 0.8861133580848313,
+        "f1_macro": 0.49214557717157925
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.004943204941621593,
+        "accuracy_delta": -0.006074957132358949,
+        "f1_weighted_retention": 0.9944524229473917
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.876,
+        "fgsm": {
+          "adv_accuracy": 0.275,
+          "attack_success_rate": 0.7248858447488584,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.085,
+          "attack_success_rate": 0.9041095890410958,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Flow Packets/s",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Average Packet Size",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8841022291173348,
+        "f1_weighted": 0.8862473420343066,
+        "f1_macro": 0.49265116633825007
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0048092209921463125,
+        "accuracy_delta": -0.006140279252061731,
+        "f1_weighted_retention": 0.9946027882048117
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.87,
+        "fgsm": {
+          "adv_accuracy": 0.249,
+          "attack_success_rate": 0.7218390804597701,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.028,
+          "attack_success_rate": 0.967816091954023,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Packets/s",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8896709398219972,
+        "f1_weighted": 0.8917526973297133,
+        "f1_macro": 0.5223471702549412
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": 0.0006961343032604317,
+        "accuracy_delta": -0.0005715685473993704,
+        "f1_weighted_retention": 1.000781245918773
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.878,
+        "fgsm": {
+          "adv_accuracy": 0.259,
+          "attack_success_rate": 0.7095671981776766,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.024,
+          "attack_success_rate": 0.9726651480637813,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Flow Duration",
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8426226831060668,
+        "f1_weighted": 0.8298084877434324,
+        "f1_macro": 0.25239165443053585
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.06124807528302045,
+        "accuracy_delta": -0.04761982526332975,
+        "f1_weighted_retention": 0.9312635383381356
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.835,
+        "fgsm": {
+          "adv_accuracy": 0.493,
+          "attack_success_rate": 0.42035928143712575,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.445,
+          "attack_success_rate": 0.46706586826347307,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Bwd Packet Length Max",
+        "Bwd Packets/s",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "FWD Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8841348901771863,
+        "f1_weighted": 0.8867492983323447,
+        "f1_macro": 0.49769354522100684
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.004307264694108137,
+        "accuracy_delta": -0.006107618192210285,
+        "f1_weighted_retention": 0.9951661152918524
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.88,
+        "fgsm": {
+          "adv_accuracy": 0.521,
+          "attack_success_rate": 0.4409090909090909,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.392,
+          "attack_success_rate": 0.5545454545454546,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8850167387931739,
+        "f1_weighted": 0.887806710978968,
+        "f1_macro": 0.5042083896575515
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.003249852047484847,
+        "accuracy_delta": -0.005225769576222672,
+        "f1_weighted_retention": 0.996352810604473
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.87,
+        "fgsm": {
+          "adv_accuracy": 0.511,
+          "attack_success_rate": 0.44482758620689655,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.265,
+          "attack_success_rate": 0.6954022988505747,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8862251980076753,
+        "f1_weighted": 0.888600616282393,
+        "f1_macro": 0.5092841212993066
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0024559467440599114,
+        "accuracy_delta": -0.00401731036172126,
+        "f1_weighted_retention": 0.9972437813198768
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.87,
+        "fgsm": {
+          "adv_accuracy": 0.371,
+          "attack_success_rate": 0.6298850574712643,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.04,
+          "attack_success_rate": 0.9551724137931035,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Bwd packets",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Packet/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8790234343104434,
+        "f1_weighted": 0.8816925977355985,
+        "f1_macro": 0.485971045394868
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.00936396529085437,
+        "accuracy_delta": -0.011219074058953171,
+        "f1_weighted_retention": 0.989491166240839
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.871,
+        "fgsm": {
+          "adv_accuracy": 0.18,
+          "attack_success_rate": 0.8243398392652124,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.081,
+          "attack_success_rate": 0.9081515499425947,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Length of Fwd Packet",
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Packet Length Max",
+        "FWD Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8774067118477995,
+        "f1_weighted": 0.8792609244352769,
+        "f1_macro": 0.46701180715232454
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.011795638591175939,
+        "accuracy_delta": -0.012835796521597054,
+        "f1_weighted_retention": 0.9867621887536383
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.864,
+        "fgsm": {
+          "adv_accuracy": 0.192,
+          "attack_success_rate": 0.7800925925925926,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.004,
+          "attack_success_rate": 0.9953703703703703,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Length of Fwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8828121172532049,
+        "f1_weighted": 0.8851475461945317,
+        "f1_macro": 0.4876579213734856
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.005909016831921132,
+        "accuracy_delta": -0.0074303911161917036,
+        "f1_weighted_retention": 0.9933685277937336
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.867,
+        "fgsm": {
+          "adv_accuracy": 0.239,
+          "attack_success_rate": 0.7393310265282583,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.087,
+          "attack_success_rate": 0.8996539792387543,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Length of Fwd Packet",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Flow IAT Mean",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.887368335102474,
+        "f1_weighted": 0.8885882655537312,
+        "f1_macro": 0.5000824339103979
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0024682974727217033,
+        "accuracy_delta": -0.0028741732669225195,
+        "f1_weighted_retention": 0.9972299205514651
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.877,
+        "fgsm": {
+          "adv_accuracy": 0.35,
+          "attack_success_rate": 0.629418472063854,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.005,
+          "attack_success_rate": 0.9942987457240593,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Total Length of Fwd Packet",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.876034947334041,
+        "f1_weighted": 0.8785126957964625,
+        "f1_macro": 0.47068401986484015
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.012543867229990346,
+        "accuracy_delta": -0.014207561035355587,
+        "f1_weighted_retention": 0.9859224792785484
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.868,
+        "fgsm": {
+          "adv_accuracy": 0.609,
+          "attack_success_rate": 0.3064516129032258,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.491,
+          "attack_success_rate": 0.434331797235023,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Packet Length Max",
+        "FIN Flag Count",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8816363190985548,
+        "f1_weighted": 0.8839094186778259,
+        "f1_macro": 0.49316438728981193
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.007147144348626955,
+        "accuracy_delta": -0.00860618927084178,
+        "f1_weighted_retention": 0.9919790228306586
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.871,
+        "fgsm": {
+          "adv_accuracy": 0.212,
+          "attack_success_rate": 0.7623421354764638,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.144,
+          "attack_success_rate": 0.835820895522388,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8862088674777496,
+        "f1_weighted": 0.8876970525066868,
+        "f1_macro": 0.4977671663159935
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.003359510519766018,
+        "accuracy_delta": -0.004033640891646928,
+        "f1_weighted_retention": 0.9962297449352087
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.879,
+        "fgsm": {
+          "adv_accuracy": 0.567,
+          "attack_success_rate": 0.40841865756541523,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.311,
+          "attack_success_rate": 0.646188850967008,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8897362619417,
+        "f1_weighted": 0.8914544620659745,
+        "f1_macro": 0.5130484383524727
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": 0.00039789903952158756,
+        "accuracy_delta": -0.0005062464276965883,
+        "f1_weighted_retention": 1.000446547453924
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.88,
+        "fgsm": {
+          "adv_accuracy": 0.235,
+          "attack_success_rate": 0.7386363636363636,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.103,
+          "attack_success_rate": 0.8829545454545454,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Bwd packets",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Packets/s",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Packet/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8812443863803381,
+        "f1_weighted": 0.8834785152705817,
+        "f1_macro": 0.49533631356417446
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.006524716862624125,
+        "accuracy_delta": -0.007071119457826347,
+        "f1_weighted_retention": 0.9926688840814821
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.871,
+        "fgsm": {
+          "adv_accuracy": 0.57,
+          "attack_success_rate": 0.3559127439724455,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.378,
+          "attack_success_rate": 0.56601607347876,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8846574671348085,
+        "f1_weighted": 0.8861113556124611,
+        "f1_macro": 0.49111978720840826
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0038918765207447414,
+        "accuracy_delta": -0.0036580387033559036,
+        "f1_weighted_retention": 0.995627120913464
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.87,
+        "fgsm": {
+          "adv_accuracy": 0.502,
+          "attack_success_rate": 0.4574712643678161,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.182,
+          "attack_success_rate": 0.7908045977011494,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8842655344165918,
+        "f1_weighted": 0.8858133716550346,
+        "f1_macro": 0.4912113371674519
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.00418986047817127,
+        "accuracy_delta": -0.004049971421572596,
+        "f1_weighted_retention": 0.9952923086940608
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.877,
+        "fgsm": {
+          "adv_accuracy": 0.467,
+          "attack_success_rate": 0.5290763968072976,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.171,
+          "attack_success_rate": 0.806157354618016,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Fwd IAT Total",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.89102637380583,
+        "f1_weighted": 0.8910350708941831,
+        "f1_macro": 0.5332054077350229
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": 0.0010318387609772328,
+        "accuracy_delta": 0.00271086796766562,
+        "f1_weighted_retention": 1.0011593651839938
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.876,
+        "fgsm": {
+          "adv_accuracy": 0.408,
+          "attack_success_rate": 0.5525114155251142,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.032,
+          "attack_success_rate": 0.9634703196347032,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Packet/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8459214501510574,
+        "f1_weighted": 0.8333115593725031,
+        "f1_macro": 0.26645640148046934
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.05669167276070275,
+        "accuracy_delta": -0.04239405568710708,
+        "f1_weighted_retention": 0.9363017226074323
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.836,
+        "fgsm": {
+          "adv_accuracy": 0.561,
+          "attack_success_rate": 0.33851674641148327,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.596,
+          "attack_success_rate": 0.2966507177033493,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "FIN Flag Count",
+        "PSH Flag Count",
+        "FWD Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8732750877765983,
+        "f1_weighted": 0.8751602403149418,
+        "f1_macro": 0.45065224784010455
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.014842991818264095,
+        "accuracy_delta": -0.015040418061566085,
+        "f1_weighted_retention": 0.9833225416691043
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.861,
+        "fgsm": {
+          "adv_accuracy": 0.423,
+          "attack_success_rate": 0.5412311265969802,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.288,
+          "attack_success_rate": 0.6666666666666666,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8868620886747774,
+        "f1_weighted": 0.8880158015690423,
+        "f1_macro": 0.5144496911278884
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.001987430564163617,
+        "accuracy_delta": -0.001453417163386983,
+        "f1_weighted_retention": 0.9977669400599816
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.884,
+        "fgsm": {
+          "adv_accuracy": 0.513,
+          "attack_success_rate": 0.4683257918552036,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.349,
+          "attack_success_rate": 0.6052036199095022,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd IAT Total",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8825998203641708,
+        "f1_weighted": 0.8850283089781343,
+        "f1_macro": 0.4851576906229873
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.004974923155071531,
+        "accuracy_delta": -0.0057156854739935925,
+        "f1_weighted_retention": 0.9944102190020733
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.869,
+        "fgsm": {
+          "adv_accuracy": 0.351,
+          "attack_success_rate": 0.6513233601841196,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.057,
+          "attack_success_rate": 0.9344073647871116,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Bwd packets",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "Bwd Packet/Bulk Avg",
+        "Subflow Bwd Packets",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8594594594594595,
+        "f1_weighted": 0.8450465146968009,
+        "f1_macro": 0.4683687444093166
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.04495671743640495,
+        "accuracy_delta": -0.02885604637870498,
+        "f1_weighted_retention": 0.9494870177845868
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.843,
+        "fgsm": {
+          "adv_accuracy": 0.294,
+          "attack_success_rate": 0.6666666666666666,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.062,
+          "attack_success_rate": 0.9276393831553974,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Length of Fwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Packet Length Max",
+        "Fwd Segment Size Avg"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.878827467951335,
+        "f1_weighted": 0.8806363934972147,
+        "f1_macro": 0.4657909928248358
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.009366838635991193,
+        "accuracy_delta": -0.009488037886829392,
+        "f1_weighted_retention": 0.989475500427633
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.87,
+        "fgsm": {
+          "adv_accuracy": 0.154,
+          "attack_success_rate": 0.8528735632183908,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.02,
+          "attack_success_rate": 0.9770114942528736,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Length of Fwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Fwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.884314526006369,
+        "f1_weighted": 0.8859620726225136,
+        "f1_macro": 0.48468964078878213
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.004041159510692283,
+        "accuracy_delta": -0.0040009798317954814,
+        "f1_weighted_retention": 0.9954593878260349
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.872,
+        "fgsm": {
+          "adv_accuracy": 0.364,
+          "attack_success_rate": 0.6123853211009175,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.058,
+          "attack_success_rate": 0.9334862385321101,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Length of Fwd Packet",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Flow IAT Mean",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8903894831387279,
+        "f1_weighted": 0.8897877158483796,
+        "f1_macro": 0.5145184522408713
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.00021551628482630036,
+        "accuracy_delta": 0.0020739773005634676,
+        "f1_weighted_retention": 0.9997578477503843
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.884,
+        "fgsm": {
+          "adv_accuracy": 0.237,
+          "attack_success_rate": 0.745475113122172,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.018,
+          "attack_success_rate": 0.9796380090497737,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Flow Duration",
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Total Length of Fwd Packet",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8788764595411122,
+        "f1_weighted": 0.8803024998297729,
+        "f1_macro": 0.4686137893523526
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.009700732303432935,
+        "accuracy_delta": -0.009439046297052278,
+        "f1_weighted_retention": 0.9891003403659763
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.878,
+        "fgsm": {
+          "adv_accuracy": 0.586,
+          "attack_success_rate": 0.3416856492027335,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.554,
+          "attack_success_rate": 0.3712984054669704,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Packet Length Max",
+        "FIN Flag Count",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8822078876459541,
+        "f1_weighted": 0.8838919355116159,
+        "f1_macro": 0.4912056572210967
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0061112966215899345,
+        "accuracy_delta": -0.006107618192210285,
+        "f1_weighted_retention": 0.9931333995193006
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.872,
+        "fgsm": {
+          "adv_accuracy": 0.393,
+          "attack_success_rate": 0.555045871559633,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.16,
+          "attack_success_rate": 0.8188073394495413,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8866987833755205,
+        "f1_weighted": 0.8893909484216725,
+        "f1_macro": 0.5123969630482849
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0006122837115333235,
+        "accuracy_delta": -0.0016167224626438825,
+        "f1_weighted_retention": 0.9993120432719488
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.875,
+        "fgsm": {
+          "adv_accuracy": 0.464,
+          "attack_success_rate": 0.5142857142857142,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.3,
+          "attack_success_rate": 0.6571428571428571,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8881685310688332,
+        "f1_weighted": 0.8905490643246065,
+        "f1_macro": 0.5168861694164351
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": 0.0005458321914005859,
+        "accuracy_delta": -0.00014697476933123177,
+        "f1_weighted_retention": 1.0006132923698403
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.875,
+        "fgsm": {
+          "adv_accuracy": 0.499,
+          "attack_success_rate": 0.48342857142857143,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.082,
+          "attack_success_rate": 0.9062857142857143,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Bwd packets",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Packets/s",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Packet/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8813913611496693,
+        "f1_weighted": 0.8833615868576057,
+        "f1_macro": 0.4881912562959691
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.007004399632139946,
+        "accuracy_delta": -0.007283416346860472,
+        "f1_weighted_retention": 0.9921331230770004
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.872,
+        "fgsm": {
+          "adv_accuracy": 0.562,
+          "attack_success_rate": 0.393348623853211,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.444,
+          "attack_success_rate": 0.4908256880733945,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Std",
+        "FWD Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8812770474401894,
+        "f1_weighted": 0.8839368847969515,
+        "f1_macro": 0.49005163676818164
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0064291016927940925,
+        "accuracy_delta": -0.007397730056340368,
+        "f1_weighted_retention": 0.992779259551299
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.869,
+        "fgsm": {
+          "adv_accuracy": 0.404,
+          "attack_success_rate": 0.5466052934407365,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.032,
+          "attack_success_rate": 0.9631760644418872,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "FWD Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8850983914428023,
+        "f1_weighted": 0.8867243677624259,
+        "f1_macro": 0.508789386374097
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0036416187273197176,
+        "accuracy_delta": -0.003576386053727454,
+        "f1_weighted_retention": 0.9959099754678672
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.874,
+        "fgsm": {
+          "adv_accuracy": 0.174,
+          "attack_success_rate": 0.8466819221967964,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.085,
+          "attack_success_rate": 0.902745995423341,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd IAT Total",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8912386706948641,
+        "f1_weighted": 0.8920583989110275,
+        "f1_macro": 0.5194221419552861
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": 0.0016924124212818192,
+        "accuracy_delta": 0.002563893198334277,
+        "f1_weighted_retention": 1.0019008053395595
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.883,
+        "fgsm": {
+          "adv_accuracy": 0.424,
+          "attack_success_rate": 0.5379388448471121,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.131,
+          "attack_success_rate": 0.8516421291053228,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8756266840858986,
+        "f1_weighted": 0.8760963435821196,
+        "f1_macro": 0.4432727172382858
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.014269642907626001,
+        "accuracy_delta": -0.013048093410631179,
+        "f1_weighted_retention": 0.9839732838808412
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.867,
+        "fgsm": {
+          "adv_accuracy": 0.592,
+          "attack_success_rate": 0.36101499423298733,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.568,
+          "attack_success_rate": 0.3460207612456747,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Bwd Packet Length Max",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8831223973217931,
+        "f1_weighted": 0.8852670482418803,
+        "f1_macro": 0.49440579154605013
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.005098938247865337,
+        "accuracy_delta": -0.005552380174736693,
+        "f1_weighted_retention": 0.9942732108759368
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.872,
+        "fgsm": {
+          "adv_accuracy": 0.558,
+          "attack_success_rate": 0.41628440366972475,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.24,
+          "attack_success_rate": 0.7270642201834863,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8838899322283008,
+        "f1_weighted": 0.8863029051476595,
+        "f1_macro": 0.49906882471302083
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.004063081342086106,
+        "accuracy_delta": -0.004784845268228977,
+        "f1_weighted_retention": 0.9954366166231207
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.87,
+        "fgsm": {
+          "adv_accuracy": 0.461,
+          "attack_success_rate": 0.5275862068965518,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.247,
+          "attack_success_rate": 0.7160919540229885,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd IAT Total",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8882011921286845,
+        "f1_weighted": 0.8890490935183297,
+        "f1_macro": 0.5105376319274454
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0013168929714159061,
+        "accuracy_delta": -0.00047358536784525285,
+        "f1_weighted_retention": 0.9985209531907123
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.877,
+        "fgsm": {
+          "adv_accuracy": 0.348,
+          "attack_success_rate": 0.6305587229190421,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.03,
+          "attack_success_rate": 0.9657924743443558,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Packets/s",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Packet/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8571568547399363,
+        "f1_weighted": 0.8426902656390031,
+        "f1_macro": 0.4554972416226635
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.047675720850742564,
+        "accuracy_delta": -0.031517922756593486,
+        "f1_weighted_retention": 0.9464537936374868
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.84,
+        "fgsm": {
+          "adv_accuracy": 0.136,
+          "attack_success_rate": 0.8464285714285714,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.088,
+          "attack_success_rate": 0.8988095238095238,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Length of Fwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Packet Length Max",
+        "Fwd Segment Size Avg"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8803951988242018,
+        "f1_weighted": 0.8824969017290767,
+        "f1_macro": 0.48999672861601357
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.007869084760668943,
+        "accuracy_delta": -0.00827957867232798,
+        "f1_weighted_retention": 0.99116196611273
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.872,
+        "fgsm": {
+          "adv_accuracy": 0.066,
+          "attack_success_rate": 0.9575688073394495,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.014,
+          "attack_success_rate": 0.9839449541284404,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Length of Fwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Fwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8834163468604557,
+        "f1_weighted": 0.8849552543712789,
+        "f1_macro": 0.48804958560590184
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.005410732118466766,
+        "accuracy_delta": -0.005258430636074118,
+        "f1_weighted_retention": 0.9939230246880852
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.874,
+        "fgsm": {
+          "adv_accuracy": 0.164,
+          "attack_success_rate": 0.8489702517162472,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.069,
+          "attack_success_rate": 0.9210526315789473,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Length of Fwd Packet",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8892790071037805,
+        "f1_weighted": 0.8898791113558754,
+        "f1_macro": 0.518891232744616
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.00048687513387024595,
+        "accuracy_delta": 0.0006042296072507058,
+        "f1_weighted_retention": 0.9994531741539344
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.882,
+        "fgsm": {
+          "adv_accuracy": 0.282,
+          "attack_success_rate": 0.7063492063492064,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.005,
+          "attack_success_rate": 0.9943310657596371,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Total Length of Fwd Packet",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "Bwd Bulk Rate Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8790887564301462,
+        "f1_weighted": 0.8811354831433434,
+        "f1_macro": 0.48080209199645785
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.009230503346402186,
+        "accuracy_delta": -0.009586021066383621,
+        "f1_weighted_retention": 0.9896329110877278
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.873,
+        "fgsm": {
+          "adv_accuracy": 0.599,
+          "attack_success_rate": 0.32531500572737687,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.521,
+          "attack_success_rate": 0.4032073310423826,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Packet Length Max",
+        "FIN Flag Count",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8811627337307095,
+        "f1_weighted": 0.8829989882680211,
+        "f1_macro": 0.48459495049323553
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.007366998221724486,
+        "accuracy_delta": -0.007512043765820264,
+        "f1_weighted_retention": 0.991725876399694
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.867,
+        "fgsm": {
+          "adv_accuracy": 0.511,
+          "attack_success_rate": 0.4140715109573241,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.401,
+          "attack_success_rate": 0.5374855824682814,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8854576631011676,
+        "f1_weighted": 0.8884704661703482,
+        "f1_macro": 0.5166208147248266
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0018955203193974368,
+        "accuracy_delta": -0.0032171143953622083,
+        "f1_weighted_retention": 0.9978710773455414
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.876,
+        "fgsm": {
+          "adv_accuracy": 0.517,
+          "attack_success_rate": 0.4429223744292237,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.294,
+          "attack_success_rate": 0.6643835616438356,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8877929288805422,
+        "f1_weighted": 0.890385073671493,
+        "f1_macro": 0.5162187749359302
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": 1.908718174736812e-05,
+        "accuracy_delta": -0.0008818486159876127,
+        "f1_weighted_retention": 1.000021437456099
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.877,
+        "fgsm": {
+          "adv_accuracy": 0.44,
+          "attack_success_rate": 0.5461801596351197,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.06,
+          "attack_success_rate": 0.9315849486887116,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Bwd packets",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Packets/s",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Packet/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8813423695598922,
+        "f1_weighted": 0.8821546880356296,
+        "f1_macro": 0.473404369602264
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.007719086280861487,
+        "accuracy_delta": -0.007822323834408396,
+        "f1_weighted_retention": 0.9913256390921392
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.876,
+        "fgsm": {
+          "adv_accuracy": 0.448,
+          "attack_success_rate": 0.5045662100456622,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.298,
+          "attack_success_rate": 0.6621004566210046,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Std",
+        "FWD Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8825834898342452,
+        "f1_weighted": 0.8842298243117088,
+        "f1_macro": 0.4857659890192263
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.005643950004782239,
+        "accuracy_delta": -0.006581203560055426,
+        "f1_weighted_retention": 0.993657583617275
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.871,
+        "fgsm": {
+          "adv_accuracy": 0.332,
+          "attack_success_rate": 0.6681974741676234,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.086,
+          "attack_success_rate": 0.9012629161882894,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Fwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8823058708255083,
+        "f1_weighted": 0.8842610884945508,
+        "f1_macro": 0.4758470476176909
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0056126858219403,
+        "accuracy_delta": -0.006858822568792333,
+        "f1_weighted_retention": 0.9936927168954368
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.872,
+        "fgsm": {
+          "adv_accuracy": 0.343,
+          "attack_success_rate": 0.6330275229357798,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.025,
+          "attack_success_rate": 0.9713302752293578,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8876622846411366,
+        "f1_weighted": 0.8886314197250806,
+        "f1_macro": 0.5047010430422076
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0012423545914104217,
+        "accuracy_delta": -0.0015024087531639863,
+        "f1_weighted_retention": 0.9986038979602869
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.876,
+        "fgsm": {
+          "adv_accuracy": 0.315,
+          "attack_success_rate": 0.660958904109589,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.022,
+          "attack_success_rate": 0.9748858447488584,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Act Data Pkts",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8441577529190822,
+        "f1_weighted": 0.8318772514176396,
+        "f1_macro": 0.2798245846400369
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.05799652289885149,
+        "accuracy_delta": -0.04500694047521836,
+        "f1_weighted_retention": 0.9348261241394619
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.837,
+        "fgsm": {
+          "adv_accuracy": 0.758,
+          "attack_success_rate": 0.10513739545997611,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.597,
+          "attack_success_rate": 0.2867383512544803,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8850167387931739,
+        "f1_weighted": 0.8868197751414687,
+        "f1_macro": 0.49289165189513184
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0030539991750223594,
+        "accuracy_delta": -0.004147954601126713,
+        "f1_weighted_retention": 0.9965680535114454
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.88,
+        "fgsm": {
+          "adv_accuracy": 0.607,
+          "attack_success_rate": 0.3477272727272727,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.344,
+          "attack_success_rate": 0.6102272727272727,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8800032661059851,
+        "f1_weighted": 0.8821367101468932,
+        "f1_macro": 0.4875715042192212
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0077370641695978515,
+        "accuracy_delta": -0.009161427288315482,
+        "f1_weighted_retention": 0.9913054363518684
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.872,
+        "fgsm": {
+          "adv_accuracy": 0.498,
+          "attack_success_rate": 0.4552752293577982,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.41,
+          "attack_success_rate": 0.5298165137614679,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8845921450151057,
+        "f1_weighted": 0.8862942106563171,
+        "f1_macro": 0.5002554053665661
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.003579563660173979,
+        "accuracy_delta": -0.004572548379194852,
+        "f1_weighted_retention": 0.995977447854418
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.871,
+        "fgsm": {
+          "adv_accuracy": 0.348,
+          "attack_success_rate": 0.6016073478760046,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.07,
+          "attack_success_rate": 0.9196326061997704,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Bwd packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Packets/s",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "Bwd Packet/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8787294847717808,
+        "f1_weighted": 0.8801615134800685,
+        "f1_macro": 0.4639611656497187
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.009712260836422515,
+        "accuracy_delta": -0.010435208622519787,
+        "f1_weighted_retention": 0.9890857994507339
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.873,
+        "fgsm": {
+          "adv_accuracy": 0.168,
+          "attack_success_rate": 0.8178694158075601,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.04,
+          "attack_success_rate": 0.9541809851088202,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Length of Fwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Packet Length Max",
+        "FWD Init Win Bytes"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8817996243978117,
+        "f1_weighted": 0.8841599687676519,
+        "f1_macro": 0.4935918194255497
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.005713805548839157,
+        "accuracy_delta": -0.0073650689964889215,
+        "f1_weighted_retention": 0.9935790831084691
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.872,
+        "fgsm": {
+          "adv_accuracy": 0.081,
+          "attack_success_rate": 0.9128440366972477,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.011,
+          "attack_success_rate": 0.9885321100917431,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Length of Fwd Packet",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Bwd Packet Length Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Fwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8843308565362946,
+        "f1_weighted": 0.8871951430381901,
+        "f1_macro": 0.5000598037426596
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0026786312783009247,
+        "accuracy_delta": -0.00483383685800598,
+        "f1_weighted_retention": 0.9969898750186695
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.875,
+        "fgsm": {
+          "adv_accuracy": 0.247,
+          "attack_success_rate": 0.7702857142857142,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.056,
+          "attack_success_rate": 0.936,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Length of Fwd Packet",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8864211643667838,
+        "f1_weighted": 0.8859561851515632,
+        "f1_macro": 0.4905339327134026
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.003917589164927904,
+        "accuracy_delta": -0.0027435290275168445,
+        "f1_weighted_retention": 0.9955975900425462
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.881,
+        "fgsm": {
+          "adv_accuracy": 0.297,
+          "attack_success_rate": 0.6696935300794552,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.029,
+          "attack_success_rate": 0.9670828603859251,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Total Fwd Packet",
+        "Total Bwd packets",
+        "Total Length of Fwd Packet",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Bytes/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 77,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8782232383440842,
+        "f1_weighted": 0.8799673127546458,
+        "f1_macro": 0.4700866735901587
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.00990646156184527,
+        "accuracy_delta": -0.010941455050216375,
+        "f1_weighted_retention": 0.9888675654370707
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.87,
+        "fgsm": {
+          "adv_accuracy": 0.644,
+          "attack_success_rate": 0.29195402298850576,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.568,
+          "attack_success_rate": 0.3471264367816092,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Bwd Packet Length Max",
+        "Packet Length Max",
+        "FIN Flag Count",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 77,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8804115293541276,
+        "f1_weighted": 0.8828231740410594,
+        "f1_macro": 0.4853446666847093
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.007050600275431695,
+        "accuracy_delta": -0.008753164040173012,
+        "f1_weighted_retention": 0.9920768535056028
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.872,
+        "fgsm": {
+          "adv_accuracy": 0.389,
+          "attack_success_rate": 0.5928899082568807,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.086,
+          "attack_success_rate": 0.9025229357798165,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 77,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8868620886747774,
+        "f1_weighted": 0.8890266360051088,
+        "f1_macro": 0.5190621694226183
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0008471383113822784,
+        "accuracy_delta": -0.002302604719523149,
+        "f1_weighted_retention": 0.9990480241851908
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.877,
+        "fgsm": {
+          "adv_accuracy": 0.288,
+          "attack_success_rate": 0.7058152793614595,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.117,
+          "attack_success_rate": 0.8665906499429875,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Bwd Header Length",
+        "Bwd Packets/s",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 77,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8898342451212542,
+        "f1_weighted": 0.8916803111185734,
+        "f1_macro": 0.5218874573531105
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": 0.0018065368020823147,
+        "accuracy_delta": 0.0006695517269535989,
+        "f1_weighted_retention": 1.0020301045544016
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.879,
+        "fgsm": {
+          "adv_accuracy": 0.439,
+          "attack_success_rate": 0.5255972696245734,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.043,
+          "attack_success_rate": 0.9510807736063709,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "Protocol",
+        "Flow Duration",
+        "Total Bwd packets",
+        "Total Length of Bwd Packet",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Packets/s",
+        "Flow IAT Max",
+        "Fwd IAT Total",
+        "Fwd IAT Max",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Max",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Packet Length Min",
+        "Packet Length Max",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "Average Packet Size",
+        "Fwd Segment Size Avg",
+        "Bwd Segment Size Avg",
+        "Bwd Packet/Bulk Avg",
+        "FWD Init Win Bytes",
+        "Bwd Init Win Bytes",
+        "Fwd Seg Size Min"
+      ]
+    }
+  ],
+  "joint_summary": [
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8438724657970441,
+        "std": 0.0194352672378969,
+        "ci95": 0.01703576285228632,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8521956397485099,
+        "std": 0.013645828329337162,
+        "ci95": 0.01196109590344659,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9480031442192871,
+        "std": 0.021889046016356883,
+        "ci95": 0.019186594783236425,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.5964,
+        "std": 0.09800153060029215,
+        "ci95": 0.08590212905394137,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.5518,
+        "std": 0.06258354416298263,
+        "ci95": 0.05485689513634542,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.31275888490528775,
+        "std": 0.12078184686551593,
+        "ci95": 0.1058699566553913,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.35054077415206836,
+        "std": 0.0717735360763494,
+        "ci95": 0.06291227821568231,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8836839392988779,
+        "std": 0.00487176241055903,
+        "ci95": 0.004270288032733386,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.881548134236956,
+        "std": 0.004744947809474909,
+        "ci95": 0.00415913013385645,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.992725439179598,
+        "std": 0.0053386170970494366,
+        "ci95": 0.004679504208059291,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.524,
+        "std": 0.0678675180038286,
+        "ci95": 0.05948850241853462,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.2956,
+        "std": 0.07321748425068975,
+        "ci95": 0.0641779545950165,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.4437257916246504,
+        "std": 0.07125764034514624,
+        "ci95": 0.06246007566936759,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.6626181540172367,
+        "std": 0.08223821500888431,
+        "ci95": 0.07208497373037864,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8865247010349446,
+        "std": 0.0025760419042278986,
+        "ci95": 0.0022580002858107007,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8844615007757002,
+        "std": 0.0027647350838336227,
+        "ci95": 0.0024233971501943794,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9959172706317195,
+        "std": 0.00287192577003394,
+        "ci95": 0.0025173539292666926,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.4984,
+        "std": 0.021697926168184823,
+        "ci95": 0.019019070850070454,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.3262,
+        "std": 0.0683790903712531,
+        "ci95": 0.059936915369411516,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.47393980496855315,
+        "std": 0.03203672336371292,
+        "ci95": 0.028081426157306178,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.6269230146086778,
+        "std": 0.0775388449412776,
+        "ci95": 0.06796579424872085,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8874023438130285,
+        "std": 0.001689496728695023,
+        "ci95": 0.0014809091769852315,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.885323752755777,
+        "std": 0.002070740815990054,
+        "ci95": 0.0018150843535081603,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9969030148672504,
+        "std": 0.0017273645742107559,
+        "ci95": 0.0015141018070652101,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.32059999999999994,
+        "std": 0.07640876913025102,
+        "ci95": 0.06697523912611286,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.04240000000000001,
+        "std": 0.021709444949145985,
+        "ci95": 0.019029167506751314,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.6607614580545508,
+        "std": 0.07461317102163088,
+        "ci95": 0.06540132798910417,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9515841153328409,
+        "std": 0.025061735493028054,
+        "ci95": 0.021967579725039734,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8590681588436049,
+        "std": 0.01999382831648119,
+        "ci95": 0.01752536322447595,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8667559402302605,
+        "std": 0.011103988224781362,
+        "ci95": 0.009733074816851588,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9650674261401069,
+        "std": 0.022167686775721018,
+        "ci95": 0.01943083417749865,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.1776,
+        "std": 0.07061727833894477,
+        "ci95": 0.06189877362274634,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.066,
+        "std": 0.01903943276465977,
+        "ci95": 0.016688798638607873,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.8065370891097926,
+        "std": 0.08157707695895945,
+        "ci95": 0.07150546067849833,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9237086693556481,
+        "std": 0.021463024079677137,
+        "ci95": 0.01881317009119019,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.881794608875938,
+        "std": 0.0018867198246771103,
+        "ci95": 0.0016537828427300055,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8797681064750551,
+        "std": 0.0016878453945853064,
+        "ci95": 0.0014794617188186585,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9906045026948,
+        "std": 0.002610958713568866,
+        "ci95": 0.0022886062186342716,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.11220000000000001,
+        "std": 0.05739512174392524,
+        "ci95": 0.0503090423681469,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.010600000000000002,
+        "std": 0.006841052550594828,
+        "ci95": 0.005996446947985115,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.8863900856838219,
+        "std": 0.07065409037028143,
+        "ci95": 0.06193104079089413,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9880501267825104,
+        "std": 0.007848899548321192,
+        "ci95": 0.006879863791936522,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8851620135996396,
+        "std": 0.0017057998878094096,
+        "ci95": 0.001495199526020115,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8832073160774068,
+        "std": 0.0013103863877583,
+        "ci95": 0.001148604311608639,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9943864169954313,
+        "std": 0.0018707460279861067,
+        "ci95": 0.001639781192588146,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.2424,
+        "std": 0.07572516094403496,
+        "ci95": 0.06637603013136592,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.06520000000000001,
+        "std": 0.013330416347586443,
+        "ci95": 0.011684625111658478,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.751418581042496,
+        "std": 0.08739691505941839,
+        "ci95": 0.07660677369388076,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9252968178790637,
+        "std": 0.015637057969799462,
+        "ci95": 0.013706485638721969,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8883516541506757,
+        "std": 0.0016459902197330778,
+        "ci95": 0.0014427740404762072,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8879235731199477,
+        "std": 0.0018435063567125327,
+        "ci95": 0.001615904567980382,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9979695049351246,
+        "std": 0.00170280460119106,
+        "ci95": 0.0014925740415397508,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.31839999999999996,
+        "std": 0.07243134680509537,
+        "ci95": 0.06348887474195773,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.013000000000000001,
+        "std": 0.010416333327999829,
+        "ci95": 0.009130318723900058,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.6543251953574203,
+        "std": 0.08621164858370899,
+        "ci95": 0.07556784182071473,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.985231055724109,
+        "std": 0.011797634507454418,
+        "ci95": 0.010341082591087208,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8825645046928976,
+        "std": 0.0009199445758930944,
+        "ci95": 0.0008063669740338359,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8809928962194823,
+        "std": 0.000589439387326374,
+        "ci95": 0.0005166664031616193,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9914683726943917,
+        "std": 0.0009237733473791074,
+        "ci95": 0.0008097230402125468,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.5062,
+        "std": 0.09091314536413311,
+        "ci95": 0.07968888544834843,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.3686,
+        "std": 0.07018404377064634,
+        "ci95": 0.06151902678033846,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.44794233812189405,
+        "std": 0.1050667640826699,
+        "ci95": 0.09209507925259502,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.5782554567034399,
+        "std": 0.08081565150966678,
+        "ci95": 0.07083804184524697,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8846168916113534,
+        "std": 0.0014820836864803569,
+        "ci95": 0.001299103629554917,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8827271984975912,
+        "std": 0.001664408699583134,
+        "ci95": 0.0014589185498870862,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9937736806649742,
+        "std": 0.0013152388847725315,
+        "ci95": 0.0011528577127769384,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.3536,
+        "std": 0.10115483181736797,
+        "ci95": 0.08866611943690779,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.09419999999999999,
+        "std": 0.05430653735969547,
+        "ci95": 0.04760177879029312,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.6271880167719345,
+        "std": 0.1214257072074489,
+        "ci95": 0.10643432512848201,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.8920777681119988,
+        "std": 0.06249119639892042,
+        "ci95": 0.054775948752164245,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8850131511965749,
+        "std": 0.001911731716034725,
+        "ci95": 0.00167570673214402,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.883119131215808,
+        "std": 0.0021047512757053125,
+        "ci95": 0.0018448958358569401,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9942185384404585,
+        "std": 0.001682374898208151,
+        "ci95": 0.001474666617324824,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.3126,
+        "std": 0.10991041806853435,
+        "ci95": 0.09634072916477227,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.08200000000000002,
+        "std": 0.060116553460756554,
+        "ci95": 0.05269448244361073,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.671038876558,
+        "std": 0.11957085294696353,
+        "ci95": 0.10480847368428026,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9064182098054527,
+        "std": 0.06809868772683743,
+        "ci95": 0.059691131614809725,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8900425412562495,
+        "std": 0.002286030081413594,
+        "ci95": 0.002003793714974868,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8887498979341879,
+        "std": 0.0029391914416043385,
+        "ci95": 0.0025763148900266584,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9998683144518493,
+        "std": 0.0020653779638481915,
+        "ci95": 0.0018103836063467066,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.33259999999999995,
+        "std": 0.07981415914485349,
+        "ci95": 0.06996019508263251,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.0454,
+        "std": 0.048122759688114324,
+        "ci95": 0.042181458675584,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.6446202147951778,
+        "std": 0.09766948822261949,
+        "ci95": 0.08561108107740978,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9483756444306255,
+        "std": 0.0543807071351293,
+        "ci95": 0.047666791464913524,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8961038961038961,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8798492295792995,
+        "std": 0.0009914239288802758,
+        "ci95": 0.0008690213894025156,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8779946109251245,
+        "std": 0.0012173092921808322,
+        "ci95": 0.0010670186401677295,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9884184813925341,
+        "std": 0.001448634131923894,
+        "ci95": 0.0012697838022552243,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.5988,
+        "std": 0.032182293268193295,
+        "ci95": 0.028209023804449514,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.5246000000000001,
+        "std": 0.03590682386399554,
+        "ci95": 0.03147371881427423,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.32788171426471047,
+        "std": 0.031915088466554775,
+        "ci95": 0.027974808469101314,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.3999043106388344,
+        "std": 0.040943777657833774,
+        "ci95": 0.03588880347863295,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_selected": 16,
+      "compression_ratio": 0.7922077922077921,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8833144758728302,
+        "std": 0.0005389803719447997,
+        "ci95": 0.00047243712608102353,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8811627337307095,
+        "std": 0.0007858192628225582,
+        "ci95": 0.0006888009535624053,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9923109556434155,
+        "std": 0.000568273488676307,
+        "ci95": 0.0004981136749925423,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.36920000000000003,
+        "std": 0.10790366073493521,
+        "ci95": 0.0945817288063609,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.22139999999999999,
+        "std": 0.13162370607151283,
+        "ci95": 0.11537326525673096,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.5919748448809715,
+        "std": 0.12642764211959262,
+        "ci95": 0.11081871438965447,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.7460323102749167,
+        "std": 0.152930669501666,
+        "ci95": 0.13404964215730938,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_selected": 24,
+      "compression_ratio": 0.6883116883116883,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8879366444556129,
+        "std": 0.0017104588055346392,
+        "ci95": 0.0014992832474603102,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8855295174328406,
+        "std": 0.001821919287298004,
+        "ci95": 0.0015969826673591918,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.997503355810173,
+        "std": 0.0018306246725140838,
+        "ci95": 0.0016046132739396745,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.45499999999999996,
+        "std": 0.10561013208968162,
+        "ci95": 0.09257136231038192,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.22599999999999998,
+        "std": 0.10383881740466808,
+        "ci95": 0.09101873653265023,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.519225259318948,
+        "std": 0.11507635370405232,
+        "ci95": 0.10086887139814772,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.7420621024238382,
+        "std": 0.11819989851516155,
+        "ci95": 0.10360677914128325,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_selected": 39,
+      "compression_ratio": 0.49350649350649356,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8907043929918457,
+        "std": 0.0008953995554932458,
+        "ci95": 0.0007848523150575491,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8885571976810649,
+        "std": 0.0011677413741820852,
+        "ci95": 0.0010235704443815829,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 1.0006126458539104,
+        "std": 0.0008400833565422018,
+        "ci95": 0.0007363655288618659,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.4364,
+        "std": 0.12458250278429953,
+        "ci95": 0.10920137845283821,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.06659999999999999,
+        "std": 0.0256378626254218,
+        "ci95": 0.02247257742227179,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.537577178477755,
+        "std": 0.12666521413157503,
+        "ci95": 0.11102695543964534,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9240719180565529,
+        "std": 0.02910059319938492,
+        "ci95": 0.025507794595121966,
+        "n": 5
+      },
+      "constrained_attack": true
+    }
+  ]
+}

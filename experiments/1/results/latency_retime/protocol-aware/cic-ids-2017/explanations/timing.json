@@ -1,0 +1,63 @@
+{
+  "DNN_SHAP": {
+    "time_per_sample_ms": 2868.431855916977,
+    "total_time_s": 14342.159279584885,
+    "summary_plot_time_s": 2.5261683464050293
+  },
+  "DNN_LIME": {
+    "time_per_sample_ms": 18.216493701934816,
+    "total_time_s": 91.08246850967407,
+    "summary_plot_time_s": 0.0,
+    "_note": "CPU-timed (model on CPU) to avoid per-worker CUDA-context OOM; uncontended exclusive gpu001 (Intel Xeon E5-2695 v4 Broadwell)."
+  },
+  "DNN_Occlusion": {
+    "time_per_sample_ms": 2683.0608759403226,
+    "total_time_s": 13415.304379701614,
+    "summary_plot_time_s": 2.5197436809539795
+  },
+  "RF_SHAP": {
+    "time_per_sample_ms": 198.209078168869,
+    "total_time_s": 991.0453908443451,
+    "summary_plot_time_s": 2.7611522674560547
+  },
+  "RF_LIME": {
+    "time_per_sample_ms": 2740.688159894943,
+    "total_time_s": 13703.440799474716,
+    "summary_plot_time_s": 2.5697994232177734
+  },
+  "RF_Occlusion": {
+    "time_per_sample_ms": 2737.915011262894,
+    "total_time_s": 13689.575056314468,
+    "summary_plot_time_s": 2.5759599208831787
+  },
+  "XGB_SHAP": {
+    "time_per_sample_ms": 2470.6945027828215,
+    "total_time_s": 12353.472513914108,
+    "summary_plot_time_s": 2.542346954345703
+  },
+  "XGB_LIME": {
+    "time_per_sample_ms": 79.43995981216432,
+    "total_time_s": 397.19979906082153,
+    "summary_plot_time_s": 2.5443148612976074
+  },
+  "XGB_Occlusion": {
+    "time_per_sample_ms": 26.379640722274782,
+    "total_time_s": 131.8982036113739,
+    "summary_plot_time_s": 2.524280071258545
+  },
+  "DNN_IG": {
+    "time_per_sample_ms": 3.928359127044678,
+    "total_time_s": 19.64179563522339,
+    "summary_plot_time_s": 2.533790111541748
+  },
+  "DNN_DeepLIFT": {
+    "time_per_sample_ms": 7.55814995765686,
+    "total_time_s": 37.7907497882843,
+    "summary_plot_time_s": 2.5106561183929443
+  },
+  "DNN_GradInput": {
+    "time_per_sample_ms": 0.0026406288146972657,
+    "total_time_s": 0.013203144073486328,
+    "summary_plot_time_s": 2.4917709827423096
+  }
+}

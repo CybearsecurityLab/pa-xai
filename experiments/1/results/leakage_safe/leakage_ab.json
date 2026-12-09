@@ -1,0 +1,118 @@
+{
+  "cic-iiot-2025": {
+    "leakage_safe": {
+      "accuracy": 0.825801740823588,
+      "f1_macro": 0.6649403782723117,
+      "f1_weighted": 0.8183942361234638,
+      "n_train": 377021,
+      "n_test": 86281,
+      "fit_predict_s": 2.8
+    },
+    "legacy_random": {
+      "accuracy": 0.9380829110001094,
+      "f1_macro": 0.9147402182525541,
+      "f1_weighted": 0.9363908442284535,
+      "n_train": 565420,
+      "n_test": 137135,
+      "fit_predict_s": 5.0
+    },
+    "inflation_accuracy_pp": 11.228,
+    "inflation_f1_macro_pp": 24.98,
+    "inflation_f1_weighted_pp": 11.8,
+    "legacy_train_test_exact_overlap": 20959
+  },
+  "unsw-nb15": {
+    "leakage_safe": {
+      "accuracy": 0.8663324296959206,
+      "f1_macro": 0.5224651537865722,
+      "f1_weighted": 0.8732713008553823,
+      "n_train": 231196,
+      "n_test": 61234,
+      "fit_predict_s": 1.9
+    },
+    "legacy_random": {
+      "accuracy": 0.8995999020168205,
+      "f1_macro": 0.5614370260883488,
+      "f1_weighted": 0.8986223979669724,
+      "n_train": 231191,
+      "n_test": 61235,
+      "fit_predict_s": 1.8
+    },
+    "inflation_accuracy_pp": 3.327,
+    "inflation_f1_macro_pp": 3.897,
+    "inflation_f1_weighted_pp": 2.535,
+    "legacy_train_test_exact_overlap": 0
+  },
+  "cic-ids-2017": {
+    "source": "TrafficLabelling (same source both arms)",
+    "model": "RandomForest",
+    "leakage_safe": {
+      "accuracy": 0.9935349526623313,
+      "f1_macro": 0.6180479418768057,
+      "f1_weighted": 0.9926874010881163,
+      "n_train": 1999622,
+      "n_test": 499919,
+      "fit_predict_s": 19.9,
+      "dedup_removed": 331202,
+      "train_only_classes": [
+        "Heartbleed"
+      ]
+    },
+    "legacy_random": {
+      "accuracy": 0.9948617766700992,
+      "f1_macro": 0.6352902028971102,
+      "f1_weighted": 0.9939453231300466,
+      "n_train": 2264594,
+      "n_test": 566149,
+      "fit_predict_s": 29.8
+    },
+    "inflation_accuracy_pp": 0.133,
+    "inflation_f1_macro_pp": 1.724,
+    "inflation_f1_weighted_pp": 0.126,
+    "legacy_train_test_exact_overlap": 80965,
+    "common_class_set": [
+      "BENIGN",
+      "Bot",
+      "DDoS",
+      "DoS GoldenEye",
+      "DoS Hulk",
+      "DoS Slowhttptest",
+      "DoS slowloris",
+      "FTP-Patator",
+      "Infiltration",
+      "PortScan",
+      "SSH-Patator",
+      "Web Attack \u0096 Brute Force",
+      "Web Attack \u0096 Sql Injection",
+      "Web Attack \u0096 XSS"
+    ],
+    "common_class_set_excluded": [
+      "Heartbleed"
+    ],
+    "leakage_safe_f1_macro_common": 0.618,
+    "legacy_random_f1_macro_common": 0.6092,
+    "inflation_f1_macro_common_pp": -0.881
+  },
+  "cse-cic-ids2018": {
+    "leakage_safe": {
+      "accuracy": 0.9735238704230949,
+      "f1_macro": 0.7175495901598785,
+      "f1_weighted": 0.9764325912212725,
+      "n_train": 8498158,
+      "n_test": 2305133,
+      "fit_predict_s": 94.7
+    },
+    "legacy_random": {
+      "accuracy": 0.9806982749035068,
+      "f1_macro": 0.7741748933469015,
+      "f1_weighted": 0.9756275226830513,
+      "n_train": 12416533,
+      "n_test": 3246601,
+      "fit_predict_s": 145.0
+    },
+    "inflation_accuracy_pp": 0.717,
+    "inflation_f1_macro_pp": 5.663,
+    "inflation_f1_weighted_pp": -0.081,
+    "legacy_train_test_exact_overlap": 333621
+  }
+}

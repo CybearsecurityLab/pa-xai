@@ -1,0 +1,1577 @@
+[
+  {
+    "seed": 0,
+    "model": "DNN",
+    "method": "SHAP",
+    "std__precision_at_S": 0.6,
+    "std__recall_at_S": 0.6,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.49999999999999994,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9391121361660589,
+      "test_acc_permuted_S": 0.6424120707554624
+    },
+    "sanity_rf": {
+      "test_acc": 0.939040124500169,
+      "test_acc_permuted_S": 0.8492675813481784
+    },
+    "sanity_xgb": {
+      "test_acc": 0.948197608012498,
+      "test_acc_permuted_S": 0.6003652591719859
+    },
+    "sanity_lr": {
+      "test_acc": 0.901520046247492,
+      "test_acc_permuted_S": 0.7762897589409484
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 0,
+    "model": "DNN",
+    "method": "LIME",
+    "std__precision_at_S": 0.6,
+    "std__recall_at_S": 0.6,
+    "std__spearman_impVSw": 0.7999999999999999,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9391121361660589,
+      "test_acc_permuted_S": 0.6424120707554624
+    },
+    "sanity_rf": {
+      "test_acc": 0.939040124500169,
+      "test_acc_permuted_S": 0.8492675813481784
+    },
+    "sanity_xgb": {
+      "test_acc": 0.948197608012498,
+      "test_acc_permuted_S": 0.6003652591719859
+    },
+    "sanity_lr": {
+      "test_acc": 0.901520046247492,
+      "test_acc_permuted_S": 0.7762897589409484
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 0,
+    "model": "DNN",
+    "method": "IG",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.6,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9391121361660589,
+      "test_acc_permuted_S": 0.6424120707554624
+    },
+    "sanity_rf": {
+      "test_acc": 0.939040124500169,
+      "test_acc_permuted_S": 0.8492675813481784
+    },
+    "sanity_xgb": {
+      "test_acc": 0.948197608012498,
+      "test_acc_permuted_S": 0.6003652591719859
+    },
+    "sanity_lr": {
+      "test_acc": 0.901520046247492,
+      "test_acc_permuted_S": 0.7762897589409484
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 0,
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.49999999999999994,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.49999999999999994,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9391121361660589,
+      "test_acc_permuted_S": 0.6424120707554624
+    },
+    "sanity_rf": {
+      "test_acc": 0.939040124500169,
+      "test_acc_permuted_S": 0.8492675813481784
+    },
+    "sanity_xgb": {
+      "test_acc": 0.948197608012498,
+      "test_acc_permuted_S": 0.6003652591719859
+    },
+    "sanity_lr": {
+      "test_acc": 0.901520046247492,
+      "test_acc_permuted_S": 0.7762897589409484
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 0,
+    "model": "RF",
+    "method": "SHAP",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": 0.39999999999999997,
+    "pa__precision_at_S": 0.8,
+    "pa__recall_at_S": 0.8,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9391121361660589,
+      "test_acc_permuted_S": 0.6424120707554624
+    },
+    "sanity_rf": {
+      "test_acc": 0.939040124500169,
+      "test_acc_permuted_S": 0.8492675813481784
+    },
+    "sanity_xgb": {
+      "test_acc": 0.948197608012498,
+      "test_acc_permuted_S": 0.6003652591719859
+    },
+    "sanity_lr": {
+      "test_acc": 0.901520046247492,
+      "test_acc_permuted_S": 0.7762897589409484
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 0,
+    "model": "RF",
+    "method": "LIME",
+    "std__precision_at_S": 0.6,
+    "std__recall_at_S": 0.6,
+    "std__spearman_impVSw": 0.7,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.6,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9391121361660589,
+      "test_acc_permuted_S": 0.6424120707554624
+    },
+    "sanity_rf": {
+      "test_acc": 0.939040124500169,
+      "test_acc_permuted_S": 0.8492675813481784
+    },
+    "sanity_xgb": {
+      "test_acc": 0.948197608012498,
+      "test_acc_permuted_S": 0.6003652591719859
+    },
+    "sanity_lr": {
+      "test_acc": 0.901520046247492,
+      "test_acc_permuted_S": 0.7762897589409484
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 0,
+    "model": "XGB",
+    "method": "SHAP",
+    "std__precision_at_S": NaN,
+    "std__recall_at_S": NaN,
+    "std__spearman_impVSw": NaN,
+    "pa__precision_at_S": 0.8,
+    "pa__recall_at_S": 0.8,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9391121361660589,
+      "test_acc_permuted_S": 0.6424120707554624
+    },
+    "sanity_rf": {
+      "test_acc": 0.939040124500169,
+      "test_acc_permuted_S": 0.8492675813481784
+    },
+    "sanity_xgb": {
+      "test_acc": 0.948197608012498,
+      "test_acc_permuted_S": 0.6003652591719859
+    },
+    "sanity_lr": {
+      "test_acc": 0.901520046247492,
+      "test_acc_permuted_S": 0.7762897589409484
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 0,
+    "model": "XGB",
+    "method": "LIME",
+    "std__precision_at_S": 0.8,
+    "std__recall_at_S": 0.8,
+    "std__spearman_impVSw": 0.7,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.6,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9391121361660589,
+      "test_acc_permuted_S": 0.6424120707554624
+    },
+    "sanity_rf": {
+      "test_acc": 0.939040124500169,
+      "test_acc_permuted_S": 0.8492675813481784
+    },
+    "sanity_xgb": {
+      "test_acc": 0.948197608012498,
+      "test_acc_permuted_S": 0.6003652591719859
+    },
+    "sanity_lr": {
+      "test_acc": 0.901520046247492,
+      "test_acc_permuted_S": 0.7762897589409484
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 0,
+    "model": "LogReg",
+    "method": "LIME",
+    "std__precision_at_S": 0.0,
+    "std__recall_at_S": 0.0,
+    "std__spearman_impVSw": 0.8999999999999998,
+    "pa__precision_at_S": 0.2,
+    "pa__recall_at_S": 0.2,
+    "pa__spearman_impVSw": -0.09999999999999999,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9391121361660589,
+      "test_acc_permuted_S": 0.6424120707554624
+    },
+    "sanity_rf": {
+      "test_acc": 0.939040124500169,
+      "test_acc_permuted_S": 0.8492675813481784
+    },
+    "sanity_xgb": {
+      "test_acc": 0.948197608012498,
+      "test_acc_permuted_S": 0.6003652591719859
+    },
+    "sanity_lr": {
+      "test_acc": 0.901520046247492,
+      "test_acc_permuted_S": 0.7762897589409484
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 1,
+    "model": "DNN",
+    "method": "SHAP",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9450831034627609,
+      "test_acc_permuted_S": 0.7629275942702718
+    },
+    "sanity_rf": {
+      "test_acc": 0.9468493896011154,
+      "test_acc_permuted_S": 0.820326892956659
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9492597800843736,
+      "test_acc_permuted_S": 0.632608482574177
+    },
+    "sanity_lr": {
+      "test_acc": 0.9096753674095204,
+      "test_acc_permuted_S": 0.8731374482666192
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 1,
+    "model": "DNN",
+    "method": "LIME",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": 0.49999999999999994,
+    "pa__precision_at_S": 0.2,
+    "pa__recall_at_S": 0.2,
+    "pa__spearman_impVSw": 0.09999999999999999,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9450831034627609,
+      "test_acc_permuted_S": 0.7629275942702718
+    },
+    "sanity_rf": {
+      "test_acc": 0.9468493896011154,
+      "test_acc_permuted_S": 0.820326892956659
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9492597800843736,
+      "test_acc_permuted_S": 0.632608482574177
+    },
+    "sanity_lr": {
+      "test_acc": 0.9096753674095204,
+      "test_acc_permuted_S": 0.8731374482666192
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 1,
+    "model": "DNN",
+    "method": "IG",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.09999999999999999,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9450831034627609,
+      "test_acc_permuted_S": 0.7629275942702718
+    },
+    "sanity_rf": {
+      "test_acc": 0.9468493896011154,
+      "test_acc_permuted_S": 0.820326892956659
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9492597800843736,
+      "test_acc_permuted_S": 0.632608482574177
+    },
+    "sanity_lr": {
+      "test_acc": 0.9096753674095204,
+      "test_acc_permuted_S": 0.8731374482666192
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 1,
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.49999999999999994,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9450831034627609,
+      "test_acc_permuted_S": 0.7629275942702718
+    },
+    "sanity_rf": {
+      "test_acc": 0.9468493896011154,
+      "test_acc_permuted_S": 0.820326892956659
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9492597800843736,
+      "test_acc_permuted_S": 0.632608482574177
+    },
+    "sanity_lr": {
+      "test_acc": 0.9096753674095204,
+      "test_acc_permuted_S": 0.8731374482666192
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 1,
+    "model": "RF",
+    "method": "SHAP",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.09999999999999999,
+    "pa__precision_at_S": 0.2,
+    "pa__recall_at_S": 0.2,
+    "pa__spearman_impVSw": 0.09999999999999999,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9450831034627609,
+      "test_acc_permuted_S": 0.7629275942702718
+    },
+    "sanity_rf": {
+      "test_acc": 0.9468493896011154,
+      "test_acc_permuted_S": 0.820326892956659
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9492597800843736,
+      "test_acc_permuted_S": 0.632608482574177
+    },
+    "sanity_lr": {
+      "test_acc": 0.9096753674095204,
+      "test_acc_permuted_S": 0.8731374482666192
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 1,
+    "model": "RF",
+    "method": "LIME",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9450831034627609,
+      "test_acc_permuted_S": 0.7629275942702718
+    },
+    "sanity_rf": {
+      "test_acc": 0.9468493896011154,
+      "test_acc_permuted_S": 0.820326892956659
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9492597800843736,
+      "test_acc_permuted_S": 0.632608482574177
+    },
+    "sanity_lr": {
+      "test_acc": 0.9096753674095204,
+      "test_acc_permuted_S": 0.8731374482666192
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 1,
+    "model": "XGB",
+    "method": "SHAP",
+    "std__precision_at_S": 0.6,
+    "std__recall_at_S": 0.6,
+    "std__spearman_impVSw": 0.09999999999999999,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.0,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9450831034627609,
+      "test_acc_permuted_S": 0.7629275942702718
+    },
+    "sanity_rf": {
+      "test_acc": 0.9468493896011154,
+      "test_acc_permuted_S": 0.820326892956659
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9492597800843736,
+      "test_acc_permuted_S": 0.632608482574177
+    },
+    "sanity_lr": {
+      "test_acc": 0.9096753674095204,
+      "test_acc_permuted_S": 0.8731374482666192
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 1,
+    "model": "XGB",
+    "method": "LIME",
+    "std__precision_at_S": 0.6,
+    "std__recall_at_S": 0.6,
+    "std__spearman_impVSw": 0.6,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": -0.09999999999999999,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9450831034627609,
+      "test_acc_permuted_S": 0.7629275942702718
+    },
+    "sanity_rf": {
+      "test_acc": 0.9468493896011154,
+      "test_acc_permuted_S": 0.820326892956659
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9492597800843736,
+      "test_acc_permuted_S": 0.632608482574177
+    },
+    "sanity_lr": {
+      "test_acc": 0.9096753674095204,
+      "test_acc_permuted_S": 0.8731374482666192
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 1,
+    "model": "LogReg",
+    "method": "LIME",
+    "std__precision_at_S": 0.0,
+    "std__recall_at_S": 0.0,
+    "std__spearman_impVSw": 0.7999999999999999,
+    "pa__precision_at_S": 0.2,
+    "pa__recall_at_S": 0.2,
+    "pa__spearman_impVSw": -0.19999999999999998,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9450831034627609,
+      "test_acc_permuted_S": 0.7629275942702718
+    },
+    "sanity_rf": {
+      "test_acc": 0.9468493896011154,
+      "test_acc_permuted_S": 0.820326892956659
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9492597800843736,
+      "test_acc_permuted_S": 0.632608482574177
+    },
+    "sanity_lr": {
+      "test_acc": 0.9096753674095204,
+      "test_acc_permuted_S": 0.8731374482666192
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 2,
+    "model": "DNN",
+    "method": "SHAP",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.49999999999999994,
+    "pa__precision_at_S": 0.2,
+    "pa__recall_at_S": 0.2,
+    "pa__spearman_impVSw": 0.49999999999999994,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.945397154339003,
+      "test_acc_permuted_S": 0.6428921485280615
+    },
+    "sanity_rf": {
+      "test_acc": 0.9425366909439329,
+      "test_acc_permuted_S": 0.8073787953648491
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9499558928546424,
+      "test_acc_permuted_S": 0.5924139710633123
+    },
+    "sanity_lr": {
+      "test_acc": 0.8811207415601328,
+      "test_acc_permuted_S": 0.8308345952044232
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 2,
+    "model": "DNN",
+    "method": "LIME",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": 0.7999999999999999,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.6,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.945397154339003,
+      "test_acc_permuted_S": 0.6428921485280615
+    },
+    "sanity_rf": {
+      "test_acc": 0.9425366909439329,
+      "test_acc_permuted_S": 0.8073787953648491
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9499558928546424,
+      "test_acc_permuted_S": 0.5924139710633123
+    },
+    "sanity_lr": {
+      "test_acc": 0.8811207415601328,
+      "test_acc_permuted_S": 0.8308345952044232
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 2,
+    "model": "DNN",
+    "method": "IG",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": 0.09999999999999999,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.945397154339003,
+      "test_acc_permuted_S": 0.6428921485280615
+    },
+    "sanity_rf": {
+      "test_acc": 0.9425366909439329,
+      "test_acc_permuted_S": 0.8073787953648491
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9499558928546424,
+      "test_acc_permuted_S": 0.5924139710633123
+    },
+    "sanity_lr": {
+      "test_acc": 0.8811207415601328,
+      "test_acc_permuted_S": 0.8308345952044232
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 2,
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.09999999999999999,
+    "pa__precision_at_S": 0.2,
+    "pa__recall_at_S": 0.2,
+    "pa__spearman_impVSw": 0.49999999999999994,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.945397154339003,
+      "test_acc_permuted_S": 0.6428921485280615
+    },
+    "sanity_rf": {
+      "test_acc": 0.9425366909439329,
+      "test_acc_permuted_S": 0.8073787953648491
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9499558928546424,
+      "test_acc_permuted_S": 0.5924139710633123
+    },
+    "sanity_lr": {
+      "test_acc": 0.8811207415601328,
+      "test_acc_permuted_S": 0.8308345952044232
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 2,
+    "model": "RF",
+    "method": "SHAP",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.6,
+    "pa__precision_at_S": 0.2,
+    "pa__recall_at_S": 0.2,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.945397154339003,
+      "test_acc_permuted_S": 0.6428921485280615
+    },
+    "sanity_rf": {
+      "test_acc": 0.9425366909439329,
+      "test_acc_permuted_S": 0.8073787953648491
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9499558928546424,
+      "test_acc_permuted_S": 0.5924139710633123
+    },
+    "sanity_lr": {
+      "test_acc": 0.8811207415601328,
+      "test_acc_permuted_S": 0.8308345952044232
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 2,
+    "model": "RF",
+    "method": "LIME",
+    "std__precision_at_S": 0.6,
+    "std__recall_at_S": 0.6,
+    "std__spearman_impVSw": 0.7,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.6,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.945397154339003,
+      "test_acc_permuted_S": 0.6428921485280615
+    },
+    "sanity_rf": {
+      "test_acc": 0.9425366909439329,
+      "test_acc_permuted_S": 0.8073787953648491
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9499558928546424,
+      "test_acc_permuted_S": 0.5924139710633123
+    },
+    "sanity_lr": {
+      "test_acc": 0.8811207415601328,
+      "test_acc_permuted_S": 0.8308345952044232
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 2,
+    "model": "XGB",
+    "method": "SHAP",
+    "std__precision_at_S": 0.6,
+    "std__recall_at_S": 0.6,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.8,
+    "pa__recall_at_S": 0.8,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.945397154339003,
+      "test_acc_permuted_S": 0.6428921485280615
+    },
+    "sanity_rf": {
+      "test_acc": 0.9425366909439329,
+      "test_acc_permuted_S": 0.8073787953648491
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9499558928546424,
+      "test_acc_permuted_S": 0.5924139710633123
+    },
+    "sanity_lr": {
+      "test_acc": 0.8811207415601328,
+      "test_acc_permuted_S": 0.8308345952044232
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 2,
+    "model": "XGB",
+    "method": "LIME",
+    "std__precision_at_S": 0.8,
+    "std__recall_at_S": 0.8,
+    "std__spearman_impVSw": 0.6,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.6,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.945397154339003,
+      "test_acc_permuted_S": 0.6428921485280615
+    },
+    "sanity_rf": {
+      "test_acc": 0.9425366909439329,
+      "test_acc_permuted_S": 0.8073787953648491
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9499558928546424,
+      "test_acc_permuted_S": 0.5924139710633123
+    },
+    "sanity_lr": {
+      "test_acc": 0.8811207415601328,
+      "test_acc_permuted_S": 0.8308345952044232
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 2,
+    "model": "LogReg",
+    "method": "LIME",
+    "std__precision_at_S": 0.0,
+    "std__recall_at_S": 0.0,
+    "std__spearman_impVSw": 0.8999999999999998,
+    "pa__precision_at_S": 0.2,
+    "pa__recall_at_S": 0.2,
+    "pa__spearman_impVSw": -0.09999999999999999,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.945397154339003,
+      "test_acc_permuted_S": 0.6428921485280615
+    },
+    "sanity_rf": {
+      "test_acc": 0.9425366909439329,
+      "test_acc_permuted_S": 0.8073787953648491
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9499558928546424,
+      "test_acc_permuted_S": 0.5924139710633123
+    },
+    "sanity_lr": {
+      "test_acc": 0.8811207415601328,
+      "test_acc_permuted_S": 0.8308345952044232
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 3,
+    "model": "DNN",
+    "method": "SHAP",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9436288678765961,
+      "test_acc_permuted_S": 0.7657960589615518
+    },
+    "sanity_rf": {
+      "test_acc": 0.9469634080721077,
+      "test_acc_permuted_S": 0.8227872915412296
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9496918500797129,
+      "test_acc_permuted_S": 0.6419920027044381
+    },
+    "sanity_lr": {
+      "test_acc": 0.9086391995503271,
+      "test_acc_permuted_S": 0.874651693574359
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 3,
+    "model": "DNN",
+    "method": "LIME",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.8999999999999998,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.09999999999999999,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9436288678765961,
+      "test_acc_permuted_S": 0.7657960589615518
+    },
+    "sanity_rf": {
+      "test_acc": 0.9469634080721077,
+      "test_acc_permuted_S": 0.8227872915412296
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9496918500797129,
+      "test_acc_permuted_S": 0.6419920027044381
+    },
+    "sanity_lr": {
+      "test_acc": 0.9086391995503271,
+      "test_acc_permuted_S": 0.874651693574359
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 3,
+    "model": "DNN",
+    "method": "IG",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.09999999999999999,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9436288678765961,
+      "test_acc_permuted_S": 0.7657960589615518
+    },
+    "sanity_rf": {
+      "test_acc": 0.9469634080721077,
+      "test_acc_permuted_S": 0.8227872915412296
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9496918500797129,
+      "test_acc_permuted_S": 0.6419920027044381
+    },
+    "sanity_lr": {
+      "test_acc": 0.9086391995503271,
+      "test_acc_permuted_S": 0.874651693574359
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 3,
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.09999999999999999,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9436288678765961,
+      "test_acc_permuted_S": 0.7657960589615518
+    },
+    "sanity_rf": {
+      "test_acc": 0.9469634080721077,
+      "test_acc_permuted_S": 0.8227872915412296
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9496918500797129,
+      "test_acc_permuted_S": 0.6419920027044381
+    },
+    "sanity_lr": {
+      "test_acc": 0.9086391995503271,
+      "test_acc_permuted_S": 0.874651693574359
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 3,
+    "model": "RF",
+    "method": "SHAP",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.0,
+    "pa__precision_at_S": 0.2,
+    "pa__recall_at_S": 0.2,
+    "pa__spearman_impVSw": 0.09999999999999999,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9436288678765961,
+      "test_acc_permuted_S": 0.7657960589615518
+    },
+    "sanity_rf": {
+      "test_acc": 0.9469634080721077,
+      "test_acc_permuted_S": 0.8227872915412296
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9496918500797129,
+      "test_acc_permuted_S": 0.6419920027044381
+    },
+    "sanity_lr": {
+      "test_acc": 0.9086391995503271,
+      "test_acc_permuted_S": 0.874651693574359
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 3,
+    "model": "RF",
+    "method": "LIME",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9436288678765961,
+      "test_acc_permuted_S": 0.7657960589615518
+    },
+    "sanity_rf": {
+      "test_acc": 0.9469634080721077,
+      "test_acc_permuted_S": 0.8227872915412296
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9496918500797129,
+      "test_acc_permuted_S": 0.6419920027044381
+    },
+    "sanity_lr": {
+      "test_acc": 0.9086391995503271,
+      "test_acc_permuted_S": 0.874651693574359
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 3,
+    "model": "XGB",
+    "method": "SHAP",
+    "std__precision_at_S": 0.6,
+    "std__recall_at_S": 0.6,
+    "std__spearman_impVSw": 0.09999999999999999,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.09999999999999999,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9436288678765961,
+      "test_acc_permuted_S": 0.7657960589615518
+    },
+    "sanity_rf": {
+      "test_acc": 0.9469634080721077,
+      "test_acc_permuted_S": 0.8227872915412296
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9496918500797129,
+      "test_acc_permuted_S": 0.6419920027044381
+    },
+    "sanity_lr": {
+      "test_acc": 0.9086391995503271,
+      "test_acc_permuted_S": 0.874651693574359
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 3,
+    "model": "XGB",
+    "method": "LIME",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": -0.09999999999999999,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9436288678765961,
+      "test_acc_permuted_S": 0.7657960589615518
+    },
+    "sanity_rf": {
+      "test_acc": 0.9469634080721077,
+      "test_acc_permuted_S": 0.8227872915412296
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9496918500797129,
+      "test_acc_permuted_S": 0.6419920027044381
+    },
+    "sanity_lr": {
+      "test_acc": 0.9086391995503271,
+      "test_acc_permuted_S": 0.874651693574359
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 3,
+    "model": "LogReg",
+    "method": "LIME",
+    "std__precision_at_S": 0.0,
+    "std__recall_at_S": 0.0,
+    "std__spearman_impVSw": 0.7999999999999999,
+    "pa__precision_at_S": 0.2,
+    "pa__recall_at_S": 0.2,
+    "pa__spearman_impVSw": -0.19999999999999998,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9436288678765961,
+      "test_acc_permuted_S": 0.7657960589615518
+    },
+    "sanity_rf": {
+      "test_acc": 0.9469634080721077,
+      "test_acc_permuted_S": 0.8227872915412296
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9496918500797129,
+      "test_acc_permuted_S": 0.6419920027044381
+    },
+    "sanity_lr": {
+      "test_acc": 0.9086391995503271,
+      "test_acc_permuted_S": 0.874651693574359
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 4,
+    "model": "DNN",
+    "method": "SHAP",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9375838885899516,
+      "test_acc_permuted_S": 0.7640617780080373
+    },
+    "sanity_rf": {
+      "test_acc": 0.9448730694372488,
+      "test_acc_permuted_S": 0.8526001212196376
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9490977538361215,
+      "test_acc_permuted_S": 0.5975868090630683
+    },
+    "sanity_lr": {
+      "test_acc": 0.8977534360566412,
+      "test_acc_permuted_S": 0.7860513403171314
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 4,
+    "model": "DNN",
+    "method": "LIME",
+    "std__precision_at_S": 0.2,
+    "std__recall_at_S": 0.2,
+    "std__spearman_impVSw": 0.7999999999999999,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": -0.09999999999999999,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9375838885899516,
+      "test_acc_permuted_S": 0.7640617780080373
+    },
+    "sanity_rf": {
+      "test_acc": 0.9448730694372488,
+      "test_acc_permuted_S": 0.8526001212196376
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9490977538361215,
+      "test_acc_permuted_S": 0.5975868090630683
+    },
+    "sanity_lr": {
+      "test_acc": 0.8977534360566412,
+      "test_acc_permuted_S": 0.7860513403171314
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 4,
+    "model": "DNN",
+    "method": "IG",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": -0.7999999999999999,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.09999999999999999,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9375838885899516,
+      "test_acc_permuted_S": 0.7640617780080373
+    },
+    "sanity_rf": {
+      "test_acc": 0.9448730694372488,
+      "test_acc_permuted_S": 0.8526001212196376
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9490977538361215,
+      "test_acc_permuted_S": 0.5975868090630683
+    },
+    "sanity_lr": {
+      "test_acc": 0.8977534360566412,
+      "test_acc_permuted_S": 0.7860513403171314
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 4,
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": -0.49999999999999994,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9375838885899516,
+      "test_acc_permuted_S": 0.7640617780080373
+    },
+    "sanity_rf": {
+      "test_acc": 0.9448730694372488,
+      "test_acc_permuted_S": 0.8526001212196376
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9490977538361215,
+      "test_acc_permuted_S": 0.5975868090630683
+    },
+    "sanity_lr": {
+      "test_acc": 0.8977534360566412,
+      "test_acc_permuted_S": 0.7860513403171314
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 4,
+    "model": "RF",
+    "method": "SHAP",
+    "std__precision_at_S": 0.4,
+    "std__recall_at_S": 0.4,
+    "std__spearman_impVSw": 0.0,
+    "pa__precision_at_S": 0.6,
+    "pa__recall_at_S": 0.6,
+    "pa__spearman_impVSw": 0.09999999999999999,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9375838885899516,
+      "test_acc_permuted_S": 0.7640617780080373
+    },
+    "sanity_rf": {
+      "test_acc": 0.9448730694372488,
+      "test_acc_permuted_S": 0.8526001212196376
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9490977538361215,
+      "test_acc_permuted_S": 0.5975868090630683
+    },
+    "sanity_lr": {
+      "test_acc": 0.8977534360566412,
+      "test_acc_permuted_S": 0.7860513403171314
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 4,
+    "model": "RF",
+    "method": "LIME",
+    "std__precision_at_S": 0.6,
+    "std__recall_at_S": 0.6,
+    "std__spearman_impVSw": 0.3,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": 0.3,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9375838885899516,
+      "test_acc_permuted_S": 0.7640617780080373
+    },
+    "sanity_rf": {
+      "test_acc": 0.9448730694372488,
+      "test_acc_permuted_S": 0.8526001212196376
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9490977538361215,
+      "test_acc_permuted_S": 0.5975868090630683
+    },
+    "sanity_lr": {
+      "test_acc": 0.8977534360566412,
+      "test_acc_permuted_S": 0.7860513403171314
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 4,
+    "model": "XGB",
+    "method": "SHAP",
+    "std__precision_at_S": 0.8,
+    "std__recall_at_S": 0.8,
+    "std__spearman_impVSw": 0.0,
+    "pa__precision_at_S": 0.8,
+    "pa__recall_at_S": 0.8,
+    "pa__spearman_impVSw": 0.09999999999999999,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9375838885899516,
+      "test_acc_permuted_S": 0.7640617780080373
+    },
+    "sanity_rf": {
+      "test_acc": 0.9448730694372488,
+      "test_acc_permuted_S": 0.8526001212196376
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9490977538361215,
+      "test_acc_permuted_S": 0.5975868090630683
+    },
+    "sanity_lr": {
+      "test_acc": 0.8977534360566412,
+      "test_acc_permuted_S": 0.7860513403171314
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 4,
+    "model": "XGB",
+    "method": "LIME",
+    "std__precision_at_S": 1.0,
+    "std__recall_at_S": 1.0,
+    "std__spearman_impVSw": 0.39999999999999997,
+    "pa__precision_at_S": 0.4,
+    "pa__recall_at_S": 0.4,
+    "pa__spearman_impVSw": -0.3,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9375838885899516,
+      "test_acc_permuted_S": 0.7640617780080373
+    },
+    "sanity_rf": {
+      "test_acc": 0.9448730694372488,
+      "test_acc_permuted_S": 0.8526001212196376
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9490977538361215,
+      "test_acc_permuted_S": 0.5975868090630683
+    },
+    "sanity_lr": {
+      "test_acc": 0.8977534360566412,
+      "test_acc_permuted_S": 0.7860513403171314
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  },
+  {
+    "seed": 4,
+    "model": "LogReg",
+    "method": "LIME",
+    "std__precision_at_S": 0.0,
+    "std__recall_at_S": 0.0,
+    "std__spearman_impVSw": 0.19999999999999998,
+    "pa__precision_at_S": 0.2,
+    "pa__recall_at_S": 0.2,
+    "pa__spearman_impVSw": -0.19999999999999998,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9375838885899516,
+      "test_acc_permuted_S": 0.7640617780080373
+    },
+    "sanity_rf": {
+      "test_acc": 0.9448730694372488,
+      "test_acc_permuted_S": 0.8526001212196376
+    },
+    "sanity_xgb": {
+      "test_acc": 0.9490977538361215,
+      "test_acc_permuted_S": 0.5975868090630683
+    },
+    "sanity_lr": {
+      "test_acc": 0.8977534360566412,
+      "test_acc_permuted_S": 0.7860513403171314
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.282,
+      "Idle Std": 0.275,
+      "Bwd Packets/s": 0.317,
+      "Flow Bytes/s": 0.308,
+      "Down/Up Ratio": 0.377
+    }
+  }
+]

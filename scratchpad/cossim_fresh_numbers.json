@@ -1,0 +1,280 @@
+{
+  "description": "Fresh (2026-07-26) FGSM-constrained cosine-similarity numbers for fig:cossim_heatmap, averaged over 5 datasets. Compared to the OLD hardcoded pgfplots coords in docs/paper/ndss.tex.",
+  "source_files": [
+    "experiments/2/results/cic-ids-2017/robustness/robustness_metrics.json",
+    "experiments/2/results/cse-cic-ids2018/robustness/robustness_metrics.json",
+    "experiments/2/results/nsl-kdd/robustness/robustness_metrics.json",
+    "experiments/2/results/unsw-nb15/robustness/robustness_metrics.json",
+    "experiments/2/results/cic-iiot-2025/robustness/robustness_metrics.json"
+  ],
+  "regime": "attack=fgsm, constraint_mode=constrained, metric=similarity.cosine_similarity_mean, averaged over 5 datasets",
+  "epsilons": [
+    0.01,
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "fresh_coords_by_method": {
+    "SHAP": [
+      0.611,
+      0.258,
+      0.163,
+      0.099,
+      0.079
+    ],
+    "LIME": [
+      0.299,
+      0.199,
+      0.151,
+      0.148,
+      0.147
+    ],
+    "IG": [
+      0.458,
+      0.176,
+      0.105,
+      0.074,
+      0.058
+    ],
+    "DeepLIFT": [
+      0.155,
+      -0.041,
+      -0.004,
+      0.003,
+      -0.003
+    ],
+    "PA-SHAP": [
+      0.596,
+      0.192,
+      0.109,
+      0.048,
+      0.034
+    ],
+    "PA-LIME": [
+      0.663,
+      0.45,
+      0.202,
+      0.08,
+      0.049
+    ],
+    "PA-IG": [
+      0.511,
+      0.159,
+      0.077,
+      0.047,
+      0.045
+    ],
+    "PA-DeepLIFT": [
+      0.49,
+      0.213,
+      0.178,
+      0.121,
+      0.104
+    ]
+  },
+  "old_paper_coords_by_method": {
+    "SHAP": [
+      0.611,
+      0.258,
+      0.163,
+      0.099,
+      0.079
+    ],
+    "LIME": [
+      0.299,
+      0.197,
+      0.152,
+      0.148,
+      0.146
+    ],
+    "IG": [
+      0.458,
+      0.176,
+      0.105,
+      0.074,
+      0.058
+    ],
+    "DeepLIFT": [
+      0.155,
+      -0.041,
+      -0.004,
+      0.003,
+      -0.003
+    ],
+    "PA-SHAP": [
+      0.615,
+      0.212,
+      0.121,
+      0.056,
+      0.037
+    ],
+    "PA-LIME": [
+      0.661,
+      0.449,
+      0.2,
+      0.082,
+      0.046
+    ],
+    "PA-IG": [
+      0.54,
+      0.215,
+      0.119,
+      0.084,
+      0.088
+    ],
+    "PA-DeepLIFT": [
+      0.604,
+      0.29,
+      0.204,
+      0.146,
+      0.127
+    ]
+  },
+  "per_method_mean_cosine_at_eps0.01": {
+    "fresh": {
+      "SHAP": 0.611,
+      "LIME": 0.299,
+      "IG": 0.458,
+      "DeepLIFT": 0.155,
+      "PA-SHAP": 0.596,
+      "PA-LIME": 0.663,
+      "PA-IG": 0.511,
+      "PA-DeepLIFT": 0.49
+    },
+    "old": {
+      "SHAP": 0.611,
+      "LIME": 0.299,
+      "IG": 0.458,
+      "DeepLIFT": 0.155,
+      "PA-SHAP": 0.615,
+      "PA-LIME": 0.661,
+      "PA-IG": 0.54,
+      "PA-DeepLIFT": 0.604
+    }
+  },
+  "eps0.01_band": {
+    "band_method_set": [
+      "SHAP",
+      "PA-SHAP",
+      "PA-LIME",
+      "PA-IG",
+      "PA-DeepLIFT"
+    ],
+    "paper_cited": "0.54 to 0.66",
+    "old_band": [
+      0.54,
+      0.661
+    ],
+    "old_band_members": {
+      "SHAP": 0.611,
+      "PA-SHAP": 0.615,
+      "PA-LIME": 0.661,
+      "PA-IG": 0.54,
+      "PA-DeepLIFT": 0.604
+    },
+    "fresh_band": [
+      0.49,
+      0.663
+    ],
+    "fresh_band_members": {
+      "SHAP": 0.611,
+      "PA-SHAP": 0.596,
+      "PA-LIME": 0.663,
+      "PA-IG": 0.511,
+      "PA-DeepLIFT": 0.49
+    },
+    "note": "Lower bound moves 0.540->0.490 (PA-DeepLIFT now the min); upper bound 0.661 PA-LIME unchanged. Fresh band ~= 0.49 to 0.66."
+  },
+  "biggest_figure_cell_movers_old_to_new": [
+    {
+      "method": "PA-DeepLIFT",
+      "epsilon": 0.01,
+      "old": 0.604,
+      "new": 0.49,
+      "delta": -0.114
+    },
+    {
+      "method": "PA-DeepLIFT",
+      "epsilon": 0.05,
+      "old": 0.29,
+      "new": 0.213,
+      "delta": -0.077
+    },
+    {
+      "method": "PA-IG",
+      "epsilon": 0.05,
+      "old": 0.215,
+      "new": 0.159,
+      "delta": -0.056
+    },
+    {
+      "method": "PA-IG",
+      "epsilon": 0.3,
+      "old": 0.088,
+      "new": 0.045,
+      "delta": -0.043
+    },
+    {
+      "method": "PA-IG",
+      "epsilon": 0.1,
+      "old": 0.119,
+      "new": 0.077,
+      "delta": -0.042
+    },
+    {
+      "method": "PA-IG",
+      "epsilon": 0.2,
+      "old": 0.084,
+      "new": 0.047,
+      "delta": -0.037
+    },
+    {
+      "method": "PA-IG",
+      "epsilon": 0.01,
+      "old": 0.54,
+      "new": 0.511,
+      "delta": -0.029
+    },
+    {
+      "method": "PA-DeepLIFT",
+      "epsilon": 0.1,
+      "old": 0.204,
+      "new": 0.178,
+      "delta": -0.026
+    },
+    {
+      "method": "PA-DeepLIFT",
+      "epsilon": 0.2,
+      "old": 0.146,
+      "new": 0.121,
+      "delta": -0.025
+    },
+    {
+      "method": "PA-DeepLIFT",
+      "epsilon": 0.3,
+      "old": 0.127,
+      "new": 0.104,
+      "delta": -0.023
+    },
+    {
+      "method": "PA-SHAP",
+      "epsilon": 0.05,
+      "old": 0.212,
+      "new": 0.192,
+      "delta": -0.02
+    },
+    {
+      "method": "PA-SHAP",
+      "epsilon": 0.01,
+      "old": 0.615,
+      "new": 0.596,
+      "delta": -0.019
+    }
+  ],
+  "cic_ids_2017_drivers_eps0.01": {
+    "PA-DeepLIFT_fgsm_constrained_e0.01": 0.21190643310546875,
+    "PA-IG_fgsm_constrained_e0.01": 0.49630242586135864,
+    "PA-DeepLIFT_pgd_constrained_e0.01": -0.051112256944179535
+  }
+}

@@ -6,383 +6,383 @@
         "feature_b": "flag_S0",
         "feature_a_idx": 8,
         "feature_b_idx": 19,
-        "interaction_strength": 0.005263169761747122
-      },
-      {
-        "feature_a": "logged_in",
-        "feature_b": "srv_count",
-        "feature_a_idx": 29,
-        "feature_b_idx": 115,
-        "interaction_strength": 0.004692557267844677
-      },
-      {
-        "feature_a": "dst_host_serror_rate",
-        "feature_b": "srv_serror_rate",
-        "feature_a_idx": 8,
-        "feature_b_idx": 118,
-        "interaction_strength": 0.004545197822153568
+        "interaction_strength": 0.005758306477218866
       },
       {
         "feature_a": "dst_host_serror_rate",
         "feature_b": "dst_host_srv_serror_rate",
         "feature_a_idx": 8,
         "feature_b_idx": 12,
-        "interaction_strength": 0.004016124177724123
+        "interaction_strength": 0.0053450483828783035
       },
       {
         "feature_a": "flag_S0",
         "feature_b": "serror_rate",
         "feature_a_idx": 19,
         "feature_b_idx": 43,
-        "interaction_strength": 0.0036311454605311155
-      },
-      {
-        "feature_a": "count",
-        "feature_b": "service_http",
-        "feature_a_idx": 0,
-        "feature_b_idx": 68,
-        "interaction_strength": 0.0033638151362538338
-      },
-      {
-        "feature_a": "dst_host_same_src_port_rate",
-        "feature_b": "srv_count",
-        "feature_a_idx": 6,
-        "feature_b_idx": 115,
-        "interaction_strength": 0.0032675289548933506
-      },
-      {
-        "feature_a": "count",
-        "feature_b": "dst_host_srv_count",
-        "feature_a_idx": 0,
-        "feature_b_idx": 9,
-        "interaction_strength": 0.0032280345913022757
-      },
-      {
-        "feature_a": "count",
-        "feature_b": "logged_in",
-        "feature_a_idx": 0,
-        "feature_b_idx": 29,
-        "interaction_strength": 0.003185159992426634
-      },
-      {
-        "feature_a": "logged_in",
-        "feature_b": "service_ftp_data",
-        "feature_a_idx": 29,
-        "feature_b_idx": 64,
-        "interaction_strength": 0.0031818021088838577
+        "interaction_strength": 0.004587811883538961
       },
       {
         "feature_a": "dst_host_serror_rate",
-        "feature_b": "serror_rate",
+        "feature_b": "srv_serror_rate",
         "feature_a_idx": 8,
-        "feature_b_idx": 43,
-        "interaction_strength": 0.0030872831121087074
+        "feature_b_idx": 118,
+        "interaction_strength": 0.004354957491159439
       },
       {
-        "feature_a": "dst_host_diff_srv_rate",
-        "feature_b": "logged_in",
-        "feature_a_idx": 4,
-        "feature_b_idx": 29,
-        "interaction_strength": 0.003038290422409773
+        "feature_a": "diff_srv_rate",
+        "feature_b": "flag_SF",
+        "feature_a_idx": 1,
+        "feature_b_idx": 23,
+        "interaction_strength": 0.004126744344830513
       },
       {
-        "feature_a": "dst_host_srv_count",
-        "feature_b": "srv_count",
-        "feature_a_idx": 9,
-        "feature_b_idx": 115,
-        "interaction_strength": 0.003006633138284087
+        "feature_a": "dst_host_same_srv_rate",
+        "feature_b": "flag_SF",
+        "feature_a_idx": 7,
+        "feature_b_idx": 23,
+        "interaction_strength": 0.004100546706467867
       },
       {
         "feature_a": "dst_host_srv_serror_rate",
         "feature_b": "srv_serror_rate",
         "feature_a_idx": 12,
         "feature_b_idx": 118,
-        "interaction_strength": 0.0029881971422582865
-      },
-      {
-        "feature_a": "dst_host_same_src_port_rate",
-        "feature_b": "service_http",
-        "feature_a_idx": 6,
-        "feature_b_idx": 68,
-        "interaction_strength": 0.0029780324548482895
-      },
-      {
-        "feature_a": "count",
-        "feature_b": "dst_host_same_src_port_rate",
-        "feature_a_idx": 0,
-        "feature_b_idx": 6,
-        "interaction_strength": 0.0028987135738134384
-      },
-      {
-        "feature_a": "dst_host_same_src_port_rate",
-        "feature_b": "logged_in",
-        "feature_a_idx": 6,
-        "feature_b_idx": 29,
-        "interaction_strength": 0.0028370420914143324
-      },
-      {
-        "feature_a": "logged_in",
-        "feature_b": "same_srv_rate",
-        "feature_a_idx": 29,
-        "feature_b_idx": 42,
-        "interaction_strength": 0.002822713926434517
-      },
-      {
-        "feature_a": "dst_host_srv_count",
-        "feature_b": "service_http",
-        "feature_a_idx": 9,
-        "feature_b_idx": 68,
-        "interaction_strength": 0.0027593434788286686
-      },
-      {
-        "feature_a": "dst_host_srv_serror_rate",
-        "feature_b": "serror_rate",
-        "feature_a_idx": 12,
-        "feature_b_idx": 43,
-        "interaction_strength": 0.002718999283388257
-      }
-    ],
-    "DNN": [
-      {
-        "feature_a": "dst_host_rerror_rate",
-        "feature_b": "same_srv_rate",
-        "feature_a_idx": 5,
-        "feature_b_idx": 42,
-        "interaction_strength": 0.7562352418899536
-      },
-      {
-        "feature_a": "dst_host_serror_rate",
-        "feature_b": "dst_host_srv_count",
-        "feature_a_idx": 8,
-        "feature_b_idx": 9,
-        "interaction_strength": 0.5384639501571655
-      },
-      {
-        "feature_a": "dst_host_serror_rate",
-        "feature_b": "flag_S0",
-        "feature_a_idx": 8,
-        "feature_b_idx": 19,
-        "interaction_strength": 0.5344650149345398
-      },
-      {
-        "feature_a": "dst_host_rerror_rate",
-        "feature_b": "dst_host_srv_count",
-        "feature_a_idx": 5,
-        "feature_b_idx": 9,
-        "interaction_strength": 0.46251028776168823
-      },
-      {
-        "feature_a": "dst_host_count",
-        "feature_b": "dst_host_rerror_rate",
-        "feature_a_idx": 3,
-        "feature_b_idx": 5,
-        "interaction_strength": 0.4445219337940216
-      },
-      {
-        "feature_a": "dst_host_rerror_rate",
-        "feature_b": "rerror_rate",
-        "feature_a_idx": 5,
-        "feature_b_idx": 40,
-        "interaction_strength": 0.4278739094734192
-      },
-      {
-        "feature_a": "dst_host_srv_count",
-        "feature_b": "rerror_rate",
-        "feature_a_idx": 9,
-        "feature_b_idx": 40,
-        "interaction_strength": 0.41923677921295166
-      },
-      {
-        "feature_a": "dst_host_rerror_rate",
-        "feature_b": "flag_SF",
-        "feature_a_idx": 5,
-        "feature_b_idx": 23,
-        "interaction_strength": 0.38211238384246826
-      },
-      {
-        "feature_a": "dst_host_srv_count",
-        "feature_b": "srv_count",
-        "feature_a_idx": 9,
-        "feature_b_idx": 115,
-        "interaction_strength": 0.37944719195365906
-      },
-      {
-        "feature_a": "dst_host_count",
-        "feature_b": "dst_host_srv_count",
-        "feature_a_idx": 3,
-        "feature_b_idx": 9,
-        "interaction_strength": 0.3390868008136749
+        "interaction_strength": 0.003375828033313155
       },
       {
         "feature_a": "flag_SF",
         "feature_b": "same_srv_rate",
         "feature_a_idx": 23,
         "feature_b_idx": 42,
-        "interaction_strength": 0.3197958171367645
+        "interaction_strength": 0.0033729940187186003
+      },
+      {
+        "feature_a": "dst_host_srv_serror_rate",
+        "feature_b": "flag_S0",
+        "feature_a_idx": 12,
+        "feature_b_idx": 19,
+        "interaction_strength": 0.0032822457142174244
       },
       {
         "feature_a": "dst_host_serror_rate",
-        "feature_b": "rerror_rate",
+        "feature_b": "flag_SF",
         "feature_a_idx": 8,
-        "feature_b_idx": 40,
-        "interaction_strength": 0.31881412863731384
+        "feature_b_idx": 23,
+        "interaction_strength": 0.0031979666091501713
       },
       {
-        "feature_a": "dst_host_srv_count",
-        "feature_b": "service_private",
-        "feature_a_idx": 9,
-        "feature_b_idx": 93,
-        "interaction_strength": 0.3112509846687317
+        "feature_a": "flag_S0",
+        "feature_b": "srv_serror_rate",
+        "feature_a_idx": 19,
+        "feature_b_idx": 118,
+        "interaction_strength": 0.0031565935350954533
       },
       {
-        "feature_a": "dst_host_serror_rate",
-        "feature_b": "same_srv_rate",
-        "feature_a_idx": 8,
-        "feature_b_idx": 42,
-        "interaction_strength": 0.30069679021835327
+        "feature_a": "dst_host_srv_serror_rate",
+        "feature_b": "serror_rate",
+        "feature_a_idx": 12,
+        "feature_b_idx": 43,
+        "interaction_strength": 0.002832531463354826
       },
       {
-        "feature_a": "dst_host_serror_rate",
-        "feature_b": "srv_count",
-        "feature_a_idx": 8,
-        "feature_b_idx": 115,
-        "interaction_strength": 0.2948133051395416
-      },
-      {
-        "feature_a": "dst_host_rerror_rate",
-        "feature_b": "service_http",
-        "feature_a_idx": 5,
-        "feature_b_idx": 68,
-        "interaction_strength": 0.29062026739120483
-      },
-      {
-        "feature_a": "dst_host_srv_count",
-        "feature_b": "service_http",
-        "feature_a_idx": 9,
-        "feature_b_idx": 68,
-        "interaction_strength": 0.290360689163208
+        "feature_a": "count",
+        "feature_b": "dst_host_srv_count",
+        "feature_a_idx": 0,
+        "feature_b_idx": 9,
+        "interaction_strength": 0.0026323075871914625
       },
       {
         "feature_a": "dst_host_same_src_port_rate",
-        "feature_b": "same_srv_rate",
+        "feature_b": "dst_host_srv_count",
         "feature_a_idx": 6,
+        "feature_b_idx": 9,
+        "interaction_strength": 0.002618566621094942
+      },
+      {
+        "feature_a": "dst_host_same_src_port_rate",
+        "feature_b": "flag_SF",
+        "feature_a_idx": 6,
+        "feature_b_idx": 23,
+        "interaction_strength": 0.002507878700271249
+      },
+      {
+        "feature_a": "dst_host_srv_count",
+        "feature_b": "srv_count",
+        "feature_a_idx": 9,
+        "feature_b_idx": 115,
+        "interaction_strength": 0.002440529176965356
+      },
+      {
+        "feature_a": "diff_srv_rate",
+        "feature_b": "dst_host_same_srv_rate",
+        "feature_a_idx": 1,
+        "feature_b_idx": 7,
+        "interaction_strength": 0.0024024739395827055
+      },
+      {
+        "feature_a": "dst_host_count",
+        "feature_b": "service_http",
+        "feature_a_idx": 3,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.0023880412336438894
+      },
+      {
+        "feature_a": "dst_host_same_srv_rate",
+        "feature_b": "logged_in",
+        "feature_a_idx": 7,
+        "feature_b_idx": 29,
+        "interaction_strength": 0.002261097775772214
+      },
+      {
+        "feature_a": "logged_in",
+        "feature_b": "same_srv_rate",
+        "feature_a_idx": 29,
         "feature_b_idx": 42,
-        "interaction_strength": 0.2892002463340759
+        "interaction_strength": 0.0021798887755721807
+      }
+    ],
+    "DNN": [
+      {
+        "feature_a": "dst_host_srv_count",
+        "feature_b": "dst_host_srv_rerror_rate",
+        "feature_a_idx": 9,
+        "feature_b_idx": 11,
+        "interaction_strength": 0.42042940855026245
+      },
+      {
+        "feature_a": "dst_host_srv_count",
+        "feature_b": "logged_in",
+        "feature_a_idx": 9,
+        "feature_b_idx": 29,
+        "interaction_strength": 0.2380487322807312
+      },
+      {
+        "feature_a": "dst_host_count",
+        "feature_b": "dst_host_rerror_rate",
+        "feature_a_idx": 3,
+        "feature_b_idx": 5,
+        "interaction_strength": 0.20157015323638916
+      },
+      {
+        "feature_a": "dst_host_rerror_rate",
+        "feature_b": "dst_host_srv_rerror_rate",
+        "feature_a_idx": 5,
+        "feature_b_idx": 11,
+        "interaction_strength": 0.18353241682052612
+      },
+      {
+        "feature_a": "dst_host_srv_count",
+        "feature_b": "service_http",
+        "feature_a_idx": 9,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.17716829478740692
+      },
+      {
+        "feature_a": "dst_host_same_srv_rate",
+        "feature_b": "logged_in",
+        "feature_a_idx": 7,
+        "feature_b_idx": 29,
+        "interaction_strength": 0.16952049732208252
       },
       {
         "feature_a": "dst_host_serror_rate",
-        "feature_b": "dst_host_srv_serror_rate",
+        "feature_b": "logged_in",
         "feature_a_idx": 8,
-        "feature_b_idx": 12,
-        "interaction_strength": 0.27476978302001953
+        "feature_b_idx": 29,
+        "interaction_strength": 0.16672763228416443
+      },
+      {
+        "feature_a": "dst_host_serror_rate",
+        "feature_b": "flag_S0",
+        "feature_a_idx": 8,
+        "feature_b_idx": 19,
+        "interaction_strength": 0.1580275595188141
+      },
+      {
+        "feature_a": "flag_SF",
+        "feature_b": "logged_in",
+        "feature_a_idx": 23,
+        "feature_b_idx": 29,
+        "interaction_strength": 0.14857536554336548
+      },
+      {
+        "feature_a": "dst_host_rerror_rate",
+        "feature_b": "logged_in",
+        "feature_a_idx": 5,
+        "feature_b_idx": 29,
+        "interaction_strength": 0.13990412652492523
+      },
+      {
+        "feature_a": "dst_host_srv_count",
+        "feature_b": "srv_count",
+        "feature_a_idx": 9,
+        "feature_b_idx": 115,
+        "interaction_strength": 0.1390630304813385
+      },
+      {
+        "feature_a": "dst_host_count",
+        "feature_b": "dst_host_srv_rerror_rate",
+        "feature_a_idx": 3,
+        "feature_b_idx": 11,
+        "interaction_strength": 0.13521210849285126
+      },
+      {
+        "feature_a": "dst_host_count",
+        "feature_b": "dst_host_srv_count",
+        "feature_a_idx": 3,
+        "feature_b_idx": 9,
+        "interaction_strength": 0.1279986947774887
+      },
+      {
+        "feature_a": "dst_host_rerror_rate",
+        "feature_b": "dst_host_srv_count",
+        "feature_a_idx": 5,
+        "feature_b_idx": 9,
+        "interaction_strength": 0.12670646607875824
+      },
+      {
+        "feature_a": "logged_in",
+        "feature_b": "same_srv_rate",
+        "feature_a_idx": 29,
+        "feature_b_idx": 42,
+        "interaction_strength": 0.12457238137722015
+      },
+      {
+        "feature_a": "dst_host_rerror_rate",
+        "feature_b": "dst_host_same_srv_rate",
+        "feature_a_idx": 5,
+        "feature_b_idx": 7,
+        "interaction_strength": 0.11961134523153305
+      },
+      {
+        "feature_a": "dst_host_serror_rate",
+        "feature_b": "srv_serror_rate",
+        "feature_a_idx": 8,
+        "feature_b_idx": 118,
+        "interaction_strength": 0.11496960371732712
       },
       {
         "feature_a": "dst_host_srv_count",
         "feature_b": "dst_host_srv_serror_rate",
         "feature_a_idx": 9,
         "feature_b_idx": 12,
-        "interaction_strength": 0.26957231760025024
+        "interaction_strength": 0.10767103731632233
+      },
+      {
+        "feature_a": "dst_host_serror_rate",
+        "feature_b": "dst_host_srv_count",
+        "feature_a_idx": 8,
+        "feature_b_idx": 9,
+        "interaction_strength": 0.10627241432666779
+      },
+      {
+        "feature_a": "dst_host_same_src_port_rate",
+        "feature_b": "dst_host_srv_rerror_rate",
+        "feature_a_idx": 6,
+        "feature_b_idx": 11,
+        "interaction_strength": 0.10553666949272156
       }
     ]
   },
   "lime_comparison": {
     "RF": {
-      "main_effect_correlation": -0.2936438523201209,
-      "main_effect_correlation_p": 0.0010282017512281143,
-      "interaction_to_main_ratio": 1.3104210129917528,
-      "total_interaction_strength": 1.0497596263885498,
+      "main_effect_correlation": -0.04509109254170586,
+      "main_effect_correlation_p": 0.6218916267242974,
+      "interaction_to_main_ratio": 1.1344408988952637,
+      "total_interaction_strength": 0.9601550698280334,
       "features_underweighted_by_lime": [
         {
-          "feature": "dst_host_count",
+          "feature": "diff_srv_rate",
           "lime_rank": 121,
-          "interaction_rank": 10,
-          "rank_gain": 111
-        },
-        {
-          "feature": "service_http",
-          "lime_rank": 106,
-          "interaction_rank": 7,
-          "rank_gain": 99
-        },
-        {
-          "feature": "serror_rate",
-          "lime_rank": 105,
           "interaction_rank": 8,
-          "rank_gain": 97
+          "rank_gain": 113
+        },
+        {
+          "feature": "dst_host_serror_rate",
+          "lime_rank": 114,
+          "interaction_rank": 2,
+          "rank_gain": 112
+        },
+        {
+          "feature": "dst_host_srv_serror_rate",
+          "lime_rank": 117,
+          "interaction_rank": 7,
+          "rank_gain": 110
+        },
+        {
+          "feature": "dst_host_count",
+          "lime_rank": 119,
+          "interaction_rank": 16,
+          "rank_gain": 103
         },
         {
           "feature": "dst_host_srv_rerror_rate",
-          "lime_rank": 113,
-          "interaction_rank": 18,
-          "rank_gain": 95
-        },
-        {
-          "feature": "srv_count",
-          "lime_rank": 98,
-          "interaction_rank": 4,
-          "rank_gain": 94
-        },
-        {
-          "feature": "protocol_type_tcp",
           "lime_rank": 116,
-          "interaction_rank": 24,
-          "rank_gain": 92
-        },
-        {
-          "feature": "same_srv_rate",
-          "lime_rank": 108,
-          "interaction_rank": 19,
-          "rank_gain": 89
+          "interaction_rank": 18,
+          "rank_gain": 98
         },
         {
           "feature": "dst_host_srv_diff_host_rate",
-          "lime_rank": 109,
+          "lime_rank": 115,
           "interaction_rank": 21,
-          "rank_gain": 88
+          "rank_gain": 94
+        },
+        {
+          "feature": "rerror_rate",
+          "lime_rank": 111,
+          "interaction_rank": 20,
+          "rank_gain": 91
         },
         {
           "feature": "dst_bytes",
           "lime_rank": 120,
-          "interaction_rank": 35,
-          "rank_gain": 85
+          "interaction_rank": 33,
+          "rank_gain": 87
         },
         {
-          "feature": "diff_srv_rate",
-          "lime_rank": 100,
-          "interaction_rank": 17,
-          "rank_gain": 83
+          "feature": "dst_host_same_srv_rate",
+          "lime_rank": 90,
+          "interaction_rank": 3,
+          "rank_gain": 87
+        },
+        {
+          "feature": "duration",
+          "lime_rank": 113,
+          "interaction_rank": 26,
+          "rank_gain": 87
         }
       ]
     },
     "DNN": {
-      "main_effect_correlation": -0.5353236901501398,
-      "main_effect_correlation_p": 2.1154382974389033e-10,
-      "interaction_to_main_ratio": 2.0994293315807226,
-      "total_interaction_strength": 66.15777587890625,
+      "main_effect_correlation": -0.40254922792167425,
+      "main_effect_correlation_p": 4.295774369883206e-06,
+      "interaction_to_main_ratio": 1.6308705806732178,
+      "total_interaction_strength": 30.15341567993164,
       "features_underweighted_by_lime": [
         {
-          "feature": "flag_SF",
-          "lime_rank": 119,
-          "interaction_rank": 5,
-          "rank_gain": 114
-        },
-        {
           "feature": "dst_host_rerror_rate",
-          "lime_rank": 115,
-          "interaction_rank": 2,
+          "lime_rank": 116,
+          "interaction_rank": 3,
           "rank_gain": 113
         },
         {
-          "feature": "dst_host_count",
-          "lime_rank": 117,
-          "interaction_rank": 6,
+          "feature": "dst_host_srv_count",
+          "lime_rank": 112,
+          "interaction_rank": 0,
+          "rank_gain": 112
+        },
+        {
+          "feature": "dst_host_serror_rate",
+          "lime_rank": 113,
+          "interaction_rank": 2,
           "rank_gain": 111
         },
         {
-          "feature": "flag_S0",
-          "lime_rank": 120,
-          "interaction_rank": 9,
-          "rank_gain": 111
+          "feature": "dst_host_count",
+          "lime_rank": 118,
+          "interaction_rank": 8,
+          "rank_gain": 110
         },
         {
           "feature": "count",
@@ -391,34 +391,34 @@
           "rank_gain": 108
         },
         {
-          "feature": "service_http",
-          "lime_rank": 110,
-          "interaction_rank": 7,
-          "rank_gain": 103
-        },
-        {
-          "feature": "same_srv_rate",
-          "lime_rank": 105,
-          "interaction_rank": 3,
-          "rank_gain": 102
-        },
-        {
           "feature": "dst_host_same_srv_rate",
           "lime_rank": 114,
-          "interaction_rank": 15,
-          "rank_gain": 99
+          "interaction_rank": 9,
+          "rank_gain": 105
+        },
+        {
+          "feature": "dst_host_same_src_port_rate",
+          "lime_rank": 115,
+          "interaction_rank": 11,
+          "rank_gain": 104
         },
         {
           "feature": "logged_in",
-          "lime_rank": 112,
-          "interaction_rank": 14,
-          "rank_gain": 98
+          "lime_rank": 105,
+          "interaction_rank": 1,
+          "rank_gain": 104
         },
         {
-          "feature": "dst_host_diff_srv_rate",
-          "lime_rank": 116,
-          "interaction_rank": 21,
-          "rank_gain": 95
+          "feature": "dst_host_srv_serror_rate",
+          "lime_rank": 109,
+          "interaction_rank": 10,
+          "rank_gain": 99
+        },
+        {
+          "feature": "flag_SF",
+          "lime_rank": 103,
+          "interaction_rank": 5,
+          "rank_gain": 98
         }
       ]
     }

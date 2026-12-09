@@ -1,0 +1,39 @@
+#!/bin/bash
+# =====================================================================
+# D1.2 — FEATURE-TIER protocol-validity rate (standard LIME vs PA).
+#
+# Pure CPU / data-loading job (NO model, NO GPU): loads each dataset via the
+# exp-1 data_loader, generates standard + PA LIME neighborhoods, and scores
+# physical protocol-validity with pa_xai.core.validity. Heavy part is loading
+# CSE-CIC-IDS2018 (~13GB streaming), hence 128gb + a big-RAM EPYC node.
+#
+# Host-pinning: like submit_cpu_genoa.sh we pin to a verified-free AMD EPYC 7F72
+# (48c, batch queue) node so it schedules promptly and has RAM headroom.
+# Pass -v DATASET=<name> to run one dataset (fan-out); default runs all 4 and
+# MERGES into results/validity/validity_results.json (the experiment appends).
+#
+# Submit all 4 on one node:
+#   qsub -l select=1:ncpus=36:mem=128gb:host=nNNN experiments/1/jobs/validity_rate.pbs
+# Or fan out one per node:
+#   qsub -v DATASET=cse-cic-ids2018 -l select=1:...:host=nNNN experiments/1/jobs/validity_rate.pbs
+# =====================================================================
+#PBS -N pa_validity
+#PBS -q batch
+#PBS -l select=1:ncpus=36:mem=128gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+echo "Host: $(hostname)  CPUs: $(nproc)  NCPUS(alloc)=${NCPUS:-?}  DATASET=${DATASET:-ALL}"
+
+uv sync --frozen
+uv run --no-sync python -c "import numpy, sklearn; print('numpy', numpy.__version__)"
+
+DS_ARG="${DATASET:+--datasets $DATASET}"
+echo "=== validity-rate experiment (${DATASET:-all datasets}) ==="
+uv run --no-sync python experiments/1/exp_validity_rate.py \
+    --n-instances 500 --control-rows 20000 $DS_ARG
+
+echo "DONE"

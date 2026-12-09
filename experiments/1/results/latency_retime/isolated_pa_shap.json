@@ -1,0 +1,14 @@
+{
+  "DNN_SHAP": {
+    "time_per_sample_ms": 127.70752625465393,
+    "total_time_s": 638.5376312732697
+  },
+  "RF_SHAP": {
+    "time_per_sample_ms": 198.53837113380433,
+    "total_time_s": 992.6918556690216
+  },
+  "XGB_SHAP": {
+    "time_per_sample_ms": 2491.41835603714,
+    "total_time_s": 12457.0917801857
+  }
+}

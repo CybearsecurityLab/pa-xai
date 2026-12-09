@@ -3,10 +3,10 @@
     "nsl-kdd",
     "cic-ids-2017",
     "unsw-nb15",
-    "cse-cic-ids2018"
+    "cic-iiot-2025"
   ],
   "phases": [
-    "all"
+    "benchmark"
   ],
   "xai_modes": [
     "normal",
@@ -54,9 +54,12 @@
   },
   "explainer": {
     "shap_background_samples": 100,
+    "shap_background_summary_k": null,
     "lime_num_features": 10,
     "lime_num_samples": 2000,
-    "ig_n_steps": 50,
+    "lime_batch_instances": 128,
+    "lime_predict_batch_size": 32768,
+    "ig_n_steps": 200,
     "ig_internal_batch_size": 8192,
     "num_explain_samples": 5000,
     "cpu_fraction": 0.9,

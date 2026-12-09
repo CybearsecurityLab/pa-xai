@@ -2,8 +2,8 @@
   {
     "attack_type": "DDoS",
     "explainer_key": "DNN_SHAP",
-    "rra_score": 0.5229793885726455,
-    "rma_score": 0.24547335431959424,
+    "rra_score": 0.5568464157339038,
+    "rma_score": 0.24183220813275147,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -20,8 +20,8 @@
   {
     "attack_type": "DDoS",
     "explainer_key": "DNN_LIME",
-    "rra_score": 0.4999129811595176,
-    "rma_score": 0.2184606775662948,
+    "rra_score": 0.48508045280374584,
+    "rma_score": 0.2995312169111828,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -38,8 +38,8 @@
   {
     "attack_type": "DDoS",
     "explainer_key": "DNN_IG",
-    "rra_score": 0.47043882782185226,
-    "rma_score": 0.22686278952895012,
+    "rra_score": 0.44165177423240015,
+    "rma_score": 0.15847158432006836,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -56,8 +56,8 @@
   {
     "attack_type": "DDoS",
     "explainer_key": "DNN_DeepLIFT",
-    "rra_score": 0.5549978092674368,
-    "rma_score": 0.4362158621614442,
+    "rra_score": 0.5709807613397802,
+    "rma_score": 0.44467562437057495,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -75,7 +75,7 @@
     "attack_type": "DDoS",
     "explainer_key": "RF_SHAP",
     "rra_score": 0.13033656595693713,
-    "rma_score": 0.08988826242570121,
+    "rma_score": 0.0898882370852204,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -92,8 +92,8 @@
   {
     "attack_type": "DDoS",
     "explainer_key": "RF_LIME",
-    "rra_score": 0.11731076698914202,
-    "rma_score": 0.07174493244104925,
+    "rra_score": 0.1066633515770314,
+    "rma_score": 0.06687698090973883,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -110,8 +110,8 @@
   {
     "attack_type": "DDoS",
     "explainer_key": "DNN_PA-SHAP",
-    "rra_score": 0.4542230921641784,
-    "rma_score": 0.16886023440583584,
+    "rra_score": 0.6120005586811134,
+    "rma_score": 0.24939662124270398,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -128,8 +128,8 @@
   {
     "attack_type": "DDoS",
     "explainer_key": "DNN_PA-LIME",
-    "rra_score": 0.07725389696284238,
-    "rma_score": 0.0533113713953567,
+    "rra_score": 0.16672523173977027,
+    "rma_score": 0.10185608267784119,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -146,8 +146,8 @@
   {
     "attack_type": "DDoS",
     "explainer_key": "DNN_PA-IG",
-    "rra_score": 0.070743090009053,
-    "rma_score": 0.029924003855749587,
+    "rra_score": 0.36151651042648,
+    "rma_score": 0.1909417361021042,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -164,8 +164,8 @@
   {
     "attack_type": "DDoS",
     "explainer_key": "DNN_PA-DeepLIFT",
-    "rra_score": 0.06936210789536144,
-    "rma_score": 0.012292816199218267,
+    "rra_score": 0.15031706703826894,
+    "rma_score": 0.10894782841205597,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -182,8 +182,8 @@
   {
     "attack_type": "DDoS",
     "explainer_key": "RF_PA-SHAP",
-    "rra_score": 0.45091489074909247,
-    "rma_score": 0.12332873352885686,
+    "rra_score": 0.45114397933645095,
+    "rma_score": 0.12345909767014489,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -200,8 +200,8 @@
   {
     "attack_type": "DDoS",
     "explainer_key": "RF_PA-LIME",
-    "rra_score": 0.26094343654583274,
-    "rma_score": 0.1373947519336332,
+    "rra_score": 0.24201253446367466,
+    "rma_score": 0.13331787288188934,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -218,8 +218,8 @@
   {
     "attack_type": "DoS GoldenEye",
     "explainer_key": "DNN_SHAP",
-    "rra_score": 0.08183026729891422,
-    "rma_score": 0.03661186895080516,
+    "rra_score": 0.07445450577130153,
+    "rma_score": 0.03507672892367716,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -234,8 +234,8 @@
   {
     "attack_type": "DoS GoldenEye",
     "explainer_key": "DNN_LIME",
-    "rra_score": 0.04488312986637689,
-    "rma_score": 0.006696584016838008,
+    "rra_score": 0.07107757716683656,
+    "rma_score": 0.05190485339792498,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -250,8 +250,8 @@
   {
     "attack_type": "DoS GoldenEye",
     "explainer_key": "DNN_IG",
-    "rra_score": 0.07130598234717228,
-    "rma_score": 0.03439851493435705,
+    "rra_score": 0.0561120133826707,
+    "rma_score": 0.016440069302916527,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -266,8 +266,8 @@
   {
     "attack_type": "DoS GoldenEye",
     "explainer_key": "DNN_DeepLIFT",
-    "rra_score": 0.12042164781155114,
-    "rma_score": 0.041960640636663944,
+    "rra_score": 0.10622208899879822,
+    "rma_score": 0.03165983036160469,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -283,7 +283,7 @@
     "attack_type": "DoS GoldenEye",
     "explainer_key": "RF_SHAP",
     "rra_score": 0.07001394236417277,
-    "rma_score": 0.06202993971745941,
+    "rma_score": 0.062029941589084384,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -298,8 +298,8 @@
   {
     "attack_type": "DoS GoldenEye",
     "explainer_key": "RF_LIME",
-    "rra_score": 0.04882733308294963,
-    "rma_score": 0.00912344813750486,
+    "rra_score": 0.05941238802804482,
+    "rma_score": 0.017971583745640358,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -314,8 +314,8 @@
   {
     "attack_type": "DoS GoldenEye",
     "explainer_key": "DNN_PA-SHAP",
-    "rra_score": 0.09064892414646109,
-    "rma_score": 0.039172268611386396,
+    "rra_score": 0.09621209803261634,
+    "rma_score": 0.0359581818673684,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -330,8 +330,8 @@
   {
     "attack_type": "DoS GoldenEye",
     "explainer_key": "DNN_PA-LIME",
-    "rra_score": 0.07690931780314368,
-    "rma_score": 0.042859755635381386,
+    "rra_score": 0.06414735403756384,
+    "rma_score": 0.03456675261259079,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -346,8 +346,8 @@
   {
     "attack_type": "DoS GoldenEye",
     "explainer_key": "DNN_PA-IG",
-    "rra_score": 0.061034454426959664,
-    "rma_score": 0.008495866848452929,
+    "rra_score": 0.11759258382036523,
+    "rma_score": 0.05245579779148102,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -362,8 +362,8 @@
   {
     "attack_type": "DoS GoldenEye",
     "explainer_key": "DNN_PA-DeepLIFT",
-    "rra_score": 0.059091423323806166,
-    "rma_score": 0.008251833610314717,
+    "rra_score": 0.0912766133835886,
+    "rma_score": 0.04861759766936302,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -379,7 +379,7 @@
     "attack_type": "DoS GoldenEye",
     "explainer_key": "RF_PA-SHAP",
     "rra_score": 0.07054476673267585,
-    "rma_score": 0.05655026609455415,
+    "rma_score": 0.056569703629188596,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -394,8 +394,8 @@
   {
     "attack_type": "DoS GoldenEye",
     "explainer_key": "RF_PA-LIME",
-    "rra_score": 0.060962679407525686,
-    "rma_score": 0.038845072799617776,
+    "rra_score": 0.06463690772683593,
+    "rma_score": 0.03623121976852417,
     "expert_features": [
       "Flow Duration",
       "Flow Bytes/s",
@@ -410,8 +410,8 @@
   {
     "attack_type": "DoS Hulk",
     "explainer_key": "DNN_SHAP",
-    "rra_score": 0.25578310220782163,
-    "rma_score": 0.09822502277918309,
+    "rra_score": 0.26116112692807886,
+    "rma_score": 0.11318673713862397,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -426,8 +426,8 @@
   {
     "attack_type": "DoS Hulk",
     "explainer_key": "DNN_LIME",
-    "rra_score": 0.06364518445183133,
-    "rma_score": 0.023312463465873602,
+    "rra_score": 0.09395438682076228,
+    "rma_score": 0.04104301899371059,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -442,8 +442,8 @@
   {
     "attack_type": "DoS Hulk",
     "explainer_key": "DNN_IG",
-    "rra_score": 0.1316948481263865,
-    "rma_score": 0.09203996227452602,
+    "rra_score": 0.07379266478045966,
+    "rma_score": 0.04671858251094818,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -458,8 +458,8 @@
   {
     "attack_type": "DoS Hulk",
     "explainer_key": "DNN_DeepLIFT",
-    "rra_score": 0.26395805531143873,
-    "rma_score": 0.10136437136459199,
+    "rra_score": 0.26540919398062257,
+    "rma_score": 0.11524739861488342,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -475,7 +475,7 @@
     "attack_type": "DoS Hulk",
     "explainer_key": "RF_SHAP",
     "rra_score": 0.08695109240620147,
-    "rma_score": 0.06739954041090375,
+    "rma_score": 0.06739956087572214,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -490,8 +490,8 @@
   {
     "attack_type": "DoS Hulk",
     "explainer_key": "RF_LIME",
-    "rra_score": 0.1926873162980509,
-    "rma_score": 0.08568942099176682,
+    "rra_score": 0.1765763997906855,
+    "rma_score": 0.0826962284353777,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -506,8 +506,8 @@
   {
     "attack_type": "DoS Hulk",
     "explainer_key": "DNN_PA-SHAP",
-    "rra_score": 0.4610165323819205,
-    "rma_score": 0.14640150186187317,
+    "rra_score": 0.4641181147783787,
+    "rma_score": 0.17572493364563077,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -522,8 +522,8 @@
   {
     "attack_type": "DoS Hulk",
     "explainer_key": "DNN_PA-LIME",
-    "rra_score": 0.09454305503203371,
-    "rma_score": 0.06763606160648232,
+    "rra_score": 0.12602606058052754,
+    "rma_score": 0.07496578246355057,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -538,8 +538,8 @@
   {
     "attack_type": "DoS Hulk",
     "explainer_key": "DNN_PA-IG",
-    "rra_score": 0.09011958386273329,
-    "rma_score": 0.06262647301038489,
+    "rra_score": 0.06759902063528445,
+    "rma_score": 0.0440669022500515,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -554,8 +554,8 @@
   {
     "attack_type": "DoS Hulk",
     "explainer_key": "DNN_PA-DeepLIFT",
-    "rra_score": 0.24988724697179507,
-    "rma_score": 0.09490155368365678,
+    "rra_score": 0.07405956412490307,
+    "rma_score": 0.04239683598279953,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -571,7 +571,7 @@
     "attack_type": "DoS Hulk",
     "explainer_key": "RF_PA-SHAP",
     "rra_score": 0.0925167462243312,
-    "rma_score": 0.06801899747080617,
+    "rma_score": 0.06806876058253004,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -586,8 +586,8 @@
   {
     "attack_type": "DoS Hulk",
     "explainer_key": "RF_PA-LIME",
-    "rra_score": 0.1430504019789734,
-    "rma_score": 0.09663204560195729,
+    "rra_score": 0.17231535471331388,
+    "rma_score": 0.08017344772815704,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -602,8 +602,8 @@
   {
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "DNN_SHAP",
-    "rra_score": 0.09200197520165894,
-    "rma_score": 0.05380982078266877,
+    "rra_score": 0.08899973754521975,
+    "rma_score": 0.04815881591182245,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -618,8 +618,8 @@
   {
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "DNN_LIME",
-    "rra_score": 0.09867954006566068,
-    "rma_score": 0.05774842358324925,
+    "rra_score": 0.07850740434351607,
+    "rma_score": 0.04644706409124508,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -634,8 +634,8 @@
   {
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "DNN_IG",
-    "rra_score": 0.13446403220839306,
-    "rma_score": 0.08373886293229128,
+    "rra_score": 0.13531323252053648,
+    "rma_score": 0.08377167582511902,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -650,8 +650,8 @@
   {
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "DNN_DeepLIFT",
-    "rra_score": 0.18506445618046893,
-    "rma_score": 0.11382545257989866,
+    "rra_score": 0.08427557625921181,
+    "rma_score": 0.02903646230697632,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -667,7 +667,7 @@
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "RF_SHAP",
     "rra_score": 0.12939177721669665,
-    "rma_score": 0.0982431158678644,
+    "rma_score": 0.09824311885745259,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -682,8 +682,8 @@
   {
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "RF_LIME",
-    "rra_score": 0.12055910655815734,
-    "rma_score": 0.07451856554174717,
+    "rra_score": 0.04990753010355588,
+    "rma_score": 0.01836829848919353,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -698,8 +698,8 @@
   {
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "DNN_PA-SHAP",
-    "rra_score": 0.09678792385559304,
-    "rma_score": 0.05622846505769304,
+    "rra_score": 0.11837921981979603,
+    "rma_score": 0.060403887270918846,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -714,8 +714,8 @@
   {
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "DNN_PA-LIME",
-    "rra_score": 0.46327880008393174,
-    "rma_score": 0.12361488906480897,
+    "rra_score": 0.11992816207851546,
+    "rma_score": 0.07730104774236679,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -730,8 +730,8 @@
   {
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "DNN_PA-IG",
-    "rra_score": 0.07651458475353251,
-    "rma_score": 0.024436637558064526,
+    "rra_score": 0.13456305545555033,
+    "rma_score": 0.08615852892398834,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -746,8 +746,8 @@
   {
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "DNN_PA-DeepLIFT",
-    "rra_score": 0.07518002874040025,
-    "rma_score": 0.03641093962176195,
+    "rra_score": 0.08924091435807788,
+    "rma_score": 0.04992428049445152,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -762,8 +762,8 @@
   {
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "RF_PA-SHAP",
-    "rra_score": 0.10621449425436136,
-    "rma_score": 0.09660006777356811,
+    "rra_score": 0.10777823663443026,
+    "rma_score": 0.09674013758282975,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -778,8 +778,8 @@
   {
     "attack_type": "DoS Slowhttptest",
     "explainer_key": "RF_PA-LIME",
-    "rra_score": 0.09035031448824553,
-    "rma_score": 0.07028180303553738,
+    "rra_score": 0.11237305303229544,
+    "rma_score": 0.07221943140029907,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -794,8 +794,8 @@
   {
     "attack_type": "DoS slowloris",
     "explainer_key": "DNN_SHAP",
-    "rra_score": 0.12066801571174751,
-    "rma_score": 0.07921153592610784,
+    "rra_score": 0.10515320996864333,
+    "rma_score": 0.06751081418441886,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -810,8 +810,8 @@
   {
     "attack_type": "DoS slowloris",
     "explainer_key": "DNN_LIME",
-    "rra_score": 0.08375621511039612,
-    "rma_score": 0.05390349704486348,
+    "rra_score": 0.17341051805337518,
+    "rma_score": 0.09892813306607907,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -826,8 +826,8 @@
   {
     "attack_type": "DoS slowloris",
     "explainer_key": "DNN_IG",
-    "rra_score": 0.1306883632316903,
-    "rma_score": 0.07144254933701698,
+    "rra_score": 0.11458416482629555,
+    "rma_score": 0.07193142920732498,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -842,8 +842,8 @@
   {
     "attack_type": "DoS slowloris",
     "explainer_key": "DNN_DeepLIFT",
-    "rra_score": 0.10636670252516589,
-    "rma_score": 0.028039142272010945,
+    "rra_score": 0.09378112263731628,
+    "rma_score": 0.03539415821433067,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -859,7 +859,7 @@
     "attack_type": "DoS slowloris",
     "explainer_key": "RF_SHAP",
     "rra_score": 0.12904555761698616,
-    "rma_score": 0.09109637195696729,
+    "rma_score": 0.09109635885470169,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -874,8 +874,8 @@
   {
     "attack_type": "DoS slowloris",
     "explainer_key": "RF_LIME",
-    "rra_score": 0.04569151247131813,
-    "rma_score": 0.014772045635020412,
+    "rra_score": 0.056777383912185196,
+    "rma_score": 0.035763009119764294,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -890,8 +890,8 @@
   {
     "attack_type": "DoS slowloris",
     "explainer_key": "DNN_PA-SHAP",
-    "rra_score": 0.07474591568229022,
-    "rma_score": 0.03475430697846729,
+    "rra_score": 0.12831909706238384,
+    "rma_score": 0.08238846795310374,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -906,8 +906,8 @@
   {
     "attack_type": "DoS slowloris",
     "explainer_key": "DNN_PA-LIME",
-    "rra_score": 0.06522003000276663,
-    "rma_score": 0.05765091467643444,
+    "rra_score": 0.04770467839150317,
+    "rma_score": 0.03510613739490509,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -922,8 +922,8 @@
   {
     "attack_type": "DoS slowloris",
     "explainer_key": "DNN_PA-IG",
-    "rra_score": 0.27413860297957326,
-    "rma_score": 0.12004781744804577,
+    "rra_score": 0.12409955481921109,
+    "rma_score": 0.10407982766628265,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -938,8 +938,8 @@
   {
     "attack_type": "DoS slowloris",
     "explainer_key": "DNN_PA-DeepLIFT",
-    "rra_score": 0.07393197131074364,
-    "rma_score": 0.04363608570258027,
+    "rra_score": 0.12919918480037262,
+    "rma_score": 0.06184811890125275,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -955,7 +955,7 @@
     "attack_type": "DoS slowloris",
     "explainer_key": "RF_PA-SHAP",
     "rra_score": 0.13939178200826255,
-    "rma_score": 0.09235036716280827,
+    "rma_score": 0.09238105333817524,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -970,8 +970,8 @@
   {
     "attack_type": "DoS slowloris",
     "explainer_key": "RF_PA-LIME",
-    "rra_score": 0.07161657631005738,
-    "rma_score": 0.045166833232747026,
+    "rra_score": 0.056424736772322535,
+    "rma_score": 0.03333679214119911,
     "expert_features": [
       "Flow Duration",
       "Fwd IAT Mean",
@@ -986,8 +986,8 @@
   {
     "attack_type": "FTP-Patator",
     "explainer_key": "DNN_SHAP",
-    "rra_score": 0.2424516604671425,
-    "rma_score": 0.11740336323998118,
+    "rra_score": 0.2959571037157823,
+    "rma_score": 0.14784403989405134,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1002,8 +1002,8 @@
   {
     "attack_type": "FTP-Patator",
     "explainer_key": "DNN_LIME",
-    "rra_score": 0.051261783308121124,
-    "rma_score": 0.0204009900041016,
+    "rra_score": 0.03797211587017741,
+    "rma_score": 0.0,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1018,8 +1018,8 @@
   {
     "attack_type": "FTP-Patator",
     "explainer_key": "DNN_IG",
-    "rra_score": 0.10314510824714905,
-    "rma_score": 0.037471135971324676,
+    "rra_score": 0.08277165011858889,
+    "rma_score": 0.02601492963731289,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1034,8 +1034,8 @@
   {
     "attack_type": "FTP-Patator",
     "explainer_key": "DNN_DeepLIFT",
-    "rra_score": 0.11917806162753568,
-    "rma_score": 0.02722355124847906,
+    "rra_score": 0.11834978746743452,
+    "rma_score": 0.01879831962287426,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1051,7 +1051,7 @@
     "attack_type": "FTP-Patator",
     "explainer_key": "RF_SHAP",
     "rra_score": 0.4901368077685116,
-    "rma_score": 0.23267145208509377,
+    "rma_score": 0.232671455902413,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1066,8 +1066,8 @@
   {
     "attack_type": "FTP-Patator",
     "explainer_key": "RF_LIME",
-    "rra_score": 0.13184701680942282,
-    "rma_score": 0.07971213547373754,
+    "rra_score": 0.17229887906579633,
+    "rma_score": 0.11656989747356954,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1082,8 +1082,8 @@
   {
     "attack_type": "FTP-Patator",
     "explainer_key": "DNN_PA-SHAP",
-    "rra_score": 0.21929419998745855,
-    "rma_score": 0.1480788685756606,
+    "rra_score": 0.5016512099345231,
+    "rma_score": 0.21432272454719778,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1098,8 +1098,8 @@
   {
     "attack_type": "FTP-Patator",
     "explainer_key": "DNN_PA-LIME",
-    "rra_score": 0.31602580558106164,
-    "rma_score": 0.1473604384738649,
+    "rra_score": 0.057063383878728086,
+    "rma_score": 0.047686781734228134,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1114,8 +1114,8 @@
   {
     "attack_type": "FTP-Patator",
     "explainer_key": "DNN_PA-IG",
-    "rra_score": 0.07297183846315293,
-    "rma_score": 0.020354196354910124,
+    "rra_score": 0.134248301273898,
+    "rma_score": 0.07198840379714966,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1130,8 +1130,8 @@
   {
     "attack_type": "FTP-Patator",
     "explainer_key": "DNN_PA-DeepLIFT",
-    "rra_score": 0.07855458751697415,
-    "rma_score": 0.027769790945386938,
+    "rra_score": 0.13464784410004602,
+    "rma_score": 0.0592259019613266,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1147,7 +1147,7 @@
     "attack_type": "FTP-Patator",
     "explainer_key": "RF_PA-SHAP",
     "rra_score": 0.4892706885188088,
-    "rma_score": 0.2384973574546252,
+    "rma_score": 0.2384886581208079,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1162,8 +1162,8 @@
   {
     "attack_type": "FTP-Patator",
     "explainer_key": "RF_PA-LIME",
-    "rra_score": 0.14564099585568127,
-    "rma_score": 0.10242977339167367,
+    "rra_score": 0.06588663603969726,
+    "rma_score": 0.04779082536697388,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1178,8 +1178,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "DNN_SHAP",
-    "rra_score": 0.446213887122978,
-    "rma_score": 0.2527986941708178,
+    "rra_score": 0.39720833607390676,
+    "rma_score": 0.2451855455272751,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1195,8 +1195,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "DNN_LIME",
-    "rra_score": 0.25987144168962345,
-    "rma_score": 0.16828392906442102,
+    "rra_score": 0.1641562849696821,
+    "rma_score": 0.167871245260229,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1212,8 +1212,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "DNN_IG",
-    "rra_score": 0.29695749511230407,
-    "rma_score": 0.17936314172629797,
+    "rra_score": 0.28169001084528034,
+    "rma_score": 0.1910058557987213,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1229,8 +1229,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "DNN_DeepLIFT",
-    "rra_score": 0.1313964754166141,
-    "rma_score": 0.04704771247918514,
+    "rra_score": 0.1268116128555107,
+    "rma_score": 0.06899908185005188,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1246,8 +1246,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "RF_SHAP",
-    "rra_score": 0.10913227072385465,
-    "rma_score": 0.08832371381578369,
+    "rra_score": 0.10875460236199655,
+    "rma_score": 0.08832373172150688,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1263,8 +1263,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "RF_LIME",
-    "rra_score": 0.15826446280991735,
-    "rma_score": 0.09593111509262814,
+    "rra_score": 0.19744122614936013,
+    "rma_score": 0.1283518527339536,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1280,8 +1280,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "DNN_PA-SHAP",
-    "rra_score": 0.702295875277839,
-    "rma_score": 0.46670866934289473,
+    "rra_score": 0.6464325510825465,
+    "rma_score": 0.3817881397165151,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1297,8 +1297,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "DNN_PA-LIME",
-    "rra_score": 0.0466935066010114,
-    "rma_score": 0.015555429059577748,
+    "rra_score": 0.07639751059999689,
+    "rma_score": 0.06462016701698303,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1314,8 +1314,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "DNN_PA-IG",
-    "rra_score": 0.1066524945104913,
-    "rma_score": 0.0076856468456972605,
+    "rra_score": 0.26841713018122415,
+    "rma_score": 0.1291293352842331,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1331,8 +1331,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "DNN_PA-DeepLIFT",
-    "rra_score": 0.25555299668306153,
-    "rma_score": 0.16047455275072817,
+    "rra_score": 0.6787243883937222,
+    "rma_score": 0.47006285190582275,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1348,8 +1348,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "RF_PA-SHAP",
-    "rra_score": 0.1913482140754868,
-    "rma_score": 0.13594943975979024,
+    "rra_score": 0.19111319307272948,
+    "rma_score": 0.13597930639485628,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1365,8 +1365,8 @@
   {
     "attack_type": "PortScan",
     "explainer_key": "RF_PA-LIME",
-    "rra_score": 0.23503099061180605,
-    "rma_score": 0.0851849224162453,
+    "rra_score": 0.11110539007560409,
+    "rma_score": 0.07066751271486282,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1382,8 +1382,8 @@
   {
     "attack_type": "SSH-Patator",
     "explainer_key": "DNN_SHAP",
-    "rra_score": 0.37226164597112976,
-    "rma_score": 0.21457188930771712,
+    "rra_score": 0.31815066125152547,
+    "rma_score": 0.1906269599145761,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1398,8 +1398,8 @@
   {
     "attack_type": "SSH-Patator",
     "explainer_key": "DNN_LIME",
-    "rra_score": 0.17902195966105738,
-    "rma_score": 0.10720462609652837,
+    "rra_score": 0.17379110899665903,
+    "rma_score": 0.09441504666144164,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1414,8 +1414,8 @@
   {
     "attack_type": "SSH-Patator",
     "explainer_key": "DNN_IG",
-    "rra_score": 0.47303670748711546,
-    "rma_score": 0.17971812449709132,
+    "rra_score": 0.4780140233242425,
+    "rma_score": 0.21396158635616302,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1430,8 +1430,8 @@
   {
     "attack_type": "SSH-Patator",
     "explainer_key": "DNN_DeepLIFT",
-    "rra_score": 0.14253007088439135,
-    "rma_score": 0.02622982484042552,
+    "rra_score": 0.1374637672013765,
+    "rma_score": 0.025019047781825066,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1447,7 +1447,7 @@
     "attack_type": "SSH-Patator",
     "explainer_key": "RF_SHAP",
     "rra_score": 0.47312801359247525,
-    "rma_score": 0.30217486767435725,
+    "rma_score": 0.30217489758809224,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1462,8 +1462,8 @@
   {
     "attack_type": "SSH-Patator",
     "explainer_key": "RF_LIME",
-    "rra_score": 0.24891940838784687,
-    "rma_score": 0.09588506037328264,
+    "rra_score": 0.24685454333199613,
+    "rma_score": 0.09873433542067671,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1478,8 +1478,8 @@
   {
     "attack_type": "SSH-Patator",
     "explainer_key": "DNN_PA-SHAP",
-    "rra_score": 0.3792578191347511,
-    "rma_score": 0.2761845534683974,
+    "rra_score": 0.5910857849633359,
+    "rma_score": 0.2609447229679436,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1494,8 +1494,8 @@
   {
     "attack_type": "SSH-Patator",
     "explainer_key": "DNN_PA-LIME",
-    "rra_score": 0.5112691514803842,
-    "rma_score": 0.12222250104347901,
+    "rra_score": 0.06731941918430308,
+    "rma_score": 0.061203766614198685,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1510,8 +1510,8 @@
   {
     "attack_type": "SSH-Patator",
     "explainer_key": "DNN_PA-IG",
-    "rra_score": 0.06839265133462982,
-    "rma_score": 0.014319531200017006,
+    "rra_score": 0.3277674706246134,
+    "rma_score": 0.17199525237083435,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1526,8 +1526,8 @@
   {
     "attack_type": "SSH-Patator",
     "explainer_key": "DNN_PA-DeepLIFT",
-    "rra_score": 0.07350677968272831,
-    "rma_score": 0.012777144487203433,
+    "rra_score": 0.15623507934116387,
+    "rma_score": 0.08887780457735062,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1543,7 +1543,7 @@
     "attack_type": "SSH-Patator",
     "explainer_key": "RF_PA-SHAP",
     "rra_score": 0.5026570068586874,
-    "rma_score": 0.30903692140255457,
+    "rma_score": 0.30895668961067474,
     "expert_features": [
       "Destination Port",
       "Flow Duration",
@@ -1558,8 +1558,8 @@
   {
     "attack_type": "SSH-Patator",
     "explainer_key": "RF_PA-LIME",
-    "rra_score": 0.16463079526989302,
-    "rma_score": 0.10049264531682185,
+    "rra_score": 0.19179265487281566,
+    "rma_score": 0.09255189448595047,
     "expert_features": [
       "Destination Port",
       "Flow Duration",

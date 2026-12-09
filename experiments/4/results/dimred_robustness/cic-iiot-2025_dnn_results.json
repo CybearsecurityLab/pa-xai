@@ -1,0 +1,5441 @@
+{
+  "config": {
+    "dataset": "cic-iiot-2025",
+    "model": "dnn",
+    "methods": [
+      "pa-ig",
+      "ig",
+      "mutual_info",
+      "pca"
+    ],
+    "k_values": [
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epsilon": 0.1,
+    "pgd_steps": 20,
+    "n_attack_samples": 1000,
+    "n_features_original": 71,
+    "subsample": null,
+    "smote": true,
+    "smoke": false,
+    "hidden": [
+      256,
+      128
+    ],
+    "epochs": 40
+  },
+  "full_feature_reference": {
+    "f1_weighted": 0.9322547938827505,
+    "accuracy": 0.9334203522076786
+  },
+  "records": [
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.882043242060743,
+        "f1_weighted": 0.8761686635318099,
+        "f1_macro": 0.7881471945438273
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.05214018142644994,
+        "accuracy_delta": -0.04768294016844721,
+        "f1_weighted_retention": 0.9438331523935933
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.896,
+        "fgsm": {
+          "adv_accuracy": 0.025,
+          "attack_success_rate": 0.9743303571428571,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.006,
+          "attack_success_rate": 0.9933035714285714,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.9018120829839209,
+        "f1_weighted": 0.8985847844999845,
+        "f1_macro": 0.8419770947756694
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.02972406045827536,
+        "accuracy_delta": -0.02791409924526933,
+        "f1_weighted_retention": 0.9679804187801185
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.905,
+        "fgsm": {
+          "adv_accuracy": 0.143,
+          "attack_success_rate": 0.8453038674033149,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.079,
+          "attack_success_rate": 0.912707182320442,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_std_deviation",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_time-delta_avg",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8946585481459876,
+        "f1_weighted": 0.8914768757371856,
+        "f1_macro": 0.8262478717739994
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.036831969221074234,
+        "accuracy_delta": -0.03506763408320268,
+        "f1_weighted_retention": 0.9603235825866441
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.896,
+        "fgsm": {
+          "adv_accuracy": 0.147,
+          "attack_success_rate": 0.8392857142857143,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.032,
+          "attack_success_rate": 0.9642857142857143,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_mss_avg",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_std_deviation",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.9280635869763372,
+        "f1_weighted": 0.9261699538426651,
+        "f1_macro": 0.8805493030108549
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.002138891115594732,
+        "accuracy_delta": -0.0016625952528530608,
+        "f1_weighted_retention": 0.9976959272474767
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.926,
+        "fgsm": {
+          "adv_accuracy": 0.062,
+          "attack_success_rate": 0.9330453563714903,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.01,
+          "attack_success_rate": 0.9892008639308856,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_min",
+        "network_ip-length_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_ips_src_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_min",
+        "network_packet-size_std_deviation",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_protocols_all_count",
+        "network_protocols_dst_count",
+        "network_protocols_src_count",
+        "network_tcp-flags_avg",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8688737375578809,
+        "f1_weighted": 0.8636993810494609,
+        "f1_macro": 0.7371628710334921
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.06460946390879896,
+        "accuracy_delta": -0.06085244467130935,
+        "f1_weighted_retention": 0.9304008959305952
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.872,
+        "fgsm": {
+          "adv_accuracy": 0.077,
+          "attack_success_rate": 0.911697247706422,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.021,
+          "attack_success_rate": 0.9770642201834863,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_packet-size_min",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.9042549312721041,
+        "f1_weighted": 0.9031162706855608,
+        "f1_macro": 0.8066281127862964
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.025192574272699053,
+        "accuracy_delta": -0.025471250957086133,
+        "f1_weighted_retention": 0.9728618612118989
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.902,
+        "fgsm": {
+          "adv_accuracy": 0.101,
+          "attack_success_rate": 0.8880266075388027,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.011,
+          "attack_success_rate": 0.9878048780487805,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_macs_all_count",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_protocols_src_count",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8887592518321362,
+        "f1_weighted": 0.8873000039661858,
+        "f1_macro": 0.7717791943100522
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.041008840992074025,
+        "accuracy_delta": -0.04096693039705401,
+        "f1_weighted_retention": 0.9558241406243222
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.888,
+        "fgsm": {
+          "adv_accuracy": 0.02,
+          "attack_success_rate": 0.9774774774774775,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.017,
+          "attack_success_rate": 0.9808558558558559,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-types_count",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_protocols_all_count",
+        "network_protocols_src_count",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.9227841178400846,
+        "f1_weighted": 0.920646634133356,
+        "f1_macro": 0.8652121341028511
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0076622108249038146,
+        "accuracy_delta": -0.006942064389105607,
+        "f1_weighted_retention": 0.9917460542722197
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.923,
+        "fgsm": {
+          "adv_accuracy": 0.056,
+          "attack_success_rate": 0.9393282773564464,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.009,
+          "attack_success_rate": 0.9902491874322861,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-types_count",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_min",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_ips_src_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_packet-size_std_deviation",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_protocols_all_count",
+        "network_protocols_dst_count",
+        "network_protocols_src_count",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8715645167171036,
+        "f1_weighted": 0.8668497342517938,
+        "f1_macro": 0.7828062373239286
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.061459110706466036,
+        "accuracy_delta": -0.05816166551208668,
+        "f1_weighted_retention": 0.9337945436583345
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.88,
+        "fgsm": {
+          "adv_accuracy": 0.227,
+          "attack_success_rate": 0.7477272727272727,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.022,
+          "attack_success_rate": 0.975,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_packet-size_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_window-size_avg",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.9109928172968242,
+        "f1_weighted": 0.9086555407103447,
+        "f1_macro": 0.8609559644359374
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.019653304247915115,
+        "accuracy_delta": -0.018733364932365992,
+        "f1_weighted_retention": 0.9788289163087757
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.912,
+        "fgsm": {
+          "adv_accuracy": 0.016,
+          "attack_success_rate": 0.9835526315789473,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.002,
+          "attack_success_rate": 0.9978070175438597,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_ports_all_count",
+        "network_tcp-flags_avg",
+        "network_time-delta_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.9113865898567105,
+        "f1_weighted": 0.909359524876144,
+        "f1_macro": 0.8430090756808886
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.018949320082115806,
+        "accuracy_delta": -0.01833959237247973,
+        "f1_weighted_retention": 0.9795872675510618
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.91,
+        "fgsm": {
+          "adv_accuracy": 0.008,
+          "attack_success_rate": 0.9945054945054945,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.002,
+          "attack_success_rate": 0.9978021978021978,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_payload-length_avg",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.925730119954789,
+        "f1_weighted": 0.9238137377517418,
+        "f1_macro": 0.8830279651649495
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.004495107206518023,
+        "accuracy_delta": -0.003996062274401191,
+        "f1_weighted_retention": 0.9951577460120827
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.926,
+        "fgsm": {
+          "adv_accuracy": 0.035,
+          "attack_success_rate": 0.9654427645788337,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.001,
+          "attack_success_rate": 0.9989200863930886,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_min",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_min",
+        "network_packet-size_std_deviation",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_packets_src_count",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_ports_all_count",
+        "network_ports_dst_count",
+        "network_ports_src_count",
+        "network_tcp-flags-ack_count",
+        "network_tcp-flags-rst_count",
+        "network_tcp-flags-syn_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8120173551609727,
+        "f1_weighted": 0.7995475996239435,
+        "f1_macro": 0.586945365815378
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.12876124533431632,
+        "accuracy_delta": -0.1177088270682175,
+        "f1_weighted_retention": 0.8612948201090275
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.823,
+        "fgsm": {
+          "adv_accuracy": 0.257,
+          "attack_success_rate": 0.707168894289186,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.4,
+          "attack_success_rate": 0.5212636695018226,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_tcp-flags_min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8882706821744996,
+        "f1_weighted": 0.8849829460761067,
+        "f1_macro": 0.7899435160191658
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0433258988821531,
+        "accuracy_delta": -0.041455500054690675,
+        "f1_weighted_retention": 0.9533281416874777
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.897,
+        "fgsm": {
+          "adv_accuracy": 0.126,
+          "attack_success_rate": 0.867335562987737,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.084,
+          "attack_success_rate": 0.9063545150501672,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_max",
+        "log_data-types_count",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_ports_all_count",
+        "network_tcp-flags_min",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.8727531264812046,
+        "f1_weighted": 0.8700732502513964,
+        "f1_macro": 0.7708212717050238
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.05823559470686346,
+        "accuracy_delta": -0.05697305574798561,
+        "f1_weighted_retention": 0.9372670043777489
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.87,
+        "fgsm": {
+          "adv_accuracy": 0.104,
+          "attack_success_rate": 0.8816091954022989,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.07,
+          "attack_success_rate": 0.9195402298850575,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_avg",
+        "log_data-ranges_max",
+        "log_data-ranges_min",
+        "log_data-types_count",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_min",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.9147701170379553,
+        "f1_weighted": 0.9127320381612012,
+        "f1_macro": 0.8602674747024579
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.01557680679705864,
+        "accuracy_delta": -0.014956065191234935,
+        "f1_weighted_retention": 0.9832202322732807
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.921,
+        "fgsm": {
+          "adv_accuracy": 0.018,
+          "attack_success_rate": 0.9804560260586319,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.011,
+          "attack_success_rate": 0.988056460369164,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_avg",
+        "log_data-ranges_max",
+        "log_data-ranges_min",
+        "log_data-types_count",
+        "network_fragmentation-score",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_min",
+        "network_time-delta_max",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8660298246253691,
+        "f1_weighted": 0.8601538512991072,
+        "f1_macro": 0.7650654320323971
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.06881631054173332,
+        "accuracy_delta": -0.06377657053268682,
+        "f1_weighted_retention": 0.9259219366041128
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.867,
+        "fgsm": {
+          "adv_accuracy": 0.313,
+          "attack_success_rate": 0.6389850057670127,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.1,
+          "attack_success_rate": 0.8846597462514417,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_std_deviation",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8969336784919969,
+        "f1_weighted": 0.8939339753549744,
+        "f1_macro": 0.8276961875701834
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.03503618648586604,
+        "accuracy_delta": -0.032872716666059065,
+        "f1_weighted_retention": 0.9622849172933191
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.906,
+        "fgsm": {
+          "adv_accuracy": 0.091,
+          "attack_success_rate": 0.9072847682119205,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.032,
+          "attack_success_rate": 0.9646799116997793,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_std_deviation",
+        "network_mss_avg",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.9199985415831116,
+        "f1_weighted": 0.918405819007489,
+        "f1_macro": 0.8667249489134546
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.010564342833351503,
+        "accuracy_delta": -0.009807853574944403,
+        "f1_weighted_retention": 0.988627898648093
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.921,
+        "fgsm": {
+          "adv_accuracy": 0.033,
+          "attack_success_rate": 0.9641693811074918,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.011,
+          "attack_success_rate": 0.988056460369164,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_ips_src_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.9235789550442994,
+        "f1_weighted": 0.9217529408478476,
+        "f1_macro": 0.87009113886453
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.007217220992992823,
+        "accuracy_delta": -0.006227440113756533,
+        "f1_weighted_retention": 0.9922309442332451
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.926,
+        "fgsm": {
+          "adv_accuracy": 0.024,
+          "attack_success_rate": 0.9740820734341252,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.007,
+          "attack_success_rate": 0.9924406047516199,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_fragmentation-score",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_ips_src_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_std_deviation",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_ports_all_count",
+        "network_ports_dst_count",
+        "network_ports_src_count",
+        "network_protocols_all_count",
+        "network_protocols_dst_count",
+        "network_protocols_src_count",
+        "network_tcp-flags_min",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8729281365078208,
+        "f1_weighted": 0.8698663817534327,
+        "f1_macro": 0.7403350699622606
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0591037800874078,
+        "accuracy_delta": -0.056878258650235214,
+        "f1_weighted_retention": 0.936377095287659
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.878,
+        "fgsm": {
+          "adv_accuracy": 0.055,
+          "attack_success_rate": 0.9384965831435079,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.025,
+          "attack_success_rate": 0.9715261958997722,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_packet-size_min",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.9013308054107266,
+        "f1_weighted": 0.8988859482834304,
+        "f1_macro": 0.811376853165986
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.03008421355741009,
+        "accuracy_delta": -0.028475589747329333,
+        "f1_weighted_retention": 0.9676155222275434
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.91,
+        "fgsm": {
+          "adv_accuracy": 0.074,
+          "attack_success_rate": 0.9186813186813186,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.03,
+          "attack_success_rate": 0.967032967032967,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_macs_all_count",
+        "network_mss_avg",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.901272468735188,
+        "f1_weighted": 0.8982727960732766,
+        "f1_macro": 0.8265968271415735
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.030697365767563878,
+        "accuracy_delta": -0.028533926422868006,
+        "f1_weighted_retention": 0.9669554878848485
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.903,
+        "fgsm": {
+          "adv_accuracy": 0.21,
+          "attack_success_rate": 0.7674418604651163,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.045,
+          "attack_success_rate": 0.9501661129568106,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_ips_all_count",
+        "network_macs_all_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_protocols_dst_count",
+        "network_protocols_src_count",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.923053924964451,
+        "f1_weighted": 0.9218075559661373,
+        "f1_macro": 0.8579895149234381
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.007162605874703187,
+        "accuracy_delta": -0.00675247019360492,
+        "f1_weighted_retention": 0.9922897352693117
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.926,
+        "fgsm": {
+          "adv_accuracy": 0.1,
+          "attack_success_rate": 0.8920086393088553,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.042,
+          "attack_success_rate": 0.9546436285097192,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-types_count",
+        "network_fragmentation-score",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_min",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_ips_src_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_payload-length_std_deviation",
+        "network_ports_src_count",
+        "network_protocols_all_count",
+        "network_protocols_dst_count",
+        "network_protocols_src_count",
+        "network_tcp-flags_min",
+        "network_time-delta_max",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8782732344040544,
+        "f1_weighted": 0.8745000188264952,
+        "f1_macro": 0.789545252492142
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.054470143014345274,
+        "accuracy_delta": -0.051533160754001606,
+        "f1_weighted_retention": 0.9413650241398415
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.888,
+        "fgsm": {
+          "adv_accuracy": 0.04,
+          "attack_success_rate": 0.9583333333333334,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.059,
+          "attack_success_rate": 0.9335585585585585,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_packet-size_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_window-size_avg",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.9127866700696394,
+        "f1_weighted": 0.9106665040523957,
+        "f1_macro": 0.8505244530143712
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.018303657788444783,
+        "accuracy_delta": -0.017019725088416537,
+        "f1_weighted_retention": 0.9802968291767581
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.907,
+        "fgsm": {
+          "adv_accuracy": 0.02,
+          "attack_success_rate": 0.9812568908489526,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.009,
+          "attack_success_rate": 0.9911797133406836,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_ports_all_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_window-size_avg",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.9081343201954278,
+        "f1_weighted": 0.9060421346894408,
+        "f1_macro": 0.846146867452215
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.022928027151399633,
+        "accuracy_delta": -0.02167207496262813,
+        "f1_weighted_retention": 0.9753188766515756
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.915,
+        "fgsm": {
+          "adv_accuracy": 0.002,
+          "attack_success_rate": 0.9978142076502732,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.0,
+          "attack_success_rate": 1.0,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_std_deviation",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_payload-length_avg",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.9278667006963941,
+        "f1_weighted": 0.926117155651758,
+        "f1_macro": 0.884124486407829
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.002853006189082463,
+        "accuracy_delta": -0.0019396944616618672,
+        "f1_weighted_retention": 0.9969288505634788
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.927,
+        "fgsm": {
+          "adv_accuracy": 0.077,
+          "attack_success_rate": 0.9331175836030206,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.016,
+          "attack_success_rate": 0.982740021574973,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_min",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_min",
+        "network_packet-size_std_deviation",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_packets_src_count",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_ports_all_count",
+        "network_ports_dst_count",
+        "network_ports_src_count",
+        "network_tcp-flags-ack_count",
+        "network_tcp-flags-rst_count",
+        "network_tcp-flags-syn_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8072045794290298,
+        "f1_weighted": 0.7924764929964289,
+        "f1_macro": 0.5748200769203995
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.1364936688444116,
+        "accuracy_delta": -0.12260181572902618,
+        "f1_weighted_retention": 0.8530699106912791
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.819,
+        "fgsm": {
+          "adv_accuracy": 0.293,
+          "attack_success_rate": 0.6544566544566545,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.362,
+          "attack_success_rate": 0.5665445665445665,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_tcp-flags_min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8761949903379881,
+        "f1_weighted": 0.8722300375579698,
+        "f1_macro": 0.7816001689284553
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.056740124282870674,
+        "accuracy_delta": -0.053611404820067876,
+        "f1_weighted_retention": 0.9389214781985733
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.891,
+        "fgsm": {
+          "adv_accuracy": 0.084,
+          "attack_success_rate": 0.9090909090909091,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.071,
+          "attack_success_rate": 0.9214365881032548,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_max",
+        "log_data-types_count",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_ports_all_count",
+        "network_tcp-flags_min",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.8865643344149925,
+        "f1_weighted": 0.8843068255432404,
+        "f1_macro": 0.791904539323943
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.04466333629760011,
+        "accuracy_delta": -0.04324206074306347,
+        "f1_weighted_retention": 0.9519216675279477
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.89,
+        "fgsm": {
+          "adv_accuracy": 0.371,
+          "attack_success_rate": 0.5943820224719101,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.069,
+          "attack_success_rate": 0.9258426966292135,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_avg",
+        "log_data-ranges_max",
+        "log_data-ranges_min",
+        "log_data-types_count",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_min",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.92018084369417,
+        "f1_weighted": 0.9186261347680842,
+        "f1_macro": 0.8529975158805319
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.010344027072756279,
+        "accuracy_delta": -0.009625551463885995,
+        "f1_weighted_retention": 0.9888650599366307
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.92,
+        "fgsm": {
+          "adv_accuracy": 0.111,
+          "attack_success_rate": 0.8793478260869565,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.026,
+          "attack_success_rate": 0.9717391304347827,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_avg",
+        "log_data-ranges_max",
+        "log_data-ranges_min",
+        "log_data-types_count",
+        "network_fragmentation-score",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_min",
+        "network_time-delta_max",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8717614029970467,
+        "f1_weighted": 0.8641547116700413,
+        "f1_macro": 0.7470019042791277
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.07065363581015616,
+        "accuracy_delta": -0.06395887264374522,
+        "f1_weighted_retention": 0.9244191218439534
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.882,
+        "fgsm": {
+          "adv_accuracy": 0.37,
+          "attack_success_rate": 0.5827664399092971,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.164,
+          "attack_success_rate": 0.8140589569160998,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_ttl_avg",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8924344623910745,
+        "f1_weighted": 0.8881402340179609,
+        "f1_macro": 0.8164315338706567
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.04666811346223654,
+        "accuracy_delta": -0.043285813249717475,
+        "f1_weighted_retention": 0.9500773462410431
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.908,
+        "fgsm": {
+          "adv_accuracy": 0.342,
+          "attack_success_rate": 0.6255506607929515,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.104,
+          "attack_success_rate": 0.8854625550660793,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_max",
+        "network_mss_avg",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8886863309877129,
+        "f1_weighted": 0.8842294109615589,
+        "f1_macro": 0.8056176876416703
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.05057893651863854,
+        "accuracy_delta": -0.047033944653079085,
+        "f1_weighted_retention": 0.9458937902566066
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.896,
+        "fgsm": {
+          "adv_accuracy": 0.131,
+          "attack_success_rate": 0.8582589285714286,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.031,
+          "attack_success_rate": 0.9654017857142857,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_mss_avg",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_max",
+        "network_tcp-flags_min",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.9098406679549349,
+        "f1_weighted": 0.9092041863926458,
+        "f1_macro": 0.8229552719985536
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.025604161087551702,
+        "accuracy_delta": -0.025879607685857065,
+        "f1_weighted_retention": 0.9726102562556609
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.912,
+        "fgsm": {
+          "adv_accuracy": 0.03,
+          "attack_success_rate": 0.9682017543859649,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.005,
+          "attack_success_rate": 0.9945175438596491,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_min",
+        "network_ip-length_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_std_deviation",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_ports_src_count",
+        "network_protocols_all_count",
+        "network_protocols_dst_count",
+        "network_protocols_src_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_max",
+        "network_tcp-flags_min",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.886185146023991,
+        "f1_weighted": 0.8823486830526764,
+        "f1_macro": 0.7799381842428909
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.052459664427521036,
+        "accuracy_delta": -0.049535129616800955,
+        "f1_weighted_retention": 0.9438819041689909
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.896,
+        "fgsm": {
+          "adv_accuracy": 0.155,
+          "attack_success_rate": 0.8314732142857143,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.037,
+          "attack_success_rate": 0.9620535714285714,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_packet-size_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8492580304079921,
+        "f1_weighted": 0.8397435086884479,
+        "f1_macro": 0.7178907601068942
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.09506483879174954,
+        "accuracy_delta": -0.08646224523279988,
+        "f1_weighted_retention": 0.8983055307026306
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.86,
+        "fgsm": {
+          "adv_accuracy": 0.055,
+          "attack_success_rate": 0.9372093023255814,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.131,
+          "attack_success_rate": 0.8476744186046512,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_packet-size_min",
+        "network_protocols_src_count",
+        "network_tcp-flags_min",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.9137856856382397,
+        "f1_weighted": 0.912439709028626,
+        "f1_macro": 0.8392982147675151
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.022368638451571443,
+        "accuracy_delta": -0.021934590002552268,
+        "f1_weighted_retention": 0.9760714177276372
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.916,
+        "fgsm": {
+          "adv_accuracy": 0.087,
+          "attack_success_rate": 0.9093886462882096,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.025,
+          "attack_success_rate": 0.972707423580786,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_macs_all_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_protocols_src_count",
+        "network_tcp-flags_min",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.9146242753491085,
+        "f1_weighted": 0.9126395104459308,
+        "f1_macro": 0.8477061643472473
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.022168837034266642,
+        "accuracy_delta": -0.02109600029168346,
+        "f1_weighted_retention": 0.9762851528936136
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.914,
+        "fgsm": {
+          "adv_accuracy": 0.02,
+          "attack_success_rate": 0.9781181619256017,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.013,
+          "attack_success_rate": 0.9857768052516411,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_min",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_ips_src_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_packets_dst_count",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_protocols_all_count",
+        "network_protocols_dst_count",
+        "network_protocols_src_count",
+        "network_tcp-flags-urg_count",
+        "network_tcp-flags_min",
+        "network_time-delta_max",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8754001531337733,
+        "f1_weighted": 0.8686549036876198,
+        "f1_macro": 0.7803272393002352
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0661534437925777,
+        "accuracy_delta": -0.06032012250701868,
+        "f1_weighted_retention": 0.9292331481946046
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.886,
+        "fgsm": {
+          "adv_accuracy": 0.055,
+          "attack_success_rate": 0.9401805869074492,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.064,
+          "attack_success_rate": 0.927765237020316,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_packet-size_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_window-size_avg",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8999817697888941,
+        "f1_weighted": 0.8962237032905022,
+        "f1_macro": 0.8426100770053574
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.038584644189695316,
+        "accuracy_delta": -0.03573850585189786,
+        "f1_weighted_retention": 0.9587245403898015
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.902,
+        "fgsm": {
+          "adv_accuracy": 0.024,
+          "attack_success_rate": 0.9800443458980045,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.004,
+          "attack_success_rate": 0.9955654101995566,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_ports_all_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_window-size_avg",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.9268603930433514,
+        "f1_weighted": 0.924940156398982,
+        "f1_macro": 0.8917188083926495
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.009868191081215505,
+        "accuracy_delta": -0.008859882597440527,
+        "f1_weighted_retention": 0.9894436211360162
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.929,
+        "fgsm": {
+          "adv_accuracy": 0.034,
+          "attack_success_rate": 0.9644779332615716,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.004,
+          "attack_success_rate": 0.9956942949407965,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_std_deviation",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_payload-length_avg",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.9296897218069785,
+        "f1_weighted": 0.9277628124903294,
+        "f1_macro": 0.8884572978991649
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.007045534989868041,
+        "accuracy_delta": -0.006030553833813457,
+        "f1_weighted_retention": 0.9924631235815775
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.931,
+        "fgsm": {
+          "adv_accuracy": 0.105,
+          "attack_success_rate": 0.8893662728249194,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.017,
+          "attack_success_rate": 0.9817400644468314,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_min",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_min",
+        "network_packet-size_std_deviation",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_packets_src_count",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_ports_all_count",
+        "network_ports_dst_count",
+        "network_ports_src_count",
+        "network_tcp-flags-ack_count",
+        "network_tcp-flags-rst_count",
+        "network_tcp-flags-syn_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8044554635942684,
+        "f1_weighted": 0.7864830043766551,
+        "f1_macro": 0.5597341933238
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.1483253431035424,
+        "accuracy_delta": -0.13126481204652352,
+        "f1_weighted_retention": 0.8413307460257949
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.814,
+        "fgsm": {
+          "adv_accuracy": 0.261,
+          "attack_success_rate": 0.6965601965601965,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.44,
+          "attack_success_rate": 0.47174447174447176,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_tcp-flags_min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.8790826557771539,
+        "f1_weighted": 0.8760803130450019,
+        "f1_macro": 0.7775238268803126
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.058728034435195586,
+        "accuracy_delta": -0.05663761986363802,
+        "f1_weighted_retention": 0.9371763906542997
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.885,
+        "fgsm": {
+          "adv_accuracy": 0.113,
+          "attack_success_rate": 0.8723163841807909,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.044,
+          "attack_success_rate": 0.9502824858757062,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_max",
+        "log_data-types_count",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_ports_all_count",
+        "network_tcp-flags_min",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.872155175556933,
+        "f1_weighted": 0.869567767673131,
+        "f1_macro": 0.7583011397805274
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.06524057980706643,
+        "accuracy_delta": -0.06356510008385896,
+        "f1_weighted_retention": 0.9302096734770028
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.88,
+        "fgsm": {
+          "adv_accuracy": 0.127,
+          "attack_success_rate": 0.8625,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.078,
+          "attack_success_rate": 0.9113636363636364,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_avg",
+        "log_data-ranges_max",
+        "log_data-ranges_min",
+        "log_data-types_count",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_min",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 2,
+      "clean": {
+        "accuracy": 0.9119189120210012,
+        "f1_weighted": 0.9098596369493158,
+        "f1_macro": 0.8371405811760176
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.024948710530881657,
+        "accuracy_delta": -0.023801363619790794,
+        "f1_weighted_retention": 0.9733114166148263
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.913,
+        "fgsm": {
+          "adv_accuracy": 0.046,
+          "attack_success_rate": 0.9496166484118291,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.017,
+          "attack_success_rate": 0.9813800657174151,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_avg",
+        "log_data-ranges_max",
+        "log_data-ranges_min",
+        "log_data-types_count",
+        "network_fragmentation-score",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_min",
+        "network_time-delta_max",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8896853465563132,
+        "f1_weighted": 0.8860954863919999,
+        "f1_macro": 0.8189813719923738
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.049254982642597867,
+        "accuracy_delta": -0.04681518211980895,
+        "f1_weighted_retention": 0.9473406126652876
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.897,
+        "fgsm": {
+          "adv_accuracy": 0.294,
+          "attack_success_rate": 0.6811594202898551,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.069,
+          "attack_success_rate": 0.9230769230769231,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_std_deviation",
+        "network_packet-size_std_deviation",
+        "network_time-delta_max",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8995296605534692,
+        "f1_weighted": 0.8967562434312323,
+        "f1_macro": 0.8303522761901786
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.03859422560336545,
+        "accuracy_delta": -0.03697086812265293,
+        "f1_weighted_retention": 0.9587382196502241
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.902,
+        "fgsm": {
+          "adv_accuracy": 0.141,
+          "attack_success_rate": 0.8458980044345898,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.021,
+          "attack_success_rate": 0.9767184035476718,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.9071790571334816,
+        "f1_weighted": 0.9042424276880228,
+        "f1_macro": 0.8427055200568175
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.031108041346574966,
+        "accuracy_delta": -0.02932147154264053,
+        "f1_weighted_retention": 0.9667418338083665
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.912,
+        "fgsm": {
+          "adv_accuracy": 0.124,
+          "attack_success_rate": 0.8651315789473685,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.024,
+          "attack_success_rate": 0.9736842105263158,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_mss_avg",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_std_deviation",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.9333065956903781,
+        "f1_weighted": 0.9322292150807426,
+        "f1_macro": 0.8946088490056703
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0031212539538550965,
+        "accuracy_delta": -0.003193932985743997,
+        "f1_weighted_retention": 0.99666301129129
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.931,
+        "fgsm": {
+          "adv_accuracy": 0.06,
+          "attack_success_rate": 0.9355531686358755,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.007,
+          "attack_success_rate": 0.9924812030075187,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_min",
+        "log_interval-messages",
+        "network_header-length_avg",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_min",
+        "network_ip-length_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_ips_src_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_min",
+        "network_packet-size_std_deviation",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_protocols_all_count",
+        "network_protocols_dst_count",
+        "network_protocols_src_count",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8492507383235498,
+        "f1_weighted": 0.8384907368709319,
+        "f1_macro": 0.6930251806030246
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.09685973216366583,
+        "accuracy_delta": -0.0872497903525723,
+        "f1_weighted_retention": 0.8964455192248553
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.847,
+        "fgsm": {
+          "adv_accuracy": 0.094,
+          "attack_success_rate": 0.8913813459268005,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.022,
+          "attack_success_rate": 0.974025974025974,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_packet-size_min",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8805994093411602,
+        "f1_weighted": 0.8761108482385611,
+        "f1_macro": 0.7769043477785078
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.05923962079603662,
+        "accuracy_delta": -0.05590111933496189,
+        "f1_weighted_retention": 0.9366658565348457
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.89,
+        "fgsm": {
+          "adv_accuracy": 0.107,
+          "attack_success_rate": 0.8820224719101124,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.103,
+          "attack_success_rate": 0.8865168539325843,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_packet-size_min",
+        "network_protocols_src_count",
+        "network_tcp-flags_min",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.9096146133372225,
+        "f1_weighted": 0.9088677652537742,
+        "f1_macro": 0.82407274062538
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.026482703780823513,
+        "accuracy_delta": -0.026885915338899613,
+        "f1_weighted_retention": 0.9716868653434717
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.907,
+        "fgsm": {
+          "adv_accuracy": 0.098,
+          "attack_success_rate": 0.8930540242557883,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.025,
+          "attack_success_rate": 0.9724366041896362,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_ips_all_count",
+        "network_macs_all_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_protocols_all_count",
+        "network_protocols_src_count",
+        "network_tcp-flags_min",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.9277719035986437,
+        "f1_weighted": 0.9261107627135088,
+        "f1_macro": 0.8839619164245998
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.009239706321088947,
+        "accuracy_delta": -0.008728625077478402,
+        "f1_weighted_retention": 0.990121663882175
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.927,
+        "fgsm": {
+          "adv_accuracy": 0.072,
+          "attack_success_rate": 0.9223300970873787,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.013,
+          "attack_success_rate": 0.9859762675296656,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-types_count",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_min",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_ips_src_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_packet-size_std_deviation",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_protocols_all_count",
+        "network_protocols_dst_count",
+        "network_protocols_src_count",
+        "network_tcp-flags_min",
+        "network_time-delta_max",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8752470193604842,
+        "f1_weighted": 0.8700333178860417,
+        "f1_macro": 0.7954350904462889
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.06531715114855607,
+        "accuracy_delta": -0.06125350931563789,
+        "f1_weighted_retention": 0.9301682595872627
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.887,
+        "fgsm": {
+          "adv_accuracy": 0.038,
+          "attack_success_rate": 0.9605411499436303,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.022,
+          "attack_success_rate": 0.9751972942502819,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_packet-size_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_window-size_avg",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.9122543479053488,
+        "f1_weighted": 0.9100795199197539,
+        "f1_macro": 0.8641506818048224
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.025270949114843844,
+        "accuracy_delta": -0.02424618077077334,
+        "f1_weighted_retention": 0.9729823740389774
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.909,
+        "fgsm": {
+          "adv_accuracy": 0.039,
+          "attack_success_rate": 0.9724972497249725,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.003,
+          "attack_success_rate": 0.9966996699669967,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.9192401648011084,
+        "f1_weighted": 0.9173195018134676,
+        "f1_macro": 0.8698075833481391
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.01803096722113018,
+        "accuracy_delta": -0.01726036387501373,
+        "f1_weighted_retention": 0.980722768825101
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.917,
+        "fgsm": {
+          "adv_accuracy": 0.05,
+          "attack_success_rate": 0.945474372955289,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.013,
+          "attack_success_rate": 0.9869138495092693,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_payload-length_avg",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.928296933678492,
+        "f1_weighted": 0.9266598773844361,
+        "f1_macro": 0.8830387749563382
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.008690591650161616,
+        "accuracy_delta": -0.008203594997630126,
+        "f1_weighted_retention": 0.9907087322475698
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.92,
+        "fgsm": {
+          "adv_accuracy": 0.085,
+          "attack_success_rate": 0.9130434782608695,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.006,
+          "attack_success_rate": 0.9934782608695653,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_min",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_min",
+        "network_packet-size_std_deviation",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_packets_src_count",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_ports_all_count",
+        "network_ports_dst_count",
+        "network_ports_src_count",
+        "network_tcp-flags-ack_count",
+        "network_tcp-flags-rst_count",
+        "network_tcp-flags-syn_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8060086775804863,
+        "f1_weighted": 0.7864808070495881,
+        "f1_macro": 0.5596123450516622
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.14886966198500962,
+        "accuracy_delta": -0.13049185109563577,
+        "f1_weighted_retention": 0.8408407683393132
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.809,
+        "fgsm": {
+          "adv_accuracy": 0.285,
+          "attack_success_rate": 0.6625463535228677,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.393,
+          "attack_success_rate": 0.5302843016069221,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_tcp-flags_min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.8855799030152769,
+        "f1_weighted": 0.8839509748151956,
+        "f1_macro": 0.7941350623407823
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.05139949421940215,
+        "accuracy_delta": -0.05092062566084521,
+        "f1_weighted_retention": 0.9450478767894851
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.896,
+        "fgsm": {
+          "adv_accuracy": 0.347,
+          "attack_success_rate": 0.6171875,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.084,
+          "attack_success_rate": 0.90625,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_max",
+        "log_data-types_count",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_ports_all_count",
+        "network_tcp-flags_min",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.883596456046961,
+        "f1_weighted": 0.8803250092400752,
+        "f1_macro": 0.7891840543552717
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.05502545979452256,
+        "accuracy_delta": -0.05290407262916108,
+        "f1_weighted_retention": 0.9411712918139487
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.893,
+        "fgsm": {
+          "adv_accuracy": 0.143,
+          "attack_success_rate": 0.8443449048152296,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.066,
+          "attack_success_rate": 0.9283314669652856,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_avg",
+        "log_data-ranges_max",
+        "log_data-ranges_min",
+        "log_data-types_count",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_min",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 3,
+      "clean": {
+        "accuracy": 0.9206475370984796,
+        "f1_weighted": 0.9190158273364117,
+        "f1_macro": 0.8709083609516259
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.016334641698185992,
+        "accuracy_delta": -0.015852991577642528,
+        "f1_weighted_retention": 0.9825363409342752
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.92,
+        "fgsm": {
+          "adv_accuracy": 0.062,
+          "attack_success_rate": 0.9326086956521739,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.014,
+          "attack_success_rate": 0.9847826086956522,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_avg",
+        "log_data-ranges_max",
+        "log_data-ranges_min",
+        "log_data-types_count",
+        "network_fragmentation-score",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_min",
+        "network_time-delta_max",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8735917161920735,
+        "f1_weighted": 0.8667803371455246,
+        "f1_macro": 0.7683310977709261
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.06705580895433239,
+        "accuracy_delta": -0.06175666314215911,
+        "f1_weighted_retention": 0.9281931747508497
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.886,
+        "fgsm": {
+          "adv_accuracy": 0.281,
+          "attack_success_rate": 0.6862302483069977,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.005,
+          "attack_success_rate": 0.9943566591422122,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.9164764647974624,
+        "f1_weighted": 0.9139819065284766,
+        "f1_macro": 0.8676890503151276
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.01985423957138044,
+        "accuracy_delta": -0.018871914536770285,
+        "f1_weighted_retention": 0.9787390543252141
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.921,
+        "fgsm": {
+          "adv_accuracy": 0.087,
+          "attack_success_rate": 0.9087947882736156,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.006,
+          "attack_success_rate": 0.993485342019544,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_std_deviation",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_time-delta_max",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.9081561964487549,
+        "f1_weighted": 0.9052644583687204,
+        "f1_macro": 0.8500820026343321
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.028571687731136608,
+        "accuracy_delta": -0.027192182885477756,
+        "f1_weighted_retention": 0.9694039603730638
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.917,
+        "fgsm": {
+          "adv_accuracy": 0.043,
+          "attack_success_rate": 0.9541984732824428,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.024,
+          "attack_success_rate": 0.9738276990185387,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_std_deviation",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_tcp-flags_avg",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.9259780508258285,
+        "f1_weighted": 0.9243816097394808,
+        "f1_macro": 0.8768107382860282
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.009454536360376187,
+        "accuracy_delta": -0.009370328508404135,
+        "f1_weighted_retention": 0.9898755939145611
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.929,
+        "fgsm": {
+          "adv_accuracy": 0.078,
+          "attack_success_rate": 0.9160387513455328,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.004,
+          "attack_success_rate": 0.9956942949407965,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_min",
+        "network_ip-length_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_ips_src_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_std_deviation",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_protocols_all_count",
+        "network_protocols_dst_count",
+        "network_protocols_src_count",
+        "network_tcp-flags_avg",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8530499143180078,
+        "f1_weighted": 0.8467655794246375,
+        "f1_macro": 0.7095110604389389
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.08707056667521951,
+        "accuracy_delta": -0.08229846501622484,
+        "f1_weighted_retention": 0.9067603379470076
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.857,
+        "fgsm": {
+          "adv_accuracy": 0.045,
+          "attack_success_rate": 0.9579929988331388,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.063,
+          "attack_success_rate": 0.9276546091015169,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_packet-size_min",
+        "network_ttl_avg",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.892274036533343,
+        "f1_weighted": 0.8903264271040772,
+        "f1_macro": 0.7911129855752992
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.04350971899577982,
+        "accuracy_delta": -0.04307434280088962,
+        "f1_weighted_retention": 0.953407544591739
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.895,
+        "fgsm": {
+          "adv_accuracy": 0.042,
+          "attack_success_rate": 0.9530726256983241,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.075,
+          "attack_success_rate": 0.9162011173184358,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_macs_all_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_packet-size_min",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.9113720056878258,
+        "f1_weighted": 0.9091208517529464,
+        "f1_macro": 0.8353877397606941
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.024715294346910555,
+        "accuracy_delta": -0.023976373646406812,
+        "f1_weighted_retention": 0.9735335856829559
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.911,
+        "fgsm": {
+          "adv_accuracy": 0.049,
+          "attack_success_rate": 0.9473106476399561,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.024,
+          "attack_success_rate": 0.973655323819978,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_macs_all_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_protocols_src_count",
+        "network_tcp-flags_min",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.9223538848579866,
+        "f1_weighted": 0.9210623796904968,
+        "f1_macro": 0.8589939829364515
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.012773766409360232,
+        "accuracy_delta": -0.01299449447624601,
+        "f1_weighted_retention": 0.9863211908612559
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.918,
+        "fgsm": {
+          "adv_accuracy": 0.024,
+          "attack_success_rate": 0.9738562091503268,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.008,
+          "attack_success_rate": 0.9912854030501089,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_min",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_ips_src_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_packet-size_min",
+        "network_packet-size_std_deviation",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_ports_src_count",
+        "network_protocols_all_count",
+        "network_protocols_dst_count",
+        "network_protocols_src_count",
+        "network_tcp-flags_min",
+        "network_time-delta_max",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8798191563058301,
+        "f1_weighted": 0.8752654892523667,
+        "f1_macro": 0.7981515943082168
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.0585706568474903,
+        "accuracy_delta": -0.055529223028402575,
+        "f1_weighted_retention": 0.9372795140859462
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.891,
+        "fgsm": {
+          "adv_accuracy": 0.05,
+          "attack_success_rate": 0.9461279461279462,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.028,
+          "attack_success_rate": 0.9685746352413019,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_packet-size_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_window-size_avg",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.9067925766580377,
+        "f1_weighted": 0.9044602221996767,
+        "f1_macro": 0.8266535530551586
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.02937592390018029,
+        "accuracy_delta": -0.028555802676194952,
+        "f1_weighted_retention": 0.9685427427254042
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.906,
+        "fgsm": {
+          "adv_accuracy": 0.034,
+          "attack_success_rate": 0.9713024282560706,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.003,
+          "attack_success_rate": 0.9966887417218543,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_ports_all_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_window-size_avg",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.9108250993546505,
+        "f1_weighted": 0.9093128150901769,
+        "f1_macro": 0.8391613383831661
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.02452333100968007,
+        "accuracy_delta": -0.024523279979582147,
+        "f1_weighted_retention": 0.9737391499439156
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.906,
+        "fgsm": {
+          "adv_accuracy": 0.007,
+          "attack_success_rate": 0.9933774834437086,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.0,
+          "attack_success_rate": 1.0,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_std_deviation",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_payload-length_avg",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_min",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.9164108360374813,
+        "f1_weighted": 0.9146724440546871,
+        "f1_macro": 0.8592181256734521
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.019163702045169928,
+        "accuracy_delta": -0.018937543296751347,
+        "f1_weighted_retention": 0.9794785175909
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.921,
+        "fgsm": {
+          "adv_accuracy": 0.022,
+          "attack_success_rate": 0.9761129207383279,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.001,
+          "attack_success_rate": 0.998914223669924,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_interval-packets",
+        "network_ip-flags_avg",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_max",
+        "network_ip-length_min",
+        "network_ip-length_std_deviation",
+        "network_packet-size_avg",
+        "network_packet-size_max",
+        "network_packet-size_min",
+        "network_packet-size_std_deviation",
+        "network_packets_all_count",
+        "network_packets_dst_count",
+        "network_packets_src_count",
+        "network_payload-length_avg",
+        "network_payload-length_max",
+        "network_payload-length_std_deviation",
+        "network_ports_all_count",
+        "network_ports_dst_count",
+        "network_ports_src_count",
+        "network_tcp-flags-ack_count",
+        "network_tcp-flags-rst_count",
+        "network_tcp-flags-syn_count",
+        "network_tcp-flags_avg",
+        "network_tcp-flags_std_deviation",
+        "network_time-delta_avg",
+        "network_time-delta_max",
+        "network_time-delta_min",
+        "network_time-delta_std_deviation",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_min",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_original": 71,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8073212527801072,
+        "f1_weighted": 0.7937988847027838,
+        "f1_macro": 0.5746514889140543
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.14003726139707318,
+        "accuracy_delta": -0.1280271265541254,
+        "f1_weighted_retention": 0.8500408642544677
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.816,
+        "fgsm": {
+          "adv_accuracy": 0.299,
+          "attack_success_rate": 0.6470588235294118,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.374,
+          "attack_success_rate": 0.5514705882352942,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_tcp-flags_min"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_original": 71,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.887891493783498,
+        "f1_weighted": 0.8855027638404792,
+        "f1_macro": 0.7983184457958571
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.04833338225937778,
+        "accuracy_delta": -0.047456885550734684,
+        "f1_weighted_retention": 0.948242116712615
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.896,
+        "fgsm": {
+          "adv_accuracy": 0.143,
+          "attack_success_rate": 0.8560267857142857,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.09,
+          "attack_success_rate": 0.9006696428571429,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_max",
+        "log_data-types_count",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_ports_all_count",
+        "network_tcp-flags_min",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 71,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.8728770919167244,
+        "f1_weighted": 0.8692548577502626,
+        "f1_macro": 0.7579152546515642
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.06458128834959442,
+        "accuracy_delta": -0.06247128741750829,
+        "f1_weighted_retention": 0.9308430192820052
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.879,
+        "fgsm": {
+          "adv_accuracy": 0.111,
+          "attack_success_rate": 0.875995449374289,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.041,
+          "attack_success_rate": 0.9533560864618885,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_avg",
+        "log_data-ranges_max",
+        "log_data-ranges_min",
+        "log_data-types_count",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_min",
+        "network_ttl_avg",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_original": 71,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "seed": 4,
+      "clean": {
+        "accuracy": 0.9014110183395924,
+        "f1_weighted": 0.8976580321873375,
+        "f1_macro": 0.8309433295299865
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.03617811391251946,
+        "accuracy_delta": -0.03393736099464029,
+        "f1_weighted_retention": 0.961258606165957
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.908,
+        "fgsm": {
+          "adv_accuracy": 0.021,
+          "attack_success_rate": 0.9768722466960352,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.013,
+          "attack_success_rate": 0.98568281938326,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "log_data-ranges_avg",
+        "log_data-ranges_max",
+        "log_data-ranges_min",
+        "log_data-types_count",
+        "network_fragmentation-score",
+        "network_header-length_avg",
+        "network_header-length_max",
+        "network_header-length_min",
+        "network_ip-flags_avg",
+        "network_ip-flags_max",
+        "network_ip-flags_min",
+        "network_ip-flags_std_deviation",
+        "network_ip-length_avg",
+        "network_ip-length_std_deviation",
+        "network_ips_all_count",
+        "network_ips_dst_count",
+        "network_macs_all_count",
+        "network_macs_dst_count",
+        "network_macs_src_count",
+        "network_mss_avg",
+        "network_mss_max",
+        "network_mss_min",
+        "network_packet-size_avg",
+        "network_payload-length_avg",
+        "network_payload-length_std_deviation",
+        "network_ports_all_count",
+        "network_ports_src_count",
+        "network_tcp-flags_min",
+        "network_time-delta_max",
+        "network_ttl_avg",
+        "network_ttl_max",
+        "network_ttl_min",
+        "network_ttl_std_deviation",
+        "network_window-size_avg",
+        "network_window-size_max",
+        "network_window-size_std_deviation"
+      ]
+    }
+  ],
+  "joint_summary": [
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8602341524302279,
+        "std": 0.01766365402996168,
+        "ci95": 0.01548287540767671,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8660575345462501,
+        "std": 0.01509903554692729,
+        "ci95": 0.013234888192025132,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9227731505118216,
+        "std": 0.02023847591850128,
+        "ci95": 0.01773980630258645,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.0852,
+        "std": 0.04343040409666942,
+        "ci95": 0.03806842765337176,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.0336,
+        "std": 0.01762952069683121,
+        "ci95": 0.015452956222030785,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.9062082779791167,
+        "std": 0.048886318158371356,
+        "ci95": 0.04285074718414587,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9624649141278642,
+        "std": 0.02025358739499574,
+        "ci95": 0.017753052095749795,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8816366006000156,
+        "std": 0.025592940414443675,
+        "ci95": 0.022433201368232698,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8855434425930653,
+        "std": 0.02228079963975586,
+        "ci95": 0.019529981974318395,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9457712630537316,
+        "std": 0.030022029989027203,
+        "ci95": 0.026315469552176816,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.07579999999999999,
+        "std": 0.02822587465429548,
+        "ci95": 0.024741069984946084,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.06999999999999999,
+        "std": 0.049789557138018414,
+        "ci95": 0.04364247105744587,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.915802465230828,
+        "std": 0.030692798634772832,
+        "ci95": 0.026903424193489397,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9210460469874839,
+        "std": 0.0573817756522257,
+        "ci95": 0.05029734400298344,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.9032002252149617,
+        "std": 0.010363873353422811,
+        "ci95": 0.009084335528753226,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.9049608050461224,
+        "std": 0.010207033041386248,
+        "ci95": 0.008946858933817421,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9688142994526471,
+        "std": 0.00799043912760111,
+        "ci95": 0.007003928703280957,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.09279999999999998,
+        "std": 0.07248241165965713,
+        "ci95": 0.06353363506049374,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.027199999999999995,
+        "std": 0.010497618777608566,
+        "ci95": 0.009201568561935512,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.8989345312253094,
+        "std": 0.08053482847959306,
+        "ci95": 0.0705918896063692,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9699642640806132,
+        "std": 0.011595849160120728,
+        "ci95": 0.010164209935714605,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "ig",
+      "category": "standard-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.9204533685898859,
+        "std": 0.00488120264137882,
+        "ci95": 0.004278562759885231,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.9221176213220549,
+        "std": 0.004730165021205369,
+        "ci95": 0.00414617244862512,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9873527594357153,
+        "std": 0.00661244376214612,
+        "ci95": 0.005796062509824844,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.054400000000000004,
+        "std": 0.033538038106007334,
+        "ci95": 0.029397386550508196,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.016999999999999998,
+        "std": 0.014159802258506295,
+        "ci95": 0.012411613916006248,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.9411282769657218,
+        "std": 0.036085729531558065,
+        "ci95": 0.031630536546092304,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9815862583546842,
+        "std": 0.01526317393959364,
+        "ci95": 0.013378761836683182,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8710606927808634,
+        "std": 0.0036771173860835555,
+        "ci95": 0.003223135499119434,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8760608159842491,
+        "std": 0.003175506443218881,
+        "ci95": 0.0027834541218501895,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.934368097933198,
+        "std": 0.005044022100759006,
+        "ci95": 0.0044212803085449046,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.08199999999999999,
+        "std": 0.0813603097339237,
+        "ci95": 0.07131545582831256,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.03899999999999999,
+        "std": 0.020760539492026695,
+        "ci95": 0.01819741520106633,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.9105820578079264,
+        "std": 0.09142942541423359,
+        "ci95": 0.08014142486502948,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9560191450140916,
+        "std": 0.023390574275840566,
+        "ci95": 0.02050274233250667,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.9060170980345348,
+        "std": 0.005987822446924554,
+        "ci95": 0.005248557787180792,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.908561636343749,
+        "std": 0.0053418478020111765,
+        "ci95": 0.004682336045815892,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9718750805279435,
+        "std": 0.008725665625688486,
+        "ci95": 0.007648383143285294,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.026600000000000002,
+        "std": 0.009633275663033836,
+        "ci95": 0.008443938417586902,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.0042,
+        "std": 0.0027748873851023213,
+        "ci95": 0.0024322960346142074,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.9777307092613894,
+        "std": 0.005486199639757283,
+        "ci95": 0.0048088660103918004,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9955881105545901,
+        "std": 0.002588676438954377,
+        "ci95": 0.002269074943787596,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.9133948265736423,
+        "std": 0.007676364243555555,
+        "ci95": 0.006728629929306476,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.9152893134502497,
+        "std": 0.007678761240622372,
+        "ci95": 0.006730730989872718,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.979762336821534,
+        "std": 0.00613806694541328,
+        "ci95": 0.005380252896632325,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.020200000000000003,
+        "std": 0.020813457185196314,
+        "ci95": 0.01824379960424911,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.0038,
+        "std": 0.005403702434442518,
+        "ci95": 0.004736554021649072,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.9791298983632674,
+        "std": 0.02310779372156805,
+        "ci95": 0.02025487424801585,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9960820684504528,
+        "std": 0.005428301462908916,
+        "ci95": 0.004758116020782948,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "mutual_info",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.9238052054665904,
+        "std": 0.005304816739959604,
+        "ci95": 0.0046498768887815725,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.9255988624348269,
+        "std": 0.0053290446337525485,
+        "ci95": 0.004671113574030858,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9909473939991218,
+        "std": 0.0068446038667366585,
+        "ci95": 0.005999559813831783,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.0648,
+        "std": 0.03497427626127523,
+        "ci95": 0.03065630480015489,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.0082,
+        "std": 0.007854934754662193,
+        "ci95": 0.006885153883538116,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.9354166040011943,
+        "std": 0.036000818624829505,
+        "ci95": 0.03155610885477763,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9911585313908764,
+        "std": 0.008446189536271267,
+        "ci95": 0.007403411549948391,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.1,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8706706100076964,
+        "std": 0.010444481459705812,
+        "ci95": 0.009154991649186262,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8766223064863091,
+        "std": 0.009287667772515261,
+        "ci95": 0.008140999744777045,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9339415996515594,
+        "std": 0.01078672022929728,
+        "ci95": 0.009454977157296488,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.2566,
+        "std": 0.13385925444286623,
+        "ci95": 0.11733280980186231,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.0688,
+        "std": 0.06717663284208282,
+        "ci95": 0.058882914873501294,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.712694294283204,
+        "std": 0.15203825994768372,
+        "ci95": 0.1332674106941313,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9218911713630498,
+        "std": 0.07643027753726152,
+        "ci95": 0.06699409207609686,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.2,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8982794287665257,
+        "std": 0.009626361969293694,
+        "ci95": 0.008437878297828902,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.9014372698435847,
+        "std": 0.009100682942006508,
+        "ci95": 0.007977100314399736,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9635639912579836,
+        "std": 0.010684112817438338,
+        "ci95": 0.009365037795315018,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.1608,
+        "std": 0.10471485090473082,
+        "ci95": 0.09178661375167951,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.0484,
+        "std": 0.041367861922028314,
+        "ci95": 0.03626052972586032,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.8265664178232784,
+        "std": 0.11662878485662528,
+        "ci95": 0.10222963730046397,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9466106789307032,
+        "std": 0.04560358107849641,
+        "ci95": 0.03997330126510493,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.9007237983525954,
+        "std": 0.013259172235505587,
+        "ci95": 0.01162217689403559,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.9037357348598096,
+        "std": 0.0122958906448684,
+        "ci95": 0.010777823351725151,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9661982131345548,
+        "std": 0.015495515508619101,
+        "ci95": 0.013582418201280418,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.09559999999999999,
+        "std": 0.053355412096618655,
+        "ci95": 0.04676808073889712,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.024399999999999998,
+        "std": 0.008384509526501834,
+        "ci95": 0.007349346637627049,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.8962088152388892,
+        "std": 0.05836879921864595,
+        "ci95": 0.051162508304628145,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9730511739828037,
+        "std": 0.009506691991921699,
+        "ci95": 0.0083329829377552,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.5,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.9227475811806765,
+        "std": 0.00849554173021865,
+        "ci95": 0.0074466706552663905,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.9241535712983555,
+        "std": 0.008769039138165558,
+        "ci95": 0.007686401703235387,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9898151465884467,
+        "std": 0.010134692130094807,
+        "ci95": 0.008883449329298259,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.0508,
+        "std": 0.02291724241700995,
+        "ci95": 0.020087848665300122,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.0066,
+        "std": 0.0023021728866442675,
+        "ci95": 0.0020179435076334517,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.9453842208345978,
+        "std": 0.024770245882401686,
+        "ci95": 0.021712077816074295,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9928669020980939,
+        "std": 0.0024743230170829306,
+        "ci95": 0.002168839750080004,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.1,
+      "n_features_selected": 8,
+      "compression_ratio": 0.8873239436619719,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.7917573577498798,
+        "std": 0.005500764652688614,
+        "ci95": 0.004821632807122787,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8074014657089729,
+        "std": 0.0028271196023942177,
+        "ci95": 0.002478079591698454,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.8493154218839765,
+        "std": 0.008568886099338124,
+        "ci95": 0.00751095982935264,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.279,
+        "std": 0.01897366596101026,
+        "ci95": 0.016631151493507586,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.3938,
+        "std": 0.029903177088730897,
+        "ci95": 0.026211290391737686,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.6735581844716633,
+        "std": 0.02667919308499416,
+        "ci95": 0.023385343814572593,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.5282615195266154,
+        "std": 0.03623358525465648,
+        "ci95": 0.0317601378015948,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.2,
+      "n_features_selected": 15,
+      "compression_ratio": 0.7887323943661972,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8805494070669507,
+        "std": 0.006019704831248964,
+        "ci95": 0.00527650392920538,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8834039450176834,
+        "std": 0.005458951043025723,
+        "ci95": 0.004784981562275166,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9445432008084902,
+        "std": 0.006651795244699393,
+        "ci95": 0.005830555605106614,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.1626,
+        "std": 0.10531524106225079,
+        "ci95": 0.09231287892813221,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.0746,
+        "std": 0.018460769214742923,
+        "ci95": 0.01618157767339143,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.8243914283947446,
+        "std": 0.11752581193953199,
+        "ci95": 0.10301591620619877,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9169986463772541,
+        "std": 0.020143091775677285,
+        "ci95": 0.017656198415073092,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_selected": 22,
+      "compression_ratio": 0.6901408450704225,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.8747055420916212,
+        "std": 0.007094502597228487,
+        "ci95": 0.006218605708989069,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.8775892368833631,
+        "std": 0.006923878145404598,
+        "ci95": 0.006069046782811542,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.9382825312957307,
+        "std": 0.008887064219660758,
+        "ci95": 0.0077898552485024895,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.1712,
+        "std": 0.11270403719476957,
+        "ci95": 0.09878944429441842,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.0648,
+        "std": 0.014024977718342373,
+        "ci95": 0.01229343499596431,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.8117663144127455,
+        "std": 0.12236687827117136,
+        "ci95": 0.1072592979394422,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9276868232610163,
+        "std": 0.01577609628469004,
+        "ci95": 0.01382835809516233,
+        "n": 5
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.5,
+      "n_features_selected": 36,
+      "compression_ratio": 0.49295774647887325,
+      "n_seeds": 5,
+      "clean_f1_weighted": {
+        "mean": 0.91157833388047,
+        "std": 0.008704130602693679,
+        "ci95": 0.007629506863362437,
+        "n": 5
+      },
+      "clean_accuracy": {
+        "mean": 0.9137856856382397,
+        "std": 0.007835326918733218,
+        "ci95": 0.006867966857558807,
+        "n": 5
+      },
+      "f1_retention_vs_full": {
+        "mean": 0.977838331184994,
+        "std": 0.010816713215241145,
+        "ci95": 0.009481267168620609,
+        "n": 5
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.0516,
+        "std": 0.037858948743989186,
+        "ci95": 0.033184831715710114,
+        "n": 5
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.0162,
+        "std": 0.005890670590009256,
+        "ci95": 0.005163400429949239,
+        "n": 5
+      },
+      "fgsm_attack_success": {
+        "mean": 0.9437802885811253,
+        "std": 0.041081009052553887,
+        "ci95": 0.03600909209971153,
+        "n": 5
+      },
+      "pgd_attack_success": {
+        "mean": 0.9823282169200548,
+        "std": 0.006385881164376693,
+        "ci95": 0.0055974716368744635,
+        "n": 5
+      },
+      "constrained_attack": true
+    }
+  ]
+}

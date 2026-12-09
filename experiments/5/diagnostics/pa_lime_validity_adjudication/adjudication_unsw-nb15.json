@@ -1,0 +1,99 @@
+{
+ "dataset": "unsw-nb15",
+ "backend": "numpy",
+ "num_samples": 2000,
+ "sigma": 0.1,
+ "n_anchors": 1396,
+ "x_test_dtype": "float32",
+ "raw_enforcer_output": {
+  "n_rows": 2792000,
+  "full_valid_rate": 1.0,
+  "tier1_rate": 1.0,
+  "tier2_rate": 1.0,
+  "per_family_violation_rate": {}
+ },
+ "benchmark_float32_roundtrip": {
+  "n_rows": 2792000,
+  "full_valid_rate": 0.44483130372492835,
+  "tier1_rate": 0.9970426217765043,
+  "tier2_rate": 0.446243553008596,
+  "per_family_violation_rate": {
+   "bounded_range": 0.002957378223495702,
+   "hierarchical_order": 0.00010924068767908309,
+   "std_le_range": 0.5537138252148998
+  }
+ },
+ "real_rows_same_roundtrip_control": {
+  "n_rows": 1396,
+  "full_valid_rate": 0.7722063037249284,
+  "tier1_rate": 1.0,
+  "tier2_rate": 0.7722063037249284,
+  "per_family_violation_rate": {
+   "hierarchical_order": 0.22779369627507162,
+   "std_le_range": 0.1819484240687679
+  }
+ },
+ "idempotence": {
+  "n_neighborhoods_checked": 28,
+  "max_abs_delta_on_reenforce": 0.0
+ },
+ "scaler_worst_ranges": [
+  {
+   "feature": "Flow Bytes/s",
+   "data_min": 0.0,
+   "data_max": 1468999936.0,
+   "range": 1468999936.0,
+   "float32_step_at_mid": 87.55921936035156
+  },
+  {
+   "feature": "Bwd Bulk Rate Avg",
+   "data_min": 0.0,
+   "data_max": 847666688.0,
+   "range": 847666688.0,
+   "float32_step_at_mid": 50.524871826171875
+  },
+  {
+   "feature": "Fwd IAT Total",
+   "data_min": 0.0,
+   "data_max": 119995760.0,
+   "range": 119995760.0,
+   "float32_step_at_mid": 7.152304649353027
+  },
+  {
+   "feature": "Flow Duration",
+   "data_min": 1.0,
+   "data_max": 119995760.0,
+   "range": 119995760.0,
+   "float32_step_at_mid": 7.152304649353027
+  },
+  {
+   "feature": "Bwd IAT Total",
+   "data_min": 0.0,
+   "data_max": 119967216.0,
+   "range": 119967216.0,
+   "float32_step_at_mid": 7.150603294372559
+  },
+  {
+   "feature": "Bwd IAT Max",
+   "data_min": 0.0,
+   "data_max": 119293344.0,
+   "range": 119293344.0,
+   "float32_step_at_mid": 7.110437393188477
+  },
+  {
+   "feature": "Fwd IAT Max",
+   "data_min": 0.0,
+   "data_max": 119231568.0,
+   "range": 119231568.0,
+   "float32_step_at_mid": 7.106755256652832
+  },
+  {
+   "feature": "Flow IAT Max",
+   "data_min": 1.0,
+   "data_max": 119192568.0,
+   "range": 119192568.0,
+   "float32_step_at_mid": 7.104430675506592
+  }
+ ],
+ "elapsed_s": 87.40034008026123
+}

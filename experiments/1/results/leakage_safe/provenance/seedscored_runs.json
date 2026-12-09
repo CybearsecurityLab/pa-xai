@@ -1,0 +1,9 @@
+{
+  "note": "Code identity of the runs writing rra_udp_seedscored_cse-cic-ids2018.json and rra_tcp_seedscored_unsw-nb15.json. Recorded because the producing script is edited between waves and the artifact alone cannot identify which version produced it.",
+  "script": "experiments/1/exp_rra_udp_multiattack.py",
+  "sha256_prefix": "a0c9a85cdff46f7a",
+  "script_mtime": "2026-08-12 13:13:51",
+  "lime_seeds": 5,
+  "aggregation": "per-seed RRA scores averaged (NOT attribution averaging)",
+  "supersedes": "rra_udp_multiattack_seeded_cse-cic-ids2018.json (attribution-averaged, certification REJECTED)"
+}

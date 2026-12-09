@@ -1,0 +1,51 @@
+#!/bin/bash
+# =====================================================================
+# Train + explain + evaluate DNN/RF/XGB on the CIC-IIoT-2025 dataset
+# (the 5th, modern IoT dataset added for reviewer 626B).
+#
+# Runs on a GPU compute node — NEVER the login node. Mixed CPU+GPU:
+#   * DNN training + DNN SHAP/IG/DeepLIFT are GPU-bound
+#   * XGB (config device="cuda") uses the GPU
+#   * RF training and tree-SHAP / LIME neighborhoods are CPU-bound
+# so we request GPUs *and* many CPUs.
+#
+# Launched via run_cic_iiot_2025.py (NOT main.py directly): main.py's argparse
+# --datasets choices=[...] list does not include cic-iiot-2025, and the launcher
+# also registers the pa_explainers schema-map entry at runtime. --phase all
+# trains from scratch (models are not committed) then explains + evaluates.
+#
+# Submit:  qsub experiments/1/jobs/train_cic_iiot_2025.pbs
+# Watch:   qstat -u $USER
+# =====================================================================
+#PBS -N cic_iiot_2025_train
+#PBS -q gpu
+#PBS -l select=1:ncpus=32:ngpus=1:mem=128gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+# --- Environment -----------------------------------------------------
+# CUDA 12.6 toolkit + cuDNN match the torch cu126 build (works on P100/V100).
+module load cuda12.6/toolkit
+module load cudnn9.6-cuda12.6
+
+cd "$PBS_O_WORKDIR"
+
+echo "Host: $(hostname)   GPUs: ${CUDA_VISIBLE_DEVICES:-scheduler-assigned}"
+nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total --format=csv || true
+
+# Fail fast if the node driver is too old for the cu126 runtime.
+uv run --no-sync python -c "import torch; assert torch.cuda.is_available(), \
+    'CUDA not available — node driver too old'; \
+    print('CUDA OK:', torch.cuda.device_count(), 'GPU(s),', torch.version.cuda)"
+
+# Protocol-aware (MODE=p) train+explain+evaluate for all three tabular models.
+export MODE="${MODE:-p}"
+export PHASE="${PHASE:-all}"
+export MODELS="${MODELS:-dnn rf xgb}"
+
+echo "=== CIC-IIoT-2025 [$MODELS] phase=$PHASE mode=$MODE on $(hostname) ==="
+uv run --no-sync python experiments/1/run_cic_iiot_2025.py
+
+echo "DONE"

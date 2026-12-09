@@ -1,0 +1,337 @@
+{
+  "n": 346,
+  "expert_idx": [
+    0,
+    2,
+    3,
+    9,
+    15,
+    16
+  ],
+  "tcp_only": [
+    31,
+    32,
+    33,
+    34,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "impossible_set_flow_common": [
+    31,
+    32,
+    33,
+    34,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "impossible_set_size": {
+    "min": 12.0,
+    "p25": 12.0,
+    "median": 12.0,
+    "p75": 12.0,
+    "max": 12.0,
+    "mean": 12.0
+  },
+  "impossible_all_identical": true,
+  "reproduction_rra15": {
+    "std": {
+      "mean_recomputed": 0.3420038535645472,
+      "mean_stored": 0.3420038535645472,
+      "max_abs_perflow_diff": 0.0
+    },
+    "masked": {
+      "mean_recomputed": 0.3420038535645472,
+      "mean_stored": 0.3420038535645472,
+      "max_abs_perflow_diff": 0.0
+    },
+    "pa": {
+      "mean_recomputed": 0.6459537572254336,
+      "mean_stored": 0.6459537572254336,
+      "max_abs_perflow_diff": 0.0
+    }
+  },
+  "nonzero_support": {
+    "std": {
+      "exact_zero": {
+        "min": 30.0,
+        "p25": 30.0,
+        "median": 30.0,
+        "p75": 30.0,
+        "max": 30.0,
+        "mean": 30.0
+      },
+      "1e-12": {
+        "min": 30.0,
+        "p25": 30.0,
+        "median": 30.0,
+        "p75": 30.0,
+        "max": 30.0,
+        "mean": 30.0
+      },
+      "1e-6": {
+        "min": 28.0,
+        "p25": 28.0,
+        "median": 28.0,
+        "p75": 28.0,
+        "max": 29.0,
+        "mean": 28.060693641618496
+      }
+    },
+    "masked": {
+      "exact_zero": {
+        "min": 30.0,
+        "p25": 30.0,
+        "median": 30.0,
+        "p75": 30.0,
+        "max": 30.0,
+        "mean": 30.0
+      },
+      "1e-12": {
+        "min": 30.0,
+        "p25": 30.0,
+        "median": 30.0,
+        "p75": 30.0,
+        "max": 30.0,
+        "mean": 30.0
+      },
+      "1e-6": {
+        "min": 28.0,
+        "p25": 28.0,
+        "median": 28.0,
+        "p75": 28.0,
+        "max": 29.0,
+        "mean": 28.060693641618496
+      }
+    },
+    "pa": {
+      "exact_zero": {
+        "min": 14.0,
+        "p25": 16.0,
+        "median": 16.0,
+        "p75": 16.0,
+        "max": 45.0,
+        "mean": 17.754335260115607
+      },
+      "1e-12": {
+        "min": 14.0,
+        "p25": 16.0,
+        "median": 16.0,
+        "p75": 16.0,
+        "max": 45.0,
+        "mean": 17.754335260115607
+      },
+      "1e-6": {
+        "min": 9.0,
+        "p25": 11.0,
+        "median": 11.0,
+        "p75": 11.0,
+        "max": 38.0,
+        "mean": 12.627167630057803
+      }
+    }
+  },
+  "zero_sets": {
+    "masked_zero_size": {
+      "min": 48.0,
+      "p25": 48.0,
+      "median": 48.0,
+      "p75": 48.0,
+      "max": 48.0,
+      "mean": 48.0
+    },
+    "pa_zero_size": {
+      "min": 33.0,
+      "p25": 62.0,
+      "median": 62.0,
+      "p75": 62.0,
+      "max": 64.0,
+      "mean": 60.24566473988439
+    },
+    "symmetric_difference": {
+      "min": 2.0,
+      "p25": 14.0,
+      "median": 14.0,
+      "p75": 14.0,
+      "max": 21.0,
+      "mean": 14.43063583815029
+    },
+    "zero_in_masked_only": {
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "max": 18.0,
+      "mean": 1.092485549132948
+    },
+    "zero_in_pa_only": {
+      "min": 2.0,
+      "p25": 14.0,
+      "median": 14.0,
+      "p75": 14.0,
+      "max": 16.0,
+      "mean": 13.33815028901734
+    }
+  },
+  "features_zero_in_pa_not_masked_top": [
+    {
+      "idx": 1,
+      "name": "Protocol",
+      "n_flows": 346
+    },
+    {
+      "idx": 69,
+      "name": "Fwd Seg Size Min",
+      "n_flows": 346
+    },
+    {
+      "idx": 20,
+      "name": "Flow IAT Min",
+      "n_flows": 343
+    },
+    {
+      "idx": 7,
+      "name": "Fwd Pkt Len Max",
+      "n_flows": 322
+    },
+    {
+      "idx": 9,
+      "name": "Fwd Pkt Len Mean",
+      "n_flows": 322
+    },
+    {
+      "idx": 22,
+      "name": "Fwd IAT Mean",
+      "n_flows": 322
+    },
+    {
+      "idx": 17,
+      "name": "Flow IAT Mean",
+      "n_flows": 322
+    },
+    {
+      "idx": 0,
+      "name": "Dst Port",
+      "n_flows": 322
+    },
+    {
+      "idx": 25,
+      "name": "Fwd IAT Min",
+      "n_flows": 322
+    },
+    {
+      "idx": 41,
+      "name": "Pkt Len Mean",
+      "n_flows": 322
+    },
+    {
+      "idx": 40,
+      "name": "Pkt Len Max",
+      "n_flows": 322
+    },
+    {
+      "idx": 39,
+      "name": "Pkt Len Min",
+      "n_flows": 322
+    },
+    {
+      "idx": 54,
+      "name": "Fwd Seg Size Avg",
+      "n_flows": 322
+    },
+    {
+      "idx": 8,
+      "name": "Fwd Pkt Len Min",
+      "n_flows": 322
+    },
+    {
+      "idx": 19,
+      "name": "Flow IAT Max",
+      "n_flows": 19
+    },
+    {
+      "idx": 24,
+      "name": "Fwd IAT Max",
+      "n_flows": 19
+    }
+  ],
+  "top15_overlap_masked_vs_pa": {
+    "min": 1.0,
+    "p25": 8.0,
+    "median": 9.0,
+    "p75": 9.0,
+    "max": 9.0,
+    "mean": 8.315028901734104
+  },
+  "rra_at_k": {
+    "6": {
+      "std": 0.1069364161849711,
+      "masked": 0.1069364161849711,
+      "pa": 0.16666666666666669
+    },
+    "8": {
+      "std": 0.17148362235067438,
+      "masked": 0.17148362235067438,
+      "pa": 0.3174373795761079
+    },
+    "10": {
+      "std": 0.17389210019267823,
+      "masked": 0.17389210019267823,
+      "pa": 0.4821772639691715
+    },
+    "15": {
+      "std": 0.3420038535645472,
+      "masked": 0.3420038535645472,
+      "pa": 0.6459537572254336
+    }
+  },
+  "rra_at_k_protocol_possible_support": {
+    "6": {
+      "std": 0.1069364161849711,
+      "masked": 0.1069364161849711,
+      "pa": 0.16666666666666669
+    },
+    "8": {
+      "std": 0.17148362235067438,
+      "masked": 0.17148362235067438,
+      "pa": 0.3174373795761079
+    },
+    "10": {
+      "std": 0.17389210019267823,
+      "masked": 0.17389210019267823,
+      "pa": 0.4821772639691715
+    },
+    "15": {
+      "std": 0.3420038535645472,
+      "masked": 0.3420038535645472,
+      "pa": 0.6459537572254336
+    }
+  },
+  "std_absmass_on_tcponly": {
+    "min": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "mean": 0.0
+  },
+  "std_n_tcponly_in_top15": {
+    "min": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "max": 0.0,
+    "mean": 0.0
+  }
+}

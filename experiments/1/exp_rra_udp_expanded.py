@@ -218,7 +218,11 @@ def main():
         # averaging happens on the per-flow scores below, never on the attributions:
         # averaging attribution vectors first would build a consensus explanation no
         # run produced and would score better than any of them.
-        n_seeds = int(getattr(cfg.explainer, "lime_n_seeds", 5) or 5)
+        # The certified artifact for this arm records the seed count it averaged
+        # over; regenerating at a different count reproduces the divergence this
+        # rerun exists to remove. Override to match the artifact being reproduced.
+        n_seeds = int(os.environ.get("RRA_LIME_SEEDS")
+                      or getattr(cfg.explainer, "lime_n_seeds", 5) or 5)
         lime_cfg = replace(cfg.explainer, lime_num_features=len(names))
         std_seeds, pa_seeds = [], []
         for k in range(n_seeds):

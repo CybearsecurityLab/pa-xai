@@ -52,11 +52,19 @@ def impossible_mass(attrs, impossible_idx):
     return float(np.mean(mass)), float(np.mean(top_hit)), mass, top_hit
 
 
-def run(ds, cfg):
+def run(ds, cfg, notes=None):
     bundle = load_dataset(ds, cfg.data)
     schema = align_schema(get_schema(DATASET_SCHEMA_MAP[ds]), bundle.feature_names)
     if schema.protocol_index is None or not schema.tcp_only_indices:
-        print(f"[{ds}] no protocol split / no tcp_only features -> skip"); return []
+        # The metric is mass on TCP-only features carried by non-TCP flows. Without
+        # a protocol split or without TCP-only features it is undefined, which is a
+        # property of the schema and not a failed run; record which of the two.
+        why = ("schema has no protocol identifier" if schema.protocol_index is None
+               else "schema declares no TCP-only features after alignment")
+        print(f"[{ds}] {why} -> impossible mass undefined")
+        if notes is not None:
+            notes.append({"dataset": ds, "reason": why})
+        return []
     pidx = schema.protocol_index
     tcp_only = schema.tcp_only_indices
     out_rows = []
@@ -75,8 +83,18 @@ def run(ds, cfg):
         for npy in sorted(expl.glob("*_attributions.npy")):
             model, method = npy.stem.replace("_attributions", "").split("_", 1)
             attrs = np.load(npy)
-            if attrs.shape[0] != len(idx) or n_udp == 0:
+            if attrs.shape[0] != len(idx):
+                if notes is not None:
+                    notes.append({"dataset": ds, "mode": mode, "file": npy.name,
+                                  "reason": f"attribution rows {attrs.shape[0]} do not "
+                                            f"match {len(idx)} explained flows"})
                 continue
+            if n_udp == 0:
+                if notes is not None:
+                    notes.append({"dataset": ds, "mode": mode,
+                                  "reason": "no non-TCP flows among the explained set, "
+                                            "so the metric has no population"})
+                break
             mass, tophit, mass_vec, _top_hit = impossible_mass(attrs[udp_mask], tcp_only)
             # S2a: per-flow mass vector (shape (n_udp,)) for compute_cis bootstrap CI.
             # PA arm is structurally 0 (dumped anyway as a zero-verification artifact).
@@ -94,13 +112,26 @@ def main():
                     default=["cic-ids-2017", "cse-cic-ids2018", "unsw-nb15", "nsl-kdd"])
     args = ap.parse_args()
     cfg = load_config()
-    rows = []
+    rows, skipped = [], []
     for ds in args.datasets:
         try:
-            rows.extend(run(ds, cfg))
-        except Exception as e:
+            notes = []
+            got = run(ds, cfg, notes)
+            # A dataset that raises is recorded below; one that simply yields nothing
+            # is the more dangerous case, because the run looks clean.
+            skipped.extend(notes)
+            if not got and not notes:
+                skipped.append({"dataset": ds, "reason": "no rows and no recorded "
+                                                         "cause; investigate"})
+            rows.extend(got)
+        except (FileNotFoundError, KeyError, ValueError) as e:
+            # A dataset that cannot be scored is recorded, not printed and lost: a
+            # silent skip is indistinguishable from a dataset with nothing to report.
             print(f"[{ds}] FAILED: {type(e).__name__}: {e}")
+            skipped.append({"dataset": ds, "reason": f"{type(e).__name__}: {e}"})
     (RESULTS / "impossible_mass.json").write_text(json.dumps(rows, indent=2))
+    (RESULTS / "impossible_mass_skipped.json").write_text(
+        json.dumps({"requested": list(args.datasets), "skipped": skipped}, indent=2))
 
     # paired std-vs-PA view per dataset/model/method
     print("\n===== PROTOCOL-IMPOSSIBLE ATTRIBUTION MASS on UDP flows (std -> PA) =====")

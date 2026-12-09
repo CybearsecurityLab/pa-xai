@@ -1,0 +1,137 @@
+{
+  "realflow_calibration": {
+    "nsl-kdd": {
+      "n_test": 22544,
+      "overall_valid": 0.9999112845990064,
+      "tier1_valid": 0.9999112845990064,
+      "tier2_valid": 1.0,
+      "family_pass": {
+        "non_negativity": 1.0,
+        "bounded_range": 0.9999,
+        "discrete": 1.0
+      }
+    },
+    "cic-ids-2017": {
+      "n_test": 50000,
+      "overall_valid": 0.43862,
+      "tier1_valid": 0.99894,
+      "tier2_valid": 0.43896,
+      "family_pass": {
+        "non_negativity": 0.9989,
+        "bounded_range": 1.0,
+        "discrete": 1.0,
+        "tcp_only_zeroing": 1.0,
+        "duplicate_equality": 1.0,
+        "cooccurrence_all_or_nothing": 1.0,
+        "cooccurrence_implication": 1.0,
+        "hierarchical_order": 0.8878,
+        "std_le_range": 0.9341,
+        "cross_feature_arithmetic": 0.5084
+      }
+    },
+    "unsw-nb15": {
+      "n_test": 50000,
+      "overall_valid": 0.9471,
+      "tier1_valid": 1.0,
+      "tier2_valid": 0.9471,
+      "family_pass": {
+        "non_negativity": 1.0,
+        "bounded_range": 1.0,
+        "discrete": 1.0,
+        "tcp_only_zeroing": 1.0,
+        "cooccurrence_all_or_nothing": 1.0,
+        "cooccurrence_implication": 1.0,
+        "hierarchical_order": 0.9471,
+        "std_le_range": 0.9573,
+        "cross_feature_arithmetic": 1.0
+      }
+    },
+    "cse-cic-ids2018": {
+      "n_test": 50000,
+      "overall_valid": 0.12238,
+      "tier1_valid": 0.99998,
+      "tier2_valid": 0.1224,
+      "family_pass": {
+        "non_negativity": 1.0,
+        "bounded_range": 1.0,
+        "discrete": 1.0,
+        "tcp_only_zeroing": 1.0,
+        "cooccurrence_all_or_nothing": 1.0,
+        "cooccurrence_implication": 1.0,
+        "hierarchical_order": 0.8346,
+        "std_le_range": 0.9564,
+        "cross_feature_arithmetic": 0.1689
+      }
+    },
+    "cic-iiot-2025": {
+      "n_test": 50000,
+      "overall_valid": 0.8924,
+      "tier1_valid": 0.9,
+      "tier2_valid": 0.99238,
+      "family_pass": {
+        "non_negativity": 1.0,
+        "bounded_range": 1.0,
+        "discrete": 1.0,
+        "cooccurrence_all_or_nothing": 0.9,
+        "cooccurrence_implication": 1.0,
+        "hierarchical_order": 0.9925,
+        "std_le_range": 0.9974
+      }
+    }
+  },
+  "gradient_consequence": {
+    "cic-ids-2017": {
+      "n_udp": 1779,
+      "IG": {
+        "cos_std_pa": 0.27278682589530945,
+        "top10_overlap": 0.3777403035413153
+      },
+      "DeepLIFT": {
+        "cos_std_pa": NaN,
+        "top10_overlap": 0.36685424873382105
+      }
+    },
+    "cse-cic-ids2018": {
+      "n_udp": 1401,
+      "IG": {
+        "cos_std_pa": -0.06286148726940155,
+        "top10_overlap": 0.21777301927194861
+      },
+      "DeepLIFT": {
+        "cos_std_pa": 0.022184055298566818,
+        "top10_overlap": 0.29978586723768735
+      }
+    },
+    "unsw-nb15": {
+      "n_udp": 695,
+      "IG": {
+        "cos_std_pa": 0.40649667382240295,
+        "top10_overlap": 0.4679136690647482
+      },
+      "DeepLIFT": {
+        "cos_std_pa": -0.1689070165157318,
+        "top10_overlap": 0.4762589928057554
+      }
+    }
+  },
+  "consensus_within_vs_cross": {
+    "cic-ids-2017": {
+      "within_model_spearman": 0.2871585357651861,
+      "within_model_top10": 0.3338333333333333,
+      "cross_model_spearman": 0.31862801041721206,
+      "cross_model_top10": 0.18100000000000002
+    },
+    "cse-cic-ids2018": {
+      "within_model_spearman": 0.26739588530068603,
+      "within_model_top10": 0.395,
+      "cross_model_spearman": 0.35243001365358023,
+      "cross_model_top10": 0.2813333333333333
+    },
+    "unsw-nb15": {
+      "within_model_spearman": 0.3906603574826553,
+      "within_model_top10": 0.42333333333333334,
+      "cross_model_spearman": 0.5359858381842613,
+      "cross_model_top10": 0.4053333333333333
+    }
+  }
+}

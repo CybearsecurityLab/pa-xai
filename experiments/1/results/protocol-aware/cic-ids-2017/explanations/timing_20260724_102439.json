@@ -1,0 +1,27 @@
+{
+  "DNN_SHAP": {
+    "time_per_sample_ms": 88.65651054382325,
+    "total_time_s": 443.2825527191162,
+    "summary_plot_time_s": 1.799591302871704
+  },
+  "RF_SHAP": {
+    "time_per_sample_ms": 345.65770320892335,
+    "total_time_s": 1728.2885160446167,
+    "summary_plot_time_s": 1.7977008819580078
+  },
+  "XGB_SHAP": {
+    "time_per_sample_ms": 481.6419403076172,
+    "total_time_s": 2408.209701538086,
+    "summary_plot_time_s": 1.7716529369354248
+  },
+  "DNN_IG": {
+    "time_per_sample_ms": 5.924668264389037,
+    "total_time_s": 29.62334132194519,
+    "summary_plot_time_s": 1.761354923248291
+  },
+  "DNN_DeepLIFT": {
+    "time_per_sample_ms": 8.18150839805603,
+    "total_time_s": 40.90754199028015,
+    "summary_plot_time_s": 1.7610936164855957
+  }
+}

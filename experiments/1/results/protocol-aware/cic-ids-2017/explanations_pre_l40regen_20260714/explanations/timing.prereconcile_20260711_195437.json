@@ -1,0 +1,22 @@
+{
+  "RF_SHAP": {
+    "time_per_sample_ms": 172.05014219284055,
+    "total_time_s": 860.2507109642029,
+    "summary_plot_time_s": 1.8976008892059326
+  },
+  "RF_LIME": {
+    "time_per_sample_ms": 740.492845106125,
+    "total_time_s": 3702.4642255306244,
+    "summary_plot_time_s": 1.8259570598602295
+  },
+  "XGB_SHAP": {
+    "time_per_sample_ms": 724.084562253952,
+    "total_time_s": 3620.42281126976,
+    "summary_plot_time_s": 1.809455156326294
+  },
+  "XGB_LIME": {
+    "time_per_sample_ms": 741.58034491539,
+    "total_time_s": 3707.90172457695,
+    "summary_plot_time_s": 1.789313554763794
+  }
+}

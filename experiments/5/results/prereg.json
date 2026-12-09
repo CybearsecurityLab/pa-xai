@@ -31,7 +31,7 @@
     },
     "DeepAID": {
       "query_validity_full": "trajectory: MID",
-      "reference_validity": "x* PARTIALLY valid: box bounds hold (when passed; upstream default unbounded), discreteness only via post-hoc rounding, cross-feature arithmetic + protocol exclusivity fail at a nonzero rate; may still beat every non-PA method",
+      "reference_validity": "HIGH (predicted near-ceiling: DeepAID projects onto a reachable reference set; per expected_validity_ordering DeepAID-reference <= PA = 1.0). x* PARTIALLY valid: box bounds hold (when passed; upstream default unbounded), discreteness only via post-hoc rounding, cross-feature arithmetic + protocol exclusivity fail at a nonzero rate; may still beat every non-PA method",
       "impossible_mass": "LOW-MID (sparse K=5 helps)",
       "guarantee": "none",
       "rra15": "context only (different model); capped at 5/6 by K",

@@ -1,0 +1,14 @@
+{
+  "dataset_name": "unsw-nb15",
+  "schema_name": "UNSW-NB15-CICFlowMeter",
+  "num_features": 77,
+  "protocol_feature": "Protocol",
+  "protocol_encoding": "integer",
+  "num_non_negative": 74,
+  "num_tcp_only": 14,
+  "num_discrete": 18,
+  "num_hierarchical": 8,
+  "num_bounded_range": 2,
+  "num_cross_feature": 5,
+  "num_std_range": 8
+}

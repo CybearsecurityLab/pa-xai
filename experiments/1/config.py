@@ -144,8 +144,9 @@ class ExplainerConfig:
     lime_num_features: int = 10
     lime_num_samples: int = 2000
     lime_seed: int = 0          # per-instance stream base; see explainers.explain_lime
-    lime_n_seeds: int = 5       # stochastic explainers are reported as a seed AVERAGE:
-                                # scores per seed, then averaged, never one stream
+    lime_n_seeds: int = 10      # MAXIMUM seeds for a stochastic explainer; the loop
+                                # stops earlier on a measured interval half-width.
+                                # Scores per seed, then averaged, never one stream
     # PA-LIME batching: explain this many instances per batched predict_fn call.
     # Batching amortises the per-call model-invocation overhead (GPU launch +
     # transfer for NNs) that dominates per-instance LIME latency.

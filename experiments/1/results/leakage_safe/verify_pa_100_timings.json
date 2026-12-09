@@ -1,0 +1,65 @@
+[
+  {
+    "dataset": "cic-ids-2017",
+    "method": "SHAP-RF",
+    "backend": "tree",
+    "old_ms": 66.32699171702066,
+    "new_ms": 78.25318972269694
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "method": "SHAP-XGB",
+    "backend": "tree",
+    "old_ms": 1209.2660983403525,
+    "new_ms": 1179.7380447387695
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "method": "SHAP-DNN",
+    "backend": "deep",
+    "old_ms": 66.17082754770914,
+    "new_ms": 68.17948818206787
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "method": "SHAP-RF",
+    "backend": "tree",
+    "old_ms": 108.32536220550537,
+    "new_ms": 92.99544493357341
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "method": "SHAP-XGB",
+    "backend": "tree",
+    "old_ms": 1022.2250938415527,
+    "new_ms": 1018.1617101033529
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "method": "SHAP-DNN",
+    "backend": "deep",
+    "old_ms": 69.05032793680826,
+    "new_ms": 69.34274832407633
+  },
+  {
+    "dataset": "unsw-nb15",
+    "method": "SHAP-RF",
+    "backend": "tree",
+    "old_ms": 61.541008949279785,
+    "new_ms": 48.71385892232259
+  },
+  {
+    "dataset": "unsw-nb15",
+    "method": "SHAP-XGB",
+    "backend": "tree",
+    "old_ms": 1056.5835237503052,
+    "new_ms": 1024.1325378417969
+  },
+  {
+    "dataset": "unsw-nb15",
+    "method": "SHAP-DNN",
+    "backend": "deep",
+    "old_ms": 46.81132634480794,
+    "new_ms": 47.26545015970866
+  }
+]

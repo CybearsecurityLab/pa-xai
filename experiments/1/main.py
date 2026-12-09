@@ -374,19 +374,35 @@ def _evaluate_possibly_averaged(*, method_name, predict_fn, explain_fn,
         explain_indices=explain_indices, num_classes=dataset.num_classes,
         config=config.metric,
     )
-    n_seeds = int(getattr(config.explainer, "lime_n_seeds", 1) or 1)
-    if method_name not in LIME_SEED_METHODS or n_seeds <= 1:
+    max_seeds = int(getattr(config.explainer, "lime_n_seeds", 1) or 1)
+    if method_name not in LIME_SEED_METHODS or max_seeds <= 1:
         return evaluate_all_metrics(explanation_result=explanation_result, **base)
 
+    # Seeds are spent where the estimate is still moving. Each additional seed
+    # costs a full re-explanation of the evaluation set, which on the larger cells
+    # is twenty minutes, so a flat count would spend hours pinning down cells that
+    # were already stable after three. The loop stops when the 95% half-width of
+    # the mean faithfulness across seeds falls below TARGET_HW, and records the n
+    # and the half-width it stopped at, so the number carries its justification.
+    TARGET_HW = 0.01
+    min_seeds = min(3, max_seeds)
     base_seed = int(getattr(config.explainer, "lime_seed", 0) or 0)
     X_explain = dataset.X_test[explain_indices]
-    per_seed = []
-    for k in range(n_seeds):
+    per_seed, key = [], "faithfulness_correlation"
+    half_width = float("inf")
+    for k in range(max_seeds):
         config.explainer.lime_seed = base_seed + k
         result = (explanation_result if k == 0 else
                   dc_replace(explanation_result, attributions=explain_fn(X_explain)))
         per_seed.append(evaluate_all_metrics(explanation_result=result, **base))
+        vals = [m.get(key) for m in per_seed if isinstance(m.get(key), (int, float))]
+        if len(vals) > 1:
+            arr = np.asarray(vals, dtype=np.float64)
+            half_width = float(1.96 * arr.std(ddof=1) / np.sqrt(len(arr)))
+        if len(per_seed) >= min_seeds and half_width < TARGET_HW:
+            break
     config.explainer.lime_seed = base_seed
+    n_seeds = len(per_seed)
 
     merged = dict(per_seed[0])
     for key in per_seed[0]:
@@ -396,6 +412,8 @@ def _evaluate_possibly_averaged(*, method_name, predict_fn, explain_fn,
             merged[key] = float(arr.mean())
             merged[f"{key}_sd_over_seeds"] = float(arr.std(ddof=1)) if len(arr) > 1 else 0.0
     merged["n_seeds"] = n_seeds
+    merged["seed_halfwidth_faithfulness"] = (None if half_width == float("inf")
+                                             else half_width)
     merged["seed_averaging"] = "per-seed scores averaged; attributions never averaged"
     return merged
 

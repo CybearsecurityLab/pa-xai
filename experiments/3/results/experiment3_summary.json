@@ -1,8 +1,36 @@
 {
-  "unsw-nb15": {
-    "consensus_mean_spearman": 0.3094378497227663,
-    "consensus_mean_kendall": 0.24931418414205814,
+  "nsl-kdd": {
+    "consensus_mean_spearman": 0.27514549868095467,
+    "consensus_mean_kendall": 0.23210907879980366,
     "n_significant_divergences": 56,
+    "total_pairs": 66
+  },
+  "cic-ids-2017": {
+    "consensus_mean_spearman": 0.31542804177128464,
+    "consensus_mean_kendall": 0.24589623012587003,
+    "n_significant_divergences": 60,
+    "total_pairs": 66,
+    "mean_rra": 0.20011221704928736,
+    "mean_rma": 0.10926824122779659
+  },
+  "unsw-nb15": {
+    "consensus_mean_spearman": 0.3498124927138259,
+    "consensus_mean_kendall": 0.27772850722152415,
+    "n_significant_divergences": 53,
+    "total_pairs": 66
+  },
+  "cse-cic-ids2018": {
+    "consensus_mean_spearman": 0.3273593082983707,
+    "consensus_mean_kendall": 0.2598174906144179,
+    "n_significant_divergences": 54,
+    "total_pairs": 66,
+    "mean_rra": 0.23505174358926867,
+    "mean_rma": 0.12917469329188
+  },
+  "cic-iiot-2025": {
+    "consensus_mean_spearman": 0.17107404688453018,
+    "consensus_mean_kendall": 0.1312331052070144,
+    "n_significant_divergences": 61,
     "total_pairs": 66
   }
 }

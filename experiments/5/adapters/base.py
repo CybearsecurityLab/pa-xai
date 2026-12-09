@@ -108,6 +108,51 @@ class MethodAdapter(Protocol):
         ...
 
 
+class _Reservoir:
+    """Uniform sample of an unbounded row stream (vectorized Algorithm R).
+
+    Row i (globally 1-indexed) is accepted with probability capacity/i and, if
+    accepted, overwrites a uniformly chosen slot, so the retained sample is
+    uniform over everything seen without holding it all.
+    """
+
+    def __init__(self, capacity: int, rng) -> None:
+        self.capacity = int(capacity)
+        self.rng = rng
+        self._buf: np.ndarray | None = None
+        self._filled = 0
+        self._seen = 0
+
+    def ingest(self, X) -> None:
+        X = np.atleast_2d(np.asarray(X, dtype=np.float64))
+        if X.size == 0:
+            return
+        m, d = X.shape
+        if self._buf is None:
+            self._buf = np.empty((self.capacity, d), dtype=np.float64)
+        if self._filled < self.capacity:
+            take = min(self.capacity - self._filled, m)
+            self._buf[self._filled : self._filled + take] = X[:take]
+            self._filled += take
+            self._seen += take
+            X = X[take:]
+            m = len(X)
+            if m == 0:
+                return
+        idx_global = self._seen + np.arange(1, m + 1)
+        accept = self.rng.random(m) < (self.capacity / idx_global)
+        acc = np.where(accept)[0]
+        if acc.size:
+            slots = self.rng.integers(0, self.capacity, size=acc.size)
+            self._buf[slots] = X[acc]
+        self._seen += m
+
+    def matrix(self) -> np.ndarray:
+        if self._buf is None or self._filled == 0:
+            return np.zeros((0, 0))
+        return self._buf[: self._filled].copy()
+
+
 class QueryTap:
     """Wraps ``predict_fn``; reservoir-samples every row the method feeds the model.
 
@@ -125,61 +170,54 @@ class QueryTap:
         self.scaler = scaler
         self.capacity = int(capacity)
         self.rng = np.random.default_rng(seed)
-        self._reservoir: np.ndarray | None = None
-        self._filled = 0
-        self._seen = 0            # total rows ever ingested (for Algorithm R)
+        # Two reservoirs, because rows arrive in two representations. Model-space
+        # rows are what the model was called with and must be inverse-transformed
+        # before scoring; raw rows (a gradient method's path points) are already
+        # in raw units and must NOT be round-tripped, since the validity check
+        # has exact-equality families that a min-max round-trip can flip.
+        self._model = _Reservoir(self.capacity, self.rng)
+        self._raw = _Reservoir(self.capacity, self.rng)
         self.n_calls = 0
         self.n_rows_seen = 0
-
-    def _ingest(self, X) -> None:
-        X = np.atleast_2d(np.asarray(X, dtype=np.float64))
-        if X.size == 0:
-            return
-        m, d = X.shape
-        if self._reservoir is None:
-            self._reservoir = np.empty((self.capacity, d), dtype=np.float64)
-        # Fill phase.
-        if self._filled < self.capacity:
-            take = min(self.capacity - self._filled, m)
-            self._reservoir[self._filled : self._filled + take] = X[:take]
-            self._filled += take
-            self._seen += take
-            X = X[take:]
-            m = len(X)
-            if m == 0:
-                return
-        # Replacement phase — vectorized Algorithm R.  Row i (globally 1-indexed) is
-        # accepted with prob capacity/i and, if accepted, overwrites a uniform slot.
-        idx_global = self._seen + np.arange(1, m + 1)
-        accept = self.rng.random(m) < (self.capacity / idx_global)
-        acc = np.where(accept)[0]
-        if acc.size:
-            slots = self.rng.integers(0, self.capacity, size=acc.size)
-            self._reservoir[slots] = X[acc]
-        self._seen += m
 
     def __call__(self, X):
         self.n_calls += 1
         arr = np.atleast_2d(np.asarray(X))
         self.n_rows_seen += len(arr)
-        self._ingest(arr)
+        self._model.ingest(arr)
         return self.predict_fn(X)
 
     def log_path_points(self, X) -> None:
-        """Record gradient integration-path / search-trajectory points (§1.4)."""
+        """Record trajectory points given in MODEL space."""
         arr = np.atleast_2d(np.asarray(X))
         self.n_rows_seen += len(arr)
-        self._ingest(arr)
+        self._model.ingest(arr)
+
+    def log_raw_points(self, X) -> None:
+        """Record points already in RAW units.
+
+        A gradient method has no perturbation neighborhood to observe; the points
+        at which it evaluates the model are its integration-path points, and they
+        are produced in raw units. Kept separate so they reach the checker
+        unmodified.
+        """
+        arr = np.atleast_2d(np.asarray(X))
+        self.n_rows_seen += len(arr)
+        self._raw.ingest(arr)
 
     def sampled_matrix(self) -> np.ndarray:
         """Reservoir of queried rows in MODEL space (n<=capacity, d)."""
-        if self._reservoir is None or self._filled == 0:
-            return np.zeros((0, 0))
-        return self._reservoir[: self._filled].copy()
+        return self._model.matrix()
 
     def sampled_matrix_raw(self) -> np.ndarray:
-        """Reservoir inverse-transformed to RAW units for ``validity_report``."""
-        m = self.sampled_matrix()
-        if m.size == 0 or self.scaler is None:
-            return m
-        return self.scaler.inverse_transform(m)
+        """Every captured evaluation point in RAW units, for ``validity_report``."""
+        parts = []
+        m = self._model.matrix()
+        if m.size:
+            parts.append(self.scaler.inverse_transform(m) if self.scaler is not None else m)
+        r = self._raw.matrix()
+        if r.size:
+            parts.append(r)
+        if not parts:
+            return np.zeros((0, 0))
+        return parts[0] if len(parts) == 1 else np.vstack(parts)

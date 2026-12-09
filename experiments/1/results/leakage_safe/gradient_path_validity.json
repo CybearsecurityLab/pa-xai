@@ -1,0 +1,38 @@
+[
+  {
+    "dataset": "cic-ids-2017",
+    "n_flows": 300,
+    "n_steps": 50,
+    "std_path_tier1_valid": 0.0,
+    "pa_path_tier1_valid": 0.4972666666666667,
+    "std_path_alltier_valid": 0.0,
+    "pa_path_alltier_valid": 6.666666666666667e-05,
+    "std_path_discrete_integral": 0.0,
+    "pa_path_discrete_integral": 1.0,
+    "control_real_flow_tier1_valid": 1.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "n_flows": 300,
+    "n_steps": 50,
+    "std_path_tier1_valid": 0.0,
+    "pa_path_tier1_valid": 0.3873333333333333,
+    "std_path_alltier_valid": 0.0,
+    "pa_path_alltier_valid": 0.0,
+    "std_path_discrete_integral": 0.0002666666666666667,
+    "pa_path_discrete_integral": 1.0,
+    "control_real_flow_tier1_valid": 1.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "n_flows": 300,
+    "n_steps": 50,
+    "std_path_tier1_valid": 0.0005333333333333334,
+    "pa_path_tier1_valid": 0.9266666666666666,
+    "std_path_alltier_valid": 0.0,
+    "pa_path_alltier_valid": 0.0017333333333333333,
+    "std_path_discrete_integral": 0.0005333333333333334,
+    "pa_path_discrete_integral": 1.0,
+    "control_real_flow_tier1_valid": 1.0
+  }
+]

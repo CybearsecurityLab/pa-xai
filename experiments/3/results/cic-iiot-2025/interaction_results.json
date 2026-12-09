@@ -1,0 +1,426 @@
+{
+  "top_interactions": {
+    "RF": [
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_window-size_min",
+        "feature_a_idx": 34,
+        "feature_b_idx": 69,
+        "interaction_strength": 0.0029167942702770233
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_window-size_avg",
+        "feature_a_idx": 34,
+        "feature_b_idx": 67,
+        "interaction_strength": 0.0024779648520052433
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_time-delta_avg",
+        "feature_a_idx": 34,
+        "feature_b_idx": 59,
+        "interaction_strength": 0.0024607761297374964
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_time-delta_min",
+        "feature_a_idx": 34,
+        "feature_b_idx": 61,
+        "interaction_strength": 0.0022940465714782476
+      },
+      {
+        "feature_a": "network_ip-flags_std_deviation",
+        "feature_b": "network_packet-size_min",
+        "feature_a_idx": 17,
+        "feature_b_idx": 34,
+        "interaction_strength": 0.0021345890127122402
+      },
+      {
+        "feature_a": "log_data-types_count",
+        "feature_b": "network_window-size_min",
+        "feature_a_idx": 4,
+        "feature_b_idx": 69,
+        "interaction_strength": 0.0019379479344934225
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_window-size_max",
+        "feature_a_idx": 34,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.0018957721767947078
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_time-delta_max",
+        "feature_a_idx": 34,
+        "feature_b_idx": 60,
+        "interaction_strength": 0.001894356799311936
+      },
+      {
+        "feature_a": "log_messages_count",
+        "feature_b": "network_window-size_min",
+        "feature_a_idx": 6,
+        "feature_b_idx": 69,
+        "interaction_strength": 0.0018425940070301294
+      },
+      {
+        "feature_a": "network_packets_all_count",
+        "feature_b": "network_time-delta_avg",
+        "feature_a_idx": 36,
+        "feature_b_idx": 59,
+        "interaction_strength": 0.001742700464092195
+      },
+      {
+        "feature_a": "network_window-size_avg",
+        "feature_b": "network_window-size_min",
+        "feature_a_idx": 67,
+        "feature_b_idx": 69,
+        "interaction_strength": 0.001662146532908082
+      },
+      {
+        "feature_a": "network_ports_dst_count",
+        "feature_b": "network_ttl_min",
+        "feature_a_idx": 44,
+        "feature_b_idx": 65,
+        "interaction_strength": 0.0016190604073926806
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_ports_dst_count",
+        "feature_a_idx": 34,
+        "feature_b_idx": 44,
+        "interaction_strength": 0.0015960218152031302
+      },
+      {
+        "feature_a": "network_packets_all_count",
+        "feature_b": "network_ports_dst_count",
+        "feature_a_idx": 36,
+        "feature_b_idx": 44,
+        "interaction_strength": 0.0015825839946046472
+      },
+      {
+        "feature_a": "network_tcp-flags-syn_count",
+        "feature_b": "network_ttl_min",
+        "feature_a_idx": 53,
+        "feature_b_idx": 65,
+        "interaction_strength": 0.0015766100259497762
+      },
+      {
+        "feature_a": "network_macs_all_count",
+        "feature_b": "network_packets_all_count",
+        "feature_a_idx": 25,
+        "feature_b_idx": 36,
+        "interaction_strength": 0.0015363381244242191
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_tcp-flags_avg",
+        "feature_a_idx": 34,
+        "feature_b_idx": 55,
+        "interaction_strength": 0.0014981378335505724
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_ttl_avg",
+        "feature_a_idx": 34,
+        "feature_b_idx": 63,
+        "interaction_strength": 0.001444057677872479
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_packets_src_count",
+        "feature_a_idx": 34,
+        "feature_b_idx": 38,
+        "interaction_strength": 0.0014429425355046988
+      },
+      {
+        "feature_a": "network_ports_all_count",
+        "feature_b": "network_ttl_min",
+        "feature_a_idx": 43,
+        "feature_b_idx": 65,
+        "interaction_strength": 0.001440374064259231
+      }
+    ],
+    "DNN": [
+      {
+        "feature_a": "network_ip-flags_std_deviation",
+        "feature_b": "network_ttl_std_deviation",
+        "feature_a_idx": 17,
+        "feature_b_idx": 66,
+        "interaction_strength": 0.5609479546546936
+      },
+      {
+        "feature_a": "network_ip-flags_std_deviation",
+        "feature_b": "network_window-size_avg",
+        "feature_a_idx": 17,
+        "feature_b_idx": 67,
+        "interaction_strength": 0.49045583605766296
+      },
+      {
+        "feature_a": "network_ip-flags_std_deviation",
+        "feature_b": "network_window-size_std_deviation",
+        "feature_a_idx": 17,
+        "feature_b_idx": 70,
+        "interaction_strength": 0.4406563639640808
+      },
+      {
+        "feature_a": "network_ip-flags_std_deviation",
+        "feature_b": "network_ttl_avg",
+        "feature_a_idx": 17,
+        "feature_b_idx": 63,
+        "interaction_strength": 0.4017201066017151
+      },
+      {
+        "feature_a": "network_window-size_avg",
+        "feature_b": "network_window-size_std_deviation",
+        "feature_a_idx": 67,
+        "feature_b_idx": 70,
+        "interaction_strength": 0.39703357219696045
+      },
+      {
+        "feature_a": "network_ttl_std_deviation",
+        "feature_b": "network_window-size_std_deviation",
+        "feature_a_idx": 66,
+        "feature_b_idx": 70,
+        "interaction_strength": 0.39104366302490234
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_ttl_std_deviation",
+        "feature_a_idx": 34,
+        "feature_b_idx": 66,
+        "interaction_strength": 0.3473607897758484
+      },
+      {
+        "feature_a": "network_window-size_avg",
+        "feature_b": "network_window-size_min",
+        "feature_a_idx": 67,
+        "feature_b_idx": 69,
+        "interaction_strength": 0.31624945998191833
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_ttl_avg",
+        "feature_a_idx": 34,
+        "feature_b_idx": 63,
+        "interaction_strength": 0.307492733001709
+      },
+      {
+        "feature_a": "network_ip-flags_std_deviation",
+        "feature_b": "network_window-size_min",
+        "feature_a_idx": 17,
+        "feature_b_idx": 69,
+        "interaction_strength": 0.2933790385723114
+      },
+      {
+        "feature_a": "network_ttl_avg",
+        "feature_b": "network_window-size_std_deviation",
+        "feature_a_idx": 63,
+        "feature_b_idx": 70,
+        "interaction_strength": 0.28361082077026367
+      },
+      {
+        "feature_a": "network_packet-size_min",
+        "feature_b": "network_window-size_avg",
+        "feature_a_idx": 34,
+        "feature_b_idx": 67,
+        "interaction_strength": 0.27945369482040405
+      },
+      {
+        "feature_a": "network_ip-flags_std_deviation",
+        "feature_b": "network_packet-size_avg",
+        "feature_a_idx": 17,
+        "feature_b_idx": 32,
+        "interaction_strength": 0.27071890234947205
+      },
+      {
+        "feature_a": "network_ip-flags_std_deviation",
+        "feature_b": "network_mss_avg",
+        "feature_a_idx": 17,
+        "feature_b_idx": 28,
+        "interaction_strength": 0.2701045870780945
+      },
+      {
+        "feature_a": "log_data-types_count",
+        "feature_b": "network_window-size_min",
+        "feature_a_idx": 4,
+        "feature_b_idx": 69,
+        "interaction_strength": 0.2684771716594696
+      },
+      {
+        "feature_a": "log_data-types_count",
+        "feature_b": "network_ip-flags_std_deviation",
+        "feature_a_idx": 4,
+        "feature_b_idx": 17,
+        "interaction_strength": 0.24940389394760132
+      },
+      {
+        "feature_a": "network_window-size_min",
+        "feature_b": "network_window-size_std_deviation",
+        "feature_a_idx": 69,
+        "feature_b_idx": 70,
+        "interaction_strength": 0.2469726800918579
+      },
+      {
+        "feature_a": "log_data-types_count",
+        "feature_b": "network_window-size_std_deviation",
+        "feature_a_idx": 4,
+        "feature_b_idx": 70,
+        "interaction_strength": 0.2466880977153778
+      },
+      {
+        "feature_a": "network_ip-flags_std_deviation",
+        "feature_b": "network_mss_max",
+        "feature_a_idx": 17,
+        "feature_b_idx": 29,
+        "interaction_strength": 0.2385759949684143
+      },
+      {
+        "feature_a": "network_ip-flags_avg",
+        "feature_b": "network_window-size_std_deviation",
+        "feature_a_idx": 14,
+        "feature_b_idx": 70,
+        "interaction_strength": 0.22936084866523743
+      }
+    ]
+  },
+  "lime_comparison": {
+    "RF": {
+      "main_effect_correlation": 0.5102982002580172,
+      "main_effect_correlation_p": 5.463645927990645e-06,
+      "interaction_to_main_ratio": 1.6573368310928345,
+      "total_interaction_strength": 0.9129883050918579,
+      "features_underweighted_by_lime": [
+        {
+          "feature": "network_window-size_min",
+          "lime_rank": 44,
+          "interaction_rank": 4,
+          "rank_gain": 40
+        },
+        {
+          "feature": "network_ttl_avg",
+          "lime_rank": 53,
+          "interaction_rank": 16,
+          "rank_gain": 37
+        },
+        {
+          "feature": "network_tcp-flags_avg",
+          "lime_rank": 59,
+          "interaction_rank": 24,
+          "rank_gain": 35
+        },
+        {
+          "feature": "network_macs_all_count",
+          "lime_rank": 57,
+          "interaction_rank": 25,
+          "rank_gain": 32
+        },
+        {
+          "feature": "network_ip-length_std_deviation",
+          "lime_rank": 58,
+          "interaction_rank": 30,
+          "rank_gain": 28
+        },
+        {
+          "feature": "network_ip-length_avg",
+          "lime_rank": 40,
+          "interaction_rank": 13,
+          "rank_gain": 27
+        },
+        {
+          "feature": "network_packet-size_max",
+          "lime_rank": 63,
+          "interaction_rank": 36,
+          "rank_gain": 27
+        },
+        {
+          "feature": "network_time-delta_std_deviation",
+          "lime_rank": 42,
+          "interaction_rank": 15,
+          "rank_gain": 27
+        },
+        {
+          "feature": "network_window-size_avg",
+          "lime_rank": 36,
+          "interaction_rank": 9,
+          "rank_gain": 27
+        },
+        {
+          "feature": "network_payload-length_avg",
+          "lime_rank": 64,
+          "interaction_rank": 41,
+          "rank_gain": 23
+        }
+      ]
+    },
+    "DNN": {
+      "main_effect_correlation": 0.5057435911930654,
+      "main_effect_correlation_p": 6.830852234374987e-06,
+      "interaction_to_main_ratio": 5.0746965408325195,
+      "total_interaction_strength": 74.67434692382812,
+      "features_underweighted_by_lime": [
+        {
+          "feature": "network_ttl_max",
+          "lime_rank": 69,
+          "interaction_rank": 11,
+          "rank_gain": 58
+        },
+        {
+          "feature": "network_ttl_avg",
+          "lime_rank": 59,
+          "interaction_rank": 10,
+          "rank_gain": 49
+        },
+        {
+          "feature": "network_header-length_avg",
+          "lime_rank": 52,
+          "interaction_rank": 14,
+          "rank_gain": 38
+        },
+        {
+          "feature": "network_header-length_min",
+          "lime_rank": 53,
+          "interaction_rank": 15,
+          "rank_gain": 38
+        },
+        {
+          "feature": "network_protocols_src_count",
+          "lime_rank": 54,
+          "interaction_rank": 22,
+          "rank_gain": 32
+        },
+        {
+          "feature": "network_time-delta_max",
+          "lime_rank": 61,
+          "interaction_rank": 30,
+          "rank_gain": 31
+        },
+        {
+          "feature": "network_header-length_max",
+          "lime_rank": 42,
+          "interaction_rank": 13,
+          "rank_gain": 29
+        },
+        {
+          "feature": "network_ip-flags_max",
+          "lime_rank": 33,
+          "interaction_rank": 8,
+          "rank_gain": 25
+        },
+        {
+          "feature": "network_ttl_min",
+          "lime_rank": 47,
+          "interaction_rank": 23,
+          "rank_gain": 24
+        },
+        {
+          "feature": "network_window-size_std_deviation",
+          "lime_rank": 24,
+          "interaction_rank": 0,
+          "rank_gain": 24
+        }
+      ]
+    }
+  }
+}

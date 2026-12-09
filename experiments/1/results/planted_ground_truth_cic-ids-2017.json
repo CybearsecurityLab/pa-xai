@@ -1,0 +1,1192 @@
+[
+  {
+    "seed": 0,
+    "model": "DNN",
+    "method": "SHAP",
+    "std__precision_at_S": 0.5,
+    "std__recall_at_S": 0.5,
+    "std__spearman_impVSw": 0.523809523809524,
+    "pa__precision_at_S": 0.5,
+    "pa__recall_at_S": 0.5,
+    "pa__spearman_impVSw": 0.5714285714285715,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9442883960093008,
+      "test_acc_permuted_S": 0.5910861433614881
+    },
+    "sanity_rf": {
+      "test_acc": 0.9452438485310413,
+      "test_acc_permuted_S": 0.8605059140925282
+    },
+    "sanity_lr": {
+      "test_acc": 0.8910030863891626,
+      "test_acc_permuted_S": 0.7283422502294473
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 0,
+    "model": "DNN",
+    "method": "LIME",
+    "std__precision_at_S": 0.5,
+    "std__recall_at_S": 0.5,
+    "std__spearman_impVSw": 0.880952380952381,
+    "pa__precision_at_S": 0.5,
+    "pa__recall_at_S": 0.5,
+    "pa__spearman_impVSw": 0.4047619047619048,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9442883960093008,
+      "test_acc_permuted_S": 0.5910861433614881
+    },
+    "sanity_rf": {
+      "test_acc": 0.9452438485310413,
+      "test_acc_permuted_S": 0.8605059140925282
+    },
+    "sanity_lr": {
+      "test_acc": 0.8910030863891626,
+      "test_acc_permuted_S": 0.7283422502294473
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 0,
+    "model": "DNN",
+    "method": "IG",
+    "std__precision_at_S": 0.5,
+    "std__recall_at_S": 0.5,
+    "std__spearman_impVSw": -0.14285714285714288,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.09523809523809526,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9442883960093008,
+      "test_acc_permuted_S": 0.5910861433614881
+    },
+    "sanity_rf": {
+      "test_acc": 0.9452438485310413,
+      "test_acc_permuted_S": 0.8605059140925282
+    },
+    "sanity_lr": {
+      "test_acc": 0.8910030863891626,
+      "test_acc_permuted_S": 0.7283422502294473
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 0,
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "std__precision_at_S": 0.5,
+    "std__recall_at_S": 0.5,
+    "std__spearman_impVSw": -0.14285714285714288,
+    "pa__precision_at_S": 0.5,
+    "pa__recall_at_S": 0.5,
+    "pa__spearman_impVSw": -0.11904761904761905,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9442883960093008,
+      "test_acc_permuted_S": 0.5910861433614881
+    },
+    "sanity_rf": {
+      "test_acc": 0.9452438485310413,
+      "test_acc_permuted_S": 0.8605059140925282
+    },
+    "sanity_lr": {
+      "test_acc": 0.8910030863891626,
+      "test_acc_permuted_S": 0.7283422502294473
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 0,
+    "model": "RF",
+    "method": "SHAP",
+    "std__precision_at_S": 0.375,
+    "std__recall_at_S": 0.375,
+    "std__spearman_impVSw": -0.09523809523809526,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": -0.09523809523809526,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9442883960093008,
+      "test_acc_permuted_S": 0.5910861433614881
+    },
+    "sanity_rf": {
+      "test_acc": 0.9452438485310413,
+      "test_acc_permuted_S": 0.8605059140925282
+    },
+    "sanity_lr": {
+      "test_acc": 0.8910030863891626,
+      "test_acc_permuted_S": 0.7283422502294473
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 0,
+    "model": "RF",
+    "method": "LIME",
+    "std__precision_at_S": 0.625,
+    "std__recall_at_S": 0.625,
+    "std__spearman_impVSw": 0.4285714285714286,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.30952380952380953,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9442883960093008,
+      "test_acc_permuted_S": 0.5910861433614881
+    },
+    "sanity_rf": {
+      "test_acc": 0.9452438485310413,
+      "test_acc_permuted_S": 0.8605059140925282
+    },
+    "sanity_lr": {
+      "test_acc": 0.8910030863891626,
+      "test_acc_permuted_S": 0.7283422502294473
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 0,
+    "model": "LogReg",
+    "method": "LIME",
+    "std__precision_at_S": 0.25,
+    "std__recall_at_S": 0.25,
+    "std__spearman_impVSw": 0.523809523809524,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": -0.11904761904761905,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9442883960093008,
+      "test_acc_permuted_S": 0.5910861433614881
+    },
+    "sanity_rf": {
+      "test_acc": 0.9452438485310413,
+      "test_acc_permuted_S": 0.8605059140925282
+    },
+    "sanity_lr": {
+      "test_acc": 0.8910030863891626,
+      "test_acc_permuted_S": 0.7283422502294473
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 1,
+    "model": "DNN",
+    "method": "SHAP",
+    "std__precision_at_S": 0.5,
+    "std__recall_at_S": 0.5,
+    "std__spearman_impVSw": 0.523809523809524,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.5952380952380953,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9453925185292374,
+      "test_acc_permuted_S": 0.596418440630123
+    },
+    "sanity_rf": {
+      "test_acc": 0.944972278001003,
+      "test_acc_permuted_S": 0.7068901606230661
+    },
+    "sanity_lr": {
+      "test_acc": 0.8339812041476947,
+      "test_acc_permuted_S": 0.628848322903307
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 1,
+    "model": "DNN",
+    "method": "LIME",
+    "std__precision_at_S": 0.625,
+    "std__recall_at_S": 0.625,
+    "std__spearman_impVSw": 0.6428571428571429,
+    "pa__precision_at_S": 0.5,
+    "pa__recall_at_S": 0.5,
+    "pa__spearman_impVSw": 0.261904761904762,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9453925185292374,
+      "test_acc_permuted_S": 0.596418440630123
+    },
+    "sanity_rf": {
+      "test_acc": 0.944972278001003,
+      "test_acc_permuted_S": 0.7068901606230661
+    },
+    "sanity_lr": {
+      "test_acc": 0.8339812041476947,
+      "test_acc_permuted_S": 0.628848322903307
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 1,
+    "model": "DNN",
+    "method": "IG",
+    "std__precision_at_S": 0.375,
+    "std__recall_at_S": 0.375,
+    "std__spearman_impVSw": 0.2380952380952381,
+    "pa__precision_at_S": 0.125,
+    "pa__recall_at_S": 0.125,
+    "pa__spearman_impVSw": 0.2380952380952381,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9453925185292374,
+      "test_acc_permuted_S": 0.596418440630123
+    },
+    "sanity_rf": {
+      "test_acc": 0.944972278001003,
+      "test_acc_permuted_S": 0.7068901606230661
+    },
+    "sanity_lr": {
+      "test_acc": 0.8339812041476947,
+      "test_acc_permuted_S": 0.628848322903307
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 1,
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "std__precision_at_S": 0.25,
+    "std__recall_at_S": 0.25,
+    "std__spearman_impVSw": 0.2380952380952381,
+    "pa__precision_at_S": 0.25,
+    "pa__recall_at_S": 0.25,
+    "pa__spearman_impVSw": 0.2380952380952381,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9453925185292374,
+      "test_acc_permuted_S": 0.596418440630123
+    },
+    "sanity_rf": {
+      "test_acc": 0.944972278001003,
+      "test_acc_permuted_S": 0.7068901606230661
+    },
+    "sanity_lr": {
+      "test_acc": 0.8339812041476947,
+      "test_acc_permuted_S": 0.628848322903307
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 1,
+    "model": "RF",
+    "method": "SHAP",
+    "std__precision_at_S": 0.375,
+    "std__recall_at_S": 0.375,
+    "std__spearman_impVSw": 0.5714285714285715,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.523809523809524,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9453925185292374,
+      "test_acc_permuted_S": 0.596418440630123
+    },
+    "sanity_rf": {
+      "test_acc": 0.944972278001003,
+      "test_acc_permuted_S": 0.7068901606230661
+    },
+    "sanity_lr": {
+      "test_acc": 0.8339812041476947,
+      "test_acc_permuted_S": 0.628848322903307
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 1,
+    "model": "RF",
+    "method": "LIME",
+    "std__precision_at_S": 0.625,
+    "std__recall_at_S": 0.625,
+    "std__spearman_impVSw": 0.7619047619047621,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.4047619047619048,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9453925185292374,
+      "test_acc_permuted_S": 0.596418440630123
+    },
+    "sanity_rf": {
+      "test_acc": 0.944972278001003,
+      "test_acc_permuted_S": 0.7068901606230661
+    },
+    "sanity_lr": {
+      "test_acc": 0.8339812041476947,
+      "test_acc_permuted_S": 0.628848322903307
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 1,
+    "model": "LogReg",
+    "method": "LIME",
+    "std__precision_at_S": 0.375,
+    "std__recall_at_S": 0.375,
+    "std__spearman_impVSw": 0.4191691916696406,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": -0.1666666666666667,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9453925185292374,
+      "test_acc_permuted_S": 0.596418440630123
+    },
+    "sanity_rf": {
+      "test_acc": 0.944972278001003,
+      "test_acc_permuted_S": 0.7068901606230661
+    },
+    "sanity_lr": {
+      "test_acc": 0.8339812041476947,
+      "test_acc_permuted_S": 0.628848322903307
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 2,
+    "model": "DNN",
+    "method": "SHAP",
+    "std__precision_at_S": 0.25,
+    "std__recall_at_S": 0.25,
+    "std__spearman_impVSw": 0.4523809523809524,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.5952380952380953,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9311955248348276,
+      "test_acc_permuted_S": 0.6148654140062997
+    },
+    "sanity_rf": {
+      "test_acc": 0.9426807777621399,
+      "test_acc_permuted_S": 0.7349550917492116
+    },
+    "sanity_lr": {
+      "test_acc": 0.8254693511843052,
+      "test_acc_permuted_S": 0.6337643441769927
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 2,
+    "model": "DNN",
+    "method": "LIME",
+    "std__precision_at_S": 0.5,
+    "std__recall_at_S": 0.5,
+    "std__spearman_impVSw": 0.7380952380952381,
+    "pa__precision_at_S": 0.5,
+    "pa__recall_at_S": 0.5,
+    "pa__spearman_impVSw": 0.4523809523809524,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9311955248348276,
+      "test_acc_permuted_S": 0.6148654140062997
+    },
+    "sanity_rf": {
+      "test_acc": 0.9426807777621399,
+      "test_acc_permuted_S": 0.7349550917492116
+    },
+    "sanity_lr": {
+      "test_acc": 0.8254693511843052,
+      "test_acc_permuted_S": 0.6337643441769927
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 2,
+    "model": "DNN",
+    "method": "IG",
+    "std__precision_at_S": 0.25,
+    "std__recall_at_S": 0.25,
+    "std__spearman_impVSw": 0.19047619047619052,
+    "pa__precision_at_S": 0.125,
+    "pa__recall_at_S": 0.125,
+    "pa__spearman_impVSw": 0.2380952380952381,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9311955248348276,
+      "test_acc_permuted_S": 0.6148654140062997
+    },
+    "sanity_rf": {
+      "test_acc": 0.9426807777621399,
+      "test_acc_permuted_S": 0.7349550917492116
+    },
+    "sanity_lr": {
+      "test_acc": 0.8254693511843052,
+      "test_acc_permuted_S": 0.6337643441769927
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 2,
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "std__precision_at_S": 0.25,
+    "std__recall_at_S": 0.25,
+    "std__spearman_impVSw": 0.19047619047619052,
+    "pa__precision_at_S": 0.125,
+    "pa__recall_at_S": 0.125,
+    "pa__spearman_impVSw": 0.38095238095238104,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9311955248348276,
+      "test_acc_permuted_S": 0.6148654140062997
+    },
+    "sanity_rf": {
+      "test_acc": 0.9426807777621399,
+      "test_acc_permuted_S": 0.7349550917492116
+    },
+    "sanity_lr": {
+      "test_acc": 0.8254693511843052,
+      "test_acc_permuted_S": 0.6337643441769927
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 2,
+    "model": "RF",
+    "method": "SHAP",
+    "std__precision_at_S": 0.375,
+    "std__recall_at_S": 0.375,
+    "std__spearman_impVSw": 0.4523809523809524,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.5000000000000001,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9311955248348276,
+      "test_acc_permuted_S": 0.6148654140062997
+    },
+    "sanity_rf": {
+      "test_acc": 0.9426807777621399,
+      "test_acc_permuted_S": 0.7349550917492116
+    },
+    "sanity_lr": {
+      "test_acc": 0.8254693511843052,
+      "test_acc_permuted_S": 0.6337643441769927
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 2,
+    "model": "RF",
+    "method": "LIME",
+    "std__precision_at_S": 0.625,
+    "std__recall_at_S": 0.625,
+    "std__spearman_impVSw": 0.7619047619047621,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.4285714285714286,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9311955248348276,
+      "test_acc_permuted_S": 0.6148654140062997
+    },
+    "sanity_rf": {
+      "test_acc": 0.9426807777621399,
+      "test_acc_permuted_S": 0.7349550917492116
+    },
+    "sanity_lr": {
+      "test_acc": 0.8254693511843052,
+      "test_acc_permuted_S": 0.6337643441769927
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 2,
+    "model": "LogReg",
+    "method": "LIME",
+    "std__precision_at_S": 0.125,
+    "std__recall_at_S": 0.125,
+    "std__spearman_impVSw": 0.5714285714285715,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": -0.11904761904761905,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9311955248348276,
+      "test_acc_permuted_S": 0.6148654140062997
+    },
+    "sanity_rf": {
+      "test_acc": 0.9426807777621399,
+      "test_acc_permuted_S": 0.7349550917492116
+    },
+    "sanity_lr": {
+      "test_acc": 0.8254693511843052,
+      "test_acc_permuted_S": 0.6337643441769927
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 3,
+    "model": "DNN",
+    "method": "SHAP",
+    "std__precision_at_S": 0.5,
+    "std__recall_at_S": 0.5,
+    "std__spearman_impVSw": 0.523809523809524,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.4285714285714286,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9441060274781802,
+      "test_acc_permuted_S": 0.619226400620053
+    },
+    "sanity_rf": {
+      "test_acc": 0.9453152101301755,
+      "test_acc_permuted_S": 0.7452589137575252
+    },
+    "sanity_lr": {
+      "test_acc": 0.8381538754303997,
+      "test_acc_permuted_S": 0.6469285769505999
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 3,
+    "model": "DNN",
+    "method": "LIME",
+    "std__precision_at_S": 0.75,
+    "std__recall_at_S": 0.75,
+    "std__spearman_impVSw": 0.7142857142857144,
+    "pa__precision_at_S": 0.5,
+    "pa__recall_at_S": 0.5,
+    "pa__spearman_impVSw": 0.261904761904762,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9441060274781802,
+      "test_acc_permuted_S": 0.619226400620053
+    },
+    "sanity_rf": {
+      "test_acc": 0.9453152101301755,
+      "test_acc_permuted_S": 0.7452589137575252
+    },
+    "sanity_lr": {
+      "test_acc": 0.8381538754303997,
+      "test_acc_permuted_S": 0.6469285769505999
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 3,
+    "model": "DNN",
+    "method": "IG",
+    "std__precision_at_S": 0.0,
+    "std__recall_at_S": 0.0,
+    "std__spearman_impVSw": -0.07142857142857144,
+    "pa__precision_at_S": 0.25,
+    "pa__recall_at_S": 0.25,
+    "pa__spearman_impVSw": 0.38095238095238104,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9441060274781802,
+      "test_acc_permuted_S": 0.619226400620053
+    },
+    "sanity_rf": {
+      "test_acc": 0.9453152101301755,
+      "test_acc_permuted_S": 0.7452589137575252
+    },
+    "sanity_lr": {
+      "test_acc": 0.8381538754303997,
+      "test_acc_permuted_S": 0.6469285769505999
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 3,
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "std__precision_at_S": 0.125,
+    "std__recall_at_S": 0.125,
+    "std__spearman_impVSw": -0.04761904761904763,
+    "pa__precision_at_S": 0.25,
+    "pa__recall_at_S": 0.25,
+    "pa__spearman_impVSw": 0.3571428571428572,
+    "model_valid": true,
+    "sanity_dnn": {
+      "test_acc": 0.9441060274781802,
+      "test_acc_permuted_S": 0.619226400620053
+    },
+    "sanity_rf": {
+      "test_acc": 0.9453152101301755,
+      "test_acc_permuted_S": 0.7452589137575252
+    },
+    "sanity_lr": {
+      "test_acc": 0.8381538754303997,
+      "test_acc_permuted_S": 0.6469285769505999
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 3,
+    "model": "RF",
+    "method": "SHAP",
+    "std__precision_at_S": 0.375,
+    "std__recall_at_S": 0.375,
+    "std__spearman_impVSw": 0.28571428571428575,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.2142857142857143,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9441060274781802,
+      "test_acc_permuted_S": 0.619226400620053
+    },
+    "sanity_rf": {
+      "test_acc": 0.9453152101301755,
+      "test_acc_permuted_S": 0.7452589137575252
+    },
+    "sanity_lr": {
+      "test_acc": 0.8381538754303997,
+      "test_acc_permuted_S": 0.6469285769505999
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 3,
+    "model": "RF",
+    "method": "LIME",
+    "std__precision_at_S": 0.625,
+    "std__recall_at_S": 0.625,
+    "std__spearman_impVSw": 0.6904761904761906,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.3571428571428572,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9441060274781802,
+      "test_acc_permuted_S": 0.619226400620053
+    },
+    "sanity_rf": {
+      "test_acc": 0.9453152101301755,
+      "test_acc_permuted_S": 0.7452589137575252
+    },
+    "sanity_lr": {
+      "test_acc": 0.8381538754303997,
+      "test_acc_permuted_S": 0.6469285769505999
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 3,
+    "model": "LogReg",
+    "method": "LIME",
+    "std__precision_at_S": 0.125,
+    "std__recall_at_S": 0.125,
+    "std__spearman_impVSw": 0.4761904761904762,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": -0.3571428571428572,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9441060274781802,
+      "test_acc_permuted_S": 0.619226400620053
+    },
+    "sanity_rf": {
+      "test_acc": 0.9453152101301755,
+      "test_acc_permuted_S": 0.7452589137575252
+    },
+    "sanity_lr": {
+      "test_acc": 0.8381538754303997,
+      "test_acc_permuted_S": 0.6469285769505999
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 4,
+    "model": "DNN",
+    "method": "SHAP",
+    "std__precision_at_S": 0.375,
+    "std__recall_at_S": 0.375,
+    "std__spearman_impVSw": 0.523809523809524,
+    "pa__precision_at_S": 0.5,
+    "pa__recall_at_S": 0.5,
+    "pa__spearman_impVSw": 0.4523809523809524,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9479040503654309,
+      "test_acc_permuted_S": 0.7134554277434074
+    },
+    "sanity_rf": {
+      "test_acc": 0.9481518336957577,
+      "test_acc_permuted_S": 0.86772334693829
+    },
+    "sanity_lr": {
+      "test_acc": 0.9248443425118886,
+      "test_acc_permuted_S": 0.7921137503890199
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 4,
+    "model": "DNN",
+    "method": "LIME",
+    "std__precision_at_S": 0.75,
+    "std__recall_at_S": 0.75,
+    "std__spearman_impVSw": 0.7065994945288229,
+    "pa__precision_at_S": 0.5,
+    "pa__recall_at_S": 0.5,
+    "pa__spearman_impVSw": 0.1666666666666667,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9479040503654309,
+      "test_acc_permuted_S": 0.7134554277434074
+    },
+    "sanity_rf": {
+      "test_acc": 0.9481518336957577,
+      "test_acc_permuted_S": 0.86772334693829
+    },
+    "sanity_lr": {
+      "test_acc": 0.9248443425118886,
+      "test_acc_permuted_S": 0.7921137503890199
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 4,
+    "model": "DNN",
+    "method": "IG",
+    "std__precision_at_S": 0.375,
+    "std__recall_at_S": 0.375,
+    "std__spearman_impVSw": -0.30952380952380953,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.3571428571428572,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9479040503654309,
+      "test_acc_permuted_S": 0.7134554277434074
+    },
+    "sanity_rf": {
+      "test_acc": 0.9481518336957577,
+      "test_acc_permuted_S": 0.86772334693829
+    },
+    "sanity_lr": {
+      "test_acc": 0.9248443425118886,
+      "test_acc_permuted_S": 0.7921137503890199
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 4,
+    "model": "DNN",
+    "method": "DeepLIFT",
+    "std__precision_at_S": 0.25,
+    "std__recall_at_S": 0.25,
+    "std__spearman_impVSw": -0.5000000000000001,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.28571428571428575,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9479040503654309,
+      "test_acc_permuted_S": 0.7134554277434074
+    },
+    "sanity_rf": {
+      "test_acc": 0.9481518336957577,
+      "test_acc_permuted_S": 0.86772334693829
+    },
+    "sanity_lr": {
+      "test_acc": 0.9248443425118886,
+      "test_acc_permuted_S": 0.7921137503890199
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 4,
+    "model": "RF",
+    "method": "SHAP",
+    "std__precision_at_S": 0.375,
+    "std__recall_at_S": 0.375,
+    "std__spearman_impVSw": 0.11904761904761905,
+    "pa__precision_at_S": 0.5,
+    "pa__recall_at_S": 0.5,
+    "pa__spearman_impVSw": 0.14285714285714288,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9479040503654309,
+      "test_acc_permuted_S": 0.7134554277434074
+    },
+    "sanity_rf": {
+      "test_acc": 0.9481518336957577,
+      "test_acc_permuted_S": 0.86772334693829
+    },
+    "sanity_lr": {
+      "test_acc": 0.9248443425118886,
+      "test_acc_permuted_S": 0.7921137503890199
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 4,
+    "model": "RF",
+    "method": "LIME",
+    "std__precision_at_S": 0.5,
+    "std__recall_at_S": 0.5,
+    "std__spearman_impVSw": 0.4047619047619048,
+    "pa__precision_at_S": 0.375,
+    "pa__recall_at_S": 0.375,
+    "pa__spearman_impVSw": 0.30952380952380953,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9479040503654309,
+      "test_acc_permuted_S": 0.7134554277434074
+    },
+    "sanity_rf": {
+      "test_acc": 0.9481518336957577,
+      "test_acc_permuted_S": 0.86772334693829
+    },
+    "sanity_lr": {
+      "test_acc": 0.9248443425118886,
+      "test_acc_permuted_S": 0.7921137503890199
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  },
+  {
+    "seed": 4,
+    "model": "LogReg",
+    "method": "LIME",
+    "std__precision_at_S": 0.25,
+    "std__recall_at_S": 0.25,
+    "std__spearman_impVSw": 0.6190476190476191,
+    "pa__precision_at_S": 0.25,
+    "pa__recall_at_S": 0.25,
+    "pa__spearman_impVSw": -0.19047619047619052,
+    "model_valid": false,
+    "sanity_dnn": {
+      "test_acc": 0.9479040503654309,
+      "test_acc_permuted_S": 0.7134554277434074
+    },
+    "sanity_rf": {
+      "test_acc": 0.9481518336957577,
+      "test_acc_permuted_S": 0.86772334693829
+    },
+    "sanity_lr": {
+      "test_acc": 0.9248443425118886,
+      "test_acc_permuted_S": 0.7921137503890199
+    },
+    "proxy_profile": {
+      "Init_Win_bytes_backward": 0.2,
+      "Idle Std": 0.286,
+      "Bwd Packets/s": 0.325,
+      "Flow Bytes/s": 0.3,
+      "Fwd Packet Length Min": 0.444,
+      "Down/Up Ratio": 0.296,
+      "URG Flag Count": 0.521,
+      "FIN Flag Count": 0.546
+    }
+  }
+]

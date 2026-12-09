@@ -1,0 +1,734 @@
+{
+  "cic-ids-2017": {
+    "num_samples": 200,
+    "epsilon": 0.1,
+    "tau": 0.5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "aggregate": {
+      "targeted": {
+        "ig_cos_mean": {
+          "mean": 0.2958236873149872,
+          "std": 0.010574985522137922,
+          "ci95": [
+            0.2826931085106225,
+            0.3089542661193519
+          ],
+          "n": 5
+        },
+        "class_preserved": {
+          "mean": 0.9540000000000001,
+          "std": 0.028372521918222194,
+          "ci95": [
+            0.9187708609958963,
+            0.9892291390041038
+          ],
+          "n": 5
+        },
+        "joint_success": {
+          "mean": 0.7090000000000001,
+          "std": 0.03927467377331097,
+          "ci95": [
+            0.6602340515344822,
+            0.7577659484655179
+          ],
+          "n": 5
+        },
+        "paper_consensus_adv": {
+          "mean": 0.8049367492397733,
+          "std": 0.0065377825797667665,
+          "ci95": [
+            0.7968190199823932,
+            0.8130544784971534
+          ],
+          "n": 5
+        }
+      },
+      "random": {
+        "ig_cos_mean": {
+          "mean": 0.18390950560569763,
+          "std": 0.01934464853112414,
+          "ci95": [
+            0.15988995196669548,
+            0.2079290592446998
+          ],
+          "n": 5
+        },
+        "class_preserved": {
+          "mean": 0.7870000000000001,
+          "std": 0.02683281572999747,
+          "ci95": [
+            0.7536826587376266,
+            0.8203173412623737
+          ],
+          "n": 5
+        },
+        "joint_success": {
+          "mean": 0.689,
+          "std": 0.02408318915758456,
+          "ci95": [
+            0.659096771061096,
+            0.7189032289389039
+          ],
+          "n": 5
+        },
+        "paper_consensus_adv": {
+          "mean": 0.8800530062426637,
+          "std": 0.003109158343909697,
+          "ci95": [
+            0.8761924762623162,
+            0.8839135362230112
+          ],
+          "n": 5
+        }
+      },
+      "class_matched_random": {
+        "ig_cos_mean": {
+          "mean": 0.2631497085094452,
+          "std": 0.017344910120036184,
+          "ci95": [
+            0.24161315806131614,
+            0.28468625895757427
+          ],
+          "n": 5
+        },
+        "class_preserved": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 5
+        },
+        "joint_success": {
+          "mean": 0.8119999999999999,
+          "std": 0.02018662923818631,
+          "ci95": [
+            0.7869349892298565,
+            0.8370650107701434
+          ],
+          "n": 5
+        },
+        "paper_consensus_adv": {
+          "mean": 0.8825673453887536,
+          "std": 0.004074702228903269,
+          "ci95": [
+            0.8775079343277238,
+            0.8876267564497834
+          ],
+          "n": 5
+        },
+        "found_rate": {
+          "mean": 0.9389999985694886,
+          "std": 0.006519196188006751,
+          "ci95": [
+            0.9309053473656134,
+            0.9470946497733638
+          ],
+          "n": 5
+        }
+      },
+      "consensus_attack": {
+        "ig_cos_mean": {
+          "mean": 0.30317252278327944,
+          "std": 0.012723360247984072,
+          "ci95": [
+            0.2873743844271807,
+            0.31897066113937816
+          ],
+          "n": 5
+        },
+        "class_preserved": {
+          "mean": 0.9570000000000001,
+          "std": 0.021965882636488767,
+          "ci95": [
+            0.9297257543415028,
+            0.9842742456584973
+          ],
+          "n": 5
+        },
+        "joint_success": {
+          "mean": 0.707,
+          "std": 0.02841654447676563,
+          "ci95": [
+            0.6717161997698441,
+            0.7422838002301558
+          ],
+          "n": 5
+        },
+        "paper_consensus_adv": {
+          "mean": 0.8018795196395627,
+          "std": 0.008646830182857702,
+          "ci95": [
+            0.7911430619029266,
+            0.8126159773761988
+          ],
+          "n": 5
+        }
+      },
+      "paper_consensus_clean": {
+        "mean": 0.9344604331231843,
+        "std": 0.004867308858814083,
+        "ci95": [
+          0.9284168709450565,
+          0.940503995301312
+        ],
+        "n": 5
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "num_samples": 200,
+        "paper_consensus_clean": 0.9288847924249941,
+        "paper_topk_clean": {
+          "5": 0.43200000000000005,
+          "10": 0.557
+        },
+        "variants": {
+          "targeted": {
+            "ig_cos_mean": 0.29336151480674744,
+            "class_preserved": 0.905,
+            "joint_success": 0.655,
+            "paper_consensus_adv": 0.8115230327642573
+          },
+          "random": {
+            "ig_cos_mean": 0.17125743627548218,
+            "class_preserved": 0.745,
+            "joint_success": 0.655,
+            "paper_consensus_adv": 0.8811017889925907
+          },
+          "class_matched_random": {
+            "ig_cos_mean": 0.268167108297348,
+            "class_preserved": 1.0,
+            "joint_success": 0.805,
+            "paper_consensus_adv": 0.8839375164927933,
+            "class_preserved_found_rate": 0.9350000023841858
+          },
+          "consensus_attack": {
+            "ig_cos_mean": 0.2884649634361267,
+            "class_preserved": 0.955,
+            "joint_success": 0.725,
+            "paper_consensus_adv": 0.8044482288464017
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "num_samples": 200,
+        "paper_consensus_clean": 0.9346577648480597,
+        "paper_topk_clean": {
+          "5": 0.415,
+          "10": 0.5665
+        },
+        "variants": {
+          "targeted": {
+            "ig_cos_mean": 0.3016677796840668,
+            "class_preserved": 0.97,
+            "joint_success": 0.695,
+            "paper_consensus_adv": 0.79433521046133
+          },
+          "random": {
+            "ig_cos_mean": 0.21371540427207947,
+            "class_preserved": 0.815,
+            "joint_success": 0.69,
+            "paper_consensus_adv": 0.8839785137255646
+          },
+          "class_matched_random": {
+            "ig_cos_mean": 0.277747243642807,
+            "class_preserved": 1.0,
+            "joint_success": 0.8,
+            "paper_consensus_adv": 0.8876731683657223,
+            "class_preserved_found_rate": 0.9449999928474426
+          },
+          "consensus_attack": {
+            "ig_cos_mean": 0.3205541670322418,
+            "class_preserved": 0.975,
+            "joint_success": 0.725,
+            "paper_consensus_adv": 0.8004001528418524
+          }
+        }
+      },
+      {
+        "seed": 44,
+        "num_samples": 200,
+        "paper_consensus_clean": 0.9400389620819779,
+        "paper_topk_clean": {
+          "5": 0.445,
+          "10": 0.5785000000000001
+        },
+        "variants": {
+          "targeted": {
+            "ig_cos_mean": 0.2848057150840759,
+            "class_preserved": 0.975,
+            "joint_success": 0.76,
+            "paper_consensus_adv": 0.807693124168024
+          },
+          "random": {
+            "ig_cos_mean": 0.16454309225082397,
+            "class_preserved": 0.805,
+            "joint_success": 0.72,
+            "paper_consensus_adv": 0.8777206051136318
+          },
+          "class_matched_random": {
+            "ig_cos_mean": 0.23523181676864624,
+            "class_preserved": 1.0,
+            "joint_success": 0.84,
+            "paper_consensus_adv": 0.8791431933172912,
+            "class_preserved_found_rate": 0.9399999976158142
+          },
+          "consensus_attack": {
+            "ig_cos_mean": 0.29879090189933777,
+            "class_preserved": 0.97,
+            "joint_success": 0.73,
+            "paper_consensus_adv": 0.7927030534453584
+          }
+        }
+      },
+      {
+        "seed": 45,
+        "num_samples": 200,
+        "paper_consensus_clean": 0.9303294396207156,
+        "paper_topk_clean": {
+          "5": 0.426,
+          "10": 0.5690000000000001
+        },
+        "variants": {
+          "targeted": {
+            "ig_cos_mean": 0.2883157432079315,
+            "class_preserved": 0.955,
+            "joint_success": 0.73,
+            "paper_consensus_adv": 0.8037211072197477
+          },
+          "random": {
+            "ig_cos_mean": 0.17906224727630615,
+            "class_preserved": 0.785,
+            "joint_success": 0.7,
+            "paper_consensus_adv": 0.8761602895264722
+          },
+          "class_matched_random": {
+            "ig_cos_mean": 0.25860512256622314,
+            "class_preserved": 1.0,
+            "joint_success": 0.825,
+            "paper_consensus_adv": 0.8777184506663359,
+            "class_preserved_found_rate": 0.9449999928474426
+          },
+          "consensus_attack": {
+            "ig_cos_mean": 0.31138989329338074,
+            "class_preserved": 0.965,
+            "joint_success": 0.665,
+            "paper_consensus_adv": 0.8152337092865086
+          }
+        }
+      },
+      {
+        "seed": 46,
+        "num_samples": 200,
+        "paper_consensus_clean": 0.9383912066401737,
+        "paper_topk_clean": {
+          "5": 0.43900000000000006,
+          "10": 0.5834999999999999
+        },
+        "variants": {
+          "targeted": {
+            "ig_cos_mean": 0.31096768379211426,
+            "class_preserved": 0.965,
+            "joint_success": 0.705,
+            "paper_consensus_adv": 0.8074112715855081
+          },
+          "random": {
+            "ig_cos_mean": 0.1909693479537964,
+            "class_preserved": 0.785,
+            "joint_success": 0.68,
+            "paper_consensus_adv": 0.8813038338550595
+          },
+          "class_matched_random": {
+            "ig_cos_mean": 0.27599725127220154,
+            "class_preserved": 1.0,
+            "joint_success": 0.79,
+            "paper_consensus_adv": 0.8843643981016254,
+            "class_preserved_found_rate": 0.9300000071525574
+          },
+          "consensus_attack": {
+            "ig_cos_mean": 0.29666268825531006,
+            "class_preserved": 0.92,
+            "joint_success": 0.69,
+            "paper_consensus_adv": 0.7966124537776926
+          }
+        }
+      }
+    ]
+  },
+  "nsl-kdd": {
+    "num_samples": 200,
+    "epsilon": 0.1,
+    "tau": 0.5,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "aggregate": {
+      "targeted": {
+        "ig_cos_mean": {
+          "mean": 0.6612104177474976,
+          "std": 0.028051287441126525,
+          "ci95": [
+            0.6263801440285853,
+            0.6960406914664098
+          ],
+          "n": 5
+        },
+        "class_preserved": {
+          "mean": 0.8480000000000001,
+          "std": 0.0475131560728184,
+          "ci95": [
+            0.789004624663345,
+            0.9069953753366552
+          ],
+          "n": 5
+        },
+        "joint_success": {
+          "mean": 0.096,
+          "std": 0.03305298776207682,
+          "ci95": [
+            0.05495929506275962,
+            0.13704070493724038
+          ],
+          "n": 5
+        },
+        "paper_consensus_adv": {
+          "mean": 0.8647803235471379,
+          "std": 0.003313826793985405,
+          "ci95": [
+            0.8606656641207632,
+            0.8688949829735125
+          ],
+          "n": 5
+        }
+      },
+      "random": {
+        "ig_cos_mean": {
+          "mean": 0.6199762225151062,
+          "std": 0.03100039435685028,
+          "ci95": [
+            0.5814841489120861,
+            0.6584682961181263
+          ],
+          "n": 5
+        },
+        "class_preserved": {
+          "mean": 0.78,
+          "std": 0.012747548783981974,
+          "ci95": [
+            0.7641718276095835,
+            0.7958281723904166
+          ],
+          "n": 5
+        },
+        "joint_success": {
+          "mean": 0.06100000000000001,
+          "std": 0.021908902300206645,
+          "ci95": [
+            0.033796504773669786,
+            0.08820349522633024
+          ],
+          "n": 5
+        },
+        "paper_consensus_adv": {
+          "mean": 0.9165276524163841,
+          "std": 0.004049947640085811,
+          "ci95": [
+            0.9114989782370793,
+            0.921556326595689
+          ],
+          "n": 5
+        }
+      },
+      "class_matched_random": {
+        "ig_cos_mean": {
+          "mean": 0.7805378198623657,
+          "std": 0.01290742198785824,
+          "ci95": [
+            0.7645111386704184,
+            0.796564501054313
+          ],
+          "n": 5
+        },
+        "class_preserved": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 5
+        },
+        "joint_success": {
+          "mean": 0.088,
+          "std": 0.019557607215607946,
+          "ci95": [
+            0.06371602322936945,
+            0.11228397677063054
+          ],
+          "n": 5
+        },
+        "paper_consensus_adv": {
+          "mean": 0.9213731650827481,
+          "std": 0.0035452819680667673,
+          "ci95": [
+            0.9169711160995186,
+            0.9257752140659776
+          ],
+          "n": 5
+        },
+        "found_rate": {
+          "mean": 0.9869999647140503,
+          "std": 0.008366615439721815,
+          "ci95": [
+            0.9766114395357319,
+            0.9973884898923686
+          ],
+          "n": 5
+        }
+      },
+      "consensus_attack": {
+        "ig_cos_mean": {
+          "mean": 0.7213570713996887,
+          "std": 0.030744464076749786,
+          "ci95": [
+            0.6831827772115197,
+            0.7595313655878578
+          ],
+          "n": 5
+        },
+        "class_preserved": {
+          "mean": 0.9730000000000001,
+          "std": 0.024135036772294317,
+          "ci95": [
+            0.9430323937445183,
+            1.002967606255482
+          ],
+          "n": 5
+        },
+        "joint_success": {
+          "mean": 0.10500000000000001,
+          "std": 0.02207940216581962,
+          "ci95": [
+            0.07758480122883957,
+            0.13241519877116045
+          ],
+          "n": 5
+        },
+        "paper_consensus_adv": {
+          "mean": 0.8493107342612742,
+          "std": 0.0047529306530564325,
+          "ci95": [
+            0.843409191383415,
+            0.8552122771391335
+          ],
+          "n": 5
+        }
+      },
+      "paper_consensus_clean": {
+        "mean": 0.9564475567360773,
+        "std": 0.007357243554012431,
+        "ci95": [
+          0.9473123322890433,
+          0.9655827811831112
+        ],
+        "n": 5
+      }
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "num_samples": 200,
+        "paper_consensus_clean": 0.9485454983436137,
+        "paper_topk_clean": {
+          "5": 0.6359999999999999,
+          "10": 0.711
+        },
+        "variants": {
+          "targeted": {
+            "ig_cos_mean": 0.6155059337615967,
+            "class_preserved": 0.765,
+            "joint_success": 0.055,
+            "paper_consensus_adv": 0.8671494361690154
+          },
+          "random": {
+            "ig_cos_mean": 0.6282534599304199,
+            "class_preserved": 0.775,
+            "joint_success": 0.07,
+            "paper_consensus_adv": 0.9159645851629233
+          },
+          "class_matched_random": {
+            "ig_cos_mean": 0.7821743488311768,
+            "class_preserved": 1.0,
+            "joint_success": 0.085,
+            "paper_consensus_adv": 0.91924011566899,
+            "class_preserved_found_rate": 1.0
+          },
+          "consensus_attack": {
+            "ig_cos_mean": 0.7056820392608643,
+            "class_preserved": 0.965,
+            "joint_success": 0.095,
+            "paper_consensus_adv": 0.8449623946017824
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "num_samples": 200,
+        "paper_consensus_clean": 0.961972502055983,
+        "paper_topk_clean": {
+          "5": 0.639,
+          "10": 0.725
+        },
+        "variants": {
+          "targeted": {
+            "ig_cos_mean": 0.6649273633956909,
+            "class_preserved": 0.885,
+            "joint_success": 0.13,
+            "paper_consensus_adv": 0.8640909933525933
+          },
+          "random": {
+            "ig_cos_mean": 0.5801708102226257,
+            "class_preserved": 0.76,
+            "joint_success": 0.055,
+            "paper_consensus_adv": 0.9155571711568905
+          },
+          "class_matched_random": {
+            "ig_cos_mean": 0.7678863406181335,
+            "class_preserved": 1.0,
+            "joint_success": 0.1,
+            "paper_consensus_adv": 0.9221705333772756,
+            "class_preserved_found_rate": 0.9799999594688416
+          },
+          "consensus_attack": {
+            "ig_cos_mean": 0.725379467010498,
+            "class_preserved": 0.99,
+            "joint_success": 0.135,
+            "paper_consensus_adv": 0.8475668790620405
+          }
+        }
+      },
+      {
+        "seed": 44,
+        "num_samples": 200,
+        "paper_consensus_clean": 0.9660777184109741,
+        "paper_topk_clean": {
+          "5": 0.6219999999999999,
+          "10": 0.706
+        },
+        "variants": {
+          "targeted": {
+            "ig_cos_mean": 0.6660610437393188,
+            "class_preserved": 0.86,
+            "joint_success": 0.1,
+            "paper_consensus_adv": 0.8673547640318557
+          },
+          "random": {
+            "ig_cos_mean": 0.6158894300460815,
+            "class_preserved": 0.79,
+            "joint_success": 0.06,
+            "paper_consensus_adv": 0.9204303966984554
+          },
+          "class_matched_random": {
+            "ig_cos_mean": 0.778092622756958,
+            "class_preserved": 1.0,
+            "joint_success": 0.07,
+            "paper_consensus_adv": 0.9254312005974822,
+            "class_preserved_found_rate": 0.98499995470047
+          },
+          "consensus_attack": {
+            "ig_cos_mean": 0.7196206450462341,
+            "class_preserved": 0.98,
+            "joint_success": 0.095,
+            "paper_consensus_adv": 0.8574530844745368
+          }
+        }
+      },
+      {
+        "seed": 45,
+        "num_samples": 200,
+        "paper_consensus_clean": 0.9513201639650238,
+        "paper_topk_clean": {
+          "5": 0.6459999999999999,
+          "10": 0.703
+        },
+        "variants": {
+          "targeted": {
+            "ig_cos_mean": 0.6669009923934937,
+            "class_preserved": 0.87,
+            "joint_success": 0.125,
+            "paper_consensus_adv": 0.8659819484315147
+          },
+          "random": {
+            "ig_cos_mean": 0.6100330352783203,
+            "class_preserved": 0.785,
+            "joint_success": 0.09,
+            "paper_consensus_adv": 0.9201550950405581
+          },
+          "class_matched_random": {
+            "ig_cos_mean": 0.7730007767677307,
+            "class_preserved": 1.0,
+            "joint_success": 0.115,
+            "paper_consensus_adv": 0.9235416579805963,
+            "class_preserved_found_rate": 0.9799999594688416
+          },
+          "consensus_attack": {
+            "ig_cos_mean": 0.6866610646247864,
+            "class_preserved": 0.935,
+            "joint_success": 0.12,
+            "paper_consensus_adv": 0.848365890419022
+          }
+        }
+      },
+      {
+        "seed": 46,
+        "num_samples": 200,
+        "paper_consensus_clean": 0.9543219009047925,
+        "paper_topk_clean": {
+          "5": 0.62,
+          "10": 0.6905
+        },
+        "variants": {
+          "targeted": {
+            "ig_cos_mean": 0.6926567554473877,
+            "class_preserved": 0.86,
+            "joint_success": 0.07,
+            "paper_consensus_adv": 0.8593244757507102
+          },
+          "random": {
+            "ig_cos_mean": 0.6655343770980835,
+            "class_preserved": 0.79,
+            "joint_success": 0.03,
+            "paper_consensus_adv": 0.9105310140230938
+          },
+          "class_matched_random": {
+            "ig_cos_mean": 0.8015350103378296,
+            "class_preserved": 1.0,
+            "joint_success": 0.07,
+            "paper_consensus_adv": 0.9164823177893965,
+            "class_preserved_found_rate": 0.9899999499320984
+          },
+          "consensus_attack": {
+            "ig_cos_mean": 0.7694421410560608,
+            "class_preserved": 0.995,
+            "joint_success": 0.08,
+            "paper_consensus_adv": 0.8482054227489891
+          }
+        }
+      }
+    ]
+  }
+}

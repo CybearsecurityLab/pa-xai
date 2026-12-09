@@ -1,0 +1,66 @@
+{
+  "nsl-kdd": {
+    "explain": {
+      "SHAP_DNN": {
+        "time_per_sample_ms": 28.461403369903564,
+        "total_time_s": 142.30701684951782,
+        "summary_plot_time_s": 1.8150901794433594
+      },
+      "LIME_DNN": {
+        "time_per_sample_ms": 49.994511890411374,
+        "total_time_s": 249.97255945205688,
+        "summary_plot_time_s": 1.7759759426116943
+      },
+      "IG_DNN": {
+        "time_per_sample_ms": 0.7053671360015868,
+        "total_time_s": 3.5268356800079346,
+        "summary_plot_time_s": 1.756540298461914
+      },
+      "DeepLIFT_DNN": {
+        "time_per_sample_ms": 0.028643798828125,
+        "total_time_s": 0.143218994140625,
+        "summary_plot_time_s": 1.751305103302002
+      },
+      "GradInput_DNN": {
+        "time_per_sample_ms": 0.001326131820678711,
+        "total_time_s": 0.006630659103393555,
+        "summary_plot_time_s": 1.7592251300811768
+      },
+      "Occlusion_DNN": {
+        "time_per_sample_ms": 0.032138204574584966,
+        "total_time_s": 0.1606910228729248,
+        "summary_plot_time_s": 1.763101577758789
+      },
+      "SHAP_RF": {
+        "time_per_sample_ms": 8.562146329879761,
+        "total_time_s": 42.810731649398804,
+        "summary_plot_time_s": 1.9714000225067139
+      },
+      "LIME_RF": {
+        "time_per_sample_ms": 61.164834308624265,
+        "total_time_s": 305.82417154312134,
+        "summary_plot_time_s": 1.7578964233398438
+      },
+      "Occlusion_RF": {
+        "time_per_sample_ms": 1.1141992092132569,
+        "total_time_s": 5.570996046066284,
+        "summary_plot_time_s": 1.7739975452423096
+      },
+      "SHAP_XGB": {
+        "time_per_sample_ms": 0.2132619857788086,
+        "total_time_s": 1.066309928894043,
+        "summary_plot_time_s": 1.7735223770141602
+      },
+      "LIME_XGB": {
+        "time_per_sample_ms": 59.87679781913757,
+        "total_time_s": 299.38398909568787,
+        "summary_plot_time_s": 1.7648842334747314
+      },
+      "Occlusion_XGB": {
+        "time_per_sample_ms": 0.2722923278808594,
+        "total_time_s": 1.3614616394042969,
+        "summary_plot_time_s": 1.769958734512329
+      }
+    }
+  }
+}

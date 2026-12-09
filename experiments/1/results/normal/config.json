@@ -1,15 +1,14 @@
 {
   "xai_mode": "n",
   "datasets": [
-    "unsw-nb15"
+    "cic-ids-2017",
+    "nsl-kdd"
   ],
   "phases": [
     "explain",
     "evaluate"
   ],
   "models": [
-    "dnn",
-    "rf",
     "xgb"
   ],
   "dnn": {
@@ -71,12 +70,15 @@
   },
   "explainer": {
     "shap_background_samples": 100,
+    "shap_background_summary_k": null,
     "lime_num_features": 10,
     "lime_num_samples": 2000,
+    "lime_batch_instances": 128,
+    "lime_predict_batch_size": 32768,
     "ig_n_steps": 50,
     "ig_internal_batch_size": 8192,
     "num_explain_samples": 5000,
-    "cpu_fraction": 0.9,
+    "cpu_fraction": 0.2,
     "lime_auto_tune": false,
     "lime_tune_candidates": [
       200,

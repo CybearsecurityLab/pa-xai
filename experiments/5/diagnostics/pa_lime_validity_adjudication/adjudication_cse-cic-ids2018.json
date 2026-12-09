@@ -1,0 +1,103 @@
+{
+ "dataset": "cse-cic-ids2018",
+ "backend": "numpy",
+ "num_samples": 2000,
+ "sigma": 0.1,
+ "n_anchors": 1689,
+ "x_test_dtype": "float32",
+ "raw_enforcer_output": {
+  "n_rows": 3378000,
+  "full_valid_rate": 1.0,
+  "tier1_rate": 1.0,
+  "tier2_rate": 1.0,
+  "per_family_violation_rate": {}
+ },
+ "benchmark_float32_roundtrip": {
+  "n_rows": 3378000,
+  "full_valid_rate": 0.009126998223801065,
+  "tier1_rate": 0.014122853759621077,
+  "tier2_rate": 0.6498040260509177,
+  "per_family_violation_rate": {
+   "non_negativity": 0.9841577856719953,
+   "discrete": 0.11122705743043221,
+   "hierarchical_order": 0.0001373593842510361,
+   "std_le_range": 0.3498069863824748,
+   "cross_feature_arithmetic": 0.0004100059206631143
+  }
+ },
+ "real_rows_same_roundtrip_control": {
+  "n_rows": 1689,
+  "full_valid_rate": 0.13262285375962107,
+  "tier1_rate": 0.8016577856719953,
+  "tier2_rate": 0.2747187685020722,
+  "per_family_violation_rate": {
+   "discrete": 0.19834221432800472,
+   "hierarchical_order": 0.34399052693901716,
+   "std_le_range": 0.15038484310242747,
+   "cross_feature_arithmetic": 0.6335109532267614
+  }
+ },
+ "idempotence": {
+  "n_neighborhoods_checked": 34,
+  "max_abs_delta_on_reenforce": 0.0
+ },
+ "scaler_worst_ranges": [
+  {
+   "feature": "Fwd IAT Max",
+   "data_min": -828219981824.0,
+   "data_max": 979781025792.0,
+   "range": 1808001007616.0,
+   "float32_step_at_mid": 107765.2578125
+  },
+  {
+   "feature": "Flow IAT Max",
+   "data_min": -828219981824.0,
+   "data_max": 979781025792.0,
+   "range": 1808001007616.0,
+   "float32_step_at_mid": 107765.2578125
+  },
+  {
+   "feature": "Idle Max",
+   "data_min": 0.0,
+   "data_max": 979781025792.0,
+   "range": 979781025792.0,
+   "float32_step_at_mid": 58399.5
+  },
+  {
+   "feature": "Fwd IAT Min",
+   "data_min": -947404996608.0,
+   "data_max": 119999952.0,
+   "range": 947524993024.0,
+   "float32_step_at_mid": 56476.890625
+  },
+  {
+   "feature": "Flow IAT Min",
+   "data_min": -947404996608.0,
+   "data_max": 119999952.0,
+   "range": 947524993024.0,
+   "float32_step_at_mid": 56476.890625
+  },
+  {
+   "feature": "Flow Duration",
+   "data_min": -919011000320.0,
+   "data_max": 120000000.0,
+   "range": 919130996736.0,
+   "float32_step_at_mid": 54784.4765625
+  },
+  {
+   "feature": "Fwd IAT Tot",
+   "data_min": -919011000320.0,
+   "data_max": 120000000.0,
+   "range": 919130996736.0,
+   "float32_step_at_mid": 54784.4765625
+  },
+  {
+   "feature": "Fwd IAT Mean",
+   "data_min": -828219981824.0,
+   "data_max": 119999952.0,
+   "range": 828339978240.0,
+   "float32_step_at_mid": 49372.91015625
+  }
+ ],
+ "elapsed_s": 527.9045686721802
+}

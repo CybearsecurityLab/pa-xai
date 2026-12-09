@@ -233,6 +233,11 @@ class ExplanationResult:
     time_per_sample_ms: float
     total_time_s: float
     summary_plot_time_s: float = 0.0
+    # The reference rows the method actually consumed, in MODEL space, or None
+    # for methods that have no reference. Carried because a downstream harness
+    # cannot otherwise score reference validity, and a protocol-matched
+    # reference is exactly the construction worth scoring.
+    references: np.ndarray | None = None
 
 
 def explain_shap_dnn(
@@ -529,7 +534,25 @@ def explain_lime(
         results = Parallel(n_jobs=n_jobs, backend="loky", verbose=1)(
             delayed(_explain_one)(i) for i in range(len(X_explain))
         )
-    except (PicklingError, AttributeError, TypeError, ImportError, RuntimeError) as exc:
+    except AttributeError as exc:
+        # The project holds a reusable loky pool for the protocol-aware
+        # explainers; joblib hands that same pool back when asked for a
+        # memmapping executor, and it carries none of the attributes joblib then
+        # expects. Retiring the shared pool and retrying keeps the work in
+        # processes, which is what makes the per-instance seeding safe.
+        logger.warning("LIME loky pool clashed (%s); retiring it and retrying.", exc)
+        try:
+            from joblib.externals.loky import get_reusable_executor
+            get_reusable_executor(reuse=True).shutdown(wait=True)
+            results = Parallel(n_jobs=n_jobs, backend="loky", verbose=1)(
+                delayed(_explain_one)(i) for i in range(len(X_explain))
+            )
+        except (PicklingError, AttributeError, TypeError, ImportError, RuntimeError) as exc2:
+            logger.warning(
+                "LIME loky still unavailable (%s: %s); falling back to SERIAL execution.",
+                type(exc2).__name__, exc2)
+            results = [_explain_one(i) for i in range(len(X_explain))]
+    except (PicklingError, TypeError, ImportError, RuntimeError) as exc:
         # Fallback for loky worker pickling failures (observed on L40 in some
         # setups), so LIME still returns data instead of silently dropping the
         # method (which had been hiding the PA-LIME contamination).

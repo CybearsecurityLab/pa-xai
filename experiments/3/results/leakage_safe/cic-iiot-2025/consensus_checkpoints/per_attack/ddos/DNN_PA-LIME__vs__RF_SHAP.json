@@ -1,0 +1,15 @@
+{
+  "explainer_a": "DNN_PA-LIME",
+  "explainer_b": "RF_SHAP",
+  "spearman_mean": 0.1553567759881819,
+  "spearman_std": 0.10475642200032541,
+  "kendall_mean": 0.1038092411845465,
+  "kendall_std": 0.07080965125051668,
+  "top_k_intersection": {
+    "5": 0.07779578606158834,
+    "10": 0.26790923824959484
+  },
+  "wilcoxon_statistic": 0.0,
+  "wilcoxon_p_value": 2.429760002086979e-13,
+  "wilcoxon_reject_h0": true
+}

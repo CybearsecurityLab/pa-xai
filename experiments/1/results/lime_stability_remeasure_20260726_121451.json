@@ -1,0 +1,38 @@
+[
+  {
+    "dataset": "nsl-kdd",
+    "model": "DNN",
+    "std_lime_stability_seeded": 0.7132356532356533,
+    "pa_lime_stability_seeded": 0.5696106943165767
+  },
+  {
+    "dataset": "nsl-kdd",
+    "model": "RF",
+    "std_lime_stability_seeded": 0.7719502719502721,
+    "pa_lime_stability_seeded": 0.6877855477855478
+  },
+  {
+    "dataset": "nsl-kdd",
+    "model": "XGB",
+    "std_lime_stability_seeded": 0.7130402930402931,
+    "pa_lime_stability_seeded": 0.5534550416903358
+  },
+  {
+    "dataset": "cic-iiot-2025",
+    "model": "DNN",
+    "std_lime_stability_seeded": 0.6304584304584304,
+    "pa_lime_stability_seeded": 0.6146526022996611
+  },
+  {
+    "dataset": "cic-iiot-2025",
+    "model": "RF",
+    "std_lime_stability_seeded": 0.7317637917637919,
+    "pa_lime_stability_seeded": 0.7886069486069487
+  },
+  {
+    "dataset": "cic-iiot-2025",
+    "model": "XGB",
+    "std_lime_stability_seeded": 0.5063462028167911,
+    "pa_lime_stability_seeded": 0.5357357783828373
+  }
+]

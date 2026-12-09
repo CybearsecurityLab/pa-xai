@@ -1,0 +1,90 @@
+{
+  "cic-ids-2017": {
+    "explain": {
+      "SHAP_DNN": {
+        "time_per_sample_ms": 113.02991218566895,
+        "total_time_s": 565.1495609283447,
+        "summary_plot_time_s": 1.8879988193511963
+      },
+      "LIME_DNN": {
+        "time_per_sample_ms": 22.75192003250122,
+        "total_time_s": 113.7596001625061,
+        "summary_plot_time_s": 1.8502230644226074
+      },
+      "SHAP_RF": {
+        "time_per_sample_ms": 12.334777784347535,
+        "total_time_s": 61.67388892173767,
+        "summary_plot_time_s": 1.844949722290039
+      },
+      "LIME_RF": {
+        "time_per_sample_ms": 30.60774941444397,
+        "total_time_s": 153.03874707221985,
+        "summary_plot_time_s": 1.829324722290039
+      },
+      "SHAP_XGB": {
+        "time_per_sample_ms": 240.8541705131531,
+        "total_time_s": 1204.2708525657654,
+        "summary_plot_time_s": 1.8289718627929688
+      },
+      "LIME_XGB": {
+        "time_per_sample_ms": 195.8835726737976,
+        "total_time_s": 979.417863368988,
+        "summary_plot_time_s": 2.16829514503479
+      },
+      "IG_DNN": {
+        "time_per_sample_ms": 6.311184692382812,
+        "total_time_s": 31.555923461914062,
+        "summary_plot_time_s": 1.8180570602416992
+      },
+      "DeepLIFT_DNN": {
+        "time_per_sample_ms": 9.603821229934693,
+        "total_time_s": 48.01910614967346,
+        "summary_plot_time_s": 1.829606533050537
+      }
+    }
+  },
+  "unsw-nb15": {
+    "explain": {
+      "SHAP_DNN": {
+        "time_per_sample_ms": 73.79751582145691,
+        "total_time_s": 368.98757910728455,
+        "summary_plot_time_s": 1.7853193283081055
+      },
+      "LIME_DNN": {
+        "time_per_sample_ms": 23.227568435668946,
+        "total_time_s": 116.13784217834473,
+        "summary_plot_time_s": 1.8065192699432373
+      },
+      "SHAP_RF": {
+        "time_per_sample_ms": 12.335176801681518,
+        "total_time_s": 61.67588400840759,
+        "summary_plot_time_s": 1.8025200366973877
+      },
+      "LIME_RF": {
+        "time_per_sample_ms": 30.068394041061403,
+        "total_time_s": 150.341970205307,
+        "summary_plot_time_s": 1.7885568141937256
+      },
+      "SHAP_XGB": {
+        "time_per_sample_ms": 225.38788528442382,
+        "total_time_s": 1126.9394264221191,
+        "summary_plot_time_s": 1.7707233428955078
+      },
+      "LIME_XGB": {
+        "time_per_sample_ms": 185.01541237831114,
+        "total_time_s": 925.0770618915558,
+        "summary_plot_time_s": 1.7797634601593018
+      },
+      "IG_DNN": {
+        "time_per_sample_ms": 5.667886161804199,
+        "total_time_s": 28.339430809020996,
+        "summary_plot_time_s": 1.8346121311187744
+      },
+      "DeepLIFT_DNN": {
+        "time_per_sample_ms": 6.986965370178223,
+        "total_time_s": 34.93482685089111,
+        "summary_plot_time_s": 1.7819347381591797
+      }
+    }
+  }
+}

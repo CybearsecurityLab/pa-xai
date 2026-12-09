@@ -1,0 +1,15 @@
+{
+  "explainer_a": "DNN_IG",
+  "explainer_b": "DNN_PA-SHAP",
+  "spearman_mean": 0.3480515871401805,
+  "spearman_std": 0.023298207739130015,
+  "kendall_mean": 0.2580243356767935,
+  "kendall_std": 0.017504651383976985,
+  "top_k_intersection": {
+    "5": 0.42105263157894735,
+    "10": 0.3947368421052633
+  },
+  "wilcoxon_statistic": 95.0,
+  "wilcoxon_p_value": 1.0810740872998746e-10,
+  "wilcoxon_reject_h0": true
+}

@@ -1,0 +1,16 @@
+{
+  "cnn_lstm": {
+    "accuracy": 0.9819506616304252,
+    "f1_weighted": 0.9768889688141675,
+    "auc_roc": 0.9858467682280628,
+    "train_time_seconds": 8354.549273014069,
+    "grid_size": 11
+  },
+  "cnn_gru": {
+    "accuracy": 0.9821924529685045,
+    "f1_weighted": 0.9772645210696681,
+    "auc_roc": 0.9869054998403484,
+    "train_time_seconds": 22334.66716527939,
+    "grid_size": 11
+  }
+}

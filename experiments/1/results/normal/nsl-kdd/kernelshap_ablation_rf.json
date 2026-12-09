@@ -1,0 +1,19 @@
+{
+  "dataset": "nsl-kdd",
+  "model": "RF",
+  "num_samples": 100,
+  "background_samples": 100,
+  "treeshap_time_per_sample_ms": 9.567921161651611,
+  "kernelshap_time_per_sample_ms": 537.5883889198303,
+  "kernelshap_slowdown_x": 56.18654040278818,
+  "agreement": {
+    "spearman_mean": 0.4642535754178991,
+    "spearman_std": 0.011543504814826988,
+    "topk_jaccard_mean": 0.6150965700965701,
+    "topk_jaccard_std": 0.17054273313705806,
+    "top_k": 10,
+    "n_samples_scored": 100
+  },
+  "treeshap_finite": true,
+  "kernelshap_finite": true
+}

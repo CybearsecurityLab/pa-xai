@@ -1,0 +1,150 @@
+{
+  "schema": "CIC-IDS-2017",
+  "n_files": 8,
+  "n_rows_read": 2830743,
+  "n_rows_scored": 2827876,
+  "n_rows_dropped_non_finite": 2867,
+  "schema_features_present": 78,
+  "schema_features_absent": [
+    "Protocol"
+  ],
+  "full_check_valid_rate": 0.9870860674230412,
+  "family_pass_rates": {
+    "non_negativity": {
+      "pass_rate": 0.998965654788258,
+      "instances": 75
+    },
+    "bounded_range": {
+      "pass_rate": 1.0,
+      "instances": 4
+    },
+    "discrete": {
+      "pass_rate": 1.0,
+      "instances": 18
+    },
+    "duplicate_equality": {
+      "pass_rate": 1.0,
+      "instances": 1
+    },
+    "cooccurrence_all_or_nothing": {
+      "pass_rate": 1.0,
+      "instances": 2
+    },
+    "cooccurrence_implication": {
+      "pass_rate": 1.0,
+      "instances": 2
+    },
+    "hierarchical_order": {
+      "pass_rate": 1.0,
+      "instances": 8
+    },
+    "std_le_range": {
+      "pass_rate": 0.9987966233314332,
+      "instances": 7
+    },
+    "cross_feature_arithmetic": {
+      "pass_rate": 0.9892608445349089,
+      "instances": 9
+    }
+  },
+  "by_dataset": {
+    "CIC-IDS-2017": {
+      "schema": "CIC-IDS-2017",
+      "n_files": 8,
+      "n_rows_read": 2830743,
+      "n_rows_scored": 2827876,
+      "n_rows_dropped_non_finite": 2867,
+      "schema_features_present": 78,
+      "schema_features_absent": [
+        "Protocol"
+      ],
+      "full_check_valid_rate": 0.9870860674230412,
+      "family_pass_rates": {
+        "non_negativity": {
+          "pass_rate": 0.998965654788258,
+          "instances": 75
+        },
+        "bounded_range": {
+          "pass_rate": 1.0,
+          "instances": 4
+        },
+        "discrete": {
+          "pass_rate": 1.0,
+          "instances": 18
+        },
+        "duplicate_equality": {
+          "pass_rate": 1.0,
+          "instances": 1
+        },
+        "cooccurrence_all_or_nothing": {
+          "pass_rate": 1.0,
+          "instances": 2
+        },
+        "cooccurrence_implication": {
+          "pass_rate": 1.0,
+          "instances": 2
+        },
+        "hierarchical_order": {
+          "pass_rate": 1.0,
+          "instances": 8
+        },
+        "std_le_range": {
+          "pass_rate": 0.9987966233314332,
+          "instances": 7
+        },
+        "cross_feature_arithmetic": {
+          "pass_rate": 0.9892608445349089,
+          "instances": 9
+        }
+      }
+    },
+    "CSE-CIC-IDS2018": {
+      "schema": "CSE-CIC-IDS2018",
+      "n_files": 10,
+      "n_rows_read": 16233002,
+      "n_rows_scored": 16137183,
+      "n_rows_dropped_non_finite": 95819,
+      "schema_features_present": 78,
+      "schema_features_absent": [],
+      "full_check_valid_rate": 0.9997490268282885,
+      "family_pass_rates": {
+        "non_negativity": {
+          "pass_rate": 0.9999990704697344,
+          "instances": 74
+        },
+        "bounded_range": {
+          "pass_rate": 1.0,
+          "instances": 4
+        },
+        "discrete": {
+          "pass_rate": 1.0,
+          "instances": 19
+        },
+        "tcp_only_zeroing": {
+          "pass_rate": 1.0,
+          "instances": 12
+        },
+        "cooccurrence_all_or_nothing": {
+          "pass_rate": 1.0,
+          "instances": 2
+        },
+        "cooccurrence_implication": {
+          "pass_rate": 1.0,
+          "instances": 2
+        },
+        "hierarchical_order": {
+          "pass_rate": 1.0,
+          "instances": 8
+        },
+        "std_le_range": {
+          "pass_rate": 0.9998065957360711,
+          "instances": 5
+        },
+        "cross_feature_arithmetic": {
+          "pass_rate": 0.9999424930609017,
+          "instances": 9
+        }
+      }
+    }
+  }
+}

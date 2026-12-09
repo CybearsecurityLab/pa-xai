@@ -1,0 +1,41 @@
+{
+  "cic-ids-2017": {
+    "impossible_union_cols": 12,
+    "fallback_leak_before": 1.0,
+    "fallback_leak_after": 0.0,
+    "ig_completeness_preservation": 0.0,
+    "ig_abs_max_delta": 0.00012431861250661314,
+    "timings_ms_per_sample": {
+      "IG": 4.25203800201416,
+      "DeepLIFT": 3.5801315307617188,
+      "GradInput": 0.03947734832763672
+    },
+    "pass": true
+  },
+  "cse-cic-ids2018": {
+    "impossible_union_cols": 12,
+    "fallback_leak_before": 1.0,
+    "fallback_leak_after": 0.0,
+    "ig_completeness_preservation": 0.0,
+    "ig_abs_max_delta": 0.0004143044352531433,
+    "timings_ms_per_sample": {
+      "IG": 4.248852729797363,
+      "DeepLIFT": 3.4766340255737305,
+      "GradInput": 0.03722190856933594
+    },
+    "pass": true
+  },
+  "unsw-nb15": {
+    "impossible_union_cols": 14,
+    "fallback_leak_before": 0.6666666865348816,
+    "fallback_leak_after": 0.0,
+    "ig_completeness_preservation": 0.0,
+    "ig_abs_max_delta": 0.3707451944464992,
+    "timings_ms_per_sample": {
+      "IG": 4.259185791015625,
+      "DeepLIFT": 3.5307836532592773,
+      "GradInput": 0.035724639892578125
+    },
+    "pass": true
+  }
+}

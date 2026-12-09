@@ -1,0 +1,30 @@
+{
+  "dataset": "cse-cic-ids2018",
+  "attack": "DDoS attack-LOIC-UDP",
+  "k": 15,
+  "n_flows": 346,
+  "expert_features": [
+    "Dst Port",
+    "Flow Duration",
+    "Tot Fwd Pkts",
+    "Flow Byts/s",
+    "Flow Pkts/s",
+    "Fwd Pkt Len Mean"
+  ],
+  "results": [
+    {
+      "method": "IG",
+      "n": 346,
+      "rra_std": 0.32514450867052025,
+      "rra_masked": 0.32514450867052025,
+      "rra_pa": 0.6666666666666667
+    },
+    {
+      "method": "DeepLIFT",
+      "n": 346,
+      "rra_std": 0.33236994219653176,
+      "rra_masked": 0.33236994219653176,
+      "rra_pa": 0.6666666666666667
+    }
+  ]
+}

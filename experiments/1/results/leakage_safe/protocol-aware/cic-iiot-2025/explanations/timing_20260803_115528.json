@@ -1,0 +1,42 @@
+{
+  "DNN_SHAP": {
+    "time_per_sample_ms": 59.69414792060852,
+    "total_time_s": 298.4707396030426,
+    "summary_plot_time_s": 1.837867259979248
+  },
+  "DNN_LIME": {
+    "time_per_sample_ms": 15.780234575271605,
+    "total_time_s": 78.90117287635803,
+    "summary_plot_time_s": 1.8238306045532227
+  },
+  "RF_SHAP": {
+    "time_per_sample_ms": 16.402630186080934,
+    "total_time_s": 82.01315093040466,
+    "summary_plot_time_s": 2.0487749576568604
+  },
+  "RF_LIME": {
+    "time_per_sample_ms": 19.21162176132202,
+    "total_time_s": 96.05810880661011,
+    "summary_plot_time_s": 1.8360869884490967
+  },
+  "XGB_SHAP": {
+    "time_per_sample_ms": 146.7295605659485,
+    "total_time_s": 733.6478028297424,
+    "summary_plot_time_s": 1.8238227367401123
+  },
+  "XGB_LIME": {
+    "time_per_sample_ms": 15.929002141952513,
+    "total_time_s": 79.64501070976257,
+    "summary_plot_time_s": 1.8369157314300537
+  },
+  "DNN_IG": {
+    "time_per_sample_ms": 12.440709829330444,
+    "total_time_s": 62.20354914665222,
+    "summary_plot_time_s": 1.8156609535217285
+  },
+  "DNN_DeepLIFT": {
+    "time_per_sample_ms": 8.856902170181275,
+    "total_time_s": 44.28451085090637,
+    "summary_plot_time_s": 1.822352647781372
+  }
+}

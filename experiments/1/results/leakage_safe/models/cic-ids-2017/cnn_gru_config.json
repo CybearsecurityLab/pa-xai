@@ -1,0 +1,18 @@
+{
+  "input_channels": 1,
+  "cnn_filters": 64,
+  "cnn_kernel_size": 3,
+  "pool_kernel_size": 2,
+  "cnn_dropout": 0.5,
+  "gru_hidden_size": 75,
+  "gru_num_layers": 1,
+  "gru_dropout": 0.5,
+  "gru_input_size": 1,
+  "fc_hidden_size": 128,
+  "input_spatial_size": 11,
+  "seq_len": 121,
+  "learning_rate": 0.001,
+  "batch_size": 4096,
+  "epochs": 100,
+  "early_stopping_patience": 10
+}

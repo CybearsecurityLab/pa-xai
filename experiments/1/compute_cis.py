@@ -1093,6 +1093,20 @@ def item_rra_udp_expanded(args):
             note=("degenerate CI: PA ranks exactly 4/6 expert features top-15 on every "
                   "flow (per-flow sd=0)" if pa_pf.std() == 0 else None),
             macro=f"rraUdp{method}Pa")
+        mask_p = PERUNIT / f"rra_udp_perflow_{method}_masked.npy"
+        if mask_p.exists():
+            # The masking baseline is quoted beside these arms in the body; a literal
+            # there is how one sentence ended up mixing two runs' provenance.
+            try:
+                mk = np.load(mask_p).astype(float)
+                mlo, mhi = bootstrap_mean_ci(mk)
+                add(f"rra_udp_expanded.{method}.masked", estimate=float(mk.mean()),
+                    ci_low=mlo, ci_high=mhi,
+                    method="2000-resample bootstrap percentile 95% CI on per-flow "
+                           "RRA@15 (masking baseline)",
+                    n=int(mk.size), macro=f"rraUdp{method}Masked")
+            except (FileNotFoundError, ValueError):
+                pass
         diff = pa_pf - std_pf
         dlo, dhi = bootstrap_mean_ci(diff)
         try:
@@ -1363,10 +1377,18 @@ def item_paper_ranges(args):
     else:
         pending("range.limeStab", "no standard LIME summary rows")
 
+    # The attribution campaign now carries CNN-GRU and CNN-LSTM, which the paper does
+    # not report. Spanning over every cell in the artifact silently widened the SHAP
+    # range from 33.3% to 43.7% on a CNN cell; the span must cover only the reported
+    # classifiers.
+    OUT_OF_SCOPE = ("CNNGRU", "CNNLSTM")
+    # The SHAP-only span is quoted separately in the body; it was a literal, and it
+    # mis-rounded its own lower endpoint downward.
     for prefix, name, pct, inc in (("gradOverlap", "gradOverlap", True, ()),
                                    ("impMassStd", "impMassStd", True, ("LIME", "SHAP")),
+                                   ("impMassStd", "impMassStdShap", True, ("SHAP",)),
                                    ("epvStd", "epvStd", True, ())):
-        got = span(prefix, pct=pct, include=inc)
+        got = span(prefix, pct=pct, include=inc, exclude=OUT_OF_SCOPE)
         if got is None:
             pending(f"range.{name}", f"no {prefix} items to span")
             continue

@@ -1,0 +1,27 @@
+{
+  "cic-ids-2017": {
+    "lime_default_epv_mean": 0.00015,
+    "lime_default_epv_tier1": 0.00043999999999999996,
+    "n_anchors": 50
+  },
+  "cse-cic-ids2018": {
+    "lime_default_epv_mean": 6e-05,
+    "lime_default_epv_tier1": 0.00046,
+    "n_anchors": 50
+  },
+  "unsw-nb15": {
+    "lime_default_epv_mean": 0.00045,
+    "lime_default_epv_tier1": 0.0005,
+    "n_anchors": 50
+  },
+  "nsl-kdd": {
+    "lime_default_epv_mean": 0.0005,
+    "lime_default_epv_tier1": 0.0005,
+    "n_anchors": 50
+  },
+  "cic-iiot-2025": {
+    "lime_default_epv_mean": 0.00027,
+    "lime_default_epv_tier1": 0.00041,
+    "n_anchors": 50
+  }
+}

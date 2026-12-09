@@ -1,0 +1,25 @@
+{
+  "dataset": "unsw-nb15",
+  "populations": {
+    "test flows": {
+      "valid_rate": 1.0,
+      "n_available": 61234
+    },
+    "training matrix (as used)": {
+      "valid_rate": 0.98555,
+      "n_available": 231196
+    },
+    "gradient reference, as selected": {
+      "valid_rate": 1.0,
+      "n_available": 2000
+    },
+    "gradient reference, after hardening": {
+      "valid_rate": 1.0,
+      "n_available": 2000
+    }
+  },
+  "verdicts": {
+    "oversampling": "not testable here",
+    "hardening": "hardening is not the cause; the selected flows already score this way"
+  }
+}

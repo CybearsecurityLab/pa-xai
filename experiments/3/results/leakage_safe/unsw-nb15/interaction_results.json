@@ -1,0 +1,426 @@
+{
+  "top_interactions": {
+    "RF": [
+      {
+        "feature_a": "Bwd Packets/s",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 37,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.004194457083940506
+      },
+      {
+        "feature_a": "Fwd IAT Mean",
+        "feature_b": "FWD Init Win Bytes",
+        "feature_a_idx": 21,
+        "feature_b_idx": 65,
+        "interaction_strength": 0.004028599709272385
+      },
+      {
+        "feature_a": "FWD Init Win Bytes",
+        "feature_b": "Bwd Init Win Bytes",
+        "feature_a_idx": 65,
+        "feature_b_idx": 66,
+        "interaction_strength": 0.003869011765345931
+      },
+      {
+        "feature_a": "Flow IAT Std",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 17,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.002971931826323271
+      },
+      {
+        "feature_a": "Down/Up Ratio",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 51,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.002792207058519125
+      },
+      {
+        "feature_a": "Bwd Packets/s",
+        "feature_b": "FWD Init Win Bytes",
+        "feature_a_idx": 37,
+        "feature_b_idx": 65,
+        "interaction_strength": 0.00243682274594903
+      },
+      {
+        "feature_a": "Bwd Packets/s",
+        "feature_b": "Bwd Init Win Bytes",
+        "feature_a_idx": 37,
+        "feature_b_idx": 66,
+        "interaction_strength": 0.002188214333727956
+      },
+      {
+        "feature_a": "Flow IAT Max",
+        "feature_b": "Bwd Init Win Bytes",
+        "feature_a_idx": 18,
+        "feature_b_idx": 66,
+        "interaction_strength": 0.00216469238512218
+      },
+      {
+        "feature_a": "Bwd Packets/s",
+        "feature_b": "PSH Flag Count",
+        "feature_a_idx": 37,
+        "feature_b_idx": 46,
+        "interaction_strength": 0.002066716318950057
+      },
+      {
+        "feature_a": "Down/Up Ratio",
+        "feature_b": "FWD Init Win Bytes",
+        "feature_a_idx": 51,
+        "feature_b_idx": 65,
+        "interaction_strength": 0.0018294287147000432
+      },
+      {
+        "feature_a": "FWD Init Win Bytes",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 65,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.0017325954977422953
+      },
+      {
+        "feature_a": "Bwd Init Win Bytes",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 66,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.0017296363366767764
+      },
+      {
+        "feature_a": "Flow Packets/s",
+        "feature_b": "Bwd Init Win Bytes",
+        "feature_a_idx": 15,
+        "feature_b_idx": 66,
+        "interaction_strength": 0.001706621958874166
+      },
+      {
+        "feature_a": "PSH Flag Count",
+        "feature_b": "FWD Init Win Bytes",
+        "feature_a_idx": 46,
+        "feature_b_idx": 65,
+        "interaction_strength": 0.0015475497348234057
+      },
+      {
+        "feature_a": "Total Length of Bwd Packet",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 5,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.0015302449464797974
+      },
+      {
+        "feature_a": "PSH Flag Count",
+        "feature_b": "Bwd Init Win Bytes",
+        "feature_a_idx": 46,
+        "feature_b_idx": 66,
+        "interaction_strength": 0.0014896932989358902
+      },
+      {
+        "feature_a": "Total Length of Bwd Packet",
+        "feature_b": "FWD Init Win Bytes",
+        "feature_a_idx": 5,
+        "feature_b_idx": 65,
+        "interaction_strength": 0.0014872074825689197
+      },
+      {
+        "feature_a": "Flow IAT Max",
+        "feature_b": "FWD Init Win Bytes",
+        "feature_a_idx": 18,
+        "feature_b_idx": 65,
+        "interaction_strength": 0.0014365117531269789
+      },
+      {
+        "feature_a": "Flow IAT Max",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 18,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.0014281983021646738
+      },
+      {
+        "feature_a": "ACK Flag Count",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 47,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.0014269824605435133
+      }
+    ],
+    "DNN": [
+      {
+        "feature_a": "PSH Flag Count",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 46,
+        "feature_b_idx": 68,
+        "interaction_strength": 1.3936958312988281
+      },
+      {
+        "feature_a": "Protocol",
+        "feature_b": "Bwd Packet Length Std",
+        "feature_a_idx": 0,
+        "feature_b_idx": 13,
+        "interaction_strength": 0.886118471622467
+      },
+      {
+        "feature_a": "FWD Init Win Bytes",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 65,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.8738660216331482
+      },
+      {
+        "feature_a": "Bwd Packet Length Max",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 10,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.8450165390968323
+      },
+      {
+        "feature_a": "Bwd Packet Length Max",
+        "feature_b": "Bwd Packet Length Std",
+        "feature_a_idx": 10,
+        "feature_b_idx": 13,
+        "interaction_strength": 0.8047877550125122
+      },
+      {
+        "feature_a": "Protocol",
+        "feature_b": "Bwd Packet Length Max",
+        "feature_a_idx": 0,
+        "feature_b_idx": 10,
+        "interaction_strength": 0.7477619647979736
+      },
+      {
+        "feature_a": "Bwd Packets/s",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 37,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.7094538807868958
+      },
+      {
+        "feature_a": "Protocol",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 0,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.6384940147399902
+      },
+      {
+        "feature_a": "Bwd Packet Length Max",
+        "feature_b": "PSH Flag Count",
+        "feature_a_idx": 10,
+        "feature_b_idx": 46,
+        "interaction_strength": 0.6378927230834961
+      },
+      {
+        "feature_a": "Protocol",
+        "feature_b": "Packet Length Max",
+        "feature_a_idx": 0,
+        "feature_b_idx": 39,
+        "interaction_strength": 0.6224867701530457
+      },
+      {
+        "feature_a": "Protocol",
+        "feature_b": "FIN Flag Count",
+        "feature_a_idx": 0,
+        "feature_b_idx": 43,
+        "interaction_strength": 0.5906621813774109
+      },
+      {
+        "feature_a": "Bwd Init Win Bytes",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 66,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.5722511410713196
+      },
+      {
+        "feature_a": "Protocol",
+        "feature_b": "Packet Length Variance",
+        "feature_a_idx": 0,
+        "feature_b_idx": 42,
+        "interaction_strength": 0.544861376285553
+      },
+      {
+        "feature_a": "FIN Flag Count",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 43,
+        "feature_b_idx": 68,
+        "interaction_strength": 0.5407835841178894
+      },
+      {
+        "feature_a": "Bwd Packet Length Max",
+        "feature_b": "Packet Length Variance",
+        "feature_a_idx": 10,
+        "feature_b_idx": 42,
+        "interaction_strength": 0.5381178259849548
+      },
+      {
+        "feature_a": "Bwd Packet Length Max",
+        "feature_b": "Packet Length Max",
+        "feature_a_idx": 10,
+        "feature_b_idx": 39,
+        "interaction_strength": 0.5294302105903625
+      },
+      {
+        "feature_a": "Bwd Packet Length Std",
+        "feature_b": "PSH Flag Count",
+        "feature_a_idx": 13,
+        "feature_b_idx": 46,
+        "interaction_strength": 0.4944988787174225
+      },
+      {
+        "feature_a": "Bwd Packet Length Std",
+        "feature_b": "Packet Length Variance",
+        "feature_a_idx": 13,
+        "feature_b_idx": 42,
+        "interaction_strength": 0.48665687441825867
+      },
+      {
+        "feature_a": "Bwd Packet Length Mean",
+        "feature_b": "PSH Flag Count",
+        "feature_a_idx": 12,
+        "feature_b_idx": 46,
+        "interaction_strength": 0.46692782640457153
+      },
+      {
+        "feature_a": "Packet Length Max",
+        "feature_b": "PSH Flag Count",
+        "feature_a_idx": 39,
+        "feature_b_idx": 46,
+        "interaction_strength": 0.45699307322502136
+      }
+    ]
+  },
+  "lime_comparison": {
+    "RF": {
+      "main_effect_correlation": 0.39239557298431965,
+      "main_effect_correlation_p": 0.00041614820636665296,
+      "interaction_to_main_ratio": 1.4780690670013428,
+      "total_interaction_strength": 0.7388595342636108,
+      "features_underweighted_by_lime": [
+        {
+          "feature": "ACK Flag Count",
+          "lime_rank": 63,
+          "interaction_rank": 15,
+          "rank_gain": 48
+        },
+        {
+          "feature": "Total Fwd Packet",
+          "lime_rank": 75,
+          "interaction_rank": 30,
+          "rank_gain": 45
+        },
+        {
+          "feature": "Total Bwd packets",
+          "lime_rank": 74,
+          "interaction_rank": 32,
+          "rank_gain": 42
+        },
+        {
+          "feature": "Fwd Header Length",
+          "lime_rank": 55,
+          "interaction_rank": 13,
+          "rank_gain": 42
+        },
+        {
+          "feature": "Average Packet Size",
+          "lime_rank": 69,
+          "interaction_rank": 27,
+          "rank_gain": 42
+        },
+        {
+          "feature": "Bwd IAT Max",
+          "lime_rank": 71,
+          "interaction_rank": 36,
+          "rank_gain": 35
+        },
+        {
+          "feature": "Packet Length Variance",
+          "lime_rank": 54,
+          "interaction_rank": 20,
+          "rank_gain": 34
+        },
+        {
+          "feature": "Bwd IAT Total",
+          "lime_rank": 72,
+          "interaction_rank": 42,
+          "rank_gain": 30
+        },
+        {
+          "feature": "Packet Length Max",
+          "lime_rank": 39,
+          "interaction_rank": 9,
+          "rank_gain": 30
+        },
+        {
+          "feature": "Packet Length Mean",
+          "lime_rank": 51,
+          "interaction_rank": 21,
+          "rank_gain": 30
+        }
+      ]
+    },
+    "DNN": {
+      "main_effect_correlation": 0.4609984539993481,
+      "main_effect_correlation_p": 2.4511559542321822e-05,
+      "interaction_to_main_ratio": 1.3090964555740356,
+      "total_interaction_strength": 91.00393676757812,
+      "features_underweighted_by_lime": [
+        {
+          "feature": "Protocol",
+          "lime_rank": 76,
+          "interaction_rank": 1,
+          "rank_gain": 75
+        },
+        {
+          "feature": "Bwd Packet Length Min",
+          "lime_rank": 75,
+          "interaction_rank": 24,
+          "rank_gain": 51
+        },
+        {
+          "feature": "Bwd Init Win Bytes",
+          "lime_rank": 56,
+          "interaction_rank": 15,
+          "rank_gain": 41
+        },
+        {
+          "feature": "Average Packet Size",
+          "lime_rank": 57,
+          "interaction_rank": 18,
+          "rank_gain": 39
+        },
+        {
+          "feature": "Bwd IAT Total",
+          "lime_rank": 61,
+          "interaction_rank": 26,
+          "rank_gain": 35
+        },
+        {
+          "feature": "Bwd Packet/Bulk Avg",
+          "lime_rank": 64,
+          "interaction_rank": 29,
+          "rank_gain": 35
+        },
+        {
+          "feature": "Fwd Packet Length Min",
+          "lime_rank": 52,
+          "interaction_rank": 21,
+          "rank_gain": 31
+        },
+        {
+          "feature": "Packet Length Min",
+          "lime_rank": 55,
+          "interaction_rank": 25,
+          "rank_gain": 30
+        },
+        {
+          "feature": "Packet Length Max",
+          "lime_rank": 36,
+          "interaction_rank": 7,
+          "rank_gain": 29
+        },
+        {
+          "feature": "Flow Packets/s",
+          "lime_rank": 60,
+          "interaction_rank": 35,
+          "rank_gain": 25
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+#!/bin/bash
+# =====================================================================
+# Exp 4 — Latency comparability (B3): re-run the STANDARD (non-PA) tree
+# explainers under the current optimized code so Table 1's Std and PA columns
+# are measured on identical hardware / batch sizes / seeds.
+#
+# Standard XAI path (`--xai-mode n`) for RF + XGB (SHAP + LIME), CPU-bound, so
+# routed to the `batch` queue and pinned to an AMD EPYC 7F72 (48c) node -- the
+# SAME node class the PA tree runs used, so the PA/Std ratio isolates the method,
+# not the machine. Writes to results/normal/ (PA lives in results/protocol-aware/).
+#
+# Submit pinned to a verified-free 7F72 host:
+#   qsub -v DATASET=nsl-kdd -l select=1:ncpus=36:mem=128gb:host=n031 \
+#        experiments/1/jobs/exp4_std_tree.pbs
+# Or all datasets on one node (omit DATASET). See submit_exp4_std_tree.sh.
+# =====================================================================
+#PBS -N exp4_std_tree
+#PBS -q batch
+#PBS -l select=1:ncpus=36:mem=128gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+
+set -euo pipefail
+cd "$PBS_O_WORKDIR"
+echo "Host: $(hostname)  CPUs: $(nproc)  NCPUS(alloc)=${NCPUS:-?}  DATASET=${DATASET:-ALL}"
+
+uv sync --frozen
+uv run --no-sync python -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
+
+DS_ARG="${DATASET:+--datasets $DATASET}"
+echo "=== Exp4 STANDARD tree explain (rf,xgb)  (${DATASET:-all datasets}) ==="
+# --xai-mode n  == standard (un-PA) explainers, same optimized codebase.
+uv run --no-sync python experiments/1/main.py \
+    --xai-mode n --phase all --models rf xgb $DS_ARG
+
+echo "DONE"

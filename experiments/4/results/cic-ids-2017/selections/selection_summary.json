@@ -3,7 +3,7 @@
     "method_name": "Chi-Squared",
     "n_original": 79,
     "n_selected": 15,
-    "selection_time_s": 1.1586737632751465,
+    "selection_time_s": 0.9196512699127197,
     "selected_features": [
       "Flow Duration",
       "Bwd Packet Length Max",
@@ -26,30 +26,30 @@
     "method_name": "PCA",
     "n_original": 79,
     "n_selected": 15,
-    "selection_time_s": 103.97529149055481,
+    "selection_time_s": 0.5443065166473389,
     "selected_features": [
       "Destination Port",
       "Protocol",
       "Flow Duration",
-      "Flow IAT Max",
       "Fwd IAT Total",
-      "Fwd IAT Max",
       "Bwd IAT Total",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
       "Fwd PSH Flags",
-      "Packet Length Std",
       "FIN Flag Count",
       "SYN Flag Count",
       "PSH Flag Count",
       "ACK Flag Count",
       "URG Flag Count",
-      "Init_Win_bytes_forward"
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward"
     ]
   },
   {
     "method_name": "Spearman",
     "n_original": 79,
     "n_selected": 15,
-    "selection_time_s": 117.41681790351868,
+    "selection_time_s": 127.57818007469177,
     "selected_features": [
       "Protocol",
       "Bwd Packet Length Std",
@@ -72,7 +72,7 @@
     "method_name": "InfoGain",
     "n_original": 79,
     "n_selected": 15,
-    "selection_time_s": 4.251520395278931,
+    "selection_time_s": 5.04025673866272,
     "selected_features": [
       "Total Length of Fwd Packets",
       "Total Length of Bwd Packets",
@@ -94,11 +94,10 @@
   {
     "method_name": "SHAP-DNN",
     "n_original": 79,
-    "n_selected": 7,
-    "selection_time_s": 460.60371708869934,
+    "n_selected": 6,
+    "selection_time_s": 466.8322093486786,
     "selected_features": [
       "Destination Port",
-      "Protocol",
       "Bwd IAT Total",
       "PSH Flag Count",
       "ACK Flag Count",
@@ -109,47 +108,50 @@
   {
     "method_name": "LIME-DNN",
     "n_original": 79,
-    "n_selected": 13,
-    "selection_time_s": 407.39633297920227,
+    "n_selected": 14,
+    "selection_time_s": 288.2426640987396,
     "selected_features": [
       "Destination Port",
-      "Protocol",
-      "Fwd IAT Std",
-      "Fwd IAT Max",
-      "Bwd IAT Mean",
+      "Flow IAT Std",
+      "Fwd IAT Min",
+      "Fwd PSH Flags",
       "FIN Flag Count",
       "SYN Flag Count",
       "RST Flag Count",
-      "PSH Flag Count",
       "ACK Flag Count",
-      "ECE Flag Count",
+      "URG Flag Count",
+      "Avg Fwd Segment Size",
       "Fwd Header Length.1",
-      "Init_Win_bytes_backward"
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "Idle Mean"
     ]
   },
   {
     "method_name": "IG-DNN",
     "n_original": 79,
-    "n_selected": 10,
-    "selection_time_s": 14.726410627365112,
+    "n_selected": 12,
+    "selection_time_s": 12.394332647323608,
     "selected_features": [
       "Destination Port",
-      "Bwd IAT Total",
+      "Protocol",
+      "Bwd Packet Length Min",
       "Fwd Header Length",
       "Bwd Header Length",
+      "Packet Length Mean",
       "Packet Length Std",
       "PSH Flag Count",
       "ACK Flag Count",
+      "Down/Up Ratio",
       "Fwd Header Length.1",
-      "Init_Win_bytes_forward",
-      "min_seg_size_forward"
+      "Init_Win_bytes_forward"
     ]
   },
   {
     "method_name": "DeepLIFT-DNN",
     "n_original": 79,
-    "n_selected": 15,
-    "selection_time_s": 9.067829847335815,
+    "n_selected": 14,
+    "selection_time_s": 8.053121328353882,
     "selected_features": [
       "Destination Port",
       "Protocol",
@@ -164,15 +166,52 @@
       "Down/Up Ratio",
       "Fwd Header Length.1",
       "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward"
+    ]
+  },
+  {
+    "method_name": "GradInput-DNN",
+    "n_original": 79,
+    "n_selected": 13,
+    "selection_time_s": 8.271559476852417,
+    "selected_features": [
+      "Destination Port",
+      "Flow Packets/s",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "Fwd Header Length.1",
+      "Init_Win_bytes_forward",
       "Init_Win_bytes_backward",
       "min_seg_size_forward"
+    ]
+  },
+  {
+    "method_name": "Occlusion-DNN",
+    "n_original": 79,
+    "n_selected": 9,
+    "selection_time_s": 10.46817135810852,
+    "selected_features": [
+      "Destination Port",
+      "Protocol",
+      "Packet Length Mean",
+      "FIN Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "Average Packet Size",
+      "Fwd Header Length.1",
+      "Init_Win_bytes_forward"
     ]
   },
   {
     "method_name": "SHAP-RF",
     "n_original": 79,
     "n_selected": 14,
-    "selection_time_s": 71.69406223297119,
+    "selection_time_s": 71.49106931686401,
     "selected_features": [
       "Destination Port",
       "Fwd Packet Length Max",
@@ -193,13 +232,11 @@
   {
     "method_name": "LIME-RF",
     "n_original": 79,
-    "n_selected": 16,
-    "selection_time_s": 534.0582249164581,
+    "n_selected": 14,
+    "selection_time_s": 391.6608507633209,
     "selected_features": [
       "Destination Port",
-      "Total Fwd Packets",
       "Fwd Packet Length Max",
-      "Fwd Packet Length Mean",
       "Bwd Packet Length Max",
       "Bwd Packet Length Mean",
       "Bwd Packet Length Std",
@@ -209,19 +246,35 @@
       "FIN Flag Count",
       "SYN Flag Count",
       "RST Flag Count",
-      "PSH Flag Count",
-      "ECE Flag Count",
-      "Avg Bwd Segment Size"
+      "Avg Bwd Segment Size",
+      "Subflow Fwd Bytes",
+      "Idle Std"
+    ]
+  },
+  {
+    "method_name": "Occlusion-RF",
+    "n_original": 79,
+    "n_selected": 9,
+    "selection_time_s": 14.610516786575317,
+    "selected_features": [
+      "Destination Port",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Mean",
+      "Bwd Packet Length Mean",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
+      "Subflow Fwd Bytes"
     ]
   },
   {
     "method_name": "PA-SHAP-DNN",
     "n_original": 79,
-    "n_selected": 9,
-    "selection_time_s": 1490.2595109939575,
+    "n_selected": 8,
+    "selection_time_s": 11.92275881767273,
     "selected_features": [
       "Destination Port",
-      "Protocol",
       "Fwd Packet Length Std",
       "Bwd IAT Total",
       "PSH Flag Count",
@@ -234,27 +287,45 @@
   {
     "method_name": "PA-LIME-DNN",
     "n_original": 79,
-    "n_selected": 11,
-    "selection_time_s": 906.2681615352631,
+    "n_selected": 12,
+    "selection_time_s": 10.386101484298706,
     "selected_features": [
+      "Destination Port",
       "Total Length of Fwd Packets",
       "Fwd Packet Length Max",
       "Fwd Packet Length Std",
       "Bwd Packet Length Max",
-      "Fwd IAT Mean",
-      "Fwd IAT Std",
-      "Bwd IAT Mean",
+      "Bwd Packet Length Mean",
+      "Min Packet Length",
       "Down/Up Ratio",
       "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
       "Subflow Fwd Bytes",
       "Active Std"
+    ]
+  },
+  {
+    "method_name": "PA-Occlusion-DNN",
+    "n_original": 79,
+    "n_selected": 9,
+    "selection_time_s": 920.898027420044,
+    "selected_features": [
+      "Destination Port",
+      "Fwd Packet Length Max",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "FIN Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "Init_Win_bytes_forward"
     ]
   },
   {
     "method_name": "PA-SHAP-RF",
     "n_original": 79,
     "n_selected": 12,
-    "selection_time_s": 856.8111357688904,
+    "selection_time_s": 10.542471885681152,
     "selected_features": [
       "Destination Port",
       "Total Length of Fwd Packets",
@@ -273,50 +344,87 @@
   {
     "method_name": "PA-LIME-RF",
     "n_original": 79,
-    "n_selected": 9,
-    "selection_time_s": 3967.8230793476105,
+    "n_selected": 16,
+    "selection_time_s": 8.893290281295776,
     "selected_features": [
-      "Destination Port",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
       "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
       "Bwd Packet Length Min",
       "Bwd Packet Length Mean",
       "Bwd Packet Length Std",
-      "Fwd IAT Std",
-      "Packet Length Std",
+      "Bwd IAT Std",
+      "Max Packet Length",
+      "Packet Length Mean",
       "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
+      "Subflow Fwd Bytes",
+      "Active Std",
+      "Active Max",
+      "Idle Std"
+    ]
+  },
+  {
+    "method_name": "PA-Occlusion-RF",
+    "n_original": 79,
+    "n_selected": 5,
+    "selection_time_s": 414.0089888572693,
+    "selected_features": [
+      "Destination Port",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Max Packet Length",
       "Avg Bwd Segment Size"
     ]
   },
   {
     "method_name": "PA-IG-DNN",
     "n_original": 79,
-    "n_selected": 8,
-    "selection_time_s": 237.83310055732727,
+    "n_selected": 5,
+    "selection_time_s": 12.755286455154419,
     "selected_features": [
-      "Fwd Packet Length Std",
-      "Bwd Packet Length Std",
-      "Flow IAT Max",
       "Bwd IAT Total",
-      "Bwd IAT Mean",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
       "Packet Length Mean",
-      "Packet Length Std",
       "Init_Win_bytes_forward"
     ]
   },
   {
     "method_name": "PA-DeepLIFT-DNN",
     "n_original": 79,
-    "n_selected": 8,
-    "selection_time_s": 73.72948741912842,
+    "n_selected": 9,
+    "selection_time_s": 11.501638889312744,
     "selected_features": [
       "Destination Port",
-      "Protocol",
-      "Flow Duration",
-      "Bwd Packet Length Std",
-      "Fwd IAT Std",
-      "Bwd IAT Mean",
+      "Flow IAT Std",
+      "Bwd Packets/s",
+      "FIN Flag Count",
       "PSH Flag Count",
-      "Init_Win_bytes_forward"
+      "ACK Flag Count",
+      "URG Flag Count",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward"
+    ]
+  },
+  {
+    "method_name": "PA-GradInput-DNN",
+    "n_original": 79,
+    "n_selected": 11,
+    "selection_time_s": 8.474864482879639,
+    "selected_features": [
+      "Destination Port",
+      "Bwd Packet Length Min",
+      "Fwd IAT Total",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "Down/Up Ratio",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward"
     ]
   }
 ]

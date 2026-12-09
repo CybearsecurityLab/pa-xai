@@ -1,0 +1,162 @@
+{
+  "dataset": "cse-cic-ids2018",
+  "attack": "DDoS attack-LOIC-UDP",
+  "k": 15,
+  "seed": 0,
+  "n_class": 346,
+  "n": 346,
+  "device": "cpu",
+  "expert_features": [
+    "Dst Port",
+    "Flow Duration",
+    "Tot Fwd Pkts",
+    "Flow Byts/s",
+    "Flow Pkts/s",
+    "Fwd Pkt Len Mean"
+  ],
+  "expert_idx": [
+    0,
+    2,
+    3,
+    9,
+    15,
+    16
+  ],
+  "tcp_only_indices": [
+    31,
+    32,
+    33,
+    34,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "results": {
+    "LIME": {
+      "n": 346,
+      "std": {
+        "mean": 0.24499036608863198,
+        "ci_low": 0.23795761078998076,
+        "ci_high": 0.2522182080924855,
+        "sd": 0.06692351703714679
+      },
+      "masked": {
+        "mean": 0.3134874759152215,
+        "ci_low": 0.3052023121387283,
+        "ci_high": 0.321871387283237,
+        "sd": 0.07772769607530043
+      },
+      "pa": {
+        "mean": 0.20077071290944123,
+        "ci_low": 0.1953757225433526,
+        "ci_high": 0.20578034682080926,
+        "sd": 0.04867595092181571
+      },
+      "pa_minus_std": {
+        "mean": -0.04421965317919074,
+        "ci_low": -0.05443400770712909,
+        "ci_high": -0.03487235067437381,
+        "wilcoxon_p": 4.0050474372746405e-16
+      }
+    },
+    "IG": {
+      "n": 346,
+      "std": {
+        "mean": 0.3420038535645472,
+        "ci_low": 0.33815028901734107,
+        "ci_high": 0.3463391136801542,
+        "sd": 0.039121272647874676
+      },
+      "masked": {
+        "mean": 0.3420038535645472,
+        "ci_low": 0.33815028901734107,
+        "ci_high": 0.3463391136801542,
+        "sd": 0.039121272647874676
+      },
+      "pa": {
+        "mean": 0.6459537572254336,
+        "ci_low": 0.6363198458574182,
+        "ci_high": 0.6546363198458575,
+        "sd": 0.08854424114546264
+      },
+      "pa_minus_std": {
+        "mean": 0.3039499036608863,
+        "ci_low": 0.29094412331406555,
+        "ci_high": 0.31600433526011557,
+        "wilcoxon_p": 3.7264858145494233e-65
+      }
+    },
+    "DeepLIFT": {
+      "n": 346,
+      "std": {
+        "mean": 0.3188824662813102,
+        "ci_low": 0.30973025048169556,
+        "ci_high": 0.32756502890173406,
+        "sd": 0.08751495143873421
+      },
+      "masked": {
+        "mean": 0.3188824662813102,
+        "ci_low": 0.30973025048169556,
+        "ci_high": 0.32756502890173406,
+        "sd": 0.08751495143873421
+      },
+      "pa": {
+        "mean": 0.655587668593449,
+        "ci_low": 0.6502890173410405,
+        "ci_high": 0.6604046242774566,
+        "sd": 0.04522041418980045
+      },
+      "pa_minus_std": {
+        "mean": 0.33670520231213874,
+        "ci_low": 0.3246628131021195,
+        "ci_high": 0.348759633911368,
+        "wilcoxon_p": 1.2795135167465583e-64
+      }
+    },
+    "SHAP": {
+      "n": 346,
+      "std": {
+        "mean": 0.33140655105973027,
+        "ci_low": 0.32947976878612717,
+        "ci_high": 0.3328516377649326,
+        "sd": 0.01781622544210687
+      },
+      "masked": {
+        "mean": 0.33188824662813105,
+        "ci_low": 0.32996146435452794,
+        "ci_high": 0.33333333333333337,
+        "sd": 0.01545184482884917
+      },
+      "pa": {
+        "mean": 0.33815028901734107,
+        "ci_low": 0.33526011560693647,
+        "ci_high": 0.34105250481695565,
+        "sd": 0.027921727834661732
+      },
+      "pa_minus_std": {
+        "mean": 0.006743737957610791,
+        "ci_low": 0.0033718689788053953,
+        "ci_high": 0.010115606936416187,
+        "wilcoxon_p": 0.00018292875660758036
+      }
+    }
+  },
+  "consistency_guard": {
+    "masking_is_noop": false,
+    "IG_std_mean": 0.3420038535645472,
+    "IG_pa_mean": 0.6459537572254336,
+    "IG_pa_modal_frac": 0.9393063583815029,
+    "IG_pa_in_band": true,
+    "DeepLIFT_std_mean": 0.3188824662813102,
+    "DeepLIFT_pa_mean": 0.655587668593449,
+    "DeepLIFT_pa_modal_frac": 0.9393063583815029,
+    "DeepLIFT_pa_in_band": true,
+    "overlap_note": "exp3 overlap files absent ([Errno 2] No such file or directory: '/home/resbears/Downloads/pa-xai/experiments/3/results/leakage_safe/cse-cic-ids2018/explanations/normal/explain_indices.npy'); aggregate guard used"
+  },
+  "non_iid_caveat": "346 flows from one DDoS session/capture; session metadata dropped in preprocessing so a clustered bootstrap is impossible. CIs describe within-sample variability."
+}

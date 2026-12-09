@@ -1,0 +1,17 @@
+{
+  "DNN_SHAP": {
+    "time_per_sample_ms": 44.95005650520325,
+    "total_time_s": 224.75028252601624,
+    "summary_plot_time_s": 2.589341878890991
+  },
+  "DNN_IG": {
+    "time_per_sample_ms": 1.0275335311889648,
+    "total_time_s": 5.137667655944824,
+    "summary_plot_time_s": 2.5114238262176514
+  },
+  "DNN_DeepLIFT": {
+    "time_per_sample_ms": 0.042055940628051756,
+    "total_time_s": 0.2102797031402588,
+    "summary_plot_time_s": 2.4963831901550293
+  }
+}

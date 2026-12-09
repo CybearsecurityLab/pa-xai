@@ -1,0 +1,77 @@
+{
+  "DNN_SHAP": {
+    "time_per_sample_ms": 85.05915360450744,
+    "total_time_s": 425.29576802253723,
+    "summary_plot_time_s": 1.809408187866211
+  },
+  "DNN_LIME": {
+    "time_per_sample_ms": 38.58259520530701,
+    "total_time_s": 192.91297602653503,
+    "summary_plot_time_s": 1.7646539211273193
+  },
+  "DNN_CHILLI": {
+    "time_per_sample_ms": 50.494400930404666,
+    "total_time_s": 252.47200465202332,
+    "summary_plot_time_s": 1.7749593257904053
+  },
+  "DNN_IG": {
+    "time_per_sample_ms": 2.8621803283691407,
+    "total_time_s": 14.310901641845703,
+    "summary_plot_time_s": 1.7601680755615234
+  },
+  "DNN_DeepLIFT": {
+    "time_per_sample_ms": 0.027916336059570314,
+    "total_time_s": 0.13958168029785156,
+    "summary_plot_time_s": 1.755300521850586
+  },
+  "DNN_GradInput": {
+    "time_per_sample_ms": 0.0007802963256835938,
+    "total_time_s": 0.0039014816284179688,
+    "summary_plot_time_s": 1.7644541263580322
+  },
+  "DNN_Occlusion": {
+    "time_per_sample_ms": 0.018242502212524415,
+    "total_time_s": 0.09121251106262207,
+    "summary_plot_time_s": 1.7801532745361328
+  },
+  "RF_SHAP": {
+    "time_per_sample_ms": 15.930142116546632,
+    "total_time_s": 79.65071058273315,
+    "summary_plot_time_s": 1.9938781261444092
+  },
+  "RF_LIME": {
+    "time_per_sample_ms": 56.20348482131958,
+    "total_time_s": 281.0174241065979,
+    "summary_plot_time_s": 1.7571611404418945
+  },
+  "RF_CHILLI": {
+    "time_per_sample_ms": 54.96155128479003,
+    "total_time_s": 274.8077564239502,
+    "summary_plot_time_s": 1.7812309265136719
+  },
+  "RF_Occlusion": {
+    "time_per_sample_ms": 0.7644084930419922,
+    "total_time_s": 3.822042465209961,
+    "summary_plot_time_s": 1.7986834049224854
+  },
+  "XGB_SHAP": {
+    "time_per_sample_ms": 0.0845749855041504,
+    "total_time_s": 0.42287492752075195,
+    "summary_plot_time_s": 1.770195722579956
+  },
+  "XGB_LIME": {
+    "time_per_sample_ms": 107.28396844863892,
+    "total_time_s": 536.4198422431946,
+    "summary_plot_time_s": 1.761411428451538
+  },
+  "XGB_CHILLI": {
+    "time_per_sample_ms": 48.152827501297,
+    "total_time_s": 240.76413750648499,
+    "summary_plot_time_s": 1.7914237976074219
+  },
+  "XGB_Occlusion": {
+    "time_per_sample_ms": 0.1517512321472168,
+    "total_time_s": 0.758756160736084,
+    "summary_plot_time_s": 1.7789483070373535
+  }
+}

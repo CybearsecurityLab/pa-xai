@@ -1,0 +1,38 @@
+{
+  "cse-cic-ids2018": {
+    "train": {
+      "dnn": {
+        "accuracy": 0.9662045530561577,
+        "f1_weighted": 0.9723129354430283,
+        "auc_roc": 0.9747520757206639,
+        "train_time_seconds": 575.0230746269226
+      },
+      "rf": {
+        "accuracy": 0.972589000287619,
+        "f1_weighted": 0.9754441269846147,
+        "auc_roc": 0.9804332351878338,
+        "train_time_seconds": 549.4697630405426
+      },
+      "xgb": {
+        "accuracy": 0.934038079364618,
+        "f1_weighted": 0.9556289657236243,
+        "auc_roc": 0.9866070348231504,
+        "train_time_seconds": 67.42350244522095
+      },
+      "cnn_lstm": {
+        "accuracy": 0.9683107222012787,
+        "f1_weighted": 0.9734459831604927,
+        "auc_roc": 0.9810219005047596,
+        "train_time_seconds": 4914.655478715897,
+        "grid_size": 11
+      },
+      "cnn_gru": {
+        "accuracy": 0.974726404072997,
+        "f1_weighted": 0.977099902843946,
+        "auc_roc": 0.977102436641689,
+        "train_time_seconds": 2137.7209146022797,
+        "grid_size": 11
+      }
+    }
+  }
+}

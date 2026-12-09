@@ -1,0 +1,14 @@
+/home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/deps/pyo3_build_config-bf5c657d7bf4c585.d: /home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/lib.rs /home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/errors.rs /home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/impl_.rs /home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/build/pyo3-build-config-3da3661a74ad5885/out/pyo3-build-config-file.txt /home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/build/pyo3-build-config-3da3661a74ad5885/out/pyo3-build-config.txt
+
+/home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/deps/libpyo3_build_config-bf5c657d7bf4c585.rlib: /home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/lib.rs /home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/errors.rs /home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/impl_.rs /home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/build/pyo3-build-config-3da3661a74ad5885/out/pyo3-build-config-file.txt /home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/build/pyo3-build-config-3da3661a74ad5885/out/pyo3-build-config.txt
+
+/home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/deps/libpyo3_build_config-bf5c657d7bf4c585.rmeta: /home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/lib.rs /home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/errors.rs /home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/impl_.rs /home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/build/pyo3-build-config-3da3661a74ad5885/out/pyo3-build-config-file.txt /home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/build/pyo3-build-config-3da3661a74ad5885/out/pyo3-build-config.txt
+
+/home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/lib.rs:
+/home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/errors.rs:
+/home/resbears/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/pyo3-build-config-0.23.5/src/impl_.rs:
+/home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/build/pyo3-build-config-3da3661a74ad5885/out/pyo3-build-config-file.txt:
+/home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/build/pyo3-build-config-3da3661a74ad5885/out/pyo3-build-config.txt:
+
+# env-dep:CARGO_PKG_VERSION=0.23.5
+# env-dep:OUT_DIR=/home/resbears/Downloads/pa-xai/rust/pa_xai_rs/target/release/build/pyo3-build-config-3da3661a74ad5885/out

@@ -1,0 +1,35 @@
+[
+  {
+    "dataset": "cic-ids-2017",
+    "n_udp": 1779,
+    "udp_frac": 0.3558,
+    "impmass_std": 0.6625191871522226,
+    "impmass_masked": 0.0,
+    "impmass_pa": 0.0,
+    "faith_std": -0.03620158501835609,
+    "faith_masked": -0.02211178617599393,
+    "faith_pa": -0.08729902941437949
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "n_udp": 1401,
+    "udp_frac": 0.2802,
+    "impmass_std": 0.594640552786185,
+    "impmass_masked": 0.0,
+    "impmass_pa": 0.0,
+    "faith_std": -0.021025515086624674,
+    "faith_masked": -0.18689612287794446,
+    "faith_pa": -0.1671749196298458
+  },
+  {
+    "dataset": "unsw-nb15",
+    "n_udp": 695,
+    "udp_frac": 0.139,
+    "impmass_std": 0.2332128051300259,
+    "impmass_masked": 0.0,
+    "impmass_pa": 0.0,
+    "faith_std": -0.03676417449047289,
+    "faith_masked": -0.028780784033574643,
+    "faith_pa": 0.06472759327492711
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "explainer_a": "RF_LIME",
+  "explainer_b": "RF_SHAP",
+  "spearman_mean": 0.08422349791171768,
+  "spearman_std": 0.11256643634102617,
+  "kendall_mean": 0.06738905601194775,
+  "kendall_std": 0.09055748571875989,
+  "top_k_intersection": {
+    "5": 0.20772200772200772,
+    "10": 0.22972972972972974
+  },
+  "wilcoxon_statistic": 3681.0,
+  "wilcoxon_p_value": 0.9803957674218763,
+  "wilcoxon_reject_h0": false
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "dataset": "cic-ids-2017",
+    "n_udp": 1779,
+    "epv_std": 0.0,
+    "epv_validbase": 0.20026666666666665,
+    "epv_pa": 1.0,
+    "impmass_std_udp": 0.0,
+    "impmass_validbase_udp": 0.0,
+    "impmass_pa_udp": 0.0
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "n_udp": 1401,
+    "epv_std": 0.0,
+    "epv_validbase": 0.24840000000000004,
+    "epv_pa": 1.0,
+    "impmass_std_udp": 0.0,
+    "impmass_validbase_udp": 0.0,
+    "impmass_pa_udp": 0.0
+  },
+  {
+    "dataset": "unsw-nb15",
+    "n_udp": 695,
+    "epv_std": 0.0007999999999999999,
+    "epv_validbase": 0.056666666666666664,
+    "epv_pa": 1.0,
+    "impmass_std_udp": 0.0,
+    "impmass_validbase_udp": 0.0,
+    "impmass_pa_udp": 0.0
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "dataset": "unsw-nb15",
+  "model": "dnn",
+  "n_flows": 50,
+  "n_features": 77,
+  "n_discrete": 18,
+  "topk": 15,
+  "reference_n_steps": 2000,
+  "abs_fdiff_mean": 0.9575651829761875,
+  "abs_fdiff_max": 0.9999441664056459,
+  "config_ig_n_steps": 50,
+  "per_n_steps": {
+    "50": {
+      "delta_abs_max": 0.3832056646460842,
+      "delta_abs_mean": 0.09485750925799948,
+      "rel_delta_max": 0.3832271152463695,
+      "rel_delta_mean": 0.09950210366838501,
+      "spearman_vs_conv_mean": 0.9613905723067474,
+      "spearman_vs_conv_min": 0.8093831744156611,
+      "top15_jaccard_vs_conv_mean": 0.9577941176470588,
+      "top15_jaccard_vs_conv_min": 0.7647058823529411
+    },
+    "100": {
+      "delta_abs_max": 0.17145090054327738,
+      "delta_abs_mean": 0.04197317180398386,
+      "rel_delta_max": 0.1714604978041621,
+      "rel_delta_mean": 0.04390198436664749,
+      "spearman_vs_conv_mean": 0.9871247054580252,
+      "spearman_vs_conv_min": 0.9503989045842589,
+      "top15_jaccard_vs_conv_mean": 0.9727941176470588,
+      "top15_jaccard_vs_conv_min": 0.7647058823529411
+    },
+    "200": {
+      "delta_abs_max": 0.04994456719214213,
+      "delta_abs_mean": 0.01672892106245854,
+      "rel_delta_max": 0.04994736272390762,
+      "rel_delta_mean": 0.017589086452393016,
+      "spearman_vs_conv_mean": 0.9938310681222765,
+      "spearman_vs_conv_min": 0.9537801623562616,
+      "top15_jaccard_vs_conv_mean": 0.9875,
+      "top15_jaccard_vs_conv_min": 0.875
+    },
+    "500": {
+      "delta_abs_max": 0.022813749801571248,
+      "delta_abs_mean": 0.0076234047870093495,
+      "rel_delta_max": 0.02281502639960713,
+      "rel_delta_mean": 0.007762002996297175,
+      "spearman_vs_conv_mean": 0.998459862189434,
+      "spearman_vs_conv_min": 0.9640441542470647,
+      "top15_jaccard_vs_conv_mean": 0.9925,
+      "top15_jaccard_vs_conv_min": 0.875
+    },
+    "1000": {
+      "delta_abs_max": 0.013314890373294475,
+      "delta_abs_mean": 0.004261868026223965,
+      "rel_delta_max": 0.013315635627551043,
+      "rel_delta_mean": 0.004304756957857342,
+      "spearman_vs_conv_mean": 0.9979462780014613,
+      "spearman_vs_conv_min": 0.9641027142564343,
+      "top15_jaccard_vs_conv_mean": 0.995,
+      "top15_jaccard_vs_conv_min": 0.875
+    },
+    "2000": {
+      "delta_abs_max": 0.008200335014407756,
+      "delta_abs_mean": 0.0020171039541310165,
+      "rel_delta_max": 0.008200793618755451,
+      "rel_delta_mean": 0.002093233334472803,
+      "spearman_vs_conv_mean": 1.0,
+      "spearman_vs_conv_min": 0.9999999999999998,
+      "top15_jaccard_vs_conv_mean": 1.0,
+      "top15_jaccard_vs_conv_min": 1.0
+    }
+  }
+}

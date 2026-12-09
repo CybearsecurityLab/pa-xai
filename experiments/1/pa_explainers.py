@@ -179,6 +179,7 @@ def pa_explain_shap_dnn(
         model_name="DNN",
         time_per_sample_ms=(elapsed / n) * 1000,
         total_time_s=elapsed,
+        references=explainer.used_backgrounds(),
     )
 
 
@@ -234,6 +235,7 @@ def pa_explain_shap_tree(
         model_name=model_name,
         time_per_sample_ms=(elapsed / n) * 1000,
         total_time_s=elapsed,
+        references=explainer.used_backgrounds(),
     )
 
 
@@ -405,8 +407,15 @@ def pa_explain_ig(
     checkpoint_dir=None,
     feature_names=None,
     scaler=None,
+    path_tap=None,
 ) -> ExplanationResult:
-    """Protocol-Aware Integrated Gradients."""
+    """Protocol-Aware Integrated Gradients.
+
+    ``path_tap`` receives the integration-path points in RAW units when set.
+    Those points are where this method evaluates the model, so a harness that
+    scores query validity for perturbation methods has to be handed them
+    explicitly; a gradient method has no perturbation neighborhood to observe.
+    """
     from pa_xai import ProtocolAwareIG
     from pa_xai.core.alignment import tcp_label_value_for
     from pa_xai.core.schemas import TCP_PROTOCOL_INT
@@ -423,8 +432,15 @@ def pa_explain_ig(
     # the correct impossible-index set; tcp_label_value=0 for string-encoded.
     tlv = tcp_label_value_for(schema)
     tcp_label_value = TCP_PROTOCOL_INT if tlv is None else tlv
+    # The integration path is projected onto the feasible set at every step, so
+    # the model is evaluated only at points that could occur in real traffic. A
+    # straight line between two feasible endpoints preserves linear and convex
+    # constraints but not derived ones (a rate is a quotient, a length variance a
+    # square), which leaves 99.7% of its evaluation points infeasible. The cost
+    # is that completeness becomes an empirical bound rather than an identity.
     explainer = ProtocolAwareIG(
         schema, base_model, X_train,
+        path_mode=getattr(config, "ig_path_mode", "manifold"),
         scaler=scaler,
         tcp_label_value=tcp_label_value,
     )
@@ -449,12 +465,20 @@ def pa_explain_ig(
     frac = getattr(config, "cpu_fraction", 0.9)
     n_jobs = max(1, min(int(total_cpus * frac), 8))
 
+    baselines = np.zeros_like(attributions)
+    path_batches: list[np.ndarray] = []
+
     def _explain_one(i):
-        result = explainer.explain_instance(
-            X_explain[i].astype(np.float32),
-            n_steps=config.ig_n_steps,
-        )
-        return i, result.attributions
+        row = X_explain[i].astype(np.float32)
+        result = explainer.explain_instance(row, n_steps=config.ig_n_steps)
+        pts = None
+        if path_tap is not None:
+            # The points this method evaluates the model at. Computed here but
+            # handed to the tap in the PARENT, because the tap's reservoir is
+            # not safe to fill from several workers at once.
+            pts = explainer.path_points(
+                row, int(result.predicted_class), config.ig_n_steps)
+        return i, result.attributions, result.baseline_used, pts
 
     start = time.time()
     with _disable_cudnn_for_rnn(base_model):
@@ -463,9 +487,16 @@ def pa_explain_ig(
                 batch = remaining[batch_off : batch_off + CHECKPOINT_BATCH_SIZE]
                 batch_results = parallel(delayed(_explain_one)(i) for i in batch)
 
-                for idx, attrs in batch_results:
+                for idx, attrs, base, pts in batch_results:
                     attributions[idx] = attrs
+                    if base is not None:
+                        baselines[idx] = np.asarray(base, dtype=attributions.dtype)
+                    if pts is not None:
+                        path_batches.append(pts)
                     done[idx] = True
+                if path_tap is not None and path_batches:
+                    path_tap(np.vstack(path_batches))
+                    path_batches.clear()
 
                 _save_checkpoint(ckpt_path, attributions, done)
                 logger.info(f"  Checkpoint saved: {int(done.sum())}/{n} complete")
@@ -481,6 +512,7 @@ def pa_explain_ig(
         model_name=model_name,
         time_per_sample_ms=(elapsed / n) * 1000,
         total_time_s=elapsed,
+        references=baselines,
     )
 
 
@@ -542,11 +574,13 @@ def pa_explain_deeplift(
     frac = getattr(config, "cpu_fraction", 0.9)
     n_jobs = max(1, min(int(total_cpus * frac), 8))
 
+    baselines = np.zeros_like(attributions)
+
     def _explain_one(i):
         result = explainer.explain_instance(
             X_explain[i].astype(np.float32),
         )
-        return i, result.attributions
+        return i, result.attributions, result.baseline_used
 
     start = time.time()
     with _disable_cudnn_for_rnn(base_model):
@@ -555,8 +589,10 @@ def pa_explain_deeplift(
                 batch = remaining[batch_off : batch_off + CHECKPOINT_BATCH_SIZE]
                 batch_results = parallel(delayed(_explain_one)(i) for i in batch)
 
-                for idx, attrs in batch_results:
+                for idx, attrs, base in batch_results:
                     attributions[idx] = attrs
+                    if base is not None:
+                        baselines[idx] = np.asarray(base, dtype=attributions.dtype)
                     done[idx] = True
 
                 _save_checkpoint(ckpt_path, attributions, done)
@@ -573,6 +609,7 @@ def pa_explain_deeplift(
         model_name=model_name,
         time_per_sample_ms=(elapsed / n) * 1000,
         total_time_s=elapsed,
+        references=baselines,
     )
 
 

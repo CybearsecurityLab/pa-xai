@@ -1,0 +1,473 @@
+{
+  "rows": [
+    {
+      "dataset": "cic-ids-2017",
+      "mode": "normal",
+      "model": "DNN",
+      "method": "LIME",
+      "n_udp_flows": 558,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.6873456391306008,
+      "impossible_mass_sd_over_seeds": 0.0012296767693123762,
+      "impossible_mass_per_seed": [
+        0.686235767943704,
+        0.6892800038290666,
+        0.6865695365620782,
+        0.686835988742932,
+        0.687806898575223
+      ],
+      "top10_impossible_rate": 1.0,
+      "top10_per_seed": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "dataset": "cic-ids-2017",
+      "mode": "protocol-aware",
+      "model": "DNN",
+      "method": "LIME",
+      "n_udp_flows": 558,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.0,
+      "impossible_mass_sd_over_seeds": 0.0,
+      "impossible_mass_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top10_impossible_rate": 0.0,
+      "top10_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "cic-ids-2017",
+      "mode": "normal",
+      "model": "RF",
+      "method": "LIME",
+      "n_udp_flows": 558,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.2954126412020243,
+      "impossible_mass_sd_over_seeds": 0.002757072300216784,
+      "impossible_mass_per_seed": [
+        0.29475383276532907,
+        0.29901710153719296,
+        0.29392701689579664,
+        0.29730051853676537,
+        0.29206473627503754
+      ],
+      "top10_impossible_rate": 1.0,
+      "top10_per_seed": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "dataset": "cic-ids-2017",
+      "mode": "protocol-aware",
+      "model": "RF",
+      "method": "LIME",
+      "n_udp_flows": 558,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.0,
+      "impossible_mass_sd_over_seeds": 0.0,
+      "impossible_mass_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top10_impossible_rate": 0.0,
+      "top10_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "cic-ids-2017",
+      "mode": "normal",
+      "model": "XGB",
+      "method": "LIME",
+      "n_udp_flows": 558,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.14467155074009325,
+      "impossible_mass_sd_over_seeds": 0.002769321457379484,
+      "impossible_mass_per_seed": [
+        0.14496432675088491,
+        0.1452785541329018,
+        0.14157387456838777,
+        0.14878806616229578,
+        0.1427529320859959
+      ],
+      "top10_impossible_rate": 0.896415770609319,
+      "top10_per_seed": [
+        0.910394265232975,
+        0.8888888888888888,
+        0.8835125448028673,
+        0.9014336917562724,
+        0.8978494623655914
+      ]
+    },
+    {
+      "dataset": "cic-ids-2017",
+      "mode": "protocol-aware",
+      "model": "XGB",
+      "method": "LIME",
+      "n_udp_flows": 558,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.0,
+      "impossible_mass_sd_over_seeds": 0.0,
+      "impossible_mass_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top10_impossible_rate": 0.0,
+      "top10_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "cse-cic-ids2018",
+      "mode": "normal",
+      "model": "DNN",
+      "method": "LIME",
+      "n_udp_flows": 848,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.606023869287536,
+      "impossible_mass_sd_over_seeds": 0.002880085089699601,
+      "impossible_mass_per_seed": [
+        0.6031103222020878,
+        0.6092518929248882,
+        0.6034933223134136,
+        0.6087768232241232,
+        0.6054869857731677
+      ],
+      "top10_impossible_rate": 1.0,
+      "top10_per_seed": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "dataset": "cse-cic-ids2018",
+      "mode": "protocol-aware",
+      "model": "DNN",
+      "method": "LIME",
+      "n_udp_flows": 848,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.0,
+      "impossible_mass_sd_over_seeds": 0.0,
+      "impossible_mass_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top10_impossible_rate": 0.0,
+      "top10_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "cse-cic-ids2018",
+      "mode": "normal",
+      "model": "RF",
+      "method": "LIME",
+      "n_udp_flows": 848,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.4123594531261469,
+      "impossible_mass_sd_over_seeds": 0.002628402676907725,
+      "impossible_mass_per_seed": [
+        0.40987186847252577,
+        0.4153010647467294,
+        0.41464912121524256,
+        0.40961168137162796,
+        0.41236352982460894
+      ],
+      "top10_impossible_rate": 0.9974056603773584,
+      "top10_per_seed": [
+        0.9964622641509434,
+        0.9964622641509434,
+        0.9976415094339622,
+        0.9976415094339622,
+        0.9988207547169812
+      ]
+    },
+    {
+      "dataset": "cse-cic-ids2018",
+      "mode": "protocol-aware",
+      "model": "RF",
+      "method": "LIME",
+      "n_udp_flows": 848,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.0,
+      "impossible_mass_sd_over_seeds": 0.0,
+      "impossible_mass_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top10_impossible_rate": 0.0,
+      "top10_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "cse-cic-ids2018",
+      "mode": "normal",
+      "model": "XGB",
+      "method": "LIME",
+      "n_udp_flows": 848,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.27849017010910226,
+      "impossible_mass_sd_over_seeds": 0.006050493240159713,
+      "impossible_mass_per_seed": [
+        0.2826165433872842,
+        0.27210991903001536,
+        0.27627361842304893,
+        0.2867996684423519,
+        0.2746511012628108
+      ],
+      "top10_impossible_rate": 0.9941037735849056,
+      "top10_per_seed": [
+        0.9952830188679245,
+        0.9941037735849056,
+        0.9941037735849056,
+        0.9964622641509434,
+        0.9905660377358491
+      ]
+    },
+    {
+      "dataset": "cse-cic-ids2018",
+      "mode": "protocol-aware",
+      "model": "XGB",
+      "method": "LIME",
+      "n_udp_flows": 848,
+      "n_tcp_only_feats": 12,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.0,
+      "impossible_mass_sd_over_seeds": 0.0,
+      "impossible_mass_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top10_impossible_rate": 0.0,
+      "top10_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "unsw-nb15",
+      "mode": "normal",
+      "model": "DNN",
+      "method": "LIME",
+      "n_udp_flows": 511,
+      "n_tcp_only_feats": 14,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.27065717498743613,
+      "impossible_mass_sd_over_seeds": 0.0020137811063944164,
+      "impossible_mass_per_seed": [
+        0.273527939346524,
+        0.26848090236767264,
+        0.2707272730537153,
+        0.27148867461680004,
+        0.26906108555246866
+      ],
+      "top10_impossible_rate": 0.9831702544031311,
+      "top10_per_seed": [
+        0.9902152641878669,
+        0.9765166340508806,
+        0.9823874755381604,
+        0.9863013698630136,
+        0.9804305283757339
+      ]
+    },
+    {
+      "dataset": "unsw-nb15",
+      "mode": "protocol-aware",
+      "model": "DNN",
+      "method": "LIME",
+      "n_udp_flows": 511,
+      "n_tcp_only_feats": 14,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.0,
+      "impossible_mass_sd_over_seeds": 0.0,
+      "impossible_mass_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top10_impossible_rate": 0.0,
+      "top10_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "unsw-nb15",
+      "mode": "normal",
+      "model": "RF",
+      "method": "LIME",
+      "n_udp_flows": 511,
+      "n_tcp_only_feats": 14,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.17900764986384057,
+      "impossible_mass_sd_over_seeds": 0.0015843031126240483,
+      "impossible_mass_per_seed": [
+        0.1816262070025033,
+        0.17810350518352713,
+        0.1787428713540917,
+        0.17907179403167853,
+        0.1774938717474021
+      ],
+      "top10_impossible_rate": 0.9729941291585128,
+      "top10_per_seed": [
+        0.9686888454011742,
+        0.9765166340508806,
+        0.974559686888454,
+        0.9686888454011742,
+        0.9765166340508806
+      ]
+    },
+    {
+      "dataset": "unsw-nb15",
+      "mode": "protocol-aware",
+      "model": "RF",
+      "method": "LIME",
+      "n_udp_flows": 511,
+      "n_tcp_only_feats": 14,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.0,
+      "impossible_mass_sd_over_seeds": 0.0,
+      "impossible_mass_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top10_impossible_rate": 0.0,
+      "top10_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "dataset": "unsw-nb15",
+      "mode": "normal",
+      "model": "XGB",
+      "method": "LIME",
+      "n_udp_flows": 511,
+      "n_tcp_only_feats": 14,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.08522345863262572,
+      "impossible_mass_sd_over_seeds": 0.0025753755504010303,
+      "impossible_mass_per_seed": [
+        0.08970341877093779,
+        0.08347647856192932,
+        0.08502854833580159,
+        0.08422770527754896,
+        0.0836811422169109
+      ],
+      "top10_impossible_rate": 0.7714285714285716,
+      "top10_per_seed": [
+        0.8043052837573386,
+        0.7553816046966731,
+        0.7436399217221135,
+        0.761252446183953,
+        0.7925636007827789
+      ]
+    },
+    {
+      "dataset": "unsw-nb15",
+      "mode": "protocol-aware",
+      "model": "XGB",
+      "method": "LIME",
+      "n_udp_flows": 511,
+      "n_tcp_only_feats": 14,
+      "n_seeds": 5,
+      "impossible_mass_frac": 0.0,
+      "impossible_mass_sd_over_seeds": 0.0,
+      "impossible_mass_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "top10_impossible_rate": 0.0,
+      "top10_per_seed": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "skipped": []
+}

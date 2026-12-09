@@ -1,0 +1,103 @@
+{
+ "dataset": "cic-ids-2017",
+ "backend": "numpy",
+ "num_samples": 2000,
+ "sigma": 0.1,
+ "n_anchors": 1398,
+ "x_test_dtype": "float32",
+ "raw_enforcer_output": {
+  "n_rows": 2796000,
+  "full_valid_rate": 1.0,
+  "tier1_rate": 1.0,
+  "tier2_rate": 1.0,
+  "per_family_violation_rate": {}
+ },
+ "benchmark_float32_roundtrip": {
+  "n_rows": 2796000,
+  "full_valid_rate": 0.2558576537911302,
+  "tier1_rate": 0.9352328326180257,
+  "tier2_rate": 0.27426537911301857,
+  "per_family_violation_rate": {
+   "discrete": 0.06476716738197424,
+   "hierarchical_order": 0.00014949928469241774,
+   "std_le_range": 0.3296276824034335,
+   "cross_feature_arithmetic": 0.5870207439198856
+  }
+ },
+ "real_rows_same_roundtrip_control": {
+  "n_rows": 1398,
+  "full_valid_rate": 0.2510729613733906,
+  "tier1_rate": 0.9384835479256081,
+  "tier2_rate": 0.27968526466380544,
+  "per_family_violation_rate": {
+   "non_negativity": 0.000715307582260372,
+   "discrete": 0.060801144492131615,
+   "hierarchical_order": 0.376967095851216,
+   "std_le_range": 0.3111587982832618,
+   "cross_feature_arithmetic": 0.3812589413447783
+  }
+ },
+ "idempotence": {
+  "n_neighborhoods_checked": 28,
+  "max_abs_delta_on_reenforce": 0.0
+ },
+ "scaler_worst_ranges": [
+  {
+   "feature": "Fwd Header Length.1",
+   "data_min": -32212234240.0,
+   "data_max": 4644908.0,
+   "range": 32216879104.0,
+   "float32_step_at_mid": 1920.275634765625
+  },
+  {
+   "feature": "Fwd Header Length",
+   "data_min": -32212234240.0,
+   "data_max": 4644908.0,
+   "range": 32216879104.0,
+   "float32_step_at_mid": 1920.275634765625
+  },
+  {
+   "feature": "Flow Bytes/s",
+   "data_min": -12000000.0,
+   "data_max": 2071000064.0,
+   "range": 2083000064.0,
+   "float32_step_at_mid": 124.15647888183594
+  },
+  {
+   "feature": "Bwd Header Length",
+   "data_min": -1073741312.0,
+   "data_max": 5838440.0,
+   "range": 1079579776.0,
+   "float32_step_at_mid": 64.34796905517578
+  },
+  {
+   "feature": "Subflow Bwd Bytes",
+   "data_min": 0.0,
+   "data_max": 655453056.0,
+   "range": 655453056.0,
+   "float32_step_at_mid": 39.06804656982422
+  },
+  {
+   "feature": "Total Length of Bwd Packets",
+   "data_min": 0.0,
+   "data_max": 655453056.0,
+   "range": 655453056.0,
+   "float32_step_at_mid": 39.06804656982422
+  },
+  {
+   "feature": "min_seg_size_forward",
+   "data_min": -536870656.0,
+   "data_max": 138.0,
+   "range": 536870784.0,
+   "float32_step_at_mid": 31.99999237060547
+  },
+  {
+   "feature": "Fwd IAT Min",
+   "data_min": -12.0,
+   "data_max": 120000000.0,
+   "range": 120000016.0,
+   "float32_step_at_mid": 7.152558326721191
+  }
+ ],
+ "elapsed_s": 103.18964838981628
+}

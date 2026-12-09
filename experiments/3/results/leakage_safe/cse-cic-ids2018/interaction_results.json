@@ -1,0 +1,426 @@
+{
+  "top_interactions": {
+    "RF": [
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "TotLen Fwd Pkts",
+        "feature_a_idx": 0,
+        "feature_b_idx": 5,
+        "interaction_strength": 0.003593471832573414
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "Fwd Seg Size Avg",
+        "feature_a_idx": 0,
+        "feature_b_idx": 54,
+        "interaction_strength": 0.0035703303292393684
+      },
+      {
+        "feature_a": "TotLen Fwd Pkts",
+        "feature_b": "Fwd Pkt Len Mean",
+        "feature_a_idx": 5,
+        "feature_b_idx": 9,
+        "interaction_strength": 0.0028377461712807417
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "Init Fwd Win Byts",
+        "feature_a_idx": 0,
+        "feature_b_idx": 66,
+        "interaction_strength": 0.002698890632018447
+      },
+      {
+        "feature_a": "TotLen Fwd Pkts",
+        "feature_b": "Fwd Seg Size Avg",
+        "feature_a_idx": 5,
+        "feature_b_idx": 54,
+        "interaction_strength": 0.0025482908822596073
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "Fwd Pkt Len Max",
+        "feature_a_idx": 0,
+        "feature_b_idx": 7,
+        "interaction_strength": 0.0025453544221818447
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "Fwd Pkt Len Mean",
+        "feature_a_idx": 0,
+        "feature_b_idx": 9,
+        "interaction_strength": 0.002535264939069748
+      },
+      {
+        "feature_a": "TotLen Fwd Pkts",
+        "feature_b": "Fwd Pkt Len Max",
+        "feature_a_idx": 5,
+        "feature_b_idx": 7,
+        "interaction_strength": 0.002527779433876276
+      },
+      {
+        "feature_a": "Fwd Pkt Len Mean",
+        "feature_b": "Fwd Seg Size Avg",
+        "feature_a_idx": 9,
+        "feature_b_idx": 54,
+        "interaction_strength": 0.0025230341125279665
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "Subflow Fwd Byts",
+        "feature_a_idx": 0,
+        "feature_b_idx": 63,
+        "interaction_strength": 0.0020335870794951916
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "ACK Flag Cnt",
+        "feature_a_idx": 0,
+        "feature_b_idx": 48,
+        "interaction_strength": 0.0020038082730025053
+      },
+      {
+        "feature_a": "Fwd Pkt Len Max",
+        "feature_b": "Fwd Seg Size Avg",
+        "feature_a_idx": 7,
+        "feature_b_idx": 54,
+        "interaction_strength": 0.001932095387019217
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "Fwd Header Len",
+        "feature_a_idx": 0,
+        "feature_b_idx": 35,
+        "interaction_strength": 0.001899500610306859
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 0,
+        "feature_b_idx": 69,
+        "interaction_strength": 0.0017998241819441319
+      },
+      {
+        "feature_a": "Fwd Pkt Len Max",
+        "feature_b": "Fwd Pkt Len Mean",
+        "feature_a_idx": 7,
+        "feature_b_idx": 9,
+        "interaction_strength": 0.00176272785756737
+      },
+      {
+        "feature_a": "Bwd Pkt Len Mean",
+        "feature_b": "Bwd Seg Size Avg",
+        "feature_a_idx": 13,
+        "feature_b_idx": 55,
+        "interaction_strength": 0.0016387670766562223
+      },
+      {
+        "feature_a": "Fwd Pkt Len Std",
+        "feature_b": "Subflow Fwd Byts",
+        "feature_a_idx": 10,
+        "feature_b_idx": 63,
+        "interaction_strength": 0.0015769762685522437
+      },
+      {
+        "feature_a": "Fwd Seg Size Avg",
+        "feature_b": "Subflow Fwd Byts",
+        "feature_a_idx": 54,
+        "feature_b_idx": 63,
+        "interaction_strength": 0.0014694943092763424
+      },
+      {
+        "feature_a": "Fwd Header Len",
+        "feature_b": "Subflow Fwd Byts",
+        "feature_a_idx": 35,
+        "feature_b_idx": 63,
+        "interaction_strength": 0.001368322060443461
+      },
+      {
+        "feature_a": "Fwd Pkt Len Max",
+        "feature_b": "Fwd Pkt Len Std",
+        "feature_a_idx": 7,
+        "feature_b_idx": 10,
+        "interaction_strength": 0.0013471638085320592
+      }
+    ],
+    "DNN": [
+      {
+        "feature_a": "Init Fwd Win Byts",
+        "feature_b": "Init Bwd Win Byts",
+        "feature_a_idx": 66,
+        "feature_b_idx": 67,
+        "interaction_strength": 0.6033259630203247
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "Init Fwd Win Byts",
+        "feature_a_idx": 0,
+        "feature_b_idx": 66,
+        "interaction_strength": 0.45295023918151855
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "Init Bwd Win Byts",
+        "feature_a_idx": 0,
+        "feature_b_idx": 67,
+        "interaction_strength": 0.42471811175346375
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "PSH Flag Cnt",
+        "feature_a_idx": 0,
+        "feature_b_idx": 47,
+        "interaction_strength": 0.3338012993335724
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "Bwd IAT Tot",
+        "feature_a_idx": 0,
+        "feature_b_idx": 26,
+        "interaction_strength": 0.3285668194293976
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "RST Flag Cnt",
+        "feature_a_idx": 0,
+        "feature_b_idx": 46,
+        "interaction_strength": 0.32334133982658386
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "ACK Flag Cnt",
+        "feature_a_idx": 0,
+        "feature_b_idx": 48,
+        "interaction_strength": 0.3154701888561249
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "ECE Flag Cnt",
+        "feature_a_idx": 0,
+        "feature_b_idx": 51,
+        "interaction_strength": 0.29618874192237854
+      },
+      {
+        "feature_a": "RST Flag Cnt",
+        "feature_b": "Init Bwd Win Byts",
+        "feature_a_idx": 46,
+        "feature_b_idx": 67,
+        "interaction_strength": 0.2083699256181717
+      },
+      {
+        "feature_a": "ECE Flag Cnt",
+        "feature_b": "Init Bwd Win Byts",
+        "feature_a_idx": 51,
+        "feature_b_idx": 67,
+        "interaction_strength": 0.19858719408512115
+      },
+      {
+        "feature_a": "PSH Flag Cnt",
+        "feature_b": "Init Fwd Win Byts",
+        "feature_a_idx": 47,
+        "feature_b_idx": 66,
+        "interaction_strength": 0.19280505180358887
+      },
+      {
+        "feature_a": "PSH Flag Cnt",
+        "feature_b": "Init Bwd Win Byts",
+        "feature_a_idx": 47,
+        "feature_b_idx": 67,
+        "interaction_strength": 0.19239965081214905
+      },
+      {
+        "feature_a": "RST Flag Cnt",
+        "feature_b": "ECE Flag Cnt",
+        "feature_a_idx": 46,
+        "feature_b_idx": 51,
+        "interaction_strength": 0.1840170919895172
+      },
+      {
+        "feature_a": "PSH Flag Cnt",
+        "feature_b": "ECE Flag Cnt",
+        "feature_a_idx": 47,
+        "feature_b_idx": 51,
+        "interaction_strength": 0.16525386273860931
+      },
+      {
+        "feature_a": "Bwd IAT Tot",
+        "feature_b": "Init Bwd Win Byts",
+        "feature_a_idx": 26,
+        "feature_b_idx": 67,
+        "interaction_strength": 0.16122876107692719
+      },
+      {
+        "feature_a": "RST Flag Cnt",
+        "feature_b": "Init Fwd Win Byts",
+        "feature_a_idx": 46,
+        "feature_b_idx": 66,
+        "interaction_strength": 0.14214164018630981
+      },
+      {
+        "feature_a": "Init Fwd Win Byts",
+        "feature_b": "Fwd Seg Size Min",
+        "feature_a_idx": 66,
+        "feature_b_idx": 69,
+        "interaction_strength": 0.13731345534324646
+      },
+      {
+        "feature_a": "ACK Flag Cnt",
+        "feature_b": "Init Bwd Win Byts",
+        "feature_a_idx": 48,
+        "feature_b_idx": 67,
+        "interaction_strength": 0.13326585292816162
+      },
+      {
+        "feature_a": "Dst Port",
+        "feature_b": "Fwd Pkts/s",
+        "feature_a_idx": 0,
+        "feature_b_idx": 37,
+        "interaction_strength": 0.13222435116767883
+      },
+      {
+        "feature_a": "PSH Flag Cnt",
+        "feature_b": "ACK Flag Cnt",
+        "feature_a_idx": 47,
+        "feature_b_idx": 48,
+        "interaction_strength": 0.13162274658679962
+      }
+    ]
+  },
+  "lime_comparison": {
+    "RF": {
+      "main_effect_correlation": 0.6634022757873307,
+      "main_effect_correlation_p": 3.627662771319391e-11,
+      "interaction_to_main_ratio": 2.4906554222106934,
+      "total_interaction_strength": 0.7844439744949341,
+      "features_underweighted_by_lime": [
+        {
+          "feature": "Fwd Pkt Len Mean",
+          "lime_rank": 50,
+          "interaction_rank": 4,
+          "rank_gain": 46
+        },
+        {
+          "feature": "PSH Flag Cnt",
+          "lime_rank": 72,
+          "interaction_rank": 32,
+          "rank_gain": 40
+        },
+        {
+          "feature": "TotLen Bwd Pkts",
+          "lime_rank": 61,
+          "interaction_rank": 23,
+          "rank_gain": 38
+        },
+        {
+          "feature": "Subflow Bwd Pkts",
+          "lime_rank": 48,
+          "interaction_rank": 11,
+          "rank_gain": 37
+        },
+        {
+          "feature": "Pkt Len Max",
+          "lime_rank": 57,
+          "interaction_rank": 21,
+          "rank_gain": 36
+        },
+        {
+          "feature": "Idle Max",
+          "lime_rank": 59,
+          "interaction_rank": 26,
+          "rank_gain": 33
+        },
+        {
+          "feature": "Bwd Seg Size Avg",
+          "lime_rank": 40,
+          "interaction_rank": 8,
+          "rank_gain": 32
+        },
+        {
+          "feature": "Bwd Pkt Len Mean",
+          "lime_rank": 35,
+          "interaction_rank": 10,
+          "rank_gain": 25
+        },
+        {
+          "feature": "Fwd Pkt Len Max",
+          "lime_rank": 23,
+          "interaction_rank": 3,
+          "rank_gain": 20
+        },
+        {
+          "feature": "ACK Flag Cnt",
+          "lime_rank": 42,
+          "interaction_rank": 22,
+          "rank_gain": 20
+        }
+      ]
+    },
+    "DNN": {
+      "main_effect_correlation": 0.5466111591104238,
+      "main_effect_correlation_p": 2.2520325111244182e-07,
+      "interaction_to_main_ratio": 3.7271909713745117,
+      "total_interaction_strength": 28.32491111755371,
+      "features_underweighted_by_lime": [
+        {
+          "feature": "Protocol",
+          "lime_rank": 77,
+          "interaction_rank": 10,
+          "rank_gain": 67
+        },
+        {
+          "feature": "Pkt Len Std",
+          "lime_rank": 61,
+          "interaction_rank": 22,
+          "rank_gain": 39
+        },
+        {
+          "feature": "Bwd Seg Size Avg",
+          "lime_rank": 60,
+          "interaction_rank": 25,
+          "rank_gain": 35
+        },
+        {
+          "feature": "TotLen Fwd Pkts",
+          "lime_rank": 76,
+          "interaction_rank": 42,
+          "rank_gain": 34
+        },
+        {
+          "feature": "Fwd Seg Size Avg",
+          "lime_rank": 62,
+          "interaction_rank": 28,
+          "rank_gain": 34
+        },
+        {
+          "feature": "Pkt Len Min",
+          "lime_rank": 63,
+          "interaction_rank": 35,
+          "rank_gain": 28
+        },
+        {
+          "feature": "Active Max",
+          "lime_rank": 65,
+          "interaction_rank": 37,
+          "rank_gain": 28
+        },
+        {
+          "feature": "Bwd Pkt Len Mean",
+          "lime_rank": 50,
+          "interaction_rank": 26,
+          "rank_gain": 24
+        },
+        {
+          "feature": "Pkt Len Mean",
+          "lime_rank": 55,
+          "interaction_rank": 32,
+          "rank_gain": 23
+        },
+        {
+          "feature": "TotLen Bwd Pkts",
+          "lime_rank": 75,
+          "interaction_rank": 54,
+          "rank_gain": 21
+        }
+      ]
+    }
+  }
+}

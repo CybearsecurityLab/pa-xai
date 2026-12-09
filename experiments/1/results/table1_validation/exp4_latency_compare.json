@@ -1,0 +1,118 @@
+{
+  "dataset": "cic-ids-2017",
+  "n_samples": 5000,
+  "date": "2026-07-14",
+  "node": "gpu001",
+  "cpu": "Intel Xeon E5-2695 v4 @2.10GHz (Broadwell, 2x18c)",
+  "exclusive": true,
+  "root_cause_of_committed_inflation": "pa_generate_all_explanations ThreadPoolExecutor oversubscription (all explainers concurrent); per-method timer wraps the whole contended window. NOT inter-tenant contention (reproduced on an idle exclusive node).",
+  "methodology": "Std = generate_all_explanations clean isolated run; PA isolated = each explainer run alone with full cores. DNN-LIME timed with model on CPU (GPU-resident LIME workers OOM the P100). SHAP isolated with GPU visible.",
+  "per_method": {
+    "DNN_DeepLIFT": {
+      "std_ms": 0.046,
+      "pa_pool_ms": 7.558,
+      "pa_isolated_ms": 7.558,
+      "pool_inflation_x": 1.0,
+      "pa_vs_std_x": 164.3
+    },
+    "DNN_GradInput": {
+      "std_ms": 0.002,
+      "pa_pool_ms": 0.003,
+      "pa_isolated_ms": 0.003,
+      "pool_inflation_x": 1.0,
+      "pa_vs_std_x": 1.5
+    },
+    "DNN_IG": {
+      "std_ms": 1.115,
+      "pa_pool_ms": 3.928,
+      "pa_isolated_ms": 3.928,
+      "pool_inflation_x": 1.0,
+      "pa_vs_std_x": 3.52
+    },
+    "DNN_LIME": {
+      "std_ms": 57.441,
+      "pa_pool_ms": 18.216,
+      "pa_isolated_ms": 18.216,
+      "pool_inflation_x": 1.0,
+      "pa_vs_std_x": 0.32
+    },
+    "DNN_Occlusion": {
+      "std_ms": 0.055,
+      "pa_pool_ms": 2683.061,
+      "pa_isolated_ms": 1.567,
+      "pool_inflation_x": 1712.2,
+      "pa_vs_std_x": 28.49
+    },
+    "DNN_SHAP": {
+      "std_ms": 125.804,
+      "pa_pool_ms": 2868.432,
+      "pa_isolated_ms": 127.708,
+      "pool_inflation_x": 22.5,
+      "pa_vs_std_x": 1.02
+    },
+    "RF_LIME": {
+      "std_ms": 85.821,
+      "pa_pool_ms": 2740.688,
+      "pa_isolated_ms": 21.227,
+      "pool_inflation_x": 129.1,
+      "pa_vs_std_x": 0.25
+    },
+    "RF_Occlusion": {
+      "std_ms": 0.638,
+      "pa_pool_ms": 2737.915,
+      "pa_isolated_ms": 31.369,
+      "pool_inflation_x": 87.3,
+      "pa_vs_std_x": 49.17
+    },
+    "RF_SHAP": {
+      "std_ms": 14.424,
+      "pa_pool_ms": 198.209,
+      "pa_isolated_ms": 198.538,
+      "pool_inflation_x": 1.0,
+      "pa_vs_std_x": 13.76
+    },
+    "XGB_LIME": {
+      "std_ms": 120.449,
+      "pa_pool_ms": 79.44,
+      "pa_isolated_ms": 79.44,
+      "pool_inflation_x": 1.0,
+      "pa_vs_std_x": 0.66
+    },
+    "XGB_Occlusion": {
+      "std_ms": 0.354,
+      "pa_pool_ms": 26.38,
+      "pa_isolated_ms": 26.38,
+      "pool_inflation_x": 1.0,
+      "pa_vs_std_x": 74.52
+    },
+    "XGB_SHAP": {
+      "std_ms": 1.2,
+      "pa_pool_ms": 2470.695,
+      "pa_isolated_ms": 2491.418,
+      "pool_inflation_x": 1.0,
+      "pa_vs_std_x": 2076.18
+    }
+  },
+  "headline": {
+    "pa_lime_dnn_ms": 18.216,
+    "pa_lime_rf_ms": 21.227,
+    "paper_claim_ms": 17,
+    "cnn_lime_reference_ms": "17-21 (cic CNN-LSTM 18.6, CNN-GRU 20.7)",
+    "verdict": "isolated PA-LIME (18-21 ms) matches the paper's ~17 ms claim; committed 2760 ms was a batch-generation harness artifact."
+  },
+  "exp5_hardware_confound": {
+    "probe": "PA XGB-LIME (batched, IDENTICAL code path) across two nodes",
+    "broadwell_gpu001_ms": 79.44,
+    "rome_n087_ms": 75.8,
+    "n087_cpu": "AMD EPYC 7532 32-Core (Rome/Zen2) \u2014 NOT Genoa",
+    "broadwell_vs_rome_x": 1.05,
+    "note": "Same-code (batched PA XGB-LIME) across nodes: 79.4 ms on gpu001 Broadwell vs 75.8 ms on n087 (EPYC 7532 Rome) = ~1.05x \u2014 the hardware effect is NEGLIGIBLE for this workload. The large Std-vs-PA gap (Std 120.4 per-instance vs PA 79.4 batched, BOTH on gpu001) is a batching CODE difference (Exp4), not hardware. Broadwell is still the cluster's slowest CPU class, so the CPU-bound numbers remain a conservative bound, but there is no 1.59x 'Genoa confound' \u2014 that earlier figure wrongly compared Std per-instance vs PA batched.",
+    "SUPERSEDES": "the earlier 1.59x claim (invalid: cross-code + wrong node)."
+  },
+  "std_vs_pa_lime_ratios": {
+    "DNN": 3.15,
+    "RF": 4.04,
+    "XGB": 1.52,
+    "range": "1.5-4x (XGB 1.5x, DNN 3.2x, RF 4.0x) \u2014 NOT 2-4x"
+  }
+}

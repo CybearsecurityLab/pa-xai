@@ -1,0 +1,407 @@
+[
+  {
+    "method_name": "Chi-Squared",
+    "n_original": 77,
+    "n_selected": 15,
+    "selection_time_s": 0.1428844928741455,
+    "selected_features": [
+      "Flow Duration",
+      "Fwd Packet Length Max",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Fwd IAT Total",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Packet Length Max",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "Bwd Segment Size Avg",
+      "FWD Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "PCA",
+    "n_original": 77,
+    "n_selected": 15,
+    "selection_time_s": 0.09447693824768066,
+    "selected_features": [
+      "Protocol",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Packet Length Max",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "Bwd Segment Size Avg",
+      "FWD Init Win Bytes",
+      "Bwd Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "Spearman",
+    "n_original": 77,
+    "n_selected": 15,
+    "selection_time_s": 10.827632665634155,
+    "selected_features": [
+      "Flow Duration",
+      "Bwd Packet Length Min",
+      "Flow IAT Min",
+      "Fwd IAT Min",
+      "Bwd Packets/s",
+      "Packet Length Std",
+      "FIN Flag Count",
+      "PSH Flag Count",
+      "Down/Up Ratio",
+      "Bwd Segment Size Avg",
+      "Bwd Bulk Rate Avg",
+      "FWD Init Win Bytes",
+      "Bwd Init Win Bytes",
+      "Fwd Act Data Pkts",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "InfoGain",
+    "n_original": 77,
+    "n_selected": 15,
+    "selection_time_s": 5.096880912780762,
+    "selected_features": [
+      "Total Length of Fwd Packet",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Packet Length Max",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "Average Packet Size",
+      "Fwd Segment Size Avg",
+      "FWD Init Win Bytes",
+      "Bwd Init Win Bytes"
+    ]
+  },
+  {
+    "method_name": "SHAP-DNN",
+    "n_original": 77,
+    "n_selected": 12,
+    "selection_time_s": 294.273854970932,
+    "selected_features": [
+      "Protocol",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Std",
+      "Bwd Packets/s",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "PSH Flag Count",
+      "Average Packet Size",
+      "FWD Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "IG-DNN",
+    "n_original": 77,
+    "n_selected": 8,
+    "selection_time_s": 10.773242950439453,
+    "selected_features": [
+      "Protocol",
+      "Fwd Packet Length Max",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Std",
+      "Bwd Packets/s",
+      "Packet Length Std",
+      "FIN Flag Count",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "DeepLIFT-DNN",
+    "n_original": 77,
+    "n_selected": 10,
+    "selection_time_s": 7.004981756210327,
+    "selected_features": [
+      "Protocol",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Packet Length Max",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "FWD Init Win Bytes",
+      "Bwd Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "GradInput-DNN",
+    "n_original": 77,
+    "n_selected": 10,
+    "selection_time_s": 6.897895097732544,
+    "selected_features": [
+      "Protocol",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Packet Length Max",
+      "Packet Length Std",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "FWD Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "Occlusion-DNN",
+    "n_original": 77,
+    "n_selected": 9,
+    "selection_time_s": 8.172696828842163,
+    "selected_features": [
+      "Protocol",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packets/s",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "FWD Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "SHAP-RF",
+    "n_original": 77,
+    "n_selected": 16,
+    "selection_time_s": 90.83675169944763,
+    "selected_features": [
+      "Total Length of Bwd Packet",
+      "Bwd Packet Length Max",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Packet Length Max",
+      "PSH Flag Count",
+      "Down/Up Ratio",
+      "FWD Init Win Bytes",
+      "Bwd Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "Occlusion-RF",
+    "n_original": 77,
+    "n_selected": 9,
+    "selection_time_s": 10.629601240158081,
+    "selected_features": [
+      "Total Bwd packets",
+      "Bwd Packet Length Max",
+      "Bwd Header Length",
+      "Bwd Packets/s",
+      "Packet Length Max",
+      "Packet Length Variance",
+      "PSH Flag Count",
+      "FWD Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "PA-SHAP-DNN",
+    "n_original": 77,
+    "n_selected": 16,
+    "selection_time_s": 1337.8476910591125,
+    "selected_features": [
+      "Protocol",
+      "Fwd Packet Length Max",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Bwd Packets/s",
+      "Packet Length Max",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "PSH Flag Count",
+      "Average Packet Size",
+      "FWD Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "PA-LIME-DNN",
+    "n_original": 77,
+    "n_selected": 15,
+    "selection_time_s": 967.1137175559998,
+    "selected_features": [
+      "Flow Duration",
+      "Total Length of Fwd Packet",
+      "Total Length of Bwd Packet",
+      "Flow IAT Mean",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Bwd IAT Total",
+      "PSH Flag Count",
+      "Down/Up Ratio",
+      "Bwd Bytes/Bulk Avg",
+      "Bwd Packet/Bulk Avg",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "PA-Occlusion-DNN",
+    "n_original": 77,
+    "n_selected": 7,
+    "selection_time_s": 805.6598889827728,
+    "selected_features": [
+      "Flow Duration",
+      "Total Bwd packets",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Bwd Packet Length Max",
+      "Packet Length Std",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "PA-SHAP-RF",
+    "n_original": 77,
+    "n_selected": 10,
+    "selection_time_s": 742.2404055595398,
+    "selected_features": [
+      "Total Length of Bwd Packet",
+      "Bwd Packet Length Max",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Bwd Packets/s",
+      "Packet Length Max",
+      "PSH Flag Count",
+      "FWD Init Win Bytes",
+      "Bwd Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "PA-LIME-RF",
+    "n_original": 77,
+    "n_selected": 16,
+    "selection_time_s": 1010.2541999816895,
+    "selected_features": [
+      "Protocol",
+      "Total Length of Bwd Packet",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Std",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Packet Length Min",
+      "Packet Length Max",
+      "PSH Flag Count",
+      "Down/Up Ratio",
+      "FWD Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "PA-Occlusion-RF",
+    "n_original": 77,
+    "n_selected": 7,
+    "selection_time_s": 351.87635922431946,
+    "selected_features": [
+      "Flow Duration",
+      "Total Bwd packets",
+      "Fwd Packet Length Max",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Packet Length Std",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "PA-IG-DNN",
+    "n_original": 77,
+    "n_selected": 9,
+    "selection_time_s": 39.5345823764801,
+    "selected_features": [
+      "Fwd Packet Length Max",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Std",
+      "Bwd Packets/s",
+      "Packet Length Max",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FWD Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "PA-DeepLIFT-DNN",
+    "n_original": 77,
+    "n_selected": 13,
+    "selection_time_s": 72.10979080200195,
+    "selected_features": [
+      "Protocol",
+      "Fwd Packet Length Max",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Std",
+      "Bwd Packets/s",
+      "Packet Length Max",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "PSH Flag Count",
+      "FWD Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  },
+  {
+    "method_name": "PA-GradInput-DNN",
+    "n_original": 77,
+    "n_selected": 18,
+    "selection_time_s": 4.899317979812622,
+    "selected_features": [
+      "Protocol",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Packet Length Max",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "Average Packet Size",
+      "Fwd Segment Size Avg",
+      "Bwd Segment Size Avg",
+      "FWD Init Win Bytes",
+      "Fwd Seg Size Min"
+    ]
+  }
+]

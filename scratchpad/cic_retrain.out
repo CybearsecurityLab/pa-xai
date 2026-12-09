@@ -1,0 +1,120 @@
+2026-08-02 13:02:21 [INFO] experiment1: Experiment 1: Quantitative Benchmarking of Explanation Quality
+2026-08-02 13:02:21 [INFO] experiment1: XAI mode: normal
+2026-08-02 13:02:21 [INFO] experiment1: Datasets: ['cic-ids-2017']
+2026-08-02 13:02:21 [INFO] experiment1: Phases: ['train']
+2026-08-02 13:02:21 [INFO] experiment1: Models: ['dnn', 'rf', 'xgb', 'cnn-lstm', 'cnn-gru']
+2026-08-02 13:02:21 [INFO] experiment1: Output: experiments/1/results/leakage_safe/normal
+2026-08-02 13:02:21 [INFO] experiment1: Models dir: experiments/1/results/leakage_safe
+2026-08-02 13:02:21 [INFO] experiment1: Explain samples: 5000
+2026-08-02 13:02:21 [INFO] experiment1: CPU fraction: 0.2
+/home/resbears/Downloads/pa-xai/.venv/lib/python3.13/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+2026-08-02 13:02:21 [INFO] experiment1: CUDA available: 1 GPU(s) detected
+2026-08-02 13:02:21 [INFO] experiment1:   GPU 0: NVIDIA L40 | 47.7 GB | Compute 8.9 | SMs: 142
+2026-08-02 13:02:21 [INFO] experiment1:   PyTorch CUDA version: 12.8
+2026-08-02 13:02:21 [INFO] experiment1:   cuDNN version: 91900
+2026-08-02 13:02:21 [INFO] experiment1:   cuDNN benchmark: True
+2026-08-02 13:02:21 [INFO] experiment1: 
+============================================================
+2026-08-02 13:02:21 [INFO] experiment1: DATASET: cic-ids-2017
+2026-08-02 13:02:21 [INFO] experiment1: ============================================================
+2026-08-02 13:02:21 [INFO] data_loader: === Loading dataset: cic-ids-2017 ===
+2026-08-02 13:02:21 [INFO] data_loader: Loading CIC-IDS-2017 (leakage_safe) from /home/resbears/Downloads/data/cicresearch.ca/CICDataset/CIC-IDS-2017/csv/TrafficLabelling
+2026-08-02 13:02:21 [INFO] data_loader:   Reading Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+2026-08-02 13:02:23 [INFO] data_loader:     dropped 0 NaT ts; inversion_rate=0
+2026-08-02 13:02:23 [INFO] data_loader:   Reading Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+2026-08-02 13:02:27 [INFO] data_loader:     dropped 0 NaT ts; inversion_rate=0
+2026-08-02 13:02:27 [INFO] data_loader:   Reading Friday-WorkingHours-Morning.pcap_ISCX.csv
+2026-08-02 13:02:29 [INFO] data_loader:     dropped 0 NaT ts; inversion_rate=0
+2026-08-02 13:02:29 [INFO] data_loader:   Reading Monday-WorkingHours.pcap_ISCX.csv
+2026-08-02 13:02:37 [INFO] data_loader:     dropped 0 NaT ts; inversion_rate=0.3941
+2026-08-02 13:02:37 [INFO] data_loader:   Reading Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+2026-08-02 13:02:40 [INFO] data_loader:     dropped 0 NaT ts; inversion_rate=0
+2026-08-02 13:02:40 [INFO] data_loader:   Reading Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+2026-08-02 13:02:44 [INFO] data_loader:     dropped 288602 NaT ts; inversion_rate=0
+2026-08-02 13:02:44 [INFO] data_loader:   Reading Tuesday-WorkingHours.pcap_ISCX.csv
+2026-08-02 13:02:49 [INFO] data_loader:     dropped 0 NaT ts; inversion_rate=0.3575
+2026-08-02 13:02:49 [INFO] data_loader:   Reading Wednesday-workingHours.pcap_ISCX.csv
+2026-08-02 13:02:58 [INFO] data_loader:     dropped 0 NaT ts; inversion_rate=0.2366
+2026-08-02 13:03:00 [INFO] data_loader:   Combined shape: (2830743, 85); dropped 288602 NaT ts total
+2026-08-02 13:03:03 [INFO] data_loader:   Median-imputing 5734 missing numeric values
+2026-08-02 13:03:11 [INFO] data_loader:   Classes (15): ['BENIGN' 'Bot' 'DDoS' 'DoS GoldenEye' 'DoS Hulk' 'DoS Slowhttptest'
+ 'DoS slowloris' 'FTP-Patator' 'Heartbleed' 'Infiltration']...
+2026-08-02 13:03:16 [INFO] data_loader:   Dedup removed 331202 exact rows; 2499541 remain
+2026-08-02 13:03:19 [WARNING] data_loader:   cic-ids-2017: single-Flow-ID classes ['Heartbleed'] are train-only (unsplittable by any ID-respecting protocol; disclosed in manifest)
+2026-08-02 13:03:23 [INFO] data_loader:   CIC group split: within-class Flow-ID straddle=0; Flow IDs reused across classes=29339 (disclosed, kept as label-noise)
+2026-08-02 13:03:27 [INFO] data_loader:   Train/Val/Test split: 1799659/199963/499919
+2026-08-02 13:03:28 [INFO] data_loader:   Applying SMOTE (batched per-class)...
+2026-08-02 13:03:28 [INFO] data_loader:   SMOTE target per class: 3764 (median of class counts; majority=1493048)
+2026-08-02 13:03:29 [INFO] data_loader:   SMOTE: class 1 (1405 -> 3764, +2359 synthetic)
+2026-08-02 13:03:31 [INFO] data_loader:   SMOTE: class 8 (11 -> 3764, +3753 synthetic)
+2026-08-02 13:03:32 [INFO] data_loader:   SMOTE: class 9 (18 -> 3764, +3746 synthetic)
+2026-08-02 13:03:34 [INFO] data_loader:   SMOTE: class 11 (2317 -> 3764, +1447 synthetic)
+2026-08-02 13:03:36 [INFO] data_loader:   SMOTE: class 12 (1058 -> 3764, +2706 synthetic)
+2026-08-02 13:03:37 [INFO] data_loader:   SMOTE: class 13 (15 -> 3764, +3749 synthetic)
+2026-08-02 13:03:39 [INFO] data_loader:   SMOTE: class 14 (470 -> 3764, +3294 synthetic)
+2026-08-02 13:03:39 [INFO] data_loader:   Post-SMOTE train shape: (1820713, 79)
+2026-08-02 13:03:40 [INFO] data_loader:   Split manifest updated: experiments/1/results/leakage_safe/normal/split_manifest.json [cic-ids-2017]
+2026-08-02 13:03:40 [INFO] data_loader:   Train: (1820713, 79), Test: (499919, 79), Classes: 15
+2026-08-02 13:03:40 [INFO] experiment1: === TRAINING on cic-ids-2017 (models: ['dnn', 'rf', 'xgb', 'cnn-lstm', 'cnn-gru']) ===
+2026-08-02 13:03:40 [INFO] experiment1:   GPU 0 memory [pre-train]: 0.00 GB allocated, 0.00 GB reserved
+2026-08-02 13:03:40 [INFO] models: Training DNN on cic-ids-2017 ((1820713, 79))
+2026-08-02 13:03:41 [INFO] models:   Using Automatic Mixed Precision (AMP) training
+2026-08-02 13:03:47 [INFO] models:   Epoch 1/100 - Train Loss: 0.1718, Val Loss: 0.0649
+2026-08-02 13:04:36 [INFO] models:   Epoch 10/100 - Train Loss: 0.0217, Val Loss: 0.0282
+2026-08-02 13:05:29 [INFO] models:   Epoch 20/100 - Train Loss: 0.0193, Val Loss: 0.0176
+2026-08-02 13:06:28 [INFO] models:   Epoch 30/100 - Train Loss: 0.0177, Val Loss: 0.0264
+2026-08-02 13:06:28 [INFO] models:   Early stopping at epoch 30
+2026-08-02 13:06:28 [INFO] models:   DNN training completed in 166.9s
+2026-08-02 13:06:30 [INFO] models:   DNN Metrics: {'accuracy': 0.9118237154419015, 'f1_weighted': 0.9314385246275585, 'auc_roc': 0.9471007604301843, 'train_time_seconds': 166.8657157421112}
+2026-08-02 13:06:31 [INFO] experiment1:   GPU 0 memory [post-DNN-train]: 0.03 GB allocated, 4.55 GB reserved
+2026-08-02 13:06:31 [INFO] models: Training RF on cic-ids-2017 ((1820713, 79))
+2026-08-02 13:06:53 [INFO] models:   RF training completed in 21.8s
+2026-08-02 13:06:57 [INFO] models:   RF Metrics: {'accuracy': 0.9700891544430198, 'f1_weighted': 0.9723328770949766, 'auc_roc': 0.9971500886494206, 'train_time_seconds': 21.789315462112427}
+2026-08-02 13:06:57 [INFO] models: Training XGBoost on cic-ids-2017 ((1820713, 79))
+2026-08-02 13:07:17 [INFO] models:   XGBoost training completed in 20.4s
+2026-08-02 13:07:19 [INFO] models:   XGBoost Metrics: {'accuracy': 0.9236496312402609, 'f1_weighted': 0.9404780360408918, 'auc_roc': 0.9983500196538421, 'train_time_seconds': 20.374223232269287}
+2026-08-02 13:07:19 [INFO] models: Training CNN-LSTM on cic-ids-2017 ((1820713, 79), grid=11x11)
+2026-08-02 13:07:20 [INFO] models:   Using Automatic Mixed Precision (AMP) training
+2026-08-02 13:07:34 [INFO] models:   Epoch 1/100 - Train Loss: 0.3355, Val Loss: 0.1244
+2026-08-02 13:08:31 [INFO] models:   Epoch 10/100 - Train Loss: 0.0545, Val Loss: 0.0421
+2026-08-02 13:09:37 [INFO] models:   Epoch 20/100 - Train Loss: 0.0355, Val Loss: 0.0272
+2026-08-02 13:10:42 [INFO] models:   Epoch 30/100 - Train Loss: 0.0290, Val Loss: 0.0278
+2026-08-02 13:11:48 [INFO] models:   Epoch 40/100 - Train Loss: 0.0257, Val Loss: 0.0229
+2026-08-02 13:12:53 [INFO] models:   Epoch 50/100 - Train Loss: 0.0239, Val Loss: 0.0237
+2026-08-02 13:13:59 [INFO] models:   Epoch 60/100 - Train Loss: 0.0228, Val Loss: 0.0207
+2026-08-02 13:14:05 [INFO] models:   Early stopping at epoch 61
+2026-08-02 13:14:05 [INFO] models:   CNN-LSTM training completed in 404.4s
+2026-08-02 13:14:09 [INFO] models:   CNN-LSTM Metrics: {'accuracy': 0.9105815142053013, 'f1_weighted': 0.9301816999556561, 'auc_roc': 0.9612285701376485, 'train_time_seconds': 404.3501789569855, 'grid_size': 11}
+2026-08-02 13:14:09 [INFO] experiment1:   GPU 0 memory [post-CNN-LSTM-train]: 0.04 GB allocated, 0.31 GB reserved
+2026-08-02 13:14:09 [INFO] models: Training CNN-GRU on cic-ids-2017 ((1820713, 79), grid=11x11)
+2026-08-02 13:14:09 [INFO] models:   Using Automatic Mixed Precision (AMP) training
+2026-08-02 13:14:21 [INFO] models:   Epoch 1/100 - Train Loss: 0.2487, Val Loss: 0.1175
+2026-08-02 13:15:50 [INFO] models:   Epoch 10/100 - Train Loss: 0.0702, Val Loss: 0.0531
+2026-08-02 13:17:28 [INFO] models:   Epoch 20/100 - Train Loss: 0.0523, Val Loss: 0.0348
+2026-08-02 13:19:03 [INFO] models:   Epoch 30/100 - Train Loss: 0.0416, Val Loss: 0.0291
+2026-08-02 13:20:39 [INFO] models:   Epoch 40/100 - Train Loss: 0.0357, Val Loss: 0.0244
+2026-08-02 13:22:15 [INFO] models:   Epoch 50/100 - Train Loss: 0.0324, Val Loss: 0.0244
+2026-08-02 13:23:21 [INFO] models:   Early stopping at epoch 57
+2026-08-02 13:23:21 [INFO] models:   CNN-GRU training completed in 550.9s
+2026-08-02 13:23:24 [INFO] models:   CNN-GRU Metrics: {'accuracy': 0.917578647740934, 'f1_weighted': 0.9346820530452288, 'auc_roc': 0.9621064096114237, 'train_time_seconds': 550.909863948822, 'grid_size': 11}
+2026-08-02 13:23:25 [INFO] experiment1:   GPU 0 memory [post-CNN-GRU-train]: 0.04 GB allocated, 5.87 GB reserved
+2026-08-02 13:23:25 [INFO] models:   Models saved to experiments/1/results/leakage_safe/models/cic-ids-2017
+2026-08-02 13:23:25 [INFO] models:   CNN-LSTM model saved to experiments/1/results/leakage_safe/models/cic-ids-2017
+2026-08-02 13:23:25 [INFO] models:   CNN-GRU model saved to experiments/1/results/leakage_safe/models/cic-ids-2017
+2026-08-02 13:23:25 [INFO] experiment1: Training metrics saved to experiments/1/results/leakage_safe/normal/cic-ids-2017/train_metrics.json
+2026-08-02 13:23:25 [INFO] experiment1: Dataset cic-ids-2017 completed in 1264.3s
+2026-08-02 13:23:25 [INFO] experiment1: 
+All results merged into experiments/1/results/leakage_safe/normal/all_results.json (snapshot: all_results_20260802_132325.json)
+2026-08-02 13:23:25 [WARNING] experiment1: No evaluation results to plot.
+2026-08-02 13:23:25 [INFO] experiment1: 
+================================================================================
+2026-08-02 13:23:25 [INFO] experiment1: EXPERIMENT 1 SUMMARY: Quantitative Benchmarking of Explanation Quality
+2026-08-02 13:23:25 [INFO] experiment1: ================================================================================
+2026-08-02 13:23:25 [INFO] experiment1: 
+--- cic-ids-2017 ---
+2026-08-02 13:23:25 [INFO] experiment1:   DNN: Acc=0.9118, F1=0.9314, AUC=0.9471
+2026-08-02 13:23:25 [INFO] experiment1:   RF: Acc=0.9701, F1=0.9723, AUC=0.9972
+2026-08-02 13:23:25 [INFO] experiment1:   XGB: Acc=0.9236, F1=0.9405, AUC=0.9984
+2026-08-02 13:23:25 [INFO] experiment1:   CNN_LSTM: Acc=0.9106, F1=0.9302, AUC=0.9612
+2026-08-02 13:23:25 [INFO] experiment1:   CNN_GRU: Acc=0.9176, F1=0.9347, AUC=0.9621

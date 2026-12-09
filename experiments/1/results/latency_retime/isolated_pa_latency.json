@@ -1,0 +1,14 @@
+{
+  "RF_LIME": {
+    "time_per_sample_ms": 21.22683663368225,
+    "total_time_s": 106.13418316841125
+  },
+  "DNN_Occlusion": {
+    "time_per_sample_ms": 1.5668745040893555,
+    "total_time_s": 7.834372520446777
+  },
+  "RF_Occlusion": {
+    "time_per_sample_ms": 31.369209337234498,
+    "total_time_s": 156.84604668617249
+  }
+}

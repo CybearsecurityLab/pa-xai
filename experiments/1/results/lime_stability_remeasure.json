@@ -1,0 +1,92 @@
+[
+  {
+    "dataset": "cic-ids-2017",
+    "model": "DNN",
+    "std_lime_stability_seeded": 0.6026640026640027,
+    "pa_lime_stability_seeded": 0.47682172946878837
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "RF",
+    "std_lime_stability_seeded": 0.6793095793095795,
+    "pa_lime_stability_seeded": 0.5928626928626929
+  },
+  {
+    "dataset": "cic-ids-2017",
+    "model": "XGB",
+    "std_lime_stability_seeded": 0.5903890553890554,
+    "pa_lime_stability_seeded": 0.5344333444333443
+  },
+  {
+    "dataset": "cic-iiot-2025",
+    "model": "DNN",
+    "std_lime_stability_seeded": 0.6304584304584304,
+    "pa_lime_stability_seeded": 0.610312976783565
+  },
+  {
+    "dataset": "cic-iiot-2025",
+    "model": "RF",
+    "std_lime_stability_seeded": 0.7317637917637919,
+    "pa_lime_stability_seeded": 0.7846775446775445
+  },
+  {
+    "dataset": "cic-iiot-2025",
+    "model": "XGB",
+    "std_lime_stability_seeded": 0.5063462028167911,
+    "pa_lime_stability_seeded": 0.5204750913574443
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "DNN",
+    "std_lime_stability_seeded": 0.44672357054709994,
+    "pa_lime_stability_seeded": 0.3053848702610313
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "RF",
+    "std_lime_stability_seeded": 0.687978687978688,
+    "pa_lime_stability_seeded": 0.7357331557331558
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "model": "XGB",
+    "std_lime_stability_seeded": 0.5950493950493951,
+    "pa_lime_stability_seeded": 0.47409954682400507
+  },
+  {
+    "dataset": "nsl-kdd",
+    "model": "DNN",
+    "std_lime_stability_seeded": 0.7132356532356533,
+    "pa_lime_stability_seeded": 0.5912645415586593
+  },
+  {
+    "dataset": "nsl-kdd",
+    "model": "RF",
+    "std_lime_stability_seeded": 0.7719502719502721,
+    "pa_lime_stability_seeded": 0.7144255744255744
+  },
+  {
+    "dataset": "nsl-kdd",
+    "model": "XGB",
+    "std_lime_stability_seeded": 0.7130402930402931,
+    "pa_lime_stability_seeded": 0.5337636219989161
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "DNN",
+    "std_lime_stability_seeded": 0.7874836274836277,
+    "pa_lime_stability_seeded": 0.6666489066489067
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "RF",
+    "std_lime_stability_seeded": 0.688906648906649,
+    "pa_lime_stability_seeded": 0.7087801087801088
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "XGB",
+    "std_lime_stability_seeded": 0.49140235581412045,
+    "pa_lime_stability_seeded": 0.38461789844142774
+  }
+]

@@ -1,0 +1,54 @@
+#!/bin/bash
+# =====================================================================
+# D1.3 -- PROTOCOL-TIER (tier-3) validity-rate experiment.
+#
+# Measures FIRST-PASS semantic-acceptance of perturbed CIC-IDS-2017 flows,
+# STD (raw Gaussian, no enforcement) vs PA (constraint-enforced), across
+# attack classes spanning protocol diversity, with BOTH an in-house
+# (SemanticChecker) and an INDEPENDENT external (scapy serialize+re-parse)
+# validator. See experiments/1/exp_protocol_validity.py for methodology.
+#
+# CPU-only, light + bounded (reads only the first --max-packets packets of each
+# 8-11GB PCAP; whole files are never parsed). Small footprint so it co-schedules
+# / queues quickly even while the batch pool is saturated by the PA-explain runs.
+#
+# The sanctioned `batch` pool's consistent AMD EPYC 7F72 nodes (n031/n035/n038/
+# n039) are all job-busy with the concurrent explain fan-out, and no other
+# online batch node had spare cores at submit time, so this job is NOT host-
+# pinned -- it queues and runs on whichever batch node frees first. Host-pinning
+# for latency consistency is irrelevant here (this measures a validity RATE, not
+# latency). To pin anyway once a node is free:
+#   qsub -l select=1:ncpus=4:mem=16gb:host=nNNN experiments/1/jobs/protocol_validity.pbs
+#
+# Submit:  qsub experiments/1/jobs/protocol_validity.pbs
+# Watch:   qstat -u $USER ; tail -f protocol_validity.log
+# =====================================================================
+#PBS -N pa_xai_validity
+#PBS -q batch
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=02:00:00
+#PBS -o protocol_validity.log
+#PBS -j oe
+
+set -euo pipefail
+
+cd "$PBS_O_WORKDIR"
+echo "Host: $(hostname)  CPUs: $(nproc)  NCPUS(alloc)=${NCPUS:-?}  $(date)"
+
+# scapy is in pyproject/uv.lock; --frozen installs it without re-resolving.
+uv sync --frozen
+uv run --no-sync python -c "import scapy; print('scapy', scapy.__version__)"
+echo -n "tshark: "; command -v tshark || echo "NOT AVAILABLE (scapy-only external re-parse)"
+
+echo "=== protocol-tier validity rate (STD vs PA; in-house vs external) ==="
+uv run --no-sync python experiments/1/exp_protocol_validity.py \
+    --max-packets 200000 \
+    --max-flows 40 \
+    --min-pkts-per-flow 2 \
+    --max-pkts-per-flow 8 \
+    --num-attempts 2000 \
+    --sigma 1.0 \
+    --seed 1337 \
+    --out experiments/1/results/validity_protocol
+
+echo "DONE $(date)"

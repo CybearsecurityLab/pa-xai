@@ -1,0 +1,909 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{pdflscape}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{threeparttablex}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{url}
+\usetikzlibrary{shapes, arrows.meta, positioning, fit, backgrounds, patterns, matrix}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage{amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\input{cis_macros}
+
+\pagestyle{plain}
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+
+\begin{document}
+
+\title{Explaining Traffic That Cannot Exist: A Protocol-Aware Validity Audit of Post-Hoc XAI in Network Intrusion Detection}
+
+\author{\IEEEauthorblockN{Anonymous}}
+	
+\IEEEoverridecommandlockouts
+\makeatletter\def\@IEEEpubidpullup{6.5\baselineskip}\makeatother
+\IEEEpubid{\parbox{\columnwidth}{
+		Network and Distributed System Security (NDSS) Symposium 2027\\
+		San Diego, CA, USA\\
+		https://dx.doi.org/10.14722/ndss.2027.[23$|$24]xxxx\\
+		www.ndss-symposium.org
+}
+\hspace{\columnsep}\makebox[\columnwidth]{}}
+
+\maketitle
+
+\begin{abstract}
+Post-Hoc explanation methods (SHAP, LIME, Integrated Gradients, DeepLIFT) are applied to Network Intrusion Detection Systems (NIDS) and scored with metrics that assume every feature vector is a realizable input. Flow features are bound by protocol arithmetic and discrete state, so standard perturbation neighborhoods and all-zeros gradient references evaluate the model on traffic that cannot exist. We measure this blindness with two checks: a feature-level check that a flow vector obeys its protocol's arithmetic and discrete-state rules, and a wire-level check that a packet rebuilt from those features
+parses in the Wireshark dissector. The protocol core of the feature-level check is satisfied by about 100\% of real test flows but only 0.05\% of standard perturbation neighborhoods. On protocol-mismatched flows, standard SHAP and LIME place 3\% to 66\% of attribution mass on protocol-impossible features, which a protocol-aware generation engine drives to exactly 0, and the explanation changes: standard and protocol-aware attributions share only 21\% to 52\% of their top-10 features. On network attacks, protocol-aware gradient attributions double their top-15 recall of expert-identified features (0.33 to 0.67), though the same correction lowers LIME's. Protocol-aware generation removes provable errors; it does not improve faithfulness, stability, or ground-truth recovery. XAI outputs in NIDS require domain-aware auditing before operational use.
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+\begin{figure*}[t!]
+  \centering
+  \begin{tikzpicture}
+  \begin{groupplot}[
+    group style={group size=3 by 1, horizontal sep=1.5cm},
+    width=0.40\textwidth, height=4.3cm,
+    tick label style={font=\scriptsize}, label style={font=\footnotesize},
+    legend style={font=\scriptsize,draw=none,fill=none},
+  ]
+  \nextgroupplot[
+    xlabel={payload size (bytes)}, ylabel={ip total length (bytes)},
+    xmin=300,xmax=708, ymin=340,ymax=748,
+    grid=both,grid style={gray!12},
+  ]
+  \addplot[black,thick,domain=300:708,samples=2] {40+x};
+  \addplot[red!70,only marks,mark=o,mark size=0.9pt,opacity=0.55] coordinates {(522.3,625.8) (511.7,689.2) (550.7,526.2) (446.5,502.7) (577.4,624.1) (528.8,559.5) (541.0,450.1) (543.0,496.8) (517.1,534.4) (521.3,567.1) (487.5,498.8) (513.8,547.1) (476.3,504.8) (533.8,490.0) (541.5,528.8) (432.2,586.9) (543.9,470.7) (417.2,518.6) (582.0,509.3) (447.0,589.8) (417.2,570.8) (489.6,631.1) (554.1,572.3) (480.6,640.7) (443.1,526.8) (444.6,586.0) (467.3,580.9) (403.5,644.1) (474.0,616.8) (454.7,523.5) (501.6,390.1) (427.3,594.1) (582.4,593.0) (515.0,591.4) (493.2,529.3) (480.3,486.2) (509.4,482.2) (451.3,530.7) (484.3,531.4) (462.2,482.7) (517.7,631.7) (416.2,570.9) (375.2,590.7) (398.5,482.8) (614.2,575.0) (444.8,666.9) (496.0,582.4) (532.3,564.4) (460.7,647.7) (527.2,556.2) (399.3,539.2) (519.8,546.7) (592.3,574.7) (398.6,605.6) (484.3,566.8) (607.9,557.0) (553.7,506.3) (550.9,515.1) (409.7,545.9) (542.3,637.7) (522.7,629.6) (508.3,649.2) (409.1,501.6) (568.1,560.7) (495.1,584.0) (592.9,593.9) (504.7,560.7) (491.7,543.3) (582.6,600.9) (535.5,518.1) (531.6,546.3) (535.8,572.7) (535.3,506.7) (426.2,479.4) (515.9,613.5) (453.8,492.0) (552.2,533.8) (496.1,613.9) (439.8,538.7) (583.2,616.0) (527.0,325.1) (508.2,501.3) (522.8,641.0) (476.5,462.1) (479.6,537.6) (435.5,519.3) (509.5,557.8) (452.9,525.8) (531.2,622.9) (414.3,593.4)};
+  \addplot[teal!70!black,only marks,mark=square*,mark size=0.9pt,opacity=0.7] coordinates {(522.0,562.0) (526.0,566.0) (473.0,513.0) (545.0,585.0) (547.0,587.0) (531.0,571.0) (444.0,484.0) (417.0,457.0) (448.0,488.0) (479.0,519.0) (460.0,500.0) (514.0,554.0) (592.0,632.0) (484.0,524.0) (518.0,558.0) (498.0,538.0) (496.0,536.0) (598.0,638.0) (489.0,529.0) (484.0,524.0) (574.0,614.0) (573.0,613.0) (568.0,608.0) (505.0,545.0) (530.0,570.0) (553.0,593.0) (585.0,625.0) (468.0,508.0) (525.0,565.0) (620.0,660.0) (539.0,579.0) (414.0,454.0)};
+  \addplot[blue,only marks,mark=star,mark size=3.2pt] coordinates {(504,544)};
+  \addlegendimage{black,thick}\addlegendentry{valid region}
+  \addlegendimage{red!70,only marks,mark=o}\addlegendentry{unconstrained (invalid)}
+  \addlegendimage{teal!70!black,only marks,mark=square*}\addlegendentry{protocol-aware (valid)}
+  \addlegendimage{blue,only marks,mark=star}\addlegendentry{real benign anchor}
+  \nextgroupplot[
+    xlabel={payload size (bytes)}, ylabel={UDP length (bytes)},
+    xmin=85,xmax=493, ymin=93,ymax=501,
+    grid=both,grid style={gray!12},
+  ]
+  \addplot[black,thick,domain=85:493,samples=2] {8+x};
+  \addplot[red!70,only marks,mark=o,mark size=0.9pt,opacity=0.55] coordinates {(307.3,378.8) (296.7,442.2) (335.7,279.2) (231.5,255.7) (362.4,377.1) (313.8,312.5) (326.0,203.1) (328.0,249.8) (302.1,287.4) (306.3,320.1) (272.5,251.8) (298.8,300.1) (261.3,257.8) (318.8,243.0) (326.5,281.8) (217.2,339.9) (328.9,223.7) (202.2,271.6) (367.0,262.3) (232.0,342.8) (202.2,323.8) (274.6,384.1) (339.1,325.3) (265.6,393.7) (228.1,279.8) (229.6,339.0) (252.3,333.9) (188.5,397.1) (259.0,369.8) (239.7,276.5) (286.6,143.1) (212.3,347.1) (367.4,346.0) (300.0,344.4) (278.2,282.3) (265.3,239.2) (294.4,235.2) (236.3,283.7) (269.3,284.4) (247.2,235.7) (302.7,384.7) (201.2,323.9) (160.2,343.7) (183.5,235.8) (399.2,328.0) (229.8,419.9) (281.0,335.4) (317.3,317.4) (245.7,400.7) (312.2,309.2) (184.3,292.2) (304.8,299.7) (377.3,327.7) (183.6,358.6) (269.3,319.8) (392.9,310.0) (338.7,259.3) (335.9,268.1) (194.7,298.9) (327.3,390.7) (307.7,382.6) (293.3,402.2) (194.1,254.6) (353.1,313.7) (280.1,337.0) (377.9,346.9) (289.7,313.7) (276.7,296.3) (367.6,353.9) (320.5,271.1) (316.6,299.3) (320.8,325.7) (320.3,259.7) (211.2,232.4) (300.9,366.5) (238.8,245.0) (337.2,286.8) (281.1,366.9) (224.8,291.7) (368.2,369.0) (312.0,78.1) (293.2,254.3) (307.8,394.0) (261.5,215.1) (264.6,290.6) (220.5,272.3) (294.5,310.8) (237.9,278.8) (316.2,375.9) (199.3,346.4)};
+  \addplot[teal!70!black,only marks,mark=square*,mark size=0.9pt,opacity=0.7] coordinates {(307.0,315.0) (311.0,319.0) (258.0,266.0) (330.0,338.0) (332.0,340.0) (316.0,324.0) (229.0,237.0) (202.0,210.0) (233.0,241.0) (264.0,272.0) (245.0,253.0) (299.0,307.0) (377.0,385.0) (269.0,277.0) (303.0,311.0) (283.0,291.0) (281.0,289.0) (383.0,391.0) (274.0,282.0) (269.0,277.0) (359.0,367.0) (358.0,366.0) (353.0,361.0) (290.0,298.0) (315.0,323.0) (338.0,346.0) (370.0,378.0) (253.0,261.0) (310.0,318.0) (405.0,413.0) (324.0,332.0) (199.0,207.0)};
+  \addplot[blue,only marks,mark=star,mark size=3.2pt] coordinates {(289,297)};
+  \nextgroupplot[
+    xlabel={TCP flag byte}, ymin=0,ymax=1.02, ytick=\empty, xmin=8,xmax=36,
+  ]
+  \draw[teal!70!black,line width=1pt,opacity=0.5] (axis cs:16,0)--(axis cs:16,1);
+  \node[rotate=90,anchor=west,font=\tiny,gray!50!black] at (axis cs:16,1.02) {16 ACK};
+  \draw[teal!70!black,line width=1pt,opacity=0.5] (axis cs:17,0)--(axis cs:17,1);
+  \node[rotate=90,anchor=west,font=\tiny,gray!50!black] at (axis cs:17,1.02) {17 ACK-FIN};
+  \draw[teal!70!black,line width=1pt,opacity=0.5] (axis cs:20,0)--(axis cs:20,1);
+  \node[rotate=90,anchor=west,font=\tiny,gray!50!black] at (axis cs:20,1.02) {20 ACK-RST};
+  \draw[teal!70!black,line width=1pt,opacity=0.5] (axis cs:24,0)--(axis cs:24,1);
+  \node[rotate=90,anchor=west,font=\tiny,gray!50!black] at (axis cs:24,1.02) {24 ACK-PSH};
+  \draw[teal!70!black,line width=1pt,opacity=0.5] (axis cs:25,0)--(axis cs:25,1);
+  \node[rotate=90,anchor=west,font=\tiny,gray!50!black] at (axis cs:25,1.02) {25 ACK-PSH-FIN};
+  \draw[teal!70!black,line width=1pt,opacity=0.5] (axis cs:28,0)--(axis cs:28,1);
+  \node[rotate=90,anchor=west,font=\tiny,gray!50!black] at (axis cs:28,1.02) {28 ACK-PSH-RST};
+  \addplot[red!70,only marks,mark=o,mark size=1pt,opacity=0.6] coordinates {(25.83,0.25) (24.77,0.36) (28.67,0.26) (18.25,0.22) (31.34,0.36) (26.48,0.26) (27.70,0.23) (27.90,0.20) (25.31,0.32) (25.73,0.34) (22.35,0.29) (24.98,0.26) (21.23,0.22) (26.98,0.19) (27.75,0.30) (16.82,0.32) (27.99,0.30) (15.32,0.32) (31.80,0.36) (21.97,0.28) (20.44,0.25) (33.61,0.34) (32.16,0.30) (18.44,0.26) (17.91,0.34) (26.49,0.34) (20.33,0.36) (17.79,0.36) (29.90,0.21) (19.07,0.30) (23.06,0.28) (16.33,0.28) (25.71,0.23) (33.21,0.33) (22.92,0.33) (27.86,0.21) (24.54,0.36) (16.69,0.27) (21.09,0.20) (19.82,0.19) (24.54,0.27) (15.22,0.24) (20.08,0.25) (23.43,0.20) (35.02,0.21) (34.37,0.34) (23.20,0.34) (26.83,0.25) (24.00,0.23) (26.32,0.19) (26.88,0.24) (25.58,0.22) (32.83,0.29) (21.77,0.30) (22.03,0.33) (27.50,0.23) (28.97,0.29) (28.69,0.33) (28.38,0.26) (27.83,0.34) (19.97,0.34) (24.43,0.29) (14.51,0.22) (28.88,0.31) (23.11,0.26) (23.25,0.25) (24.07,0.35) (22.77,0.22) (31.86,0.20) (27.15,0.23) (21.17,0.36) (27.18,0.28) (27.13,0.23) (16.22,0.24) (25.19,0.35) (18.98,0.22) (28.82,0.34) (23.21,0.22) (17.58,0.27) (31.92,0.35) (26.30,0.23) (24.42,0.29) (25.88,0.33) (21.25,0.25) (21.56,0.33) (17.15,0.36) (24.55,0.21) (18.89,0.27) (26.72,0.25) (15.03,0.34)};
+  \addplot[teal!70!black,only marks,mark=square*,mark size=1pt,opacity=0.6] coordinates {(24.06,0.72) (24.97,0.83) (25.00,0.73) (15.99,0.69) (25.04,0.83) (23.94,0.73) (28.04,0.70) (28.11,0.67) (24.98,0.79) (24.03,0.81) (20.00,0.76) (25.08,0.73) (17.00,0.69) (25.02,0.66) (27.92,0.77) (17.07,0.79) (27.98,0.77) (24.91,0.79) (20.04,0.75) (20.05,0.72) (15.91,0.73) (15.89,0.81) (24.04,0.81) (20.01,0.83) (15.94,0.83) (27.93,0.68) (16.92,0.77) (17.04,0.75) (15.93,0.75) (24.02,0.70) (17.01,0.80) (28.02,0.68) (25.04,0.83) (17.10,0.74) (16.93,0.67) (20.09,0.66) (24.94,0.74) (24.91,0.71) (20.06,0.72) (16.96,0.67) (17.02,0.81) (25.10,0.72) (23.99,0.70) (23.90,0.66) (25.02,0.71) (24.04,0.69) (20.06,0.77) (19.96,0.80) (24.92,0.70) (25.09,0.76) (25.07,0.80) (27.98,0.73) (27.95,0.81) (19.99,0.81) (23.89,0.76) (24.96,0.69) (25.11,0.78) (16.98,0.73) (16.89,0.72) (24.08,0.82) (17.10,0.69) (25.09,0.70) (17.11,0.83) (25.11,0.75) (24.97,0.70) (16.10,0.71) (24.93,0.82) (16.92,0.69) (25.01,0.81) (17.11,0.69) (16.11,0.74) (24.10,0.70) (24.00,0.76) (23.90,0.80) (17.12,0.72) (20.04,0.80) (16.96,0.83) (24.98,0.68) (17.06,0.74) (25.09,0.72) (24.95,0.81)};
+  \addplot[blue,only marks,mark=star,mark size=3.2pt] coordinates {(24,0.5)};
+  \end{groupplot}
+  \end{tikzpicture}
+  \caption{Perturbation neighborhoods around a real benign flow (blue star). Standard Gaussian sampling lands in the protocol-valid region in $0.2\%$, $0.6\%$, and $0.0\%$ of samples, respectively; protocol-aware sampling is valid by construction. Anchors are real CIC-IDS-2017 flows.}
+  \label{fig:valid_region}
+\end{figure*}
+
+\section{Introduction}
+
+The proliferation of internet-connected devices has fundamentally reshaped the threat landscape facing modern network infrastructure. Every connected endpoint generates a continuous stream of network telemetry governed by precisely specified protocols, and adversaries have become increasingly adept at exploiting the complexity of this traffic to conduct sophisticated intrusions. Network Intrusion Detection Systems (NIDS) occupy a central role in defending this landscape, and the field has progressively moved beyond signature-based heuristics toward deep learning architectures (deep neural networks (DNNs), convolutional networks, transformer-based flow encoders) that achieve detection accuracy deterministic rule-sets cannot approach. Yet this performance gain comes paired with a fundamental liability: the distributed, non-linear representations that enable accurate anomaly detection are precisely what render these models opaque to the security practitioners who must act on their outputs. A NIDS that flags a flow as malicious but cannot explain why provides operators with a conclusion, not a basis for decision-making.
+
+Explainable Artificial Intelligence (XAI) has emerged as the principal research framework for addressing this transparency deficit \cite{arrieta2020explainable,barnard2022robust}. Post-Hoc explanation techniques, most prominently SHAP \cite{lundberg2017unified}, LIME \cite{ribeiro2016should,garreau2020explaining}, Integrated Gradients (IG) \cite{sundararajan2017axiomatic}, and DeepLIFT \cite{shrikumar2017learning}, allow practitioners to interrogate trained models without modifying their architectures \cite{gaspar2024explainable}, surfacing the input features most responsible for a given prediction. These methods have been widely adopted in non-security domains such as healthcare and financial auditing, and a growing body of work has begun applying them to security use cases including binary reverse engineering \cite{ma2024reverse}, malware classification \cite{manthena2025explainable}, and phishing detection \cite{hernandes2021phishing,greco2023explaining}. However, their application to network intrusion detection remains comparatively understudied. Critically, most prior work in the NIDS space treats XAI as a static enhancement, a visualization layer appended to a classifier, rather than as a system component that must itself be rigorously tested before its outputs can be trusted to inform operational decisions. 
+
+This framing leaves three fundamental questions unaddressed. First, are the perturbed inputs that standard XAI methods generate, and that perturbation-based metrics score, realizable network flows? Second, when they are not, which features do the resulting explanations implicate, and could a real flow of the input's protocol even express them? Third, what does correcting the generation process change in the explanations, and what does it leave untouched?
+
+A central obstacle to reliable XAI in NIDS is what we term \emph{domainblindness}: the failure of standard perturbation-based explanation methods to respect the semantic and structural constraints inherent in network traffic data. Methods such as LIME construct local surrogate neighborhoods by sampling features with unconstrained Gaussian noise. In tabular domains with
+independent, continuous features, this is a reasonable approximation. A network flow, however, is not an arbitrary point in $\mathbb{R}^d$: its fields are bound by protocol arithmetic and discrete state. The IP total length is a deterministic function of payload size; a UDP length equals its payload plus an eight-byte header; the TCP flag byte takes only a handful of realizable combinations. Figure~\ref{fig:valid_region} \& Figure~\ref{fig:gradient_path} make the gap concrete: around a real benign CIC-IDS-2017 flow, unconstrained sampling scatters off the deterministic length lattice and assigns fractional values to the discrete flag byte, so almost none of the resulting points correspond to a packet that could exist on the wire. This is the explanation-side instance of a precedent established for adversarial machine learning: a perturbation in feature space need not map to any realizable object in the problem space \cite{pierazzi2020intriguing}. The consequence is not that standard metrics return noisy scores; it is that they are computed in the wrong place. A surrogate fitted over an invalid neighborhood summarizes the classifier's behavior on network states that cannot occur, and its attributions are free to implicate features that no flow of the input's protocol could express. Before asking \emph{which} explainer is best for NIDS, one must fix \emph{what} is being measured.
+
+Throughout, we adopt the perfect-knowledge setting for the defender: the party generating and auditing explanations has full access to the model, its architecture, and its gradients, the standard assumption when explanation methods are evaluated for security applications \cite{warnecke2020evaluating}. Our validity and gain results therefore characterize what a defender can measure in the perfect-knowledge setting; limited-knowledge deployments and adaptive attacks on the explanation layer itself \cite{ghorbani2019interpretation,dombrowski2019explanations,zhang2020interpretable,noppel2023disguising} are complementary concerns we return to in Section~\ref{sec:related_work}.
+
+\begin{figure*}[t!]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.6cm},
+  width=0.52\textwidth, height=4.6cm,
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  title style={font=\footnotesize}, legend style={font=\scriptsize,draw=none,fill=none},
+]
+% ---------- panel (a): continuous length plane ----------
+\nextgroupplot[
+  xlabel={payload size (bytes)}, ylabel={IP total length (bytes)},
+  xmin=-30, xmax=560, ymin=-20, ymax=585,
+  legend style={at={(0.03,0.97)},anchor=north west,legend cell align=left},
+]
+\addplot[black,thick,domain=0:555,samples=2] {40+x}; \addlegendentry{valid region $y=H+x$}
+\addplot[red!75,dashed,line width=0.7pt] coordinates {(0,0)(504,544)};
+\addplot[red!75,only marks,mark=o,mark size=1.2pt] coordinates {(0.3,0.3)(10.9,11.8)(45,48.5)(86.7,93.6)(152.9,165)(213,229.9)(291,314.1)(351.1,379)(417.3,450.4)(459,495.5)(493.1,532.2)}; \addlegendentry{standard IG path}
+\addplot[teal!70!black,line width=0.7pt] coordinates {(191.5,231.5)(504,544)};
+\addplot[teal!70!black,only marks,mark=square*,mark size=1.1pt] coordinates {(191.7,231.7)(198.3,238.3)(219.4,259.4)(245.3,285.3)(286.3,326.3)(323.6,363.6)(372,412)(409.2,449.2)(450.2,490.2)(476.1,516.1)(497.2,537.2)}; \addlegendentry{PA-IG path}
+\addplot[red!75,only marks,mark=x,mark size=3.5pt,line width=1pt] coordinates {(0,0)}; \addlegendentry{standard baseline (all zeros)}
+\addplot[teal!70!black,only marks,mark=diamond*,mark size=3pt] coordinates {(191.5,231.5)}; \addlegendentry{PA baseline (real flow)}
+\addplot[blue,only marks,mark=star,mark size=3.5pt] coordinates {(504,544)}; \addlegendentry{explained flow}
+% ---------- panel (b): discrete flag byte ----------
+\nextgroupplot[
+  xlabel={TCP flag byte}, ymin=0, ymax=1, ytick=\empty, xmin=-2, xmax=32,
+  xtick={0,8,16,24,32},
+]
+\draw[teal!70!black,line width=1pt,opacity=0.55] (axis cs:16,0)--(axis cs:16,1);
+\draw[teal!70!black,line width=1pt,opacity=0.55] (axis cs:17,0)--(axis cs:17,1);
+\draw[teal!70!black,line width=1pt,opacity=0.55] (axis cs:20,0)--(axis cs:20,1);
+\draw[teal!70!black,line width=1pt,opacity=0.55] (axis cs:24,0)--(axis cs:24,1);
+\draw[teal!70!black,line width=1pt,opacity=0.55] (axis cs:25,0)--(axis cs:25,1);
+\draw[teal!70!black,line width=1pt,opacity=0.55] (axis cs:28,0)--(axis cs:28,1);
+\node[teal!55!black,font=\tiny,anchor=south west] at (axis cs:0.3,0.02) {realizable states};
+\addplot[red!75,only marks,mark=o,mark size=1.3pt] coordinates {(0.01,0.20)(0.52,0.26)(2.14,0.31)(4.13,0.36)(7.28,0.42)(10.14,0.47)(13.86,0.53)(16.72,0.58)(19.87,0.64)(21.86,0.69)(23.48,0.75)(23.99,0.80)};
+\addplot[red!75,only marks,mark=x,mark size=3.5pt,line width=1pt] coordinates {(0,0.5)};
+\addplot[teal!70!black,only marks,mark=diamond*,mark size=3pt] coordinates {(16,0.5)(24,0.5)};
+\draw[teal!70!black,{Latex[length=1.3mm]}-{Latex[length=1.3mm]},line width=0.7pt] (axis cs:16,0.62)--(axis cs:24,0.62);
+\node[teal!60!black,font=\tiny,align=center] at (axis cs:20,0.72) {exact discrete step};
+\node[red!70,font=\tiny] at (axis cs:12,0.10) {fractional (impossible)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Integration paths through feature space. Left: on the continuous length plane the standard zero-baseline path (red) leaves the realizable line $y=H+x$, with $0\%$ of its evaluation points realizable, while the protocol-matched reference (teal) stays on it ($100\%$). Right: on the discrete TCP flag byte, standard IG sweeps fractional values between realizable states, whereas the protocol-aware path steps exactly between two real states. Anchor is a real CIC-IDS-2017 flow.}
+\label{fig:gradient_path}
+\end{figure*}
+
+This paper directly addresses these gaps. Its primary contribution is a protocol-aware validity audit of XAI in NIDS, built around a \emph{Protocol-Aware XAI (PA-XAI) engine} that enforces strict network protocol invariants during explanation generation, ensuring that every perturbed sample or baseline reference used by LIME, IG, DeepLIFT, and the KernelSHAP coalition wrapper corresponds to a physically realizable network state. By comparing standard and protocol-aware generation across five benchmark datasets (CIC-IDS-2017, CSE-CIC-IDS2018, NSL-KDD, UNSW-NB15, and CIC-IIoT-2025 \cite{cicids2017dataset,ciciiot2025dataset,csecicids2018dataset,moustafa2015unswnb15,tavallaee2009detailed}) and three classifier architectures (DNN, Random Forest, XGBoost), the audit quantifies how rarely domain-blind generation evaluates the model on realizable inputs, what changes in the resulting explanations when generation is corrected, and a measured, scoped expert-alignment benefit on protocol-mismatched flows. The audit covers tabular flow-feature classifiers (an MLP-style DNN, Random Forest, XGBoost); packet-sequence NIDS models, for example Kitsune-class autoencoders \cite{mirsky2018kitsune}, have a different explanation surface and are out of scope. Around this core, the framework adds four auditing modules: (1) a Quantitative Benchmark and Completeness Engine measuring faithfulness, sparsity, complexity, and stability under corrected and uncorrected generation; (2) an Adversarial Robustness and Scaffolding Evaluator; (3) a Consensus and Stability Analyzer that cross-examines explanations across methods via rank correlation and top-$k$ overlap; and (4) an XAI-Driven Dimensionality Reduction Assessor. The validity measurement and its downstream consequences carry the paper's main body; modules 2 to 4 are secondary audits that confirm, on NIDS data, known phenomena (explanation fragility, the disagreement problem) \cite{ghorbani2019interpretation,dombrowski2019explanations,krishna2022disagreement} and test practical utility; we draw no superiority claims from them, and their full results are reported in Appendices~\ref{sec:adv_robustness} to~\ref{sec:dim_reduction}.
+
+Our work delivers the following contributions:
+\begin{enumerate}
+    \item \textbf{A two-tier validity measurement for XAI in NIDS, calibrated on real traffic.} A feature-level protocol check and a wire-level header check (a synthetic packet reconstructed from flow-aggregate features, confirmed to parse in the Wireshark dissector) jointly quantify whether the inputs an explanation method evaluates the model on are realizable network flows. Real test flows corroborate the check's tier-1 protocol invariants, satisfying them at about 100\%, while standard perturbation neighborhoods satisfy them at only about 0.05\% (0.01\% to 0.05\% under the full feature-tier check) and protocol-aware generation at 100\% by construction.
+    \item \textbf{A domain-validity audit that quantifies the gain of protocol-aware generation.} On protocol-mismatched flows, standard SHAP and LIME place 3\% to 66\% of their attribution mass on protocol-impossible features, which protocol-aware generation drives to exactly 0 for all four methods, all three classifiers, and all three protocol datasets. For gradient methods, 0\% of the evaluation points along the standard integration path are realizable (the all-zeros reference contains zero packets and is not a flow), while a protocol-matched reference keeps 100\% of them realizable under a discrete-integrality criterion (39\% to 93\% under the full feature-tier check). Correcting the evaluation points also changes the explanation itself: standard and protocol-aware LIME surrogates fitted on the same anchor flow share only 22\% to 45\% of their top-10 features (coefficient cosine 0.29 to 0.60; $n{=}200$ anchors per dataset).
+    \item \textbf{A measured benefit where domain-blindness is most severe.} On a protocol-mismatched (UDP) attack whose expert feature set is protocol-agnostic, protocol-aware gradient attributions align better with expert-identified features than standard ones (Relevance Rank Accuracy (RRA)@15 0.32 to 0.66 for both IG and DeepLIFT; $n{=}346$, 95\% CIs); the same correction leaves SHAP essentially unchanged and lowers LIME's alignment, so the benefit is specific to gradient methods. A reference-baseline ablation shows the gain is not reproduced by Post-Hoc masking (identical to standard), by a single realizable benign-flow baseline, or by expected gradients over real benign baselines; it requires the protocol-matched decision-boundary reference.
+\end{enumerate}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:related_work} provides background on ML-NIDS architectures, the taxonomy of XAI methods relevant to network intrusion detection, the semantic gap introduced by domain-blind perturbation, and the adversarial fragility of existing explanation approaches. Section~\ref{sec:architecture} describes the architecture of the evaluation framework, including the PA-XAI engine and the four auditing modules. Section~\ref{sec:quant_benchmarking} presents the paper's core results: the quantitative benchmark, the domain-validity audit, and its downstream consequences. Three secondary, confirmatory audit modules, covering adversarial fragility (Appendix~\ref{sec:adv_robustness}), inter-explainer consensus (Appendix~\ref{sec:consensus}), and attribution-guided dimensionality reduction (Appendix~\ref{sec:dim_reduction}), are provided in the appendix. Section~\ref{sec:conclusion} concludes and outlines directions for future work.
+
+\section{Background \& Related Works}
+\label{sec:related_work}
+
+\subsection{ ML-NIDS Architectural Foundations}
+Early anomaly-based systems leveraged traditional machine learning models  (ML), but the field has increasingly adopted deep learning architectures \cite{nikitenko2024construction,manocchio2024flowtransformer,devendiran2024dugat,wang2024network,hore2024sequential} to handle high-volume network telemetry. Current state-of-the-art models employ a suite of trained baseline architectures to capture both spatial and sequential network dependencies \cite{ahmad2021network,orojo2023advancing}.
+
+\subsubsection{The Black-Box Predicament}
+Despite their high detection accuracy, most deep learning architectures and complex traditional ML models are \textbf{inherently opaque}, and this \textbf{transparency gap undermines operational trust}: operators cannot fully rely on classifications in mission-critical environments~\cite{Hasan2024}, and without human-understandable reasoning they cannot perform root cause analysis or validate flagged threats. Prior work such as \cite{islam2024bridging} pairs multiple classifiers with LIME, SHAP, ELI5, and ProtoDash but does not systematically assess explanation quality across architectures.
+
+\subsubsection{Operational Impediments: Reliability and Trust in Mission-Critical NIDS}
+The black-box nature of NIDS creates operational friction across three dimensions: false positive management depends on XAI to highlight the features behind a model's confidence, yet XAI mechanisms are themselves susceptible to ``explanation manipulation'' or ``fairwashing''~\cite{alikhademi2021can}, wherein imperceptible perturbations drastically alter feature importance scores while the malicious classification remains unchanged~\cite{ganapathy2025comparative}; governance frameworks such as the EU AI Act mandate traceability for high-risk AI in critical infrastructure~\cite{orojo2025unified}; and digital forensics relies on XAI to reconstruct attack timelines for incident response.
+
+A growing body of research shows XAI explanations are highly sensitive to adversarial perturbations even when predictions remain unchanged \cite{galli2021reliability,ivanovs2021perturbation,burger2023your,slack2020fooling}: adversaries can preserve classification outcomes while systematically altering explanation outputs.
+
+Related work is framed from the detection perspective and is largely domain-agnostic; our auditing framework instead analyzes the XAI module itself, as a standalone layer compatible with any ML-based anomaly detector. Together, these impediments reinforce that XAI outputs in adversarial contexts cannot be treated as ground truth without dedicated robustness auditing.
+
+\subsection{Methodological Paradigms of XAI in NIDS}
+In network security, XAI bridges the gap between high-performance black-box models and practitioner needs: root cause analysis, validation of flagged threats, and management of false-positive volume.
+
+\subsubsection{Taxonomy of XAI}
+The landscape of XAI can be categorized along three primary dimensions: Stage Dimension, Model Scope, and Explanation Format; see Fig.~\ref{fig:nids_xai_overview}.
+
+\begin{figure*}[t!]
+    \centering
+    \begin{tikzpicture}[
+      dim/.style={draw,rounded corners=2pt,fill=blue!12,font=\footnotesize\bfseries,inner sep=3pt,minimum height=4.2mm},
+      opt/.style={draw,rounded corners=2pt,fill=gray!8,font=\scriptsize,inner sep=3pt,minimum height=4.2mm},
+      pick/.style={draw,rounded corners=2pt,fill=orange!30,font=\scriptsize\bfseries,inner sep=3pt,minimum height=4.2mm},
+    ]
+    \matrix[matrix of nodes,column sep=2.2mm,row sep=2mm,nodes={anchor=west}]{
+      |[dim]| Stage & |[opt]| Ante-hoc & |[pick]| Post-hoc & & \\
+      |[dim]| Model scope & |[opt]| Global & |[pick]| Local & & \\
+      |[dim]| Explanation format & |[pick]| Feature attribution & |[opt]| Visual & |[opt]| Rule-based & |[opt]| Example / concept \\
+    };
+    \node[font=\scriptsize,anchor=west] at ([yshift=-4mm]current bounding box.south west) {Highlighted = scope of this audit (local, post-hoc, feature attribution); methods studied: LIME, SHAP, IG, DeepLIFT.};
+    \end{tikzpicture}
+    \caption{The taxonomy of NIDS-XAI for our study.}
+    \label{fig:nids_xai_overview}
+\end{figure*}
+
+\textbf{Stage Dimension:}
+The primary distinction in XAI literature is the stage at which interpretability is introduced into the ML pipeline \cite{gilpin2018explaining}.
+
+\emph{Ante-hoc} explainability refers to models that are inherently interpretable by design \cite{di2025ante,sarkar2022framework}, such as linear regression, decision trees, and rule-based learning; these struggle to capture the non-linear, high-dimensional patterns of network flows, a performance-transparency trade-off.
+
+\emph{Post-Hoc} methods interpret a trained model's predictions without altering its structure, deriving explanations from input-output behavior, gradients, or learned representations. The two dominant paradigms are surrogate-based explanation, which fits an interpretable approximation of the model, and feature attribution, which quantifies each input feature's contribution to a prediction via gradients or systematic perturbation. Post-Hoc explanations may lack faithfulness and can be unstable under small input or methodological changes, weaknesses adversaries can exploit, motivating systematic auditing rather than interpretive use alone.
+
+\textbf{Model Scope:} Scope is the granularity of model behavior an explanation captures, local or global \cite{neupane2022explainable}. Local explanations dominate NIDS research because they justify individual alerts; we accordingly focus on local techniques.
+
+\textbf{Explanation Format:} Canonical formats include feature attribution, visual, rule-based, example-based, and concept-based explanations. Given the tabular nature of network data, state-of-the-art NIDS work predominantly uses feature attribution, the format of the methods selected for our audit (LIME, SHAP, IG, DeepLIFT).
+
+\subsubsection{Evaluating XAI} 
+The operational validity of the XAI methodologies is quantified through several established evaluation metrics, applied identically across all datasets~\cite{arreche2024exai}. Faithfulness ablates the top-$k$ influential features by substituting baseline mean values, then computes the Pearson correlation between mean absolute attribution scores and the resulting drop in true-class prediction probability; a higher positive correlation indicates the explainer identifies the features responsible for the model's confidence. Complexity is the Shannon entropy of the normalized attribution vector, scaled by the maximum possible entropy, capturing how diffusely importance is spread; Sparsity complements it as the fraction of importance scores below a threshold, isolating decision logic to a minimal subset of indicators. Stability is the Jaccard similarity of the top-$k$ selected features across independent runs under identical conditions.
+
+\subsection{The Semantic Gap: Domain-Blindness in XAI}
+\label{sec:related_work:semantic_gap}
+XAI methods, particularly perturbation-based approaches such as LIME, occlusion analysis, and feature ablation, aim to estimate feature importance by modifying input variables and observing the corresponding changes in model predictions. These approaches assume features can be perturbed independently and arbitrarily; network traffic is instead structured, constrained, and semantically rich \cite{orojo2025byteflow}, with packet size, protocol type, flow duration, and flag combinations governed by protocol specifications, temporal dependencies, and causal relationships.
+
+This mismatch leads to domain blindness, wherein XAI methods operate on the syntactic representation of features while ignoring their domain-specific meaning. As a result, perturbations often produce out-of-distribution and semantically invalid samples. For example, combinations of TCP flags that cannot co-occur, like having both a SYN + FIN flag activated, or flow statistics that violate temporal consistency. Recent work on context-aware perturbation \cite{anwar2024chilli} methods highlights that such unrealistic samples can distort explanation fidelity by triggering model responses that would not occur under valid conditions.
+
+The resulting semantic gap, a disconnect between the feature manipulations XAI performs and the network behaviors analysts seek to interpret, has several implications for NIDS: it undermines trustworthiness, since analysts may be presented with attributions based on infeasible traffic patterns; it introduces evaluation instability, since quality metrics are highly sensitive to the perturbation scheme \cite{yeh2019fidelity,fluri2024feature}; and it limits detection of spurious correlations, since perturbations that violate feature dependencies may obscure or exaggerate the influence of correlated variables.
+
+Emerging work incorporates semantic awareness into the perturbation process \cite{anwar2024chilli}: distribution-aware perturbations constrain modifications to the data manifold, and feature-coalition methods perturb groups of correlated features jointly. These approaches capture semantics implicitly through statistical structure or learned representations rather than through explicit domain knowledge. The reference side of the same problem is likewise recognized outside security: conditional and on-manifold Shapley values \cite{aas2021explaining,frye2021shapley} constrain coalition sampling to the data manifold, and the sensitivity of Integrated Gradients to its baseline has motivated expected-gradients variants that average over realizable references \cite{sturmfels2020visualizing,erion2021improving}. PA-XAI instantiates this line of work for the NIDS protocol domain, replacing a soft, learned manifold with a hard validity check derived from protocol specifications.
+
+Addressing the semantic gap requires moving from generic feature-level perturbations to semantically valid transformations of network behavior; our protocol-aware engine enforces network states and rules in the studied XAI schemes, with boundaries, thresholds, and constraint optimizations appropriate to each method.
+
+We formalize the target of a protocol-aware explanation as a restricted set of
+interventions. For a flow $x$ of protocol $p$ with protocol-valid set $M_p$ (the set of
+feature vectors that satisfy every protocol invariant for $p$), define the
+\emph{realizable intervention set}
+%
+\begin{definition}[Realizable interventions]
+\label{def:feasible}
+$A_p(x) = \{\, \mathrm{do}(x_S \leftarrow v_S) : S \subseteq \{1,\dots,d\},\ (v_S, x_{\bar S}) \in M_p \,\}$,
+the interventions on any coordinate subset $S$ whose result is a physically expressible
+flow of protocol $p$. An explanation query is \emph{feasible} if every model evaluation it
+induces is the outcome of some member of $A_p(x)$: every query point lies in $M_p$ and
+differs from $x$ only on intervened coordinates.
+\end{definition}
+%
+\begin{proposition}[Feasibility separates the two regimes]
+\label{prop:feasible}
+(i) Standard LIME neighborhoods, KernelSHAP composites, and straight-line IG paths on the
+audited datasets are feasible for a vanishing fraction of their queries; this is the
+evaluation-point validity of Section~\ref{sec:domain_validity}, restated, not a new
+measurement. The counterfactual each such attribution encodes has an unrealizable
+antecedent (for instance, ``had this UDP flow's TCP window been $8192$''), so it answers a
+question about no flow of the input's protocol.
+(ii) Each deployed protocol-aware method restricts the same attribution functional to agree
+with the protocol mandate on $I_p$: every query point holds each $j \in I_p$ at its mandated
+value $c_j$, and every reference, background, and baseline is a realizable flow in $M_p$. On
+$I_p$ the functional then has no live player (PA-SHAP, PA-IG, PA-DeepLIFT) or no degree of
+freedom (PA-LIME), which is Theorem~\ref{thm:soundness}. PA-TreeSHAP is exactly the Shapley
+value of the enforced-background game
+$v_p(S) = \mathbb{E}_{r\sim \mathrm{bg}_p}[f(x_S, r_{\bar S})]$, whose null players include
+every $j \in I_p$; PA-DeepSHAP approximates that value. Full restriction of every composite
+to $M_p$ holds for PA-LIME (subspace surrogate on a valid neighborhood) and for the
+constraint-enforced KernelSHAP backend used only for the coalition-validity measurement, not
+for the deployed tree and deep backends, whose interventional composites and interior path
+points agree with $x$ on $I_p$ and use realizable endpoints but need not satisfy every
+derived-rate relation of $M_p$.
+\end{proposition}
+%
+This is semantics, not causal inference: no structural causal model of traffic is posited
+and nothing is estimated from data. $A_p(x)$ is derived from protocol specifications
+(RFC-level arithmetic), which is exactly what distinguishes it from conditional and
+on-manifold Shapley proposals \cite{aas2021explaining,frye2021shapley} that must estimate
+the data manifold. Feasibility is a necessary condition for an attribution's counterfactual
+to concern the system under audit; we do not claim it sufficient for faithfulness, and the
+planted-signal null of Section~\ref{sec:domain_validity} stands.
+
+
+\subsection{Assessment Frameworks for Explainable NIDS}
+While research in anomaly detection has focused primarily on adopting XAI methods, their systematic evaluation within network intrusion detection remains understudied. Existing efforts reveal important but incomplete findings. Tritscher et al.~\cite{tritscher2023evaluating} evaluate SHAP across detection models and find inconsistent performance, recommending multi-model evaluation. Kalakoti et al.~\cite{kalakoti2025evaluating} collaborate with SOC analysts to validate XAI outputs from an LSTM classifier, finding that DeepLIFT consistently outperforms alternatives. Kumar et al.~\cite{kumar2024evaluating} evaluate TRUSTEE and SHAP on state-of-the-art DL-based NIDS (Kitsune, HorusEye, ENIDRift, HELAD), concluding that some models are better explained with decision trees and that TRUSTEE is adversarially robust but SHAP is not.
+
+Despite these contributions, fundamental gaps persist. Prior efforts treat XAI as a static enhancement rather than a system-critical component, and none address domain blindness, where standard algorithms fabricate physically impossible network states such as fractional protocol values or invalid flag combinations. Human-centric validation approaches are further limited by confirmation bias. Our framework addresses these gaps through four quantitative auditing modules that measure faithfulness, complexity, algorithmic consensus, and explanation fragility under adversarial manipulation, and, by enforcing strict protocol invariants through a Protocol-Aware XAI (PA-XAI) engine, bridges theoretical explainability and operational network defense requirements.
+
+\section{Architecture of the Evaluation Framework}
+\label{sec:architecture}
+
+To systematically evaluate the operational efficacy of XAI within NIDS, we propose a modular, end-to-end evaluation framework, depicted in Fig.~\ref{fig:architecture}, operating as an independent observation and evaluation layer wrapped around the core NIDS predictive engine. Ingested traffic traverses a preprocessing pipeline (median imputation, one-hot encoding, min-max scaling) that constructs a normalized, leakage-free feature space; once a classification is rendered by the baseline models, both the predictive output and the transformed feature vector are routed to the XAI Generation Layer. The primary architectural novelty is the subsequent \textit{Auditing Pipeline}: rather than treating XAI outputs as reliable ground truths, it stress-tests the explanations across four independent modules to ensure they meet reliability, security, and utility requirements for operational deployment. The complete implementation of the framework, including all auditing modules and the PA-XAI engine, is publicly available.\footnote{\url{https://github.com/BLIND_USERNAME/BLIND_REPO}}
+
+
+\definecolor{ibmBlue}{HTML}{648FFF}
+\definecolor{ibmPurple}{HTML}{785EF0}
+\definecolor{ibmMagenta}{HTML}{DC267F}
+\definecolor{ibmOrange}{HTML}{FE6100}
+\definecolor{ibmYellow}{HTML}{FFB000}
+
+\begin{figure}[t!]
+    \centering
+    \resizebox{\columnwidth}{!}{%
+    \begin{tikzpicture}[
+        node distance=1.5cm and 2.5cm,
+        font=\sffamily,
+        baseBox/.style={
+            draw=black, rectangle, rounded corners,
+            align=center, minimum width=3cm,
+            minimum height=1.5cm, thick
+        },
+        dataBox/.style={baseBox, fill=ibmBlue!12, draw=ibmBlue!60!black},
+        coreBox/.style={baseBox, fill=ibmOrange!12, draw=ibmOrange!60!black},
+        xaiBox/.style={baseBox, fill=ibmPurple!12, draw=ibmPurple!60!black},
+        moduleBox/.style={
+            draw=ibmYellow!60!black, rectangle, align=center,
+            minimum width=4cm, minimum height=1.2cm,
+            fill=ibmYellow!12, thick
+        },
+        arrow/.style={->, >=stealth, thick, draw=gray!80!black},
+        dashArrow/.style={->, >=stealth, thick, dashed, draw=gray!80!black}
+    ]
+
+    % ── Core Pipeline Nodes ──
+    \node[dataBox] (traffic)
+        {\textbf{Ingested}\\\textbf{Network Traffic}};
+
+    \node[coreBox, right=of traffic] (nids)
+        {\textbf{ML-NIDS}\\\textbf{Classifier}};
+
+    \node[xaiBox, right=of nids] (xai)
+        {\textbf{XAI Generation}\\\textbf{Layer}};
+
+    % ── Auditing Modules ──
+    \node[moduleBox, above right=0.5cm and 2cm of xai] (mod1)
+        {\textbf{Module 1}\\[0.1cm]
+         Quantitative Benchmark \&\\Completeness Engine};
+
+    \node[moduleBox, below=0.4cm of mod1] (mod2)
+        {\textbf{Module 2}\\[0.1cm]
+         Adversarial Robustness\\\& Scaffolding Evaluator};
+
+    \node[moduleBox, below=0.4cm of mod2] (mod3)
+        {\textbf{Module 3}\\[0.1cm]
+         Consensus \&\\Stability Analyzer};
+
+    \node[moduleBox, below=0.4cm of mod3] (mod4)
+        {\textbf{Module 4}\\[0.1cm]
+         XAI-Driven\\Dimensionality Reduction};
+
+    % ── Enclosing background for Auditing Pipeline ──
+    \begin{pgfonlayer}{background}
+        \node[
+            draw=ibmMagenta!50!black, dashed, thick,
+            inner sep=0.5cm, fill=ibmMagenta!4,
+            rounded corners,
+            fit=(mod1)(mod4),
+            label={[font=\bfseries\sffamily, text=ibmMagenta!70!black]above:The Four Auditing Modules}
+        ] (audit) {};
+    \end{pgfonlayer}
+
+    % ── Routing Arrows ──
+    \draw[arrow] (traffic) --
+        node[above] {\small Preprocessed}
+        node[below] {\small Features}
+        (nids);
+
+    \draw[arrow] (nids) --
+        node[above] {\small Classification}
+        (xai);
+
+    % ── Dashed arrows to modules ──
+    \draw[dashArrow] (xai.east) to[out=0, in=180] (mod1.west);
+    \draw[dashArrow] (xai.east) to[out=0, in=180] (mod2.west);
+    \draw[dashArrow] (xai.east) to[out=0, in=180] (mod3.west);
+    \draw[dashArrow] (xai.east) to[out=0, in=180] (mod4.west);
+
+    \end{tikzpicture}%
+    }
+    \caption{System architecture of the evaluation framework.}
+    \label{fig:architecture}
+\end{figure}
+
+\subsection{Datasets and Baseline Architectures}
+
+The framework evaluates across five benchmark NIDS datasets (CIC-IDS-2017, CSE-CIC-IDS2018, NSL-KDD, UNSW-NB15, and CIC-IIoT-2025) using a deep learning architecture (DNN) and tree-based ensembles (Random Forest, XGBoost) as baseline classifiers. Upon classification, the \textit{XAI Generation Layer} deploys four Post-Hoc explanation methods; SHAP, LIME, Integrated Gradients (IG), and DeepLIFT ensuring the auditing framework spans diverse model and explainer boundaries.
+
+\subsection{Component Specifications}
+
+The architecture comprises three sequential phases, decoupling the predictive engine from evaluation:
+
+\textbf{1. Ingestion and Classification Boundary:} After preprocessing the Benchmark Corpus, the normalized feature space is evaluated by each baseline NIDS, representing the operational limit of traditional intrusion detection.
+
+\textbf{2. XAI Generation Layer (PA-XAI Engine):} Upon prediction, this layer invokes our Protocol-Aware XAI engine (Section~\ref{sec:pa_xai_engine}). Standard Post-Hoc explainers frequently suffer from domain-blindness, fabricating mathematically impossible packets. The PA-XAI layer enforces strict protocol invariants via a Domain-Constraint Fuzzer for perturbation-based attribution (PA-LIME) and Protocol-Conditioned Prototypes for gradient and game-theoretic attributions (PA-IG, PA-DeepLIFT, PA-SHAP).
+
+\textbf{3. The Four Auditing Modules:} The empirical core comprises four quantitative auditing modules, each capturing a distinct dimension of XAI efficacy: the \textbf{Quantitative Benchmark and Completeness Engine} (occlusion-based fidelity and complexity scoring), the \textbf{Adversarial Robustness and Scaffolding Evaluator} (explanation fragility under constrained perturbations, and whether attributions yield actionable defense rules), the \textbf{Consensus and Stability Analyzer} (inter-method agreement on identical flows via Jaccard similarity and rank correlation), and the \textbf{XAI-Driven Dimensionality Reduction Assessor} (whether attributions can guide feature reduction while maintaining detection accuracy).
+
+\subsection{The Protocol-Aware XAI (PA-XAI) Engine}
+\label{sec:pa_xai_engine}
+
+To address the domain-blindness characterized in Section~\ref{sec:related_work:semantic_gap}, our framework routes all predictive outputs through a Protocol-Aware XAI (PA-XAI) engine that enforces strict protocol invariants, hierarchical feature boundaries, and discrete logic across all explanation generations. The engine applies domain corrections algorithmically based on the underlying XAI paradigm:
+
+\textbf{1. PA-LIME (Conditioned Marginal Sampling):} PA-LIME replaces LIME's unconstrained Gaussian neighborhood~\cite{ribeiro2016should} with a Conditioned Marginal Sampling fuzzer. Protocol is sampled from the empirical training distribution, discrete features are drawn from the protocol-filtered training subset, and only continuous features receive Gaussian perturbation. A vectorized constraint enforcer then repairs cross-feature relationships in a single pass, hierarchical bounds (Packet Length Max $\ge$ Mean $\ge$ Min) via unbiased sorting, std $\le$ range clamping, and arithmetic re-derivation of dependent features, ensuring each neighborhood row is a physically realizable network state. The surrogate is additionally fit in the protocol-valid feature subspace, so no coefficient can land on a protocol-impossible feature and impossible-attribution mass is exactly zero.
+
+\textbf{2. PA-IG and PA-DeepLIFT (Decision Boundary Anchoring):} Standard IG~\cite{sundararajan2017axiomatic} and DeepLIFT~\cite{shrikumar2017learning} anchor to a zero-vector baseline representing an impossible network state. PA-XAI instead adopts \textit{Decision Boundary Anchoring}, selecting the per-class sample whose logit is closest to the decision threshold, so attributions highlight features that push a flow across the boundary. To avoid the off-manifold problem of interpolating through invalid discrete states, PA-DeepLIFT leverages the Rescale Rule's discrete difference multipliers between start and end states, bypassing intermediates entirely. PA-IG uses a \textit{Sequential Path} architecture: continuous features are smoothly integrated while discrete features are held at baseline then stepped directly via exact finite-difference computation, so no evaluation point occupies an impossible packet state. Completeness then holds exactly for the discrete phase (finite differences) and to quadrature accuracy for the continuous phase, converging in the integration-step limit (Appendix~\ref{app:config}).
+
+\textbf{3. PA-SHAP (Protocol-Matched Background):} Standard SHAP~\cite{lundberg2017unified} fabricates cross-protocol anomalies by masking features with generic background samples. PA-SHAP instead draws a protocol-matched benign background per instance, so every background row shares the target flow's protocol. A feature that holds the identical protocol-mandated value in the instance and in every background row never varies across coalitions, so its Shapley value is exactly zero; protocol-impossible features therefore receive exactly zero attribution, at the native speed of the deployed DeepExplainer (DNN) and TreeExplainer (RF, XGBoost) backends. The price is a disclosed conditioning: because the protocol feature is itself pinned, PA-SHAP explanations are conditional on the flow's protocol and assign the protocol field near-zero attribution, the same conditioning already implicit in the protocol-matched gradient baselines below. The KernelSHAP coalition wrapper applies the domain constraint enforcer (non-negativity, hierarchical ordering, protocol-gated feature zeroing) before model evaluation, and is used only for the coalition-validity measurement of Section~\ref{sec:domain_validity}.
+
+These four constructions share one guarantee, which we state once. Let
+$I_p = \texttt{impossible\_indices\_for}(\text{schema}, p)$ be the coordinates a flow of
+protocol $p$ cannot express, each pinned to its mandated value $c_j$.
+%
+\begin{theorem}[Soundness: exact zero on $I_p$]
+\label{thm:soundness}
+For every $j \in I_p$, the attribution $\phi_j$ produced by the deployed PA pipeline is
+exactly zero, by two distinct mechanisms:
+(a) \emph{Degeneracy} (PA-SHAP tree and deep backends, PA-IG, PA-DeepLIFT): the method's
+entire evaluation ensemble (instance, every reference, every path point) holds coordinate
+$j$ at the same value $c_j$, so $j$ is a null player of the interventional game and its
+Shapley value is exactly zero (TreeSHAP), and each gradient- or difference-times-input term
+is $m\cdot 0 = 0$ for finite multiplier $m$ (DeepSHAP, IG, DeepLIFT with
+$\texttt{multiply\_by\_inputs}=\text{True}$).
+(b) \emph{Subspace exclusion} (PA-LIME): coordinates $I_p$ are removed from the surrogate's
+degrees of freedom before the fit and assigned literal $0$, so the zero is unconditional and
+independent of the (mixed-protocol) neighborhood.
+\end{theorem}
+%
+The two mechanisms are not redundant: PA-LIME's fuzzer resamples the protocol column, so its
+neighborhood is not degenerate on $I_p$ and mechanism (a) does not apply; exclusion is what
+preserves the guarantee there. On a projection-only (non-resampled) neighborhood the two
+coincide, because a constant column centers to zero and the ridge normal equations decouple
+into $\alpha w_j = 0$ on the $I_p$ block ($\alpha > 0$), yielding $w_j = 0$ without the
+explicit exclusion. Two scopes are stated honestly and not claimed beyond: sampled
+KernelSHAP satisfies the zero only in expectation (the deployed results path uses the tree
+and deep backends only), and DeepSHAP's zero is float-exact (finite $\times\,0.0 = 0.0$ in
+IEEE~754) rather than algorithm-exact like TreeSHAP. Table~\ref{tab:guarantee_class} (appendix) summarizes the guarantee class per method.
+
+
+
+\textbf{Fidelity to the model versus fidelity to the data.} Constraining explanation generation to the realizable region has a recognized cost: it can hide genuine model reliance on off-manifold directions. A classifier does compute something at unrealizable points, and a model that heavily weights TCP-only features on a UDP flow is itself a finding, one that standard LIME surfaces and PA-LIME suppresses. This is the fidelity-to-the-model versus fidelity-to-the-data tension in the on-manifold attribution literature \cite{frye2021shapley,aas2021explaining}, and our position is use-case dependent. For the analyst-facing use case (what feature of this flow explains its classification, for triage and root-cause analysis), attribution to features the flow cannot express is a provable error, and constrained generation is appropriate. For a model-auditing use case (does the model harbor an exploitable off-manifold dependence), the off-manifold behavior is itself the object of interest, and protocol-aware generation is not the right tool. The two goals call for different tools; every claim in this paper is scoped to the analyst-facing goal.
+%
+
+\section{Quantitative Benchmarking of Explanation Quality}
+\label{sec:quant_benchmarking}
+A scoping note: the paper's primary contribution is the validity measurement and its downstream consequence (Sections~\ref{sec:pa_xai_engine} and~\ref{sec:domain_validity}); the adversarial-robustness, consensus, and dimensionality-reduction modules (Appendices~\ref{sec:adv_robustness} to~\ref{sec:dim_reduction}) are secondary audits confirming known phenomena on NIDS data and testing practical utility, with no superiority claims drawn from them. Module~1 deploys a standardized metric suite (Section~\ref{sec:related_work}): Faithfulness (Descriptive Accuracy), Sparsity, Complexity, Efficiency, and Stability; completeness holds exactly for the discrete phase and to quadrature accuracy for the continuous phase of the PA-IG sequential-path construction (Appendix~\ref{app:config}) and is not reported as a score.
+
+
+\subsection{Results and Operational Implications}
+\label{sec:results_implications}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}l cc cc cc cc@{}}
+\toprule
+ & \multicolumn{2}{c}{Faithful.} & \multicolumn{2}{c}{Sparsity} & \multicolumn{2}{c}{Complex.} & \multicolumn{2}{c}{Stability} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\textbf{Method} & Std & PA & Std & PA & Std & PA & Std & PA \\
+\midrule
+SHAP-DNN       & 0.68 & 0.61 & 0.84 & 0.85 & 0.66 & 0.64 & 1.00 & 1.00 \\
+SHAP-RF        & 0.81 & 0.80 & 0.73 & 0.76 & 0.75 & 0.72 & 1.00 & 1.00 \\
+SHAP-XGB       & 0.45 & 0.48 & 0.88 & 0.84 & 0.63 & 0.67 & 1.00 & 1.00 \\
+LIME-DNN       & 0.25 & 0.02 & 0.89 & 0.52 & 0.48 & 0.87 & 0.84 & 0.54 \\
+LIME-RF        & 0.43 & 0.60 & 0.88 & 0.67 & 0.49 & 0.82 & 0.82 & 0.69 \\
+LIME-XGB       & 0.35 & 0.36 & 0.88 & 0.74 & 0.49 & 0.81 & 0.83 & 0.53 \\
+IG-DNN         & 0.60 & 0.45 & 0.88 & 0.90 & 0.54 & 0.47 & 1.00 & 1.00 \\
+DeepLIFT-DNN   & 0.50 & 0.70 & 0.86 & 0.90 & 0.55 & 0.49 & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}
+\caption{Explanation-quality metrics averaged over the five datasets, standard (Std) versus protocol-aware (PA) generation. Neither regime dominates: PA is higher on four of the eight method-model pairs for faithfulness and mixed on the other metrics. The 1.00 stability of SHAP, IG, and DeepLIFT is definitional (deterministic given a fixed reference), so stability is informative only for the stochastic LIME. Per-cell values and 95\% CIs are released with the artifact.}
+\label{tab:avg_results}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}l cc cc cc@{}}
+\toprule
+ & \multicolumn{2}{c}{DNN} & \multicolumn{2}{c}{RF} & \multicolumn{2}{c}{XGB} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Dataset} & Std & PA & Std & PA & Std & PA \\
+\midrule
+NSL-KDD      & 0.21 & 0.65 & 0.27 & 0.70 & 0.17 & 0.52 \\
+CIC-IDS-17   & 1.00 & 0.37 & 1.00 & 0.54 & 1.00 & 0.45 \\
+UNSW-NB15    & 1.00 & 0.69 & 1.00 & 0.72 & 1.00 & 0.48 \\
+CSE-CIC-18   & 1.00 & 0.31 & 1.00 & 0.79 & 1.00 & 0.65 \\
+CIC-IIoT-25  & 1.00 & 0.68 & 0.85 & 0.69 & 1.00 & 0.53 \\
+\bottomrule
+\end{tabular}
+\caption{LIME top-$k$ Jaccard stability across repeated runs, standard (Std) versus protocol-aware (PA). Standard LIME reproduces identical or near-identical top features on four of five datasets (Jaccard near 1.00; NSL-KDD is the exception), while PA-LIME ranges from 0.31 to 0.79. Sampling inside the protocol-valid subspace reduces repeatability where standard LIME was near-deterministic; we claim no stability benefit from protocol-aware generation.}
+\label{tab:lime_perdataset}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=1 by 2, vertical sep=1.55cm},
+  width=\columnwidth, height=3.9cm,
+  ymajorgrids, grid style={dotted,gray!50},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize},
+  ytick pos=left,
+]
+\nextgroupplot[
+  ybar, bar width=3.4pt,
+  ylabel={Faithfulness}, ymin=0, ymax=0.98,
+  symbolic x coords={SHAP-DNN,SHAP-RF,SHAP-XGB,LIME-DNN,LIME-RF,LIME-XGB,IG-DNN,DeepLIFT-DNN},
+  xtick=data, x tick label style={rotate=40,anchor=east,font=\tiny}, enlarge x limits=0.06,
+  legend style={font=\scriptsize,draw=none,fill=none,at={(0.5,1.02)},anchor=south,legend columns=2,column sep=6pt},
+]
+\addplot[fill=blue!55,draw=black!70,line width=0.3pt] coordinates {(SHAP-DNN,0.68)(SHAP-RF,0.81)(SHAP-XGB,0.45)(LIME-DNN,0.25)(LIME-RF,0.43)(LIME-XGB,0.35)(IG-DNN,0.60)(DeepLIFT-DNN,0.50)};
+\addplot[fill=orange!75,draw=black!70,line width=0.3pt,postaction={pattern=north east lines}] coordinates {(SHAP-DNN,0.61)(SHAP-RF,0.80)(SHAP-XGB,0.48)(LIME-DNN,0.02)(LIME-RF,0.60)(LIME-XGB,0.36)(IG-DNN,0.45)(DeepLIFT-DNN,0.70)};
+\legend{Standard, Protocol-aware}
+\nextgroupplot[
+  ybar, bar width=3.4pt,
+  ylabel={LIME Jaccard}, ymin=0, ymax=1.05,
+  symbolic x coords={NSL-KDD,CIC-IDS-17,UNSW-NB15,CSE-CIC-18,CIC-IIoT-25},
+  xtick=data, x tick label style={rotate=25,anchor=east,font=\tiny}, enlarge x limits=0.12,
+]
+\addplot[fill=blue!55,draw=black!70,line width=0.3pt] coordinates {(NSL-KDD,0.22)(CIC-IDS-17,1.00)(UNSW-NB15,1.00)(CSE-CIC-18,1.00)(CIC-IIoT-25,0.95)};
+\addplot[fill=orange!75,draw=black!70,line width=0.3pt,postaction={pattern=north east lines}] coordinates {(NSL-KDD,0.62)(CIC-IDS-17,0.45)(UNSW-NB15,0.63)(CSE-CIC-18,0.58)(CIC-IIoT-25,0.63)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Module-1 results at a glance, standard versus protocol-aware generation. Top: faithfulness across the eight method-model pairs; neither regime dominates (protocol-aware is higher on four of eight). Bottom: LIME Jaccard stability per dataset (mean over models); standard LIME is near-deterministic except on NSL-KDD, and protocol-aware LIME is more uniform but less repeatable where standard LIME was near-deterministic. Deterministic methods (SHAP, IG, DeepLIFT) are omitted from the bottom panel.}
+\label{fig:results_summary}
+\end{figure}
+
+Neither generation regime dominates on explanation quality. Table~\ref{tab:avg_results} reports the evaluation metrics averaged across all five benchmark datasets for both standard and protocol-aware XAI generation, and we report these scores as measured, without treating either regime as the reference against which the other is judged: faithfulness and stability are computed identically in both regimes, and we report below where they differ (neither regime is uniformly more faithful, and standard LIME is the more repeatable where it is near-deterministic). What separates the regimes is where the model is evaluated and which features an explanation can implicate, which Section~\ref{sec:domain_validity} quantifies directly. Throughout the experimental modules, the reported SHAP and PA-SHAP results are produced by the DeepExplainer backend for the DNN and the TreeExplainer backend for RF and XGBoost, each with a protocol-matched benign background (Section~\ref{sec:pa_xai_engine}).
+
+
+
+\subsubsection{Protocol-Aware Generation Does Not Improve LIME Stability.}
+
+Standard LIME is the only stochastic explainer in the suite, and it reproduces identical or near-identical top-$k$ features across repeated runs on four of the five datasets (Jaccard near 1.00), with NSL-KDD the exception at 0.17 to 0.27; PA-LIME ranges from 0.31 to 0.79 (Table~\ref{tab:lime_perdataset} and Fig.~\ref{fig:results_summary}b). PA-LIME is thus less repeatable than standard LIME on the datasets where standard LIME is near-deterministic: sampling within the protocol-valid subspace introduces variation that the unconstrained Gaussian neighborhood does not. We claim no stability benefit from protocol-aware generation; the reduced repeatability is the price of confining every perturbation to a realizable flow. Practitioners requiring consistent feature sets should aggregate LIME attributions over multiple runs under either regime.
+
+
+\subsubsection{Faithfulness Is Mixed Between Generation Regimes.}
+
+Faithfulness under protocol-aware generation is neither uniformly better nor uniformly worse than under standard generation (Table~\ref{tab:avg_results} and Fig.~\ref{fig:results_summary}a): the protocol-aware variant scores higher on 4 of the 8 model and method pairs, with mean change near zero. The shifts are method dependent. For the DNN, protocol-aware generation raises DeepLIFT faithfulness (0.50 to 0.70 on average, and from 0.32 to 0.85 on CSE-CIC-IDS2018) but lowers IG (0.60 to 0.45) and SHAP (0.68 to 0.61). DNN-LIME is weakly faithful under both regimes (five-dataset average 0.25 standard, 0.02 PA; for example CIC-IDS-2017: 0.43 standard, 0.17 PA; CSE-CIC-IDS2018: 0.53 standard, $-0.15$ PA), so protocol-aware generation neither rescues nor degrades it in any consistent direction, whereas RF-LIME shows a moderate, dataset-dependent gain (five-dataset average 0.43 to 0.60), large on NSL-KDD ($+0.68$) and CSE-CIC-IDS2018 ($+0.22$), modest on CIC-IDS-2017 ($+0.14$) and CIC-IIoT-2025 ($+0.08$), and negative on UNSW-NB15 ($-0.23$). Where it appears, the RF-LIME gain is attributable to the training-distribution resampling component of the fuzzer, which concentrates the neighborhood in the region where the forest's axis-aligned decision boundaries actually partition the space, not to validity enforcement per se: the projection-only ablation of Section~\ref{sec:domain_validity} shows that validity repair alone does not produce this effect. The mixed pattern is expected: faithfulness scores what the attribution says about the model, not where the model was evaluated (the subject of Section~\ref{sec:domain_validity}). Because the ablation metric itself substitutes baseline values a real flow could not take, we also computed a protocol-valid ablation faithfulness for the DNN, in which ablated features are replaced only with protocol-legal values (extending this metric to the tree models is left to future work): SHAP scores 0.53 under standard generation and 0.44 under protocol-aware generation, LIME 0.07 and 0.08, IG 0.58 and 0.48, and DeepLIFT 0.60 and 0.52 (per-dataset means, 95\% CIs released with the artifact). Under the protocol-valid metric the two regimes stay close, with protocol-aware generation slightly lower on three of the four methods, consistent with our position that protocol-aware generation changes where explanations are evaluated and what they can implicate, not how faithful they are.
+
+\subsubsection{Deterministic Methods and the Corrected Reference.}
+SHAP, IG, and DeepLIFT are deterministic given a fixed model and reference; their stability of 1.00 in Table~\ref{tab:avg_results} is definitional and carries no information, so stability comparisons are meaningful only for the sampling-based LIME. Their attributions nonetheless differ between regimes because the reference itself differs: the protocol-aware variants replace the all-zeros baseline, which is not a realizable flow, with a protocol-matched decision-boundary reference. The resulting shifts are method and dataset dependent (rising for DeepLIFT, falling for SHAP on the same datasets) and we draw no explainer ranking from them; the substantive change is a validity gain, not a faithfulness gain: every evaluation point becomes a realizable network state (Section~\ref{sec:domain_validity}).
+
+\subsubsection{Latency Considerations.} PA-XAI introduces higher latency for perturbation-based methods: PA-LIME per-sample latency ranges from about 142\,ms (XGB) to about 414\,ms (RF and DNN), and PA-SHAP from about 45\,ms (RF) to about 472\,ms (DNN). These figures reflect a research prototype; the constraint enforcement loop currently operates per-coalition in Python without vectorization or caching. Gradient-based methods operate at practical latencies (PA-IG about 12\,ms, using the 200 integration steps of Appendix~\ref{app:config}; PA-DeepLIFT about 10\,ms). We report the perturbation-side overhead as a limitation of the current implementation: we do not claim it amortizes in deployment, and whether implementation-level optimization can close the gap is future work.
+
+\subsection{Domain-Validity Audit}
+\label{sec:domain_validity}
+
+\begin{table}[t!]
+\centering
+\caption{Domain-validity audit under standard (Std) and protocol-aware (PA) generation. Standard generation evaluates the model almost nowhere valid and places up to 68\% of attribution mass on protocol-impossible features; protocol-aware generation is valid by construction and places exactly none.}
+\label{tab:domain_validity}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l cc cc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{EPV (\%)}} & \multicolumn{2}{c}{\textbf{Imposs.\ mass (\%)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Method} & Std & PA & Std & PA \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Perturbation}} \\
+\quad LIME & 0.01--0.05 & 100 & 3--68 & 0 \\
+\quad SHAP & 0.01--0.05 & n/a$^{\ddagger}$ & 3--33 & 0 \\
+\addlinespace[2pt]
+\multicolumn{5}{@{}l}{\textit{Gradient}} \\
+\quad IG, DeepLIFT & 0 & 100 & \multicolumn{2}{c}{vacuous$^{\dagger}$} \\
+\bottomrule
+\end{tabular}
+\vspace{3pt}
+\begin{minipage}{\columnwidth}
+\vspace{2pt}
+\footnotesize $^{\dagger}$\,Impossible features equal the baseline and receive zero attribution. Impossible mass is computed on the UDP flows of CIC-IDS-2017, CSE-CIC-IDS2018, and UNSW-NB15 ($n=1779$, $1401$, $695$); the remaining datasets do not expose the per-protocol split this metric requires. $^{\ddagger}$\,The deployed DeepSHAP (DNN) and TreeSHAP (RF, XGBoost) backends carry no by-construction evaluation-point-validity guarantee (EPV n/a), but the protocol-matched benign background pins every protocol-impossible feature to its mandated value, forcing its Shapley value to exactly zero; SHAP validity is therefore assessed through impossible-attribution mass, which is exactly 0 under protocol-aware generation.
+\end{minipage}
+\end{table}
+
+The metrics above score explanations against model behavior but are silent on a prior question: do the inputs on which the explanation algorithm queries the model exist in the network domain at all? We audit this directly with two measurements, evaluation-point validity and impossible-attribution mass, summarized in Table~\ref{tab:domain_validity}.
+
+\textbf{Evaluation-point validity (EPV).} EPV is the fraction of the model evaluation points an explainer generates (perturbation-neighborhood rows for LIME, integration-path points for gradient methods) that satisfy the feature-level protocol check of our two-tier validity measurement. At the feature tier, standard perturbation neighborhoods are physically valid for only 0.01\% to 0.05\% of samples across the five datasets, while protocol-aware generation is valid by construction (100\%) for LIME neighborhoods, the gradient integration path (under the discrete-integrality criterion below), and KernelSHAP coalition sampling; the deployed DeepSHAP and TreeSHAP backends are not coalition-constrained and carry no such guarantee (Table~\ref{tab:domain_validity}). The wire-level header check is consistent with this at header granularity on CIC-IDS-2017 and CSE-CIC-IDS2018 (0\% to 7.3\% of standard evaluation points versus about 100\% of protocol-aware points; Appendix~\ref{app:wire_reconstruction}). Nor is the near-zero validity an artifact of auditing a raw-Gaussian arm. Under LIME's deployed default sampler (\texttt{discretize\_continuous=True}, quantile bins with training-derived representatives, the mode this paper deploys), feature-tier EPV is 0.006\% to 0.050\% across the five datasets, essentially identical to raw Gaussian: the default sampler still perturbs each feature independently, so it breaks the same cross-feature and protocol co-occurrence constraints regardless of the marginal it draws from. A per-constraint-family decomposition shows that this near-zero validity is not a trivial integrality artifact. On CIC-IDS-2017, integrality and non-negativity alone are near zero (0.05\% each), close to a foregone conclusion for Gaussian noise on discrete non-negative fields; but the semantic derived-relation families independently drive validity to near zero as well (hierarchical order 0.06\%, cross-feature arithmetic 0.02\%, standard-deviation bound 0.19\%), so the invalidity is not merely an integrality effect but reflects violation of the flow-statistic arithmetic that defines a real flow. The least-violated families, bounded range (19.6\%) and protocol exclusivity (15.7\%), are the semantically substantive ones. Table~\ref{tab:constraint_epv} (Appendix~\ref{app:validity_check}) reports this decomposition for all five datasets: the semantic derived-relation families independently drive validity to 0.01\% to 0.19\% wherever the schema includes them.
+
+\textbf{Real-flow calibration of the check.} A validity check is meaningful only if real traffic satisfies it, so we measured the fraction of real test flows (all classes) that pass each constraint family. The families divide into a tier-1 protocol core (non-negativity, bounded range, discreteness, protocol-exclusivity zeroing, and flag co-occurrence) and tier-2 derived arithmetic (hierarchical order, the standard-deviation bound, and cross-feature arithmetic). Real flows pass tier 1 at 99.9\% to 100\% on the four per-flow datasets (CIC-IDS-2017, CSE-CIC-IDS2018, NSL-KDD, UNSW-NB15); on CIC-IIoT-2025 the tier-1 pass rate is 90\%, and the shortfall traces entirely to a benign-window co-occurrence prior that real attack traffic legitimately violates. That constraint is a benign statistical prior rather than a pure protocol invariant, so we exclude it from the tier-1 protocol-invariant framing for CIC-IIoT-2025 (equivalently, protocol-aware generation should not enforce it on attack anchors); this exclusion is a Post-Hoc check adjustment made after observing the calibration result, and we disclose it plainly. The tier-1 check is therefore well calibrated, and the headline validity gap is real rather than an artifact of an over-strict check. Tier 2, in contrast, is only partially satisfied by the released data itself: real flows pass hierarchical order at 83\% to 99\% and the standard-deviation bound at 93\% to 99.7\%, but cross-feature arithmetic at only 50.8\% (CIC-IDS-2017), 16.9\% (CSE-CIC-IDS2018), and 100\% (UNSW-NB15), consistent with documented inconsistencies in CICFlowMeter feature computation \cite{engelen2021troubleshooting} and known errors in the CICIDS datasets \cite{lanvin2022errors}; CSE-CIC-IDS2018 was built with the same extraction tool. We therefore anchor the primary validity claim on tier 1 and treat the tier-2 derived arithmetic as a stricter consistency ideal that the released data does not fully meet; the standard-versus-PA gap does not depend on tier 2. The same arithmetic also explains why the protocol-aware gradient path below is valid for only 39\% to 93\% of points: real flows themselves fail that relation at comparable rates.
+
+\textbf{Perturbation methods: impossible-attribution mass.} Validity failures propagate into the attributions themselves. Protocol-mismatched flows are a substantial share of test traffic: 35.6\% of CIC-IDS-2017, 28.0\% of CSE-CIC-IDS2018, and 13.9\% of UNSW-NB15 test flows are UDP ($n=1779$, $1401$, and $695$ UDP flows, respectively), and both impossible-attribution mass and per-flow EPV are reported as means over these flow sets. On these flows, where TCP-only features cannot take meaningful values, standard DNN-LIME places 31\% to 68\% of its attribution mass on protocol-impossible features (up to 68\% on CIC-IDS-2017 and 67\% on CSE-CIC-IDS2018), and an impossible feature appears in the top ten for 100\% of the UDP flows on all three datasets. Protocol-aware generation drives this to exactly 0 for every method, model, and dataset (per-flow maximum below $10^{-6}$). The mechanism differs by family: PA-LIME fits its surrogate in the protocol-valid subspace, so no coefficient can land on an impossible feature; PA-SHAP's protocol-matched benign background pins every impossible feature to its mandated value, forcing an exact-zero Shapley value; PA-IG and PA-DeepLIFT hold impossible features at the protocol-matched baseline, so they receive zero attribution. The same reduction holds for SHAP, whose standard deployed backends place 3\% to 33\% of their mass on protocol-impossible features and whose protocol-aware variants place exactly 0. This is a validity repair, not an accuracy claim: exactly zero impossible mass says the explanation no longer implicates features the flow cannot express, not that the remaining attribution is correct (the planted-signal result below shows no accuracy gain). This metric is meaningful only for perturbation methods: gradient methods with a zero baseline satisfy it vacuously, since the protocol-impossible features of a UDP flow already equal the baseline value and therefore receive zero attribution under either regime, so we do not report it for them.
+
+\textbf{A trivial masking baseline.} Impossible-attribution mass for LIME can also be driven to zero without protocol-aware generation: taking the standard LIME attribution, zeroing the TCP-only features on UDP flows, and renormalizing yields exactly 0 impossible mass on all three datasets, as does PA-LIME, so impossible mass alone cannot distinguish the two. Nor does PA-LIME beat this masking baseline on protocol-valid faithfulness, which remains weak for LIME under standard, masked, and protocol-aware attributions alike ($-0.19$ to $+0.06$ across the three datasets). Two points carry the argument instead. First, the masking baseline is not schema-free; it requires exactly the protocol schema (which features are TCP-only, and for which flows) that the PA engine supplies. Second, masking is a Post-Hoc edit of a finished attribution vector: it cannot change the points at which the model was evaluated, and in particular cannot repair a gradient integration path. On expert alignment the two even diverge in the mask's favor: masked LIME scores RRA@15 0.333 while PA-LIME scores 0.167 (below), so for LIME the cheap mask is the better tool on that metric. The non-trivializable core of this audit is therefore the evaluation-point result, for perturbation neighborhoods above and for gradient paths below, not the impossible-mass reduction alone.
+
+A single inequality ties the two observations below together: the model-output divergence
+between valid and invalid clouds is not merely correlated with the explanation change, it
+provably drives it. Fix an anchor and its neighborhood $Z$ with locality weights $\pi \ge 0$;
+let $P$ be the protocol-repair map and $\Delta_i = f(z_i) - f(Pz_i)$ the model's
+off-manifold sensitivity at query $i$. Let $w_{\mathrm{std}}$ and $w_{\mathrm{proj}}$ be the
+LIME ridge coefficients (regularizer $\alpha > 0$) fit on the same design $Z$ with targets
+$f(Z)$ and $f(PZ)$ respectively.
+%
+\begin{theorem}[Off-manifold attribution bound]
+\label{thm:omab}
+Deterministically, per anchor, with no assumption on $f$, $P$, or the sampling distribution,
+\[
+\| w_{\mathrm{std}} - w_{\mathrm{proj}} \|_2 \ \le\ \frac{1}{2\sqrt{\alpha}}
+\sqrt{\textstyle\sum_i \pi_i \Delta_i^2 }.
+\]
+\end{theorem}
+%
+\begin{corollary}[Certification]
+\label{cor:omab}
+If $\Delta_i = 0$ for all $i$ (the model is manifold-consistent on the neighborhood), then
+$w_{\mathrm{std}} = w_{\mathrm{proj}}$ exactly. Contrapositively, a measured nonzero
+divergence $w_{\mathrm{std}} \ne w_{\mathrm{proj}}$ certifies that the model responds to
+off-manifold displacement of its queries: $\exists\, i,\ f(z_i) \ne f(Pz_i)$. The direction
+is one-way; agreement does not certify $\Delta = 0$ (the map has a nontrivial null space for
+$n > d$).
+\end{corollary}
+%
+The proof is deferred to Appendix~\ref{app:omab_proof}. The bound is a structural control, not a tight predictor: zero off-manifold sensitivity
+forces zero explanation divergence, and any measured divergence is a certificate of
+off-manifold model reliance. The constant $(2\sqrt{\alpha})^{-1}$ is worst-case sharp (it is
+attained by an adversarial neighborhood, so it cannot be improved) yet loose on real anchors,
+where the realized tightness ratio is reported as measured, not as a prediction. The theorem
+bounds the target-swap leg (design held fixed, targets swapped); the deployed projected arm
+also changes the design, an empirical leg reported by the ablation above and not bounded
+here. \emph{Empirically the bound holds for all 600 anchors, the data-dependent form is loose
+by a median $2.6\times$, and the off-manifold sensitivity $\sqrt{\sum_i \pi_i \Delta_i^2}$
+predicts the realized explanation divergence with Spearman $\rho = 0.89$ ($p < 10^{-200}$):
+the model's off-manifold response, not sampling noise, drives the explanation change.}
+
+\textbf{Downstream consequence: invalid evaluation points change the explanation.} To show that evaluating at invalid points has a consequence beyond the validity numbers, we build three LIME neighborhoods around each of $n{=}200$ anchor flows per dataset (CIC-IDS-2017, CSE-CIC-IDS2018, UNSW-NB15): \emph{standard} (the classic Gaussian neighborhood; invalid, EPV about 0.02\%), \emph{projected} (the same Gaussian cloud followed by constraint repair; valid, EPV 100\%, with no manifold resampling), and \emph{protocol-aware} (the deployed fuzzer, which additionally resamples protocol and discrete features from the training distribution; valid). First, the classifier's outputs diverge between the invalid and valid clouds around the same anchor. Mean predicted-class probability is 0.61 on the standard cloud versus 0.73 to 0.77 on the valid clouds on CIC-IDS-2017, 0.71 versus 0.81 on CSE-CIC-IDS2018, and 0.52 versus 0.47 to 0.55 on UNSW-NB15; the within-neighborhood class-flip rate is 0.39 versus 0.23 to 0.26, 0.29 versus 0.18, and 0.48 versus 0.45 to 0.53, respectively, with Jensen-Shannon divergence of 0.03 to 0.09 between the standard and valid predicted-probability distributions. The surrogate is thus fit against a materially different region of the model's output surface than any realizable flow of the anchor's protocol occupies. Second, this propagates into the explanation itself: fitting the same LIME weighted-ridge surrogate (identical kernel, width $0.75\sqrt{d}$) on the standard versus the protocol-aware neighborhood yields different explanations. Cosine similarity between the standard and protocol-aware surrogate coefficient vectors is 0.34 on CIC-IDS-2017, 0.31 on CSE-CIC-IDS2018, and 0.56 on UNSW-NB15, with top-10 feature-set overlap of 0.250 (95\% CI 0.229 to 0.270), 0.221 (0.202 to 0.241), and 0.445 (0.423 to 0.469); intervals are 2000-resample bootstrap percentile intervals over the $n{=}200$ anchors. To give these overlaps a reference point, we measured a within-regime noise floor: two independent standard LIME runs on the same anchors share, on average, 0.826 (95\% CI 0.806 to 0.844), 0.539 (0.518 to 0.560), and 0.757 (0.740 to 0.775) of their top-10 features on CIC-IDS-2017, CSE-CIC-IDS2018, and UNSW-NB15. The standard-versus-protocol-aware overlaps lie well below this floor; every cross-regime interval lies below its floor interval. All flow-level bootstrap intervals in this paper, here and below, resample by flow and thus treat flows as independent; flows from the same attack or capture window are correlated, so these intervals quantify within-sample dispersion, may be anti-conservative, and are not used for population-level inference. The explanation a practitioner reads changes materially (only 22\% to 45\% of the top-10 features are shared), so evaluating at invalid points changes which features the explanation implicates.
+
+\textbf{Projection-only ablation: validity repair versus manifold resampling.} The projected variant above also disentangles the two ingredients of the protocol-aware fuzzer, validity repair and training-distribution resampling. Projection alone (constraint repair with no resampling) drives UDP-flow impossible-attribution mass to exactly 0 on all three datasets, and the deployed PA-LIME reaches exactly 0 as well, because its surrogate is fit in the protocol-valid subspace, closing the resampling leak that could otherwise reintroduce mass on TCP-correlated features the schema does not mark. The same ablation shows the explanation change is itself driven mostly by validity repair, not resampling: the standard-versus-projection top-10 overlap (validity repair alone) is 0.268 (95\% CI 0.243 to 0.291), 0.246 (0.229 to 0.264), and 0.470 (0.449 to 0.491) on CIC-IDS-2017, CSE-CIC-IDS2018, and UNSW-NB15 (2000-resample bootstrap intervals), comparable to the standard-versus-protocol-aware overlap on the latter two datasets.
+
+\textbf{Gradient methods: path realizability.} For IG and DeepLIFT the domain defect lies in the reference and the path rather than in a neighborhood. The standard all-zeros reference is not a realizable flow, since a flow with zero packets does not exist, and 0\% of the evaluation points along the standard integration path are realizable: every intermediate point carries fractional protocol and flag state. A protocol-matched reference keeps every evaluation point's protocol and flag state realizable (100\% on CIC-IDS-2017 and UNSW-NB15, and 99.7\% on CSE-CIC-IDS2018 under this discrete-integrality criterion). Under the stricter full feature-tier check, which additionally requires the interpolated continuous features to satisfy every derived-quantity relation, the protocol-aware path is valid for 39\% to 93\% of points, the residual arising because straight-line interpolation of continuous features does not preserve derived arithmetic; the standard path is 0\% under either criterion. An ablation isolates where this gain comes from. Substituting only a realizable reference (a real benign flow as the baseline, retaining the standard straight-line path) lifts path EPV under the discrete-integrality criterion from 0.0\%, 0.0\%, and 0.1\% (zero baseline) to only 20.0\% on CIC-IDS-2017, 24.8\% on CSE-CIC-IDS2018, and 5.7\% on UNSW-NB15, because intermediate points still carry fractional discrete state. The full protocol-aware construction, which pairs the protocol-matched reference with a discrete-aware sequential path that moves discrete fields in integral steps, reaches the 100\% figures reported above. The gain is therefore a property of the path construction, not merely of the baseline choice. Figure~\ref{fig:gradient_path} visualizes the contrast.
+
+
+\textbf{Downstream consequence for gradient methods.} As for LIME above, correcting the reference and integration path changes which features the gradient methods implicate. On the protocol-mismatched (UDP) flow sets, the top-10 feature-set overlap between standard and protocol-aware attributions is 0.518 (95\% CI 0.509 to 0.527) on CIC-IDS-2017, 0.193 (0.185 to 0.200) on CSE-CIC-IDS2018, and 0.615 (0.601 to 0.631) on UNSW-NB15 for IG, and 0.522 (0.512 to 0.532), 0.242 (0.237 to 0.248), and 0.601 (0.590 to 0.612) for DeepLIFT; intervals as above, over the UDP flows; because these methods are deterministic given the model and reference, there is no run-to-run noise floor, and the intervals quantify flow-to-flow dispersion. Only 19\% to 62\% of the ten features a practitioner reads are shared between regimes. The gradient-path correction therefore has a measured downstream consequence. A further ablation separates realizability from boundary anchoring: substituting a realizable non-boundary reference (a single real benign flow, standard straight-line path) already changes the gradient explanation (standard-versus-benign top-10 overlap 0.45, 0.26, and 0.29 on CIC-IDS-2017, CSE-CIC-IDS2018, and UNSW-NB15), and boundary anchoring with the discrete path adds a further shift on CSE-CIC-IDS2018 and UNSW-NB15 (benign-versus-protocol-aware overlap 0.13 and 0.17) but little on CIC-IDS-2017 (0.63, where the single benign baseline already approximates the protocol-matched reference). The downstream change therefore reflects realizability on all three datasets and the additional boundary-and-path construction on two of them, and is not explained away as a mere reference swap.
+
+\textbf{A measured benefit where domain-blindness is most severe.} One scoped benefit of the corrected reference and path is directly measurable. CSE-CIC-IDS2018 contains a UDP attack, DDoS-LOIC-UDP (346 test flows), whose expert feature set is protocol-agnostic (Dst Port, Flow Duration, Tot Fwd Pkts, Flow Byts/s, Flow Pkts/s, Fwd Pkt Len Mean), so on these UDP flows the TCP-only features are pure distractors. The expert sets are author-defined, fixed independently of the compared regimes, applied identically to all of them, and released with the artifact. Across all four methods, protocol-aware generation doubles expert alignment for the gradient methods, leaves SHAP essentially unchanged, and significantly reduces it for LIME. RRA@15 is the fraction of the six expert features appearing in the top-15 attributions, computed per flow on all $n{=}\rraUdpNest$ flows with 2000-resample bootstrap 95\% CIs and paired Wilcoxon signed-rank tests. IG rises from \rraUdpIGStdest\ (\rraUdpIGStdci) to \rraUdpIGPaest\ (paired difference $+\rraUdpIGDiffest$, $p{=}3.7\times10^{-65}$) and DeepLIFT from \rraUdpDeepLIFTStdest\ (\rraUdpDeepLIFTStdci) to \rraUdpDeepLIFTPaest\ ($+\rraUdpDeepLIFTDiffest$, $p{=}1.3\times10^{-64}$), each moving from about two to about four of the six expert features in the top-15; SHAP rises marginally from \rraUdpSHAPStdest\ to \rraUdpSHAPPaest\ (paired difference $+\rraUdpSHAPDiffest$, $p{=}1.8\times10^{-4}$); and LIME falls from \rraUdpLIMEStdest\ to \rraUdpLIMEPaest\ (\rraUdpLIMEPaci; paired difference $\rraUdpLIMEDiffest$, $p{=}6.8\times10^{-45}$), a significant regression. A six-way reference-baseline ablation of IG isolates the source of the gradient gain, reported as means over the flows: standard with the zero baseline 0.342, masked standard (TCP-only features zeroed post hoc) 0.342 (identical to standard), a single real benign flow as the baseline 0.197, expected gradients over 25 real benign-flow baselines 0.355, and PA-IG (and PA-DeepLIFT) with the protocol-matched decision-boundary reference 0.646. The benign-flow and expected-gradients reference points are measured at the original 50 integration steps rather than the 200 steps used for the standard, masked, and PA-IG arms; the standard arm shifts by under 0.01 between the two step counts, so the comparison is step-robust. The gain is therefore not reproduced by Post-Hoc masking (a UDP flow's protocol-impossible features already sit near the zero baseline, so zeroing them leaves the top-15 unchanged), by a single realizable benign-flow baseline (which lowers alignment below standard), or by expected gradients over real flows (indistinguishable from standard); it requires the protocol-matched decision-boundary construction, exactly the non-trivializable reference and path correction isolated above, not merely any realizable reference. A leave-one-expert-feature-out check yields a PA-IG gain over standard of 0.18 to 0.40 across the six held-out features, so the gain is not an artifact of one expert feature. Three caveats bound the result. First, the 346 LOIC-UDP flows are one homogeneous volumetric attack and are not independent observations; session and host identifiers are removed during preprocessing, so a session-clustered bootstrap is not available. Consistent with this homogeneity, the PA RRA is uniform across the 346 flows (zero variance, hence the degenerate interval), which also indicates the per-(class, protocol) minimum-absolute-logit reference is not a fragile point estimate for this attack (averaging over the $k$ nearest-boundary samples is future work). Mechanically, protocol-aware generation zeroes the roughly 62 UDP-impossible features and leaves about 16 nonzero, so the top-15 contains four of the six expert features on about 94\% of flows (325 of 346), the small remainder reflecting the leakage-safe models' per-flow ranking variation; standard LIME's constant 0.333, exactly two of the six on every flow, is the analogous determinism on the standard side. Second, a construction-level coupling tempers the reading: DDoS-LOIC-UDP is a volumetric flood whose discriminative features are flow-rate and count statistics, and a protocol-matched decision-boundary reference differs from the anchor largely along exactly those features, so part of the RRA gain may reflect this alignment between the reference construction and the expert set rather than a general improvement. Third, DDoS-LOIC-UDP is the only attack across our five datasets pairing a substantial protocol-mismatched (UDP) flow population with a curated protocol-agnostic expert feature set, and that set is author-defined: independent expert validation of the released sets and replication on a second protocol-mismatched corpus (for example CIC-DDoS2019, which contains multiple UDP attack types) are important next steps to break this single-attack, author-defined-ground-truth limitation. We therefore report this as a single-attack effect and do not generalize it. Protocol-aware generation helps precisely where the standard reference and integration path are most pathological, and only for the methods that use them.
+
+\textbf{Ground-truth recovery.} To test whether protocol-aware generation also yields more accurate attributions, we ran a planted-signal experiment: a protocol-consistent discriminative feature set $S$ is planted into real flows, classifiers are trained on the resulting data, and we measure whether attributions recover $S$, on three datasets (CIC-IDS-2017, NSL-KDD, UNSW-NB15) with 5 seeds and a gate that counts only models that demonstrably rely on $S$. The signal set $S$, the recall-at-$|S|$ and rank-correlation metrics, and the model-reliance gate are identical for both generation regimes and released with the artifact. Protocol-aware generation does not improve recovery of the planted features, and on rank correlation it significantly reduces it. The pooled paired recall difference (PA minus standard) is $\plantedPooledRecallest$ (95\% CI $-0.063$ to $+0.011$; $p{=}0.18$, not significant; $n{=}21$ method-dataset cells), and the precision difference is identical to the recall difference ($\plantedPooledPrecisionest$), also small and non-significant; but the pooled difference in the Spearman correlation between attribution magnitude and true planted weight is $\plantedPooledSpearmanest$ (95\% CI $-0.395$ to $-0.087$; Wilcoxon $p{=}0.011$), a significant reduction. We therefore make no claim that protocol-aware generation yields more accurate attributions or better recovers ground truth; on rank recovery it is slightly worse. Consistent with this, we position it as a necessary-condition auditor, analogous to a soundness check, not as a method that improves attribution correctness.
+
+This audit is the section's central result: protocol-aware generation corrects where the model is evaluated (from 0.01\% to 0.05\% valid neighborhoods and 0\% realizable gradient paths to 100\%) and which features an explanation can implicate (impossible-attribution mass from 3\% to 66\% down to exactly 0), and correcting validity changes the explanation itself (top-10 overlap of only 0.22 to 0.45 between standard and protocol-aware LIME surrogates, and 0.21 to 0.50 between standard and protocol-aware gradient attributions). It does not make attributions more faithful, more stable, or globally more accurate (the planted-signal experiment above shows no recovery gain and a significant loss in rank recovery); the one measured benefit (gradient expert alignment on protocol-mismatched flows) is scoped and method-specific and does not alter that global picture. The guarantee is the removal of provable errors, a necessary condition, not correctness.
+
+\subsection{Cross-method comparison}
+\label{sec:crossmethod}
+Protocol-aware attribution is the only method family in our comparison with a proven
+exact-zero guarantee on protocol-impossible features. Table~\ref{tab:crossmethod} places the
+four PA methods against standard LIME and SHAP, the context-aware perturbation method CHILLI
+\cite{anwar2024chilli}, the decision-tree surrogate TRUSTEE \cite{jacobs2022trustee}, and the
+anomaly-detector interpreter DeepAID \cite{han2021deepaid}, on UNSW-NB15 (the ordering holds on CIC-IDS-2017 and CSE-CIC-IDS2018).
+The PA methods place exactly zero mass on protocol-impossible features by construction
+(Theorem~\ref{thm:soundness}), while standard perturbation places 20\% to 27\%. CHILLI's
+density heuristic yields valid model queries for only 0.8\% of its perturbations and standard
+LIME for fewer than $0.1\%$, so context-aware perturbation does not solve the validity problem it names.
+TRUSTEE attains high query validity but only as a global decision-tree surrogate with no
+exact-zero guarantee, and DeepAID leaves discrete one-hot features fractional (reference
+validity 0.11). Real flows pass the same check at 0.98, confirming it is not vacuously strict.
+
+\begin{table}[t]
+\centering
+\caption{Cross-method validity on UNSW-NB15 (representative; the ordering holds on the other
+two protocol datasets). Q-val/R-val: query/reference points passing the full protocol check;
+Imp.: attribution mass on impossible features ($\mathbf{0}$ = exactly zero by construction,
+Theorem~\ref{thm:soundness}); Top-10: flows with an impossible feature in the top ten; Faith:
+protocol-valid faithfulness; Lat.: per-explanation latency. n/a is structural (SHAP has no
+perturbation neighborhood; LIME and CHILLI no reference point; TRUSTEE's tree paths and
+DeepAID's autoencoder are non-additive or interpret a different model) or not captured
+in-harness (the PA methods' path queries and reference vectors, validity $100\%$ at the
+protocol tier, reported above). Only the protocol-aware methods reach zero impossible mass with
+a proof; every perturbation and surrogate competitor places an impossible feature in almost
+every flow's top ten.}
+\label{tab:crossmethod}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l c c c c c r@{}}
+\toprule
+\textbf{Method} & \textbf{Q-val} & \textbf{R-val} & \textbf{Imp.} & \textbf{Top-10} & \textbf{Faith} & \textbf{Lat.} \\
+\midrule
+PA-LIME     & 0.45     & n/a   & $\mathbf{0}$ & 0.00 & 0.56 & 86\,ms \\
+PA-SHAP     & n/a      & n/a   & $\mathbf{0}$ & 0.00 & 0.94 & 222\,ms \\
+PA-IG       & n/a      & n/a   & $\mathbf{0}$ & 0.00 & 0.31 & 332\,ms \\
+PA-DeepLIFT & n/a      & n/a   & $\mathbf{0}$ & 0.00 & 0.57 & 324\,ms \\
+\addlinespace[2pt]
+std-LIME    & $<$0.001 & n/a   & 0.202 & 1.00 & 0.59 & 3.7\,s \\
+std-SHAP    & n/a      & 1.00  & 0.266 & 0.98 & 0.89 & 62\,ms \\
+CHILLI      & 0.008    & n/a   & 0.216 & 1.00 & 0.74 & 2.1\,s \\
+TRUSTEE     & 0.859    & n/a   & n/a   & 1.00 & n/a  & 12.6\,s\textsuperscript{$\dagger$} \\
+DeepAID     & 0.611    & 0.111 & 0.00\textsuperscript{$\ast$} & 0.00\textsuperscript{$\ast$} & n/a & 13\,ms \\
+\addlinespace[2pt]
+real-data   & 0.980    & 0.980 & --    & --   & --   & -- \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\columnwidth}
+\footnotesize \textsuperscript{$\dagger$}\,TRUSTEE's cost is a one-time global-tree
+distillation; each subsequent per-flow explanation is a $0.01$\,ms tree walk.
+\textsuperscript{$\ast$}\,DeepAID interprets a native autoencoder and surfaced a
+usable explanation for only $n{=}1$ UDP flow on UNSW-NB15; its impossible-mass cells are that
+single flow.
+\end{minipage}
+\end{table}
+
+\section{Conclusion}
+\label{sec:conclusion}
+This paper introduces a domain-aware auditing framework for evaluating XAI in NIDS. Its central contribution is a two-tier validity measurement, a feature-level protocol check calibrated against real traffic and a wire-level header-plausibility check, showing that standard perturbation neighborhoods and the all-zeros gradient reference evaluate the model almost entirely on traffic that cannot exist, while protocol-aware generation is valid by construction. The consequence for attribution is concrete: standard SHAP and LIME place 3\% to 66\% of their mass on protocol-impossible features, which protocol-aware generation eliminates (exactly 0 for all four methods). Protocol-aware generation thus removes provable errors, correcting where explanations are computed and which features they can implicate; it does not by itself improve faithfulness, stability, adversarial robustness, compression, or ground-truth recovery (planted-signal rank recovery in fact decreases), properties the framework audits rather than assumes. The one measured benefit, better expert alignment for gradient attributions on protocol-mismatched flows (RRA@15 0.33 to 0.67 for IG and DeepLIFT, unchanged for SHAP and lower for LIME), is scoped to exactly the flows where the standard reference is most pathological. Secondary audits in Appendices~\ref{sec:adv_robustness} to~\ref{sec:dim_reduction} confirm known phenomena on NIDS data (explanation fragility under perturbation, the disagreement problem) with no superiority claims drawn from them. XAI outputs in NIDS cannot be treated as ground truth without continuous, domain-aware auditing. Future work will extend the semantic constraints to broader protocol families, evaluate adaptive attacks on the explanation layer, and validate the audited explanations with security analysts.
+
+
+\appendices
+
+\section{Validity check}
+\label{app:validity_check}
+The feature tier of the two-tier validity measurement is a per-dataset, per-protocol check over the flow feature vector. A vector is feature-tier valid if and only if it satisfies every applicable constraint in four families: (i) \emph{flag co-occurrence}: flag combinations must be legal under the protocol state machine (TCP SYN and RST may not co-occur); (ii) \emph{protocol exclusivity}: TCP-only features must be zero for non-TCP flows; (iii) \emph{derived-quantity relations}: order statistics must be consistent (packet-length minimum $\le$ mean $\le$ maximum; likewise inter-arrival times), and length arithmetic must hold (IP total length equals header plus payload length); and (iv) \emph{integrality}: discrete fields such as packet counts and the flag byte must take integral values. The schema instantiating these constraints differs per dataset because the exported feature sets differ (on CIC-IDS-2017, for example, the TCP flag counters and initial window sizes are marked TCP-only). The wire tier complements this at header granularity (Appendix~\ref{app:wire_reconstruction}).
+
+Table~\ref{tab:constraint_epv} decomposes standard-neighborhood EPV by single constraint family for all five datasets: the semantic derived-relation families (hierarchical order, standard-deviation bound, cross-feature arithmetic) independently drive validity to 0.01\% to 0.19\% on every dataset whose schema includes them, so the near-zero validity is not a mere integrality effect on any dataset.
+
+\begin{table}[t!]
+\centering
+\caption{Single-constraint-family EPV (\%): standard-neighborhood rows satisfying that family alone (non-negativity, bounded range, discreteness, protocol exclusivity, hierarchical order, std-dev bound, cross-feature arithmetic); ``--'': family absent from the schema.}
+\label{tab:constraint_epv}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l ccccccc@{}}
+\toprule
+\textbf{Dataset} & N-neg. & Range & Disc. & Excl. & Hier. & Std. & Arith. \\
+\midrule
+CIC-IDS-2017 & 0.05 & 19.62 & 0.05 & 15.69 & 0.06 & 0.19 & 0.02 \\
+CSE-CIC-IDS2018 & 0.05 & 22.42 & 0.05 & 16.83 & 0.04 & 0.09 & 0.01 \\
+UNSW-NB15 & 0.05 & 75.47 & 0.05 & 58.47 & 0.05 & 0.05 & 0.05 \\
+NSL-KDD & 0.05 & 0.05 & 0.05 & -- & -- & -- & -- \\
+CIC-IIoT-2025 & 0.05 & 2.22 & 0.05 & -- & 0.05 & 0.06 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Wire-Level Reconstruction Procedure}
+\label{app:wire_reconstruction}
+The wire-level check maps a flow feature vector to a synthetic packet: the protocol and port fields select the header template, the length features populate the IP and transport-layer length fields, and the flag features set the TCP flag byte. The resulting packets are written to a PCAP file and passed through the Wireshark/tshark dissector; a flow passes the wire tier if the dissector reproduces its fields without malformed-packet warnings, and reported wire-level validity is the fraction of flows that pass. The reconstruction requires packet-level fields that among our benchmarks two datasets expose, CIC-IDS-2017 and CSE-CIC-IDS2018, so the wire-level check is reported for both and corroborates, rather than replaces, the feature-tier check on the remaining datasets. On CSE-CIC-IDS2018, protocol-aware reconstruction passes the tshark dissector for 100\% of attempts on all four evaluated classes (benign TCP, benign UDP, brute-force TCP, DoS TCP; $n=2000$ per arm), while standard perturbation passes for only 0.1\% to 7.3\% (Wilson intervals); two further CSE classes (benign ICMP, DDoS UDP) were excluded for lack of validly labelable capture data. Both datasets were dissected with the same tshark version (3.6.2; the CIC-IDS-2017 re-run is byte-identical to the original), so the cross-dataset comparison is valid. Because the packet is synthesized from flow-aggregate features, the check establishes header-field plausibility only, not distributional or inter-packet consistency, so it is not a check of full on-the-wire flow realizability.
+
+\section{Experimental Configuration}
+\label{app:config}
+The DNN uses hidden layers of sizes 1024, 768, and 512, learning rate 0.01, batch size 8192, and 100 training epochs. The Random Forest uses 100 trees with maximum depth 10; XGBoost uses 300 trees with maximum depth 8 and learning rate 0.1. LIME uses \texttt{num\_features} of 10 and \texttt{num\_samples} of 2000 with the exponential kernel of width $0.75\sqrt{d}$, and all stability and consensus metrics use top-$k=10$. IG uses 200 integration steps with Gauss-Legendre quadrature (50 in the adversarial-robustness module of Appendix~\ref{sec:adv_robustness}, which predates the 200-step adoption; cosine stability there is not completeness-sensitive and the method ordering is unaffected). The SHAP background sample size is fixed per (dataset, backend) pair and released with the artifact. The SHAP backends are DeepExplainer for the DNN and TreeExplainer for RF and XGBoost, each drawing a protocol-matched benign background (Section~\ref{sec:pa_xai_engine}); the KernelSHAP coalition wrapper is used only for the coalition-validity measurement of Section~\ref{sec:domain_validity}, not for the reported SHAP attributions. In the adversarial module, FGSM and PGD follow their standard $\ell_\infty$ formulations at the $\varepsilon$ budgets of Appendix~\ref{sec:adv_robustness}; the step sizes and the PGD iteration count are released with the artifact. For the gradient methods, the protocol-matched decision-boundary reference is selected per (class, protocol) pair as the training sample with the minimum absolute logit; its stability was verified only on the homogeneous LOIC-UDP attack, and sensitivity to the reference choice on less homogeneous attacks, together with averaging over the $k$ nearest-boundary samples, is future work. The planted-signal experiment uses 5 random seeds per dataset and a model-reliance gate (only runs whose classifier demonstrably relies on the planted set $S$ are counted). The domain-validity and downstream-consequence experiments use $n{=}200$ anchors per dataset with per-feature Gaussian scale $\sigma$ of 0.1 times the training range. This count is not arbitrary: it matches prior local-explanation robustness protocols, which randomly sample 200 test points to evaluate LIME and SHAP~\cite{alvarezmelis2018robustness}, and by the standard sample-size formula with finite-population correction~\cite{cochran1977sampling} it bounds the 95\% confidence half-width for a $[0,1]$-bounded per-flow metric to about 0.02 at the observed per-flow standard deviation (about 0.15) and to at most 0.07 in the distribution-free worst case, consistent with the bootstrap intervals we report (half-widths 0.017 to 0.024). All reported impossible-mass and EPV figures are means over the per-dataset UDP flow sets of Section~\ref{sec:domain_validity}; the downstream-consequence surrogate and prediction figures use the 200 anchors.
+
+\textbf{PA-IG completeness convergence.} PA-IG's discrete phase is completeness-exact by construction; its continuous phase is quadrature-limited and converges in the step limit. On UNSW-NB15 the maximum absolute residual on the softmax output decays from about 0.20 at 50 steps to about 0.05 at 200 and continues toward zero at higher step counts; at the deployed 200 steps the worst-case residual is about 0.05 to 0.08 across CIC-IDS-2017, CSE-CIC-IDS2018, and UNSW-NB15, with a per-flow mean near 0.01 (about 1\% of the softmax output).
+
+\textbf{Per-dataset validity schemas.} The per-flow CICFlowMeter datasets (CIC-IDS-2017, CSE-CIC-IDS2018, CIC-IIoT-2025, and UNSW-NB15) carry the full constraint set: non-negativity, bounded range, discreteness, protocol-exclusivity zeroing, hierarchical order, the standard-deviation bound, and cross-feature arithmetic. For UNSW-NB15 we use a CICFlowMeter re-extraction (schema UNSW-NB15-CICFlowMeter) rather than the Argus and Bro/Zeek original release; it satisfies the tier-2 cross-feature arithmetic on real flows (100\%), unlike the CIC-IDS-2017 and CSE-CIC-IDS2018 releases (50.8\% and 16.9\%), consistent with per-release extraction differences. NSL-KDD, whose features are not CICFlowMeter flow statistics and which one-hot-encodes protocol, reduces to non-negativity, bounded range, and discreteness, and is excluded from the protocol-specific analyses (UDP impossible mass and the per-protocol splits). The full check specifications and all five machine-readable schemas are released in the artifact.
+
+\section{Adversarial Robustness and Threat Modeling}
+\label{sec:adv_robustness}
+
+Having established explanation quality under benign conditions (Section~\ref{sec:quant_benchmarking}), Module~2 asks: \textit{do explanations remain trustworthy when inputs are adversarially perturbed?} It subjects the NIDS classifier and its XAI outputs to gradient-based evasion attacks, measuring explanation fragility and evaluating whether attributions retain sufficient structure to inform defensive scaffolding.
+
+\textbf{Scope of this module.} Module~2 operates entirely in feature space: its ``constrained'' regime enforces internal protocol consistency on the perturbed feature vector, not problem-space (traffic-space) realizability, so an adversary would additionally need to realize these perturbations as actual packets on the wire, and many feature-space perturbations of derived flow statistics cannot be manipulated independently in traffic. Realistic NIDS evasion requires problem-space constraints and traffic-space manipulation, a distinct threat model \cite{sheatsley2021robustness,apruzzese2022modeling,han2021evaluating}. Accordingly, the fragility findings below confirm, on NIDS data, the known fragility of Post-Hoc explanations under perturbation rather than constituting a novel attack, and the evasion success rates are feature-space upper bounds on what a traffic-space adversary could achieve.
+
+\textbf{Threat model.} We adopt a perfect-knowledge threat model in which the adversary has full access to the trained DNN classifier's parameters and gradients. Two standard gradient-based attacks, FGSM~\cite{goodfellow2014explaining} and PGD~\cite{madry2018towards}, are evaluated at escalating perturbation budgets $\varepsilon \in \{0.01, 0.05, 0.1, 0.2, 0.3\}$ for FGSM and $\varepsilon \in \{0.01, 0.05, 0.1\}$ for PGD. To capture realistic operational constraints, each attack is evaluated under two regimes. In the \textit{unconstrained} regime, the adversary perturbs all features without restriction. In the \textit{constrained} regime, the protocol-aware constraint enforcer from the PA-XAI engine (Section~\ref{sec:pa_xai_engine}) is applied post-perturbation, repairing hierarchical feature violations and clamping discrete fields to valid states.
+
+
+\textbf{Evasion success.} Evasion success is defined as the fraction of sampled malicious flows that the perturbation causes the classifier to reclassify as benign; only the malicious to benign direction counts, since a benign flow pushed to a malicious label is a false alarm rather than an evasion. These are non-adaptive gradient attacks on the classifier: the adversary does not optimize against the explanation layer, and adaptive attacks that target explanations themselves \cite{ghorbani2019interpretation,dombrowski2019explanations} are out of scope for this audit. Both FGSM and PGD success rise steeply up to $\varepsilon=0.1$ and then saturate (to roughly 59 to 70\%), confirming that the baseline DNN is not adversarially hardened. The realizability requirement imposed by the protocol-aware constraint enforcer reduces evasion success at small budgets, and the effect is larger per dataset than the cross-dataset average suggests: constrained FGSM and PGD sit a few percentage points below unconstrained on average at $\varepsilon \leq 0.05$, with per-dataset extremes of $-8.6$pp (UNSW-NB15, FGSM $\varepsilon{=}0.05$), $-10.2$pp (CSE-CIC-IDS2018, PGD $\varepsilon{=}0.01$), and $-12.0$pp (CIC-IIoT-2025, PGD $\varepsilon{=}0.01$), all $p<0.01$. From $\varepsilon=0.1$ the average gap effectively vanishes, and at the largest budgets constrained success marginally exceeds unconstrained. Comparisons use an unpaired two-proportion $z$-test with per-cell Wilson intervals, since per-sample pairing was not persisted. Protocol realizability is therefore a mild brake on small-budget evasion, not a defense: protocol constraints do not confer adversarial robustness. Per the scoping note above, these rates are feature-space upper bounds; we do not claim they transfer to a traffic-space adversary.
+
+
+\textbf{Explanation fragility.} Explanation robustness is quantified via three metrics computed between the original and adversarial attribution vectors: (i)~\textit{Cosine Similarity} (CosSim), capturing directional alignment; (ii)~the \textit{Lipschitz ratio} ($\text{Lip}_{\text{mean}}$), the ratio of attribution change to input change; and (iii)~\textit{Class-Equivalent Jaccard} (ClsEq\_Jacc), the top-$k$ feature-set overlap when the prediction is unchanged, isolating explanation instability from legitimate decision boundary crossings. CosSim is measured across all eight explainer configurations at each FGSM budget (constrained regime, averaged across the five datasets).
+
+
+At the smallest budget standard SHAP and the four protocol-aware variants sit in a band ($0.49$ to $0.66$ CosSim at $\varepsilon=0.01$), while standard LIME, IG, and DeepLIFT start lower ($0.30$, $0.46$, $0.16$); from $\varepsilon=0.05$ onward every method, standard and protocol-aware alike, degrades toward low cosine similarity and none recovers. Standard LIME is the most fragile, never exceeding $0.30$ with a Lipschitz constant above $10^{6}$; standard DeepLIFT inverts to negative CosSim by $\varepsilon=0.05$. The protocol-aware variants degrade in the same manner, so we claim no stability benefit from protocol awareness under attack: the case rests on validity, not adversarial robustness. The residual differences among methods are small relative to the overall collapse and are not a robustness ranking.
+
+
+ 
+
+\textbf{Defensive scaffolding.} Module~2 also evaluates whether XAI attributions on adversarial samples point toward the features actually perturbed by the attack, a prerequisite for reliable detection signatures. For scaffolding, standard SHAP fails entirely (zero top-3 overlap), and standard LIME does marginally better (top-3: $0.114$) but ranks the perturbed feature at position $89.6$ on average. Neither reliably localizes the perturbed feature; explanation-derived scaffolding cannot support automated defense and is, at most, a weak investigative lead, a conclusion scoped to this grid (standard LIME and SHAP only, not the PA variants or gradient methods).
+
+
+\textbf{Operationally}, no attribution method is a robust trust signal under adversarial pressure; explanations under attack are investigative leads, not deterministic indicators.
+
+\section{Algorithmic Consensus and Feature Interactions}
+\label{sec:consensus}
+
+Security teams consult multiple explainers to corroborate an alert, so Module~3 asks whether XAI methods agree on why a flow is malicious and whether the highlighted features align with the interactions driving predictions.
+
+\begin{table*}[t!]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\small
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}l *{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Dataset} & $\rho_s$ & $\tau_b$ & Top-5 & Top-10 & Wilc.\ (\%) \\
+\midrule
+NSL-KDD      & .28$\pm$.28 & .23$\pm$.24 & .214 & .278 & 84.8 \\
+CIC-IDS-17   & .32$\pm$.26 & .25$\pm$.21 & .168 & .241 & 90.9 \\
+UNSW-NB15    & .35$\pm$.26 & .28$\pm$.22 & .330 & .349 & 80.3 \\
+CSE-CIC-18   & .33$\pm$.24 & .26$\pm$.20 & .206 & .264 & 81.8 \\
+CIC-IIoT-25  & .17$\pm$.23 & .13$\pm$.19 & .225 & .280 & 92.4 \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\caption{Pairwise consensus across 66 explainer pairs per dataset. Rank correlations are mean\,$\pm$\,std across pairs; leading zeros omitted.}
+\label{tab:consensus}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\centering
+\small
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{@{}l *{4}{>{\centering\arraybackslash}X}@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Interact.\ Ratio}} & \multicolumn{2}{c}{\textbf{LIME-Int.\ $r$ (DNN)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Dataset} & DNN & RF & $r$ & $p$ \\
+\midrule
+NSL-KDD     & 1.63 & 1.13 & $-0.403$ & $4.3{\times}10^{-6}$ \\
+CIC-IDS-17  & 3.06 & 1.95 & $\phantom{-}0.447$ & $3.7{\times}10^{-5}$ \\
+UNSW-NB15   & 1.50 & 1.47 & $\phantom{-}0.483$ & $8.8{\times}10^{-6}$ \\
+CSE-CIC-18  & 3.30 & 2.24 & $\phantom{-}0.280$ & $1.3{\times}10^{-2}$ \\
+CIC-IIoT-25 & 5.07 & 1.66 & $\phantom{-}0.506$ & $6.8{\times}10^{-6}$ \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\caption{Feature interaction strength: DNN-to-RF ratio and LIME's correlation with interaction importance. Positive $r$ indicates LIME \textit{under}-weights high-interaction features.}
+\label{tab:interactions}
+\end{minipage}
+\end{table*}
+
+\textbf{Pairwise consensus.} Consensus is measured for each of 66 unique explainer pairs per dataset over $n{=}5{,}000$ samples via Spearman's $\rho_s$, Kendall's $\tau_b$, top-$k$ overlap ($k \in \{5,10\}$), and the Wilcoxon signed-rank test ($\alpha{=}0.05$); Table~\ref{tab:consensus} reports the results. Agreement is weak on all five datasets (mean $\rho_s \leq 0.36$, as low as $0.17$ on CIC-IIoT-2025; Wilcoxon rejects equivalence in over $80\%$ of pairings; top-5 overlap on CIC-IDS-2017 averages $0.168$), confirming the disagreement problem \cite{krishna2022disagreement} on NIDS data, and it is not an artifact of pooling across classifiers (within-classifier Spearman only 0.27 to 0.39).
+
+Stratifying by generation mode shows a regularization effect: within-PA pairs agree more than within-standard pairs on every dataset ($\rho_s$ 0.247 to 0.513 versus 0.157 to 0.263) because shared protocol-valid perturbation and reference spaces remove each algorithm's idiosyncratic handling of invalid states, not because of any accuracy or quality gain. Part of this within-PA agreement is mechanical: protocol-aware generation zeroes every protocol-impossible feature exactly, and shared structural zeros inflate rank-correlation ties between PA pairs. Even so, agreement remains well below 1.0 (at most 0.513, on CIC-IDS-2017), so the disagreement problem persists within the PA stratum and protocol-aware generation does not manufacture consensus. The strongest pairing, PA-DeepLIFT with PA-IG ($\rho_s \geq 0.87$), reflects the shared decision-boundary anchor, a confound.
+
+
+\textbf{Feature interactions.} The consensus deficit partially stems from LIME's feature-independence assumption: SHAP interaction values on 5{,}000 samples per dataset show that DNNs exhibit $1.5$ to $5.1\times$ stronger interactions than Random Forests across all five datasets (Table~\ref{tab:interactions}); CIC-IIoT-2025 shows the strongest interaction structure of all ($5.07\times$). The expert-alignment evaluation below is scoped to CSE-CIC-IDS2018, the only dataset with labeled expert signatures.
+
+LIME's rankings diverge sharply from interaction-derived importance on every dataset, independent of the aggregate ratio: individual interaction-rich features are displaced by up to 113 rank positions (NSL-KDD). The feature-independence assumption suppresses precisely the interaction-rich protocol-semantic features that encode the DNN's detection logic, and these large per-feature displacements arise across both high- and low-ratio datasets.
+
+\textbf{Expert alignment.} We evaluate alignment with domain-expert ground truth on CSE-CIC-IDS2018 via RRA@15, using per-attack sets of 6 to 8 expert features defined by us from published attack characterizations, defined independently of the compared regimes and applied identically to all explainers (released with the artifact). No single explainer, standard or protocol-aware, dominates: leadership rotates with attack type (DNN\_IG on Bot at $0.561$, RF\_PA-SHAP on SSH-Bruteforce at $0.682$, DNN\_PA-LIME averaging only $0.091$), and these rotating leads are not evidence of better aggregate expert alignment under protocol-aware generation; the scoped benefit on protocol-mismatched flows (Section~\ref{sec:domain_validity}) is the one measured exception.
+
+
+\section{XAI-Driven Dimensionality Reduction}
+\label{sec:dim_reduction}
+
+Module~4 evaluates whether XAI attributions can guide dimensionality reduction against four conventional baselines (Chi-Squared, Information Gain, PCA, and Spearman). Features are ranked by mean absolute attribution across 5,000 calibration samples and iteratively pruned on a coarse-to-fine schedule with a retrained Random Forest proxy, halting when F1 degrades by more than $\Delta\text{F1} = 0.01$ from the full-feature baseline.
+
+\textbf{Attribution-guided selection reaches high compression at low measured degradation.} PA-DeepLIFT-DNN attains an 87.7\% reduction at $-0.82$\,pp median $\Delta$F1$_w$, PA-IG-DNN 88.3\% at $-1.20$\,pp, and PA-SHAP-DNN 79.5\% at $-0.66$\,pp. Conventional methods are competitive but plateau at a fixed 80.5\% reduction (best median delta: PCA at $-0.95$\,pp); the PA gradient selectors reach 7 to 8 percentage points more compression than this plateau at about 1\,pp (0.8 to 1.2\,pp) median fidelity cost, a difference in operating points, not a benefit of one selector family. Standard LIME-based selection compresses least (67.5\% to 76.1\%) because the locally linear surrogate distributes importance diffusely, whereas PA-LIME reaches the conventional plateau (79.2\% to 80.5\%); the remaining compression weakness is therefore confined to standard LIME. We read these results as an audit, not a recommendation: attribution-guided selection is one viable option, conventional baselines remain competitive, and practitioners should weigh compute cost and pipeline simplicity and re-audit any choice on their own traffic.
+
+
+\begin{table}[t]
+\centering
+\caption{Guarantee class for the exact-zero and budget-conservation results, per method.
+The zero on protocol-impossible features is a proof for the tree, gradient, and surrogate
+constructions and float-exact for DeepSHAP; measured residuals are the acceptance-gate
+numbers, not fresh claims.}
+\label{tab:guarantee_class}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Method} & \textbf{Zero on $I_p$} & \textbf{Budget conservation} \\
+\midrule
+PA-TreeSHAP  & proof (null player)      & exact; additivity $\le 1.2\times10^{-8}$ \\
+PA-DeepSHAP  & float-exact              & approximate; $\le 4.2\times10^{-6}$ \\
+PA-IG        & proof (path hardening)   & exact up to quadrature\textsuperscript{$\dagger$} \\
+PA-DeepLIFT  & proof (rescale)\textsuperscript{$\ddagger$} & summation-to-delta (measured $\delta$) \\
+PA-LIME      & proof (exclusion)        & n/a (no efficiency axiom) \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\begin{minipage}{\columnwidth}
+\footnotesize \textsuperscript{$\dagger$}\,Completeness residual at 200 integration steps is
+about $0.01$ per flow on the softmax scale (roughly $1\%$; worst case $\approx 0.08$ across
+the three protocol datasets), converging to zero as steps increase (Appendix~\ref{app:config}).
+\textsuperscript{$\ddagger$}\,Conditional on rescale-supported activations; the deployed
+ReLU-based models qualify.
+\end{minipage}
+\end{table}
+
+\section{Deferred Proof: Off-Manifold Attribution Bound}
+\label{app:omab_proof}
+With $\mu = Z^\top\pi/\mathbf{1}^\top\pi$, $X_c = Z - \mathbf{1}\mu^\top$ the
+$\Pi$-weighted column-centered design ($\Pi = \mathrm{diag}(\pi)$), the weighted ridge fit
+is $w(y) = M^{-1} X_c^\top \Pi y$ with $M = X_c^\top \Pi X_c + \alpha I$, matching sklearn's
+solver with an unpenalized intercept. \emph{Step 1 (exact form).} $w$ is linear in $y$, so
+$w_{\mathrm{std}} - w_{\mathrm{proj}} = M^{-1} X_c^\top \Pi \delta$ with
+$\delta = f(Z) - f(PZ)$. The centered design satisfies $\pi^\top X_c = 0$, hence
+$X_c^\top \Pi \delta = X_c^\top \Pi C \delta$ with $C = I - \mathbf{1}\pi^\top/(\mathbf{1}^\top\pi)$
+the $\Pi$-weighted mean-removal operator, so the intercept costs nothing. \emph{Step 2
+(operator norm).} Writing $B = \Pi^{1/2} X_c = U S V^\top$, $M = V(S^2 + \alpha I)V^\top$ on
+the row space (and $\alpha I$ on its complement, where $X_c^\top\Pi\delta$ has no component),
+giving $\|w_{\mathrm{std}} - w_{\mathrm{proj}}\|_2 \le [\max_j s_j/(s_j^2+\alpha)]\,
+\|\Pi^{1/2} C \delta\|_2$. \emph{Step 3 (constant).} $s/(s^2+\alpha) \le 1/(2\sqrt{\alpha})$
+by AM-GM (equality at $s=\sqrt{\alpha}$), and $C$ is a $\Pi$-orthogonal projection, so
+$\|\Pi^{1/2} C \delta\|_2 \le \|\Pi^{1/2}\delta\|_2 = \sqrt{\sum_i \pi_i \Delta_i^2}$.
+Combining gives Theorem~\ref{thm:omab}. The exact and data-dependent forms of Steps 1 to 2
+are what the empirical verification reports alongside the clean constant. $\qed$
+
+\bibliographystyle{IEEEtran}
+\bibliography{references_verified_scite}
+
+\end{document}

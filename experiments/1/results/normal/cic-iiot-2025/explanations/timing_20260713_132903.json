@@ -1,0 +1,27 @@
+{
+  "DNN_SHAP": {
+    "time_per_sample_ms": 67.72998728752135,
+    "total_time_s": 338.6499364376068,
+    "summary_plot_time_s": 2.641810178756714
+  },
+  "DNN_IG": {
+    "time_per_sample_ms": 1.5668560981750488,
+    "total_time_s": 7.834280490875244,
+    "summary_plot_time_s": 2.6263980865478516
+  },
+  "DNN_DeepLIFT": {
+    "time_per_sample_ms": 0.06371889114379882,
+    "total_time_s": 0.31859445571899414,
+    "summary_plot_time_s": 2.6248462200164795
+  },
+  "DNN_GradInput": {
+    "time_per_sample_ms": 0.0020485401153564455,
+    "total_time_s": 0.010242700576782227,
+    "summary_plot_time_s": 2.6111040115356445
+  },
+  "DNN_Occlusion": {
+    "time_per_sample_ms": 0.07080879211425782,
+    "total_time_s": 0.35404396057128906,
+    "summary_plot_time_s": 2.6293370723724365
+  }
+}

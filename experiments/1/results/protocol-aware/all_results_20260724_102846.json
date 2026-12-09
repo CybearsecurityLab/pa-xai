@@ -1,0 +1,31 @@
+{
+  "cse-cic-ids2018": {
+    "explain": {
+      "SHAP_DNN": {
+        "time_per_sample_ms": 98.95918273925781,
+        "total_time_s": 494.79591369628906,
+        "summary_plot_time_s": 1.8293604850769043
+      },
+      "SHAP_RF": {
+        "time_per_sample_ms": 309.04554986953735,
+        "total_time_s": 1545.2277493476868,
+        "summary_plot_time_s": 1.8118364810943604
+      },
+      "SHAP_XGB": {
+        "time_per_sample_ms": 420.2734457969666,
+        "total_time_s": 2101.3672289848328,
+        "summary_plot_time_s": 1.7924504280090332
+      },
+      "IG_DNN": {
+        "time_per_sample_ms": 5.623021221160889,
+        "total_time_s": 28.115106105804443,
+        "summary_plot_time_s": 1.7998673915863037
+      },
+      "DeepLIFT_DNN": {
+        "time_per_sample_ms": 9.902637481689453,
+        "total_time_s": 49.513187408447266,
+        "summary_plot_time_s": 1.7876226902008057
+      }
+    }
+  }
+}

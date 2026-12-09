@@ -1,12 +1,16 @@
 {
   "datasets": [
-    "unsw-nb15"
+    "nsl-kdd",
+    "cic-ids-2017",
+    "unsw-nb15",
+    "cse-cic-ids2018",
+    "cic-iiot-2025"
   ],
   "phases": [
-    "explain",
     "alignment",
     "consensus",
-    "interactions"
+    "visualize",
+    "explain"
   ],
   "xai_modes": [
     "normal",

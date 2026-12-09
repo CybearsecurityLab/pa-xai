@@ -1,0 +1,435 @@
+{
+  "config": {
+    "dataset": "nsl-kdd",
+    "model": "dnn",
+    "methods": [
+      "pa-ig",
+      "pca"
+    ],
+    "k_values": [
+      0.3
+    ],
+    "seeds": [
+      0,
+      1
+    ],
+    "epsilon": 0.1,
+    "pgd_steps": 20,
+    "n_attack_samples": 150,
+    "n_features_original": 122,
+    "subsample": 1500,
+    "smote": true,
+    "smoke": true,
+    "hidden": [
+      256,
+      128
+    ],
+    "epochs": 6
+  },
+  "full_feature_reference": {
+    "f1_weighted": 0.6350622462439801,
+    "accuracy": 0.7116666666666667
+  },
+  "records": [
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 122,
+      "n_features_selected": 37,
+      "compression_ratio": 0.6967213114754098,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.7166666666666667,
+        "f1_weighted": 0.6381738524687331,
+        "f1_macro": 0.3641992110676725
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": 0.02612401549125376,
+        "accuracy_delta": 0.020000000000000018,
+        "f1_weighted_retention": 1.0426828240331922
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.72,
+        "fgsm": {
+          "adv_accuracy": 0.6533333333333333,
+          "attack_success_rate": 0.09259259259259259,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.6466666666666666,
+          "attack_success_rate": 0.10185185185185185,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "count",
+        "dst_host_count",
+        "dst_host_rerror_rate",
+        "dst_host_same_src_port_rate",
+        "dst_host_same_srv_rate",
+        "dst_host_serror_rate",
+        "dst_host_srv_count",
+        "dst_host_srv_diff_host_rate",
+        "dst_host_srv_rerror_rate",
+        "dst_host_srv_serror_rate",
+        "flag_RSTO",
+        "flag_S0",
+        "flag_SF",
+        "logged_in",
+        "num_failed_logins",
+        "protocol_type_icmp",
+        "protocol_type_tcp",
+        "protocol_type_udp",
+        "rerror_rate",
+        "same_srv_rate",
+        "serror_rate",
+        "service_IRC",
+        "service_domain_u",
+        "service_eco_i",
+        "service_ecr_i",
+        "service_ftp",
+        "service_ftp_data",
+        "service_http",
+        "service_private",
+        "service_smtp",
+        "service_telnet",
+        "service_uucp_path",
+        "service_whois",
+        "srv_count",
+        "srv_diff_host_rate",
+        "srv_rerror_rate",
+        "srv_serror_rate"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 122,
+      "n_features_selected": 37,
+      "compression_ratio": 0.6967213114754098,
+      "seed": 0,
+      "clean": {
+        "accuracy": 0.6966666666666667,
+        "f1_weighted": 0.6053013554065925,
+        "f1_macro": 0.42592369868586283
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": -0.006748481570886922,
+        "accuracy_delta": 0.0,
+        "f1_weighted_retention": 0.9889739672112106
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.7,
+        "fgsm": {
+          "adv_accuracy": 0.62,
+          "attack_success_rate": 0.11428571428571428,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.62,
+          "attack_success_rate": 0.11428571428571428,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "count",
+        "diff_srv_rate",
+        "dst_host_count",
+        "dst_host_diff_srv_rate",
+        "dst_host_rerror_rate",
+        "dst_host_same_src_port_rate",
+        "dst_host_same_srv_rate",
+        "dst_host_serror_rate",
+        "dst_host_srv_count",
+        "dst_host_srv_rerror_rate",
+        "dst_host_srv_serror_rate",
+        "flag_REJ",
+        "flag_RSTO",
+        "flag_S0",
+        "flag_SF",
+        "is_guest_login",
+        "logged_in",
+        "protocol_type_tcp",
+        "protocol_type_udp",
+        "rerror_rate",
+        "root_shell",
+        "same_srv_rate",
+        "serror_rate",
+        "service_eco_i",
+        "service_ecr_i",
+        "service_ftp",
+        "service_ftp_data",
+        "service_http",
+        "service_other",
+        "service_private",
+        "service_smtp",
+        "service_telnet",
+        "service_urp_i",
+        "srv_diff_host_rate",
+        "srv_rerror_rate",
+        "srv_serror_rate",
+        "wrong_fragment"
+      ]
+    },
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_original": 122,
+      "n_features_selected": 37,
+      "compression_ratio": 0.6967213114754098,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.7233333333333334,
+        "f1_weighted": 0.6639569538188308,
+        "f1_macro": 0.5045104774058429
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": 0.005882298308349965,
+        "accuracy_delta": -0.0033333333333332993,
+        "f1_weighted_retention": 1.0089386489193797
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.7333333333333333,
+        "fgsm": {
+          "adv_accuracy": 0.64,
+          "attack_success_rate": 0.12727272727272726,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.64,
+          "attack_success_rate": 0.12727272727272726,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "count",
+        "diff_srv_rate",
+        "dst_host_count",
+        "dst_host_diff_srv_rate",
+        "dst_host_rerror_rate",
+        "dst_host_same_src_port_rate",
+        "dst_host_same_srv_rate",
+        "dst_host_serror_rate",
+        "dst_host_srv_count",
+        "dst_host_srv_rerror_rate",
+        "dst_host_srv_serror_rate",
+        "flag_S0",
+        "flag_SF",
+        "logged_in",
+        "protocol_type_icmp",
+        "protocol_type_tcp",
+        "protocol_type_udp",
+        "rerror_rate",
+        "root_shell",
+        "same_srv_rate",
+        "serror_rate",
+        "service_ctf",
+        "service_domain_u",
+        "service_eco_i",
+        "service_ecr_i",
+        "service_ftp_data",
+        "service_http",
+        "service_klogin",
+        "service_other",
+        "service_private",
+        "service_smtp",
+        "service_telnet",
+        "service_urp_i",
+        "service_whois",
+        "srv_count",
+        "srv_diff_host_rate",
+        "srv_serror_rate"
+      ]
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_original": 122,
+      "n_features_selected": 37,
+      "compression_ratio": 0.6967213114754098,
+      "seed": 1,
+      "clean": {
+        "accuracy": 0.7766666666666666,
+        "f1_weighted": 0.7291759981312221,
+        "f1_macro": 0.5924866178597522
+      },
+      "fidelity_vs_full": {
+        "f1_weighted_delta": 0.0711013426207413,
+        "accuracy_delta": 0.04999999999999993,
+        "f1_weighted_retention": 1.108044493167096
+      },
+      "robustness": {
+        "epsilon": 0.1,
+        "constrained": true,
+        "clean_accuracy_attack_subset": 0.7733333333333333,
+        "fgsm": {
+          "adv_accuracy": 0.6066666666666667,
+          "attack_success_rate": 0.21551724137931033,
+          "linf": 0.10000002384185791
+        },
+        "pgd": {
+          "adv_accuracy": 0.6,
+          "attack_success_rate": 0.22413793103448276,
+          "linf": 0.10000002384185791
+        }
+      },
+      "constrained_attack": true,
+      "selected_feature_names": [
+        "count",
+        "diff_srv_rate",
+        "dst_host_count",
+        "dst_host_diff_srv_rate",
+        "dst_host_rerror_rate",
+        "dst_host_same_src_port_rate",
+        "dst_host_same_srv_rate",
+        "dst_host_serror_rate",
+        "dst_host_srv_count",
+        "dst_host_srv_rerror_rate",
+        "dst_host_srv_serror_rate",
+        "flag_REJ",
+        "flag_RSTO",
+        "flag_S0",
+        "flag_SF",
+        "is_guest_login",
+        "logged_in",
+        "protocol_type_tcp",
+        "protocol_type_udp",
+        "rerror_rate",
+        "root_shell",
+        "same_srv_rate",
+        "serror_rate",
+        "service_eco_i",
+        "service_ecr_i",
+        "service_ftp",
+        "service_ftp_data",
+        "service_http",
+        "service_other",
+        "service_private",
+        "service_smtp",
+        "service_telnet",
+        "service_urp_i",
+        "srv_diff_host_rate",
+        "srv_rerror_rate",
+        "srv_serror_rate",
+        "wrong_fragment"
+      ]
+    }
+  ],
+  "joint_summary": [
+    {
+      "method": "pa-ig",
+      "category": "pa-xai-guided",
+      "k_fraction": 0.3,
+      "n_features_selected": 37,
+      "compression_ratio": 0.6967213114754098,
+      "n_seeds": 2,
+      "clean_f1_weighted": {
+        "mean": 0.6510654031437819,
+        "std": 0.018231405804674077,
+        "ci95": 0.025267439323095695,
+        "n": 2
+      },
+      "clean_accuracy": {
+        "mean": 0.72,
+        "std": 0.004714045207910347,
+        "ci95": 0.0065333333333333745,
+        "n": 2
+      },
+      "f1_retention_vs_full": {
+        "mean": 1.025810736476286,
+        "std": 0.0238607350485232,
+        "ci95": 0.0330692916115363,
+        "n": 2
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.6466666666666667,
+        "std": 0.009428090415820616,
+        "ci95": 0.013066666666666641,
+        "n": 2
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.6433333333333333,
+        "std": 0.004714045207910269,
+        "ci95": 0.006533333333333267,
+        "n": 2
+      },
+      "fgsm_attack_success": {
+        "mean": 0.10993265993265992,
+        "std": 0.024522558404785986,
+        "ci95": 0.033986531986531975,
+        "n": 2
+      },
+      "pgd_attack_success": {
+        "mean": 0.11456228956228956,
+        "std": 0.017975273393799434,
+        "ci95": 0.024912457912457903,
+        "n": 2
+      },
+      "constrained_attack": true
+    },
+    {
+      "method": "pca",
+      "category": "conventional",
+      "k_fraction": 0.3,
+      "n_features_selected": 37,
+      "compression_ratio": 0.6967213114754098,
+      "n_seeds": 2,
+      "clean_f1_weighted": {
+        "mean": 0.6672386767689074,
+        "std": 0.08759259988764646,
+        "ci95": 0.12139714987013706,
+        "n": 2
+      },
+      "clean_accuracy": {
+        "mean": 0.7366666666666666,
+        "std": 0.056568542494923775,
+        "ci95": 0.07839999999999996,
+        "n": 2
+      },
+      "f1_retention_vs_full": {
+        "mean": 1.0485092301891532,
+        "std": 0.08419557634285546,
+        "ci95": 0.11668911543676778,
+        "n": 2
+      },
+      "fgsm_adv_accuracy": {
+        "mean": 0.6133333333333333,
+        "std": 0.009428090415820616,
+        "ci95": 0.013066666666666641,
+        "n": 2
+      },
+      "pgd_adv_accuracy": {
+        "mean": 0.61,
+        "std": 0.014142135623730963,
+        "ci95": 0.019600000000000017,
+        "n": 2
+      },
+      "fgsm_attack_success": {
+        "mean": 0.1649014778325123,
+        "std": 0.07158149927775148,
+        "ci95": 0.09920689655172413,
+        "n": 2
+      },
+      "pgd_attack_success": {
+        "mean": 0.16921182266009852,
+        "std": 0.07767724739142863,
+        "ci95": 0.10765517241379312,
+        "n": 2
+      },
+      "constrained_attack": true
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "cic-ids-2017": {
+    "within_std_overlap": 0.8255000000000001,
+    "within_std_ci": [
+      0.806,
+      0.8440125000000002
+    ],
+    "cross_std_pa_overlap": 0.24800000000000005,
+    "cross_std_pa_ci": [
+      0.229,
+      0.2685
+    ],
+    "n_anchors": 200
+  },
+  "cse-cic-ids2018": {
+    "within_std_overlap": 0.539,
+    "within_std_ci": [
+      0.518,
+      0.5600249999999999
+    ],
+    "cross_std_pa_overlap": 0.21050000000000005,
+    "cross_std_pa_ci": [
+      0.192,
+      0.22800000000000004
+    ],
+    "n_anchors": 200
+  },
+  "unsw-nb15": {
+    "within_std_overlap": 0.7575,
+    "within_std_ci": [
+      0.7399875,
+      0.7745000000000001
+    ],
+    "cross_std_pa_overlap": 0.43699999999999994,
+    "cross_std_pa_ci": [
+      0.413,
+      0.46
+    ],
+    "n_anchors": 200
+  }
+}

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "pa-xai-rs"
+version = "0.1.0"
+description = "Compiled constraint enforcement, validity checking and neighborhood generation for PA-XAI"
+requires-python = ">=3.10"
+classifiers = ["Programming Language :: Rust"]
+
+[tool.maturin]
+module-name = "pa_xai_rs"
+features = ["pyo3/extension-module"]

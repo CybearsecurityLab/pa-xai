@@ -1,0 +1,14 @@
+{
+  "dataset_name": "cic-iiot-2025",
+  "schema_name": "CIC-IIoT-2025",
+  "num_features": 71,
+  "protocol_feature": null,
+  "protocol_encoding": "integer",
+  "num_non_negative": 65,
+  "num_tcp_only": 0,
+  "num_discrete": 28,
+  "num_hierarchical": 11,
+  "num_bounded_range": 12,
+  "num_cross_feature": 0,
+  "num_std_range": 11
+}

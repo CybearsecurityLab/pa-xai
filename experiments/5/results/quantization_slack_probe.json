@@ -1,0 +1,25 @@
+{
+  "dataset": "unsw-nb15",
+  "n_flows": 61234,
+  "valid_rate_strict": 0.9779697553646667,
+  "valid_rate_deployed_slack": 1.0,
+  "n_rescued_by_slack": 1349,
+  "n_still_invalid": 0,
+  "families_rescued": {
+    "hierarchical_order": 1349,
+    "std_le_range": 647
+  },
+  "valid_rate_by_slack_in_float32_steps": {
+    "0.25": 0.9989548290165594,
+    "0.5": 0.9998366920338374,
+    "1.0": 1.0,
+    "2.0": 1.0,
+    "4.0": 1.0,
+    "8.0": 1.0,
+    "16.0": 1.0,
+    "64.0": 1.0,
+    "256.0": 1.0
+  },
+  "deployed_slack_in_steps": 1.0,
+  "verdict": "encoding artifact: the rescued rows sit inside one propagated float32 step, and the curve is flat above it"
+}

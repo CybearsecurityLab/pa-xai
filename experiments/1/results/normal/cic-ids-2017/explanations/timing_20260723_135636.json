@@ -1,0 +1,17 @@
+{
+  "XGB_SHAP": {
+    "time_per_sample_ms": 0.7213425636291504,
+    "total_time_s": 3.606712818145752,
+    "summary_plot_time_s": 1.8116984367370605
+  },
+  "XGB_LIME": {
+    "time_per_sample_ms": 85.25240421295166,
+    "total_time_s": 426.2620210647583,
+    "summary_plot_time_s": 1.7887744903564453
+  },
+  "XGB_Occlusion": {
+    "time_per_sample_ms": 0.28876190185546874,
+    "total_time_s": 1.4438095092773438,
+    "summary_plot_time_s": 1.7896876335144043
+  }
+}

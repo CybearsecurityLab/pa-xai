@@ -1,0 +1,13 @@
+{
+  "dataset": "cse-cic-ids2018",
+  "column": "Flow Duration",
+  "stored_dtype": "float32",
+  "scaler_data_min": -919011000320.0,
+  "scaler_data_max": 120000000.0,
+  "scaler_span": 919131000320.0,
+  "n_train_rows_negative": 14,
+  "n_train_rows": 8498158,
+  "raw_resolution_per_float32_step_us": 54784.47677612305,
+  "frac_test_rows_reconstructing_to_zero": 0.28569284288585517,
+  "frac_test_rows_below_own_resolution": 0.3546654357904728
+}

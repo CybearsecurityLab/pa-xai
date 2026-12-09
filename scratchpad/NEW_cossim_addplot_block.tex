@@ -1,0 +1,26 @@
+% FRESH FGSM-constrained coords (2026-07-26), avg over 5 datasets. Paste over the \addplot block in fig:cossim_heatmap.
+
+% SHAP
+\addplot[fill=cbBlue!20, draw=cbBlue!60] coordinates
+    {($\varepsilon$=0.01,0.611) ($\varepsilon$=0.05,0.258) ($\varepsilon$=0.1,0.163) ($\varepsilon$=0.2,0.099) ($\varepsilon$=0.3,0.079)};
+% LIME
+\addplot[fill=cbMagenta!20, draw=cbMagenta!60] coordinates
+    {($\varepsilon$=0.01,0.299) ($\varepsilon$=0.05,0.199) ($\varepsilon$=0.1,0.151) ($\varepsilon$=0.2,0.148) ($\varepsilon$=0.3,0.147)};
+% IG
+\addplot[fill=cbPurple!20, draw=cbPurple!60] coordinates
+    {($\varepsilon$=0.01,0.458) ($\varepsilon$=0.05,0.176) ($\varepsilon$=0.1,0.105) ($\varepsilon$=0.2,0.074) ($\varepsilon$=0.3,0.058)};
+% DeepLIFT
+\addplot[fill=cbOrange!20, draw=cbOrange!60] coordinates
+    {($\varepsilon$=0.01,0.155) ($\varepsilon$=0.05,-0.041) ($\varepsilon$=0.1,-0.004) ($\varepsilon$=0.2,0.003) ($\varepsilon$=0.3,-0.003)};
+% PA-SHAP
+\addplot[fill=cbBlue!50, draw=cbBlue!90] coordinates
+    {($\varepsilon$=0.01,0.596) ($\varepsilon$=0.05,0.192) ($\varepsilon$=0.1,0.109) ($\varepsilon$=0.2,0.048) ($\varepsilon$=0.3,0.034)};
+% PA-LIME
+\addplot[fill=cbMagenta!50, draw=cbMagenta!90] coordinates
+    {($\varepsilon$=0.01,0.663) ($\varepsilon$=0.05,0.450) ($\varepsilon$=0.1,0.202) ($\varepsilon$=0.2,0.080) ($\varepsilon$=0.3,0.049)};
+% PA-IG
+\addplot[fill=cbPurple!50, draw=cbPurple!90] coordinates
+    {($\varepsilon$=0.01,0.511) ($\varepsilon$=0.05,0.159) ($\varepsilon$=0.1,0.077) ($\varepsilon$=0.2,0.047) ($\varepsilon$=0.3,0.045)};
+% PA-DeepLIFT
+\addplot[fill=cbOrange!50, draw=cbOrange!90] coordinates
+    {($\varepsilon$=0.01,0.490) ($\varepsilon$=0.05,0.213) ($\varepsilon$=0.1,0.178) ($\varepsilon$=0.2,0.121) ($\varepsilon$=0.3,0.104)};

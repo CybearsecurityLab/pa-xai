@@ -1,0 +1,10 @@
+{
+  "grid_size": 11,
+  "hidden_size": 128,
+  "num_lstm_layers": 1,
+  "dropout": 0.5,
+  "learning_rate": 0.001,
+  "batch_size": 4096,
+  "epochs": 100,
+  "early_stopping_patience": 10
+}

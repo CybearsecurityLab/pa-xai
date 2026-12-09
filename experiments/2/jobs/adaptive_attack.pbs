@@ -1,0 +1,52 @@
+#!/bin/bash
+# =====================================================================
+# D2.1 — Adaptive Explanation-Layer Attack (gating item for NDSS).
+#
+# Runs experiments/2/exp_adaptive_attack.py on a GPU compute node — NEVER on
+# the login node. The DNN forward/backward passes, the second-order attack
+# gradient, and the true IG/DeepLIFT measurement are all GPU-bound.
+#
+# Submit:  qsub experiments/2/jobs/adaptive_attack.pbs
+# Scope:   -v DATASETS="nsl-kdd cic-ids-2017",NUM_SAMPLES=200,NUM_STEPS=100
+# Watch:   qstat -u $USER    (freegpus shows gpu-queue availability)
+#
+# Hardware: gpu queue = Tesla P100 (sm_60), driver 570 / CUDA 12.8 max. Env is
+# torch cu126; we load the matching CUDA 12.6 toolkit + cuDNN modules.
+# =====================================================================
+#PBS -N pa_xai_d21_adaptive
+#PBS -q gpu
+#PBS -l select=1:ncpus=8:ngpus=1:mem=64gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+
+set -euo pipefail
+
+module load cuda12.6/toolkit
+module load cudnn9.6-cuda12.6
+
+cd "$PBS_O_WORKDIR"
+
+echo "Host: $(hostname)   GPUs: ${CUDA_VISIBLE_DEVICES:-scheduler-assigned}"
+nvidia-smi --query-gpu=index,name,driver_version,memory.used,memory.total --format=csv || true
+
+uv sync --frozen
+
+uv run --no-sync python -c "import torch; assert torch.cuda.is_available(), \
+    'CUDA not available — node driver too old'; \
+    print('CUDA OK:', torch.cuda.device_count(), 'GPU(s),', torch.version.cuda)"
+
+DATASETS="${DATASETS:-nsl-kdd cic-ids-2017}"
+NUM_SAMPLES="${NUM_SAMPLES:-200}"
+NUM_STEPS="${NUM_STEPS:-100}"
+EPSILON="${EPSILON:-0.1}"
+IG_N_STEPS="${IG_N_STEPS:-50}"
+
+echo "=== D2.1 adaptive attack [$DATASETS] N=$NUM_SAMPLES steps=$NUM_STEPS eps=$EPSILON ==="
+uv run --no-sync python experiments/2/exp_adaptive_attack.py \
+    --datasets $DATASETS \
+    --num-samples "$NUM_SAMPLES" \
+    --num-steps "$NUM_STEPS" \
+    --epsilon "$EPSILON" \
+    --ig-n-steps "$IG_N_STEPS"
+
+echo "DONE"

@@ -804,15 +804,24 @@ def _derive_unsw_protocol(df_data: pd.DataFrame) -> pd.DataFrame:
     ]
     present = [c for c in tcp_flag_cols if c in df_data.columns]
     if present:
+        # UNSW-NB15 ships no protocol field. TCP state is detectable (a flag set
+        # or a non-zero initial window); nothing in the CICFlowMeter re-extraction
+        # separates UDP from ICMP, so every non-TCP flow is labelled with a single
+        # non-TCP value rather than guessed at. The protocol-impossible set is
+        # identical for UDP and ICMP in this schema, so the audit is unaffected by
+        # which of the two a non-TCP flow actually is.
+        #
+        # An earlier version tried a three-way split whose UDP branch was
+        # unreachable: is_tcp already covered a positive initial window, so
+        # ~is_tcp implied a zero window and every non-TCP row fell to ICMP while
+        # the log reported a UDP count that was always zero.
         is_tcp = (df_data[present] > 0).any(axis=1) | (df_data["FWD Init Win Bytes"] > 0)
-        is_icmp = ~is_tcp & (df_data["FWD Init Win Bytes"] == 0)
-        protocol = pd.Series(17, index=df_data.index, dtype="int8")  # default UDP
+        protocol = pd.Series(1, index=df_data.index, dtype="int8")  # non-TCP
         protocol[is_tcp] = 6
-        protocol[is_icmp] = 1
         df_data.insert(0, "Protocol", protocol)
         logger.info(
             f"  Derived Protocol column (TCP={is_tcp.sum()}, "
-            f"UDP={(~is_tcp & ~is_icmp).sum()}, ICMP={is_icmp.sum()})"
+            f"non-TCP={(~is_tcp).sum()}; UDP and ICMP are not separable here)"
         )
     return df_data
 

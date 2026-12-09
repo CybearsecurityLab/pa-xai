@@ -1,0 +1,36 @@
+{
+  "cic-ids-2017": {
+    "explain": {
+      "SHAP_DNN": {
+        "time_per_sample_ms": 870.8730036735535,
+        "total_time_s": 4354.365018367767,
+        "summary_plot_time_s": 2.7519402503967285
+      },
+      "LIME_DNN": {
+        "time_per_sample_ms": 58.067818355560306,
+        "total_time_s": 290.3390917778015,
+        "summary_plot_time_s": 2.5196774005889893
+      },
+      "IG_DNN": {
+        "time_per_sample_ms": 1.7209222793579102,
+        "total_time_s": 8.60461139678955,
+        "summary_plot_time_s": 2.5322587490081787
+      },
+      "DeepLIFT_DNN": {
+        "time_per_sample_ms": 0.15200071334838866,
+        "total_time_s": 0.7600035667419434,
+        "summary_plot_time_s": 2.516603469848633
+      },
+      "GradInput_DNN": {
+        "time_per_sample_ms": 0.033993864059448244,
+        "total_time_s": 0.1699693202972412,
+        "summary_plot_time_s": 2.5121734142303467
+      },
+      "Occlusion_DNN": {
+        "time_per_sample_ms": 0.32343225479125975,
+        "total_time_s": 1.6171612739562988,
+        "summary_plot_time_s": 2.5480880737304688
+      }
+    }
+  }
+}

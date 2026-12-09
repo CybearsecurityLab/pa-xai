@@ -1,0 +1,15 @@
+{
+  "explainer_a": "DNN_IG",
+  "explainer_b": "DNN_LIME",
+  "spearman_mean": -0.0039009855431856987,
+  "spearman_std": 0.11743105379243533,
+  "kendall_mean": -0.005081914496381948,
+  "kendall_std": 0.1025680254450431,
+  "top_k_intersection": {
+    "5": 0.11666666666666665,
+    "10": 0.11568627450980393
+  },
+  "wilcoxon_statistic": 850.0,
+  "wilcoxon_p_value": 0.048422216616506,
+  "wilcoxon_reject_h0": true
+}

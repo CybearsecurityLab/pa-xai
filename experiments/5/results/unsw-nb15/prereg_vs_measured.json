@@ -1,0 +1,226 @@
+{
+  "note": "A reversal is a RESULT (\u00a73.3), printed, never a reason to drop a cell.",
+  "diffs": [
+    {
+      "method": "PA-LIME",
+      "model": "RF",
+      "metric": "query_validity_full",
+      "predicted": "1.0 by construction",
+      "measured_value": 1.0,
+      "measured_band": "HIGH",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "PA-LIME",
+      "model": "RF",
+      "metric": "impossible_mass",
+      "predicted": "exactly 0",
+      "measured_value": 0.0,
+      "measured_band": "LOW",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "PA-SHAP",
+      "model": "RF",
+      "metric": "query_validity_full",
+      "predicted": "1.0 by construction",
+      "measured_value": 1.0,
+      "measured_band": "HIGH",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "PA-SHAP",
+      "model": "RF",
+      "metric": "reference_validity",
+      "predicted": "1.0 (protocol-matched prototypes)",
+      "measured_value": 1.0,
+      "measured_band": "HIGH",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "PA-SHAP",
+      "model": "RF",
+      "metric": "impossible_mass",
+      "predicted": "exactly 0",
+      "measured_value": 0.0,
+      "measured_band": "LOW",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "PA-IG",
+      "model": "DNN",
+      "metric": "query_validity_full",
+      "predicted": "1.0 by construction",
+      "measured_value": 1.0,
+      "measured_band": "HIGH",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "PA-IG",
+      "model": "DNN",
+      "metric": "reference_validity",
+      "predicted": "1.0 (protocol-matched prototypes)",
+      "measured_value": 1.0,
+      "measured_band": "HIGH",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "PA-IG",
+      "model": "DNN",
+      "metric": "impossible_mass",
+      "predicted": "exactly 0",
+      "measured_value": 0.0,
+      "measured_band": "LOW",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "PA-DeepLIFT",
+      "model": "DNN",
+      "metric": "query_validity_full",
+      "predicted": "1.0 by construction",
+      "measured_value": 1.0,
+      "measured_band": "HIGH",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "PA-DeepLIFT",
+      "model": "DNN",
+      "metric": "reference_validity",
+      "predicted": "1.0 (protocol-matched prototypes)",
+      "measured_value": 1.0,
+      "measured_band": "HIGH",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "PA-DeepLIFT",
+      "model": "DNN",
+      "metric": "impossible_mass",
+      "predicted": "exactly 0",
+      "measured_value": 0.0,
+      "measured_band": "LOW",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "std-LIME",
+      "model": "RF",
+      "metric": "query_validity_full",
+      "predicted": "LOW (<0.50; prior EPV audits)",
+      "measured_value": 0.001009495252373813,
+      "measured_band": "LOW",
+      "predicted_band": "LOW",
+      "reversed": false
+    },
+    {
+      "method": "std-LIME",
+      "model": "RF",
+      "metric": "impossible_mass",
+      "predicted": "HIGH (>0.15 mass; top-10 hit ~1.0)",
+      "measured_value": 0.17662281896546483,
+      "measured_band": "HIGH",
+      "predicted_band": "HIGH",
+      "reversed": false
+    },
+    {
+      "method": "std-SHAP",
+      "model": "RF",
+      "metric": "query_validity_full",
+      "predicted": "n/a (no neighborhood)",
+      "measured_value": 0.9865439430442436,
+      "measured_band": "HIGH",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "std-SHAP",
+      "model": "RF",
+      "metric": "reference_validity",
+      "predicted": "background real rows: ~ceiling",
+      "measured_value": 0.9865438848422983,
+      "measured_band": "HIGH",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "std-SHAP",
+      "model": "RF",
+      "metric": "impossible_mass",
+      "predicted": "MID",
+      "measured_value": 0.2425674288570881,
+      "measured_band": "HIGH",
+      "predicted_band": "MID",
+      "reversed": true
+    },
+    {
+      "method": "CHILLI",
+      "model": "RF",
+      "metric": "query_validity_full",
+      "predicted": "MID \u2014 above std-LIME, below 1.0 (density-aware, not constraint-aware)",
+      "measured_value": 0.030444777611194403,
+      "measured_band": "LOW",
+      "predicted_band": "MID",
+      "reversed": true
+    },
+    {
+      "method": "CHILLI",
+      "model": "RF",
+      "metric": "impossible_mass",
+      "predicted": "reduced but NONZERO",
+      "measured_value": 0.2021776434518397,
+      "measured_band": "HIGH",
+      "predicted_band": null,
+      "reversed": false
+    },
+    {
+      "method": "TRUSTEE",
+      "model": "RF",
+      "metric": "query_validity_full",
+      "predicted": "CEILING \u2014 ties real-data ceiling within eps (TIE; trivial, credited). Measured BELOW the ceiling is a FINDING (our SMOTE-pool artifact, B3), not a credited tie.",
+      "measured_value": 1.0,
+      "measured_band": "TIE",
+      "predicted_band": "CEILING",
+      "ceiling": 1.0,
+      "reversed": false
+    },
+    {
+      "method": "DeepAID",
+      "model": "AE (native)",
+      "metric": "query_validity_full",
+      "predicted": "trajectory: MID",
+      "measured_value": 0.818006318006318,
+      "measured_band": "MID",
+      "predicted_band": "MID",
+      "reversed": false
+    },
+    {
+      "method": "DeepAID",
+      "model": "AE (native)",
+      "metric": "reference_validity",
+      "predicted": "HIGH (predicted near-ceiling: DeepAID projects onto a reachable reference set; per expected_validity_ordering DeepAID-reference <= PA = 1.0). x* PARTIALLY valid: box bounds hold (when passed; upstream default unbounded), discreteness only via post-hoc rounding, cross-feature arithmetic + protocol exclusivity fail at a nonzero rate; may still beat every non-PA method",
+      "measured_value": 0.6017191977077364,
+      "measured_band": "MID",
+      "predicted_band": "HIGH",
+      "reversed": true
+    },
+    {
+      "method": "DeepAID",
+      "model": "AE (native)",
+      "metric": "impossible_mass",
+      "predicted": "LOW-MID (sparse K=5 helps)",
+      "measured_value": 0.0,
+      "measured_band": "LOW",
+      "predicted_band": "MID",
+      "reversed": true
+    }
+  ]
+}

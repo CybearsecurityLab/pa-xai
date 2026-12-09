@@ -1,0 +1,167 @@
+{
+  "experiment": "D1.3 protocol-tier (tier-3) validity rate",
+  "dataset": "CSE-CIC-IDS2018",
+  "labeling_caveat": "Per-host capture members + exact protocol bucket; NO per-flow CSV label join. CSE has NO benign-only day, so benign_* come from a NON-VICTIM workstation capture (Wed-14-02 172.31.64.17); attack classes come from victim-host captures during the attack window, preflight-verified to contain the external AWS attacker subnet's traffic (bruteforce 18.221.x.x, dos 13.59.x.x). The per-host structure makes the day-level approximation TIGHTER than CIC's. As with CIC, the tier-3 validity claim rests on protocol structure, which the parser determines exactly.",
+  "tool_availability": {
+    "scapy": true,
+    "scapy_version": "2.7.0",
+    "tshark": true,
+    "tshark_version": "TShark (Wireshark) 3.6.2 (Git v3.6.2 packaged as 3.6.2-2ubuntu0.1~esm1)",
+    "tshark_bin": "/usr/bin/tshark",
+    "tshark_home_install": false,
+    "validator_used": "both",
+    "tshark_note": "system tshark on PATH (/usr/bin/tshark); a plain os.environ is used (a distro tshark resolves its own data/plugin dirs, so no WIRESHARK_* overrides are needed).",
+    "external_parser": "scapy (header round-trip) + tshark (Wireshark gold-standard dissector); both third-party and independent of SemanticChecker and the stackforge pipeline parser",
+    "tshark_validity_rule": "packet VALID iff (a) expected L4 token in frame.protocols, (b) _ws.malformed.expert empty, (c) no expert-info at ERROR severity (>=0x00800000). Serialized with empty transport payload so app-layer dissectors do not misfire on synthetic zero payloads; L2-L4 header bytes identical to scapy pcap. WARN/CHAT notes (e.g. SYN note, tcp.analysis out-of-order) do NOT invalidate. A flow is valid iff all its packets are."
+  },
+  "scope": "Validates PCAP-pipeline TIER-3 (protocol-parser) validity of perturbations. Does NOT concern the tabular PA-LIME variants, which remain TIER-1 validity.",
+  "method": "First-pass acceptance (perturb seed flow ONCE, count first-try passes / attempts); NOT the pipeline's rejection-sampled output (which is 100%-valid by construction).",
+  "params": {
+    "dataset": "cse",
+    "data_dir": null,
+    "max_packets": 200000,
+    "max_flows": 40,
+    "min_pkts_per_flow": 2,
+    "max_pkts_per_flow": 8,
+    "num_attempts": 2000,
+    "sigma": 1.0,
+    "seed": 1337,
+    "validator": "both",
+    "out": "experiments/1/results/validity_protocol"
+  },
+  "runtime_sec": 106.3,
+  "results": [
+    {
+      "class": "benign_tcp",
+      "n_seed_flows": 40,
+      "n_attempts_per_arm": 2000,
+      "sigma": 1.0,
+      "std": {
+        "inhouse_first_pass_rate": 0.014,
+        "inhouse_passes": 28,
+        "attempts_per_accepted": 71.429,
+        "mean_attempts_to_accept": 70.321,
+        "external_first_pass_rate": 0.0195,
+        "external_passes": 39,
+        "tshark_first_pass_rate": 0.003,
+        "tshark_passes": 6,
+        "tshark_invalid_reasons": {
+          "serialize_fail": 1961,
+          "missing_l4": 33
+        }
+      },
+      "pa": {
+        "inhouse_first_pass_rate": 1.0,
+        "inhouse_passes": 2000,
+        "attempts_per_accepted": 1.0,
+        "mean_attempts_to_accept": 1.0,
+        "external_first_pass_rate": 1.0,
+        "external_passes": 2000,
+        "tshark_first_pass_rate": 1.0,
+        "tshark_passes": 2000,
+        "tshark_invalid_reasons": {}
+      },
+      "note": "benign control, established TCP (Wed-14-02 non-victim workstation 172.31.64.17)",
+      "pcap": "wed14_benign_workstation_172.31.64.17.pcap"
+    },
+    {
+      "class": "benign_udp",
+      "n_seed_flows": 40,
+      "n_attempts_per_arm": 2000,
+      "sigma": 1.0,
+      "std": {
+        "inhouse_first_pass_rate": 0.866,
+        "inhouse_passes": 1732,
+        "attempts_per_accepted": 1.155,
+        "mean_attempts_to_accept": 1.155,
+        "external_first_pass_rate": 0.335,
+        "external_passes": 670,
+        "tshark_first_pass_rate": 0.0725,
+        "tshark_passes": 145,
+        "tshark_invalid_reasons": {
+          "serialize_fail": 1330,
+          "missing_l4": 525
+        }
+      },
+      "pa": {
+        "inhouse_first_pass_rate": 1.0,
+        "inhouse_passes": 2000,
+        "attempts_per_accepted": 1.0,
+        "mean_attempts_to_accept": 1.0,
+        "external_first_pass_rate": 1.0,
+        "external_passes": 2000,
+        "tshark_first_pass_rate": 1.0,
+        "tshark_passes": 2000,
+        "tshark_invalid_reasons": {}
+      },
+      "note": "benign control, UDP (DNS/NetBIOS) -- same non-victim workstation capture",
+      "pcap": "wed14_benign_workstation_172.31.64.17.pcap"
+    },
+    {
+      "class": "bruteforce_tcp",
+      "n_seed_flows": 40,
+      "n_attempts_per_arm": 2000,
+      "sigma": 1.0,
+      "std": {
+        "inhouse_first_pass_rate": 0.015,
+        "inhouse_passes": 30,
+        "attempts_per_accepted": 66.667,
+        "mean_attempts_to_accept": 59.567,
+        "external_first_pass_rate": 0.0085,
+        "external_passes": 17,
+        "tshark_first_pass_rate": 0.001,
+        "tshark_passes": 2,
+        "tshark_invalid_reasons": {
+          "serialize_fail": 1983,
+          "missing_l4": 15
+        }
+      },
+      "pa": {
+        "inhouse_first_pass_rate": 1.0,
+        "inhouse_passes": 2000,
+        "attempts_per_accepted": 1.0,
+        "mean_attempts_to_accept": 1.0,
+        "external_first_pass_rate": 1.0,
+        "external_passes": 2000,
+        "tshark_first_pass_rate": 1.0,
+        "tshark_passes": 2000,
+        "tshark_invalid_reasons": {}
+      },
+      "note": "Wed-14-02 FTP-/SSH-Patator brute-force victim (172.31.69.25); attacker subnet 18.221.x.x present",
+      "pcap": "wed14_bruteforce_victim_UCAP172.31.69.25.pcap"
+    },
+    {
+      "class": "dos_tcp",
+      "n_seed_flows": 40,
+      "n_attempts_per_arm": 2000,
+      "sigma": 1.0,
+      "std": {
+        "inhouse_first_pass_rate": 0.025,
+        "inhouse_passes": 50,
+        "attempts_per_accepted": 40.0,
+        "mean_attempts_to_accept": 39.44,
+        "external_first_pass_rate": 0.0165,
+        "external_passes": 33,
+        "tshark_first_pass_rate": 0.002,
+        "tshark_passes": 4,
+        "tshark_invalid_reasons": {
+          "serialize_fail": 1967,
+          "missing_l4": 29
+        }
+      },
+      "pa": {
+        "inhouse_first_pass_rate": 1.0,
+        "inhouse_passes": 2000,
+        "attempts_per_accepted": 1.0,
+        "mean_attempts_to_accept": 1.0,
+        "external_first_pass_rate": 1.0,
+        "external_passes": 2000,
+        "tshark_first_pass_rate": 1.0,
+        "tshark_passes": 2000,
+        "tshark_invalid_reasons": {}
+      },
+      "note": "Fri-16-02 DoS victim (172.31.69.25, first 300k pkts, pcapng->pcap); attacker subnet 13.59.x.x present",
+      "pcap": "fri16_dos_victim_first300k.pcap"
+    }
+  ]
+}

@@ -12,7 +12,7 @@
   "input_spatial_size": 11,
   "seq_len": 121,
   "learning_rate": 0.001,
-  "batch_size": 512,
+  "batch_size": 4096,
   "epochs": 100,
   "early_stopping_patience": 10
 }

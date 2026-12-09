@@ -38,6 +38,16 @@ CIC2017_GLOB = (
     "csv/MachineLearningCVE/*.csv"
 )
 
+# The CSE-CIC-IDS2018 CICFlowMeter export. The paper compares the reconstruction's
+# derived-relation pass rate against what the released 2018 values satisfy, and that
+# comparison had no measurement behind it while only 2017 was scored here.
+CSE2018_GLOB = (
+    "/home/resbears/Downloads/data/cicresearch.ca/cse-cic-ids2018/"
+    "Processed Traffic Data for ML Algorithms/*.csv"
+)
+
+SOURCES = [("CIC-IDS-2017", CIC2017_GLOB), ("CSE-CIC-IDS2018", CSE2018_GLOB)]
+
 
 def calibrate(files: list[str], schema_name: str) -> dict:
     schema = get_schema(schema_name)
@@ -87,21 +97,28 @@ def main() -> int:
     ap.add_argument("--out", default="experiments/1/results/realflow_calibration_raw.json")
     args = ap.parse_args()
 
-    files = glob.glob(CIC2017_GLOB)
-    if not files:
-        raise SystemExit(f"no CSVs matched {CIC2017_GLOB}")
-    result = calibrate(files, "CIC-IDS-2017")
+    out: dict = {}
+    for schema_name, pattern in SOURCES:
+        files = glob.glob(pattern)
+        if not files:
+            raise SystemExit(f"no CSVs matched {pattern}")
+        result = calibrate(files, schema_name)
+        out[schema_name] = result
 
-    print(f"CIC-IDS-2017 released values: n={result['n_rows_scored']:,} "
-          f"(dropped {result['n_rows_dropped_non_finite']:,} non-finite)")
-    print(f"  full-check valid rate: {100*result['full_check_valid_rate']:.3f}%")
-    for c, d in result["family_pass_rates"].items():
-        print(f"    {c:32s} {100*d['pass_rate']:7.3f}%  ({d['instances']} instances)")
-    if result["schema_features_absent"]:
-        print(f"  not exercised (columns absent): {result['schema_features_absent']}")
+        print(f"{schema_name} released values: n={result['n_rows_scored']:,} "
+              f"(dropped {result['n_rows_dropped_non_finite']:,} non-finite)")
+        print(f"  full-check valid rate: {100*result['full_check_valid_rate']:.3f}%")
+        for c, d in result["family_pass_rates"].items():
+            print(f"    {c:32s} {100*d['pass_rate']:7.3f}%  ({d['instances']} instances)")
+        if result["schema_features_absent"]:
+            print(f"  not exercised (columns absent): {result['schema_features_absent']}")
 
+    # The single-dataset shape is kept at the top level so existing consumers and the
+    # certified 2017 numbers do not move; the per-dataset block is additive.
+    payload = dict(out["CIC-IDS-2017"])
+    payload["by_dataset"] = out
     with open(args.out, "w") as fh:
-        json.dump(result, fh, indent=2)
+        json.dump(payload, fh, indent=2)
     print(f"wrote {args.out}")
     return 0
 

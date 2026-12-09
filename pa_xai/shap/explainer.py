@@ -477,6 +477,17 @@ class ProtocolAwareSHAP:
         self._mandated_scaled[key] = res
         return res
 
+    def used_backgrounds(self) -> np.ndarray | None:
+        """The per-protocol enforced backgrounds consumed so far, in model space.
+
+        Exposed because a harness scoring reference validity must see the rows
+        the estimator actually integrated against, not a re-derivation of them.
+        Returns None before any explanation has been produced.
+        """
+        if not self._enforced_backgrounds:
+            return None
+        return np.vstack(list(self._enforced_backgrounds.values()))
+
     def _enforced_background(self, key) -> np.ndarray:
         """Build-once, cached per-protocol enforced background (the crux).
 

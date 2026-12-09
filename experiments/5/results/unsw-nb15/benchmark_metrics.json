@@ -1,0 +1,1304 @@
+[
+  {
+    "dataset": "unsw-nb15",
+    "model": "RF",
+    "method": "PA-LIME",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "reference_na_reason": "a local surrogate is fitted to a neighborhood and has no reference point"
+    },
+    "query_validity_full": {
+      "value": 1.0,
+      "na": null,
+      "n": 201396,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 201396,
+      "kind": "perturbation"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "synthesized_points": {
+        "valid_rate": 1.0,
+        "points_per_flow": 2000.0,
+        "n_rows": 200000,
+        "n_points_generated": 2792000,
+        "n_points_sampled": 200000
+      }
+    },
+    "impossible_feature_variance": {
+      "value": 125123054.21819268,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 13627158.876091702,
+      "n_columns": 14
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "a local surrogate is fitted to a neighborhood and has no reference point"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "a local surrogate is fitted to a neighborhood and has no reference point"
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.5317716480385095,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.1646163935623267,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 84.95958089828491,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 84.95958089828491
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "RF",
+    "method": "PA-SHAP",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "reference_kind": "enforced per-protocol benign background",
+      "n_reference_rows": 200,
+      "query_na_reason": "interventional TreeSHAP computes expectations by tree traversal and evaluates the model only at the flow and its reference rows; those rows are scored under reference validity"
+    },
+    "query_validity_full": {
+      "value": 1.0,
+      "na": null,
+      "n": 1596,
+      "kind": "none"
+    },
+    "query_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 1596,
+      "kind": "none"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "reference_rows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 200.0,
+        "n_rows": 200
+      }
+    },
+    "impossible_feature_variance": {
+      "value": null,
+      "na": "interventional TreeSHAP computes expectations by tree traversal and evaluates the model only at the flow and its reference rows; those rows are scored under reference validity"
+    },
+    "reference_validity_full": {
+      "value": 1.0,
+      "na": null,
+      "n": 200
+    },
+    "reference_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 200
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.9355372416314486,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.2469996469868605,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 145.18029928207397,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 145.18029928207397
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "DNN",
+    "method": "PA-IG",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "gradient",
+    "provenance": "in-repo",
+    "family": "gradient",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "path_mode": "manifold",
+      "path_capture": "integration-path points, manifold path, 200 steps",
+      "reference_kind": "protocol-matched decision-boundary prototype"
+    },
+    "query_validity_full": {
+      "value": 1.0,
+      "na": null,
+      "n": 202792,
+      "kind": "trajectory"
+    },
+    "query_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 202792,
+      "kind": "trajectory"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "synthesized_points": {
+        "valid_rate": 1.0,
+        "points_per_flow": 201.0,
+        "n_rows": 200000,
+        "n_points_generated": 280596,
+        "n_points_sampled": 200000
+      },
+      "reference_rows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      }
+    },
+    "impossible_feature_variance": {
+      "value": 79516535.504274,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 9185862.355046075,
+      "n_columns": 14
+    },
+    "reference_validity_full": {
+      "value": 1.0,
+      "na": null,
+      "n": 1396
+    },
+    "reference_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 1396
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.3484465116447963,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.14254468643143325,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 308.3264636993408,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 308.3264636993408
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "DNN",
+    "method": "PA-DeepLIFT",
+    "attr_semantics": "additive",
+    "guarantee": "proof",
+    "locality": "per-flow",
+    "model_access": "gradient",
+    "provenance": "in-repo",
+    "family": "gradient",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "reference_kind": "protocol-matched decision-boundary prototype",
+      "query_na_reason": "a two-point method evaluates the model only at the flow and its reference; there is no trajectory to score"
+    },
+    "query_validity_full": {
+      "value": 1.0,
+      "na": null,
+      "n": 2792,
+      "kind": "none"
+    },
+    "query_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 2792,
+      "kind": "none"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "reference_rows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      }
+    },
+    "impossible_feature_variance": {
+      "value": null,
+      "na": "a two-point method evaluates the model only at the flow and its reference; there is no trajectory to score"
+    },
+    "reference_validity_full": {
+      "value": 1.0,
+      "na": null,
+      "n": 1396
+    },
+    "reference_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 1396
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.5787202216607519,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.21340373173802618,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 298.064329624176,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 298.064329624176
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "RF",
+    "method": "std-LIME",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "query_capture": "in-parent-regen over every anchor",
+      "n_capture_anchors": 1396,
+      "num_samples": 2000
+    },
+    "query_validity_full": {
+      "value": 0.001009495252373813,
+      "na": null,
+      "n": 201396,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.001009495252373813,
+      "na": null,
+      "n": 201396,
+      "kind": "perturbation"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "synthesized_points": {
+        "valid_rate": 0.00051,
+        "points_per_flow": 2000.0,
+        "n_rows": 200000,
+        "n_points_generated": 2792000,
+        "n_points_sampled": 200000
+      }
+    },
+    "impossible_feature_variance": {
+      "value": 121873364.6839552,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 16197619.786536241,
+      "n_columns": 14
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.17662281896546483,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.966,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.7643945593040669,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.1803272820786792,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 3816.195147037506,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 3816.195147037506
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "RF",
+    "method": "std-SHAP",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "in-repo",
+    "family": "perturbation",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "reference_kind": "training-distribution (path-dependent TreeSHAP)",
+      "n_background": 231196
+    },
+    "query_validity_full": {
+      "value": 0.9865439430442436,
+      "na": null,
+      "n": 232592,
+      "kind": "none"
+    },
+    "query_validity_tier1": {
+      "value": 0.9865439430442436,
+      "na": null,
+      "n": 232592,
+      "kind": "none"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "reference_rows": {
+        "valid_rate": 0.9865438848422983,
+        "points_per_flow": 231196.0,
+        "n_rows": 231196
+      }
+    },
+    "impossible_feature_variance": {
+      "value": null,
+      "na": "no perturbation neighborhood"
+    },
+    "reference_validity_full": {
+      "value": 0.9865438848422983,
+      "na": null,
+      "n": 231196
+    },
+    "reference_validity_tier1": {
+      "value": 0.9918597207564145,
+      "na": null,
+      "n": 231196
+    },
+    "impossible_mass": {
+      "value": 0.2425674288570881,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.902,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.8364036357437422,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.2469996469868605,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 279.94033336639404,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 279.94033336639404
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "RF",
+    "method": "CHILLI",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "our-impl",
+    "family": "perturbation",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "sigma_selected": 0.05,
+      "sigma_grid_r2": {
+        "0.05": 0.777223291607961,
+        "0.1": 0.7332249811971592,
+        "0.25": 0.6861955825550523,
+        "0.5": 0.6769773156862833,
+        "1.0": 0.6805686307245468,
+        "2.0": 0.6811600249884949
+      },
+      "sigma_at_grid_edge": true,
+      "sigma_curve_flat": false,
+      "data_budget_rows": 100000,
+      "mean_local_r2": 0.7391481278623462,
+      "num_samples": 2000
+    },
+    "query_validity_full": {
+      "value": 0.030444777611194403,
+      "na": null,
+      "n": 201396,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.030444777611194403,
+      "na": null,
+      "n": 201396,
+      "kind": "perturbation"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "synthesized_points": {
+        "valid_rate": 0.02996,
+        "points_per_flow": 2000.0,
+        "n_rows": 200000,
+        "n_points_generated": 2792000,
+        "n_points_sampled": 200000
+      }
+    },
+    "impossible_feature_variance": {
+      "value": 77131396.33602624,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 9727639.651398072,
+      "n_columns": 14
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.2021776434518397,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.944,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.7794482000221522,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.14654034207551847,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 1445.1217222213745,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 1445.1217222213745
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "RF",
+    "method": "TRUSTEE",
+    "attr_semantics": "path-count",
+    "guarantee": "none",
+    "locality": "global-surrogate",
+    "model_access": "black-box",
+    "provenance": "public-code",
+    "family": "surrogate",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "fidelity_reward": 0.9649652672908486,
+      "mean_agreement": 0.7430079934383547,
+      "distill_s": 11.501220703125,
+      "surrogate_depth": 11,
+      "surrogate_leaves": 35,
+      "pruned_depth": 9,
+      "pruned_leaves": 16,
+      "path_walked": "pruned surrogate (spec \u00a72.5)",
+      "distill_pool_kind": "real-unsmote",
+      "n_distill_pool": 3358,
+      "mapping": "our-construction: weighted-impurity-decrease along PRUNED decision path",
+      "vendored": "trustee-1.1.6 (GPL-3.0), pandas<2 pin relaxed"
+    },
+    "query_validity_full": {
+      "value": 1.0,
+      "na": null,
+      "n": 153746,
+      "kind": "distill"
+    },
+    "query_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 153746,
+      "kind": "distill"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "synthesized_points": {
+        "valid_rate": 1.0,
+        "points_per_flow": 109.13323782234957,
+        "n_rows": 152350,
+        "n_points_generated": 152350,
+        "n_points_sampled": 152350
+      }
+    },
+    "impossible_feature_variance": {
+      "value": 125689920.45733163,
+      "na": null,
+      "n": 152350,
+      "mean_variance": 16323900.983154412,
+      "n_columns": 14
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": null,
+      "na": "path-count: magnitude context-only",
+      "context_value": 0.8764597177505493,
+      "n_udp": 500
+    },
+    "top10_impossible": {
+      "value": 1.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": null,
+      "na": "path-count: context only",
+      "context_value": 0.20511297386164137
+    },
+    "faithfulness_f1drop": {
+      "value": null,
+      "na": "path-count: context only",
+      "context_value": 0.08852738935668591
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 0.007706590231646782,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "scored-pass two-part (distill_s + per-instance walk)"
+        },
+        "distill_s": 11.501220703125
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "AE (native)",
+    "method": "DeepAID",
+    "attr_semantics": "difference",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "gradient",
+    "provenance": "our-impl",
+    "family": "reference-search",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "arm": "A",
+      "arm_label": "AE (native)",
+      "explains_model": "AE (native)",
+      "detector": "benign-only-MLP-AE",
+      "ae_info": {
+        "n_benign_train": 162002,
+        "n_benign_val": 18000,
+        "val_err_mean": 0.0031245031859725714,
+        "val_err_p95": 0.007255615666508675,
+        "thres": 0.007255615666508675,
+        "threshold_pct": 95.0,
+        "thres_units": "rmse (sqrt mean squared error; matches interpreter MSELoss)"
+      },
+      "k_sparse": 5,
+      "n_interpreted": 1396,
+      "n_searched": 1396,
+      "n_flagged_by_ae": 238,
+      "ae_flag_rate": 0.17048710601719197,
+      "searched_population": "all explained flows (not only AE-flagged), so this row is measured on the same flows as the others",
+      "ref_box_bounds": [
+        0.0,
+        1.0
+      ],
+      "note_unbounded_default": "upstream TabularAID defaults MIN/MAX=-inf/inf; primary cell uses authors' [0,1] box",
+      "faithfulness_cells": "different model \u2014 context only",
+      "reimpl_note": "reference-search reimplemented from arXiv:2109.11495 + repo (dormant torch-1.7); verified vs upstream forward() 2026-08-02"
+    },
+    "query_validity_full": {
+      "value": 0.818006318006318,
+      "na": null,
+      "n": 5698,
+      "kind": "trajectory"
+    },
+    "query_validity_tier1": {
+      "value": 0.818006318006318,
+      "na": null,
+      "n": 5698,
+      "kind": "trajectory"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "synthesized_points": {
+        "valid_rate": 0.8344803854094975,
+        "points_per_flow": 2.0816618911174785,
+        "n_rows": 2906,
+        "n_points_generated": 2906,
+        "n_points_sampled": 2906
+      },
+      "reference_rows": {
+        "valid_rate": 0.6017191977077364,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      }
+    },
+    "impossible_feature_variance": {
+      "value": 115445786.73406671,
+      "na": null,
+      "n": 2906,
+      "mean_variance": 11945716.060304342,
+      "n_columns": 14
+    },
+    "reference_validity_full": {
+      "value": 0.6017191977077364,
+      "na": null,
+      "n": 1396
+    },
+    "reference_validity_tier1": {
+      "value": 0.8588825214899714,
+      "na": null,
+      "n": 1396
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": "difference-semantics"
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": null,
+      "na": "different model (AE) \u2014 context only"
+    },
+    "faithfulness_f1drop": {
+      "value": null,
+      "na": "different model (AE) \u2014 context only"
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 13.15793514251709,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 13.15793514251709
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "RF",
+    "method": "LEMNA",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "our-impl",
+    "family": "perturbation",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "num_samples": 2000,
+      "n_components": 3,
+      "neighborhood": "zero-masking of a random-sized random subset (reference implementation)",
+      "estimator": "mixture regression with fused lasso, reimplemented (reference uses R genlasso via rpy2)",
+      "penalties": "lam_fused=0.1, lam_l1=0.01, re-tuned for min-max features; the reference reads coefficients at sqrt(n log p) on a token-valued design matrix"
+    },
+    "query_validity_full": {
+      "value": 0.043468265867066466,
+      "na": null,
+      "n": 201396,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.043468265867066466,
+      "na": null,
+      "n": 201396,
+      "kind": "perturbation"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "synthesized_points": {
+        "valid_rate": 0.04299,
+        "points_per_flow": 2000.0,
+        "n_rows": 200000,
+        "n_points_generated": 2792000,
+        "n_points_sampled": 200000
+      }
+    },
+    "impossible_feature_variance": {
+      "value": 87369405.27635212,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 8879290.886659786,
+      "n_columns": 14
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.1917911558896303,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.026,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.2672667711658329,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.1462623067490154,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 136.7690086364746,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 136.7690086364746
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "RF",
+    "method": "xNIDS",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "black-box",
+    "provenance": "our-impl",
+    "family": "perturbation",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "num_samples": 2000,
+      "n_groups": 56,
+      "n_multi_feature_groups": 10,
+      "neighborhood": "zero-restore of a weighted random subset (reference implementation, single-record case)",
+      "estimator": "sparse group lasso via asgl (the reference solver), with lambda1 and alpha selected per instance by 5-fold cross-validation as the reference does. The grid keeps the reference's log spacing but is anchored to lambda_max, because the reference's absolute values sit above lambda_max on min-max features with a probability response and zero every fit; degenerate candidates are rejected during selection and the final fit steps down the penalty path to a floor of lambda_max/1000",
+      "penalty_stepdowns_last_fit": 0,
+      "scope": "run outside its sequential setting; the history search is a no-op for single-flow classifiers"
+    },
+    "query_validity_full": {
+      "value": 0.002448775612193903,
+      "na": null,
+      "n": 201396,
+      "kind": "perturbation"
+    },
+    "query_validity_tier1": {
+      "value": 0.002448775612193903,
+      "na": null,
+      "n": 201396,
+      "kind": "perturbation"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "synthesized_points": {
+        "valid_rate": 0.00195,
+        "points_per_flow": 2000.0,
+        "n_rows": 200000,
+        "n_points_generated": 2792000,
+        "n_points_sampled": 200000
+      }
+    },
+    "impossible_feature_variance": {
+      "value": 24846332.83732706,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 2495773.8354596146,
+      "n_columns": 14
+    },
+    "reference_validity_full": {
+      "value": null,
+      "na": "no reference"
+    },
+    "reference_validity_tier1": {
+      "value": null,
+      "na": "no reference"
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.12656907695397102,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.0027047409251228505,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 26999.279811382294,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 26999.279811382294
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "DNN",
+    "method": "std-IG",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "gradient",
+    "provenance": "in-repo",
+    "family": "gradient",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "reference_kind": "all-zeros baseline",
+      "path": "straight line, 200 Gauss-Legendre nodes"
+    },
+    "query_validity_full": {
+      "value": 0.011886138613861385,
+      "na": null,
+      "n": 201397,
+      "kind": "trajectory"
+    },
+    "query_validity_tier1": {
+      "value": 0.011886138613861385,
+      "na": null,
+      "n": 201397,
+      "kind": "trajectory"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "synthesized_points": {
+        "valid_rate": 0.007005,
+        "points_per_flow": 200.0,
+        "n_rows": 200000,
+        "n_points_generated": 279200,
+        "n_points_sampled": 200000
+      },
+      "reference_rows": {
+        "valid_rate": 0.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1
+      }
+    },
+    "impossible_feature_variance": {
+      "value": 57470724.82994663,
+      "na": null,
+      "n": 200000,
+      "mean_variance": 5853814.657816942,
+      "n_columns": 14
+    },
+    "reference_validity_full": {
+      "value": 0.0,
+      "na": null,
+      "n": 1
+    },
+    "reference_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 1
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.5712369687775265,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.11138703272551764,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 35.9412145614624,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 35.9412145614624
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  },
+  {
+    "dataset": "unsw-nb15",
+    "model": "DNN",
+    "method": "std-DeepLIFT",
+    "attr_semantics": "additive",
+    "guarantee": "none",
+    "locality": "per-flow",
+    "model_access": "gradient",
+    "provenance": "in-repo",
+    "family": "gradient",
+    "n_explained": 1396,
+    "n_scored_rows": 1396,
+    "extras": {
+      "reference_kind": "all-zeros reference",
+      "query_na_reason": "a two-point method evaluates the model only at the flow and its reference"
+    },
+    "query_validity_full": {
+      "value": 0.5,
+      "na": null,
+      "n": 1397,
+      "kind": "none"
+    },
+    "query_validity_tier1": {
+      "value": 0.5,
+      "na": null,
+      "n": 1397,
+      "kind": "none"
+    },
+    "eval_point_sources": {
+      "explained_flows": {
+        "valid_rate": 1.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1396
+      },
+      "reference_rows": {
+        "valid_rate": 0.0,
+        "points_per_flow": 1.0,
+        "n_rows": 1
+      }
+    },
+    "impossible_feature_variance": {
+      "value": null,
+      "na": "a two-point method evaluates the model only at the flow and its reference"
+    },
+    "reference_validity_full": {
+      "value": 0.0,
+      "na": null,
+      "n": 1
+    },
+    "reference_validity_tier1": {
+      "value": 1.0,
+      "na": null,
+      "n": 1
+    },
+    "impossible_mass": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500,
+      "footnote": null
+    },
+    "top10_impossible": {
+      "value": 0.0,
+      "na": null,
+      "n_udp": 500
+    },
+    "rra15": {
+      "value": null,
+      "na": "no LOIC-UDP flows (dataset)"
+    },
+    "faithfulness_corr": {
+      "value": 0.5360050650955467,
+      "na": null
+    },
+    "faithfulness_f1drop": {
+      "value": 0.12226261249805415,
+      "na": null
+    },
+    "latency": {
+      "value": {
+        "per_sample_ms": 12.818803787231445,
+        "protocol_2_8": {
+          "timing_set_n": 100,
+          "thread_budget": 8,
+          "hardware": "device=cuda, OMP=8",
+          "mode": "per-sample (one-at-a-time)",
+          "per_sample_ms": 12.818803787231445
+        }
+      },
+      "na": null
+    },
+    "hardware": "device=cuda, OMP=8"
+  }
+]

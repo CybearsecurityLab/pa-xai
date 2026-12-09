@@ -1,0 +1,72 @@
+{
+  "DNN_LIME": {
+    "time_per_sample_ms": 6.124168014526367,
+    "total_time_s": 30.620840072631836,
+    "summary_plot_time_s": 1.857421875
+  },
+  "XGB_Occlusion": {
+    "time_per_sample_ms": 8.031079244613647,
+    "total_time_s": 40.15539622306824,
+    "summary_plot_time_s": 1.844606876373291
+  },
+  "DNN_DeepLIFT": {
+    "time_per_sample_ms": 9.952281856536866,
+    "total_time_s": 49.761409282684326,
+    "summary_plot_time_s": 1.8060390949249268
+  },
+  "DNN_GradInput": {
+    "time_per_sample_ms": 0.005378437042236329,
+    "total_time_s": 0.02689218521118164,
+    "summary_plot_time_s": 1.8030502796173096
+  },
+  "CNN-LSTM_SHAP": {
+    "time_per_sample_ms": 564.0203877925873,
+    "total_time_s": 2820.1019389629364,
+    "summary_plot_time_s": 1.80684232711792
+  },
+  "CNN-LSTM_LIME": {
+    "time_per_sample_ms": 6.85839991569519,
+    "total_time_s": 34.29199957847595,
+    "summary_plot_time_s": 1.8215906620025635
+  },
+  "CNN-LSTM_DeepLIFT": {
+    "time_per_sample_ms": 9.23369288444519,
+    "total_time_s": 46.16846442222595,
+    "summary_plot_time_s": 1.7992711067199707
+  },
+  "CNN-LSTM_GradInput": {
+    "time_per_sample_ms": 0.050664329528808595,
+    "total_time_s": 0.25332164764404297,
+    "summary_plot_time_s": 1.7982628345489502
+  },
+  "CNN-LSTM_Occlusion": {
+    "time_per_sample_ms": 2.9773855686187742,
+    "total_time_s": 14.886927843093872,
+    "summary_plot_time_s": 1.8155276775360107
+  },
+  "CNN-GRU_SHAP": {
+    "time_per_sample_ms": 1290.0751854419707,
+    "total_time_s": 6450.375927209854,
+    "summary_plot_time_s": 1.8032581806182861
+  },
+  "CNN-GRU_LIME": {
+    "time_per_sample_ms": 43.893730020523066,
+    "total_time_s": 219.46865010261536,
+    "summary_plot_time_s": 1.8377008438110352
+  },
+  "CNN-GRU_DeepLIFT": {
+    "time_per_sample_ms": 22.577438497543334,
+    "total_time_s": 112.88719248771667,
+    "summary_plot_time_s": 1.8073220252990723
+  },
+  "CNN-GRU_GradInput": {
+    "time_per_sample_ms": 0.06530280113220216,
+    "total_time_s": 0.32651400566101074,
+    "summary_plot_time_s": 1.7930994033813477
+  },
+  "CNN-GRU_Occlusion": {
+    "time_per_sample_ms": 8.582340574264526,
+    "total_time_s": 42.91170287132263,
+    "summary_plot_time_s": 1.801609754562378
+  }
+}

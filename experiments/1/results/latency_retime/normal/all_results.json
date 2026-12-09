@@ -1,0 +1,61 @@
+{
+  "cic-ids-2017": {
+    "explain": {
+      "SHAP_DNN": {
+        "time_per_sample_ms": 125.80402045249939,
+        "total_time_s": 629.020102262497,
+        "summary_plot_time_s": 2.5480828285217285
+      },
+      "IG_DNN": {
+        "time_per_sample_ms": 1.1154225826263429,
+        "total_time_s": 5.577112913131714,
+        "summary_plot_time_s": 2.5592474937438965
+      },
+      "DeepLIFT_DNN": {
+        "time_per_sample_ms": 0.04608044624328613,
+        "total_time_s": 0.23040223121643066,
+        "summary_plot_time_s": 2.542210340499878
+      },
+      "GradInput_DNN": {
+        "time_per_sample_ms": 0.002105283737182617,
+        "total_time_s": 0.010526418685913086,
+        "summary_plot_time_s": 2.5223371982574463
+      },
+      "Occlusion_DNN": {
+        "time_per_sample_ms": 0.05511374473571778,
+        "total_time_s": 0.27556872367858887,
+        "summary_plot_time_s": 2.536879539489746
+      },
+      "SHAP_RF": {
+        "time_per_sample_ms": 14.423780632019044,
+        "total_time_s": 72.11890316009521,
+        "summary_plot_time_s": 2.6063289642333984
+      },
+      "LIME_RF": {
+        "time_per_sample_ms": 85.82094931602478,
+        "total_time_s": 429.1047465801239,
+        "summary_plot_time_s": 2.597593069076538
+      },
+      "Occlusion_RF": {
+        "time_per_sample_ms": 0.638177251815796,
+        "total_time_s": 3.1908862590789795,
+        "summary_plot_time_s": 2.5854408740997314
+      },
+      "SHAP_XGB": {
+        "time_per_sample_ms": 1.1996577739715577,
+        "total_time_s": 5.998288869857788,
+        "summary_plot_time_s": 2.557795763015747
+      },
+      "LIME_XGB": {
+        "time_per_sample_ms": 120.44927077293396,
+        "total_time_s": 602.2463538646698,
+        "summary_plot_time_s": 2.527735710144043
+      },
+      "Occlusion_XGB": {
+        "time_per_sample_ms": 0.3541841983795166,
+        "total_time_s": 1.770920991897583,
+        "summary_plot_time_s": 2.5533409118652344
+      }
+    }
+  }
+}

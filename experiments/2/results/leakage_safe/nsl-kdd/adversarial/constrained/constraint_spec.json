@@ -1,0 +1,14 @@
+{
+  "dataset_name": "nsl-kdd",
+  "schema_name": "NSL-KDD",
+  "num_features": 41,
+  "protocol_feature": "protocol_type",
+  "protocol_encoding": "string",
+  "num_non_negative": 32,
+  "num_tcp_only": 1,
+  "num_discrete": 19,
+  "num_hierarchical": 0,
+  "num_bounded_range": 21,
+  "num_cross_feature": 0,
+  "num_std_range": 0
+}

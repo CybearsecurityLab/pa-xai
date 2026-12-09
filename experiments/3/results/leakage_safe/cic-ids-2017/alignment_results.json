@@ -1,0 +1,1574 @@
+[
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "DNN_SHAP",
+    "rra_score": 0.556293320877361,
+    "rma_score": 0.2909633373534035,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "DNN_LIME",
+    "rra_score": 0.4301737288899044,
+    "rma_score": 0.2854937796182835,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "DNN_IG",
+    "rra_score": 0.4719439425741282,
+    "rma_score": 0.2229987233877182,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "DNN_DeepLIFT",
+    "rra_score": 0.5797555533860114,
+    "rma_score": 0.3787434697151184,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "RF_SHAP",
+    "rra_score": 0.11395123056653876,
+    "rma_score": 0.09847171872498935,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "RF_LIME",
+    "rra_score": 0.06574952928230042,
+    "rma_score": 0.018144872549472706,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "DNN_PA-SHAP",
+    "rra_score": 0.5548204110789222,
+    "rma_score": 0.25814574874613716,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "DNN_PA-LIME",
+    "rra_score": 0.1476016992714931,
+    "rma_score": 0.09766661375761032,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "DNN_PA-IG",
+    "rra_score": 0.4391924365728455,
+    "rma_score": 0.1603093445301056,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "DNN_PA-DeepLIFT",
+    "rra_score": 0.4896238800351602,
+    "rma_score": 0.2367667853832245,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "RF_PA-SHAP",
+    "rra_score": 0.1318304958464341,
+    "rma_score": 0.10888817831986995,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DDoS",
+    "explainer_key": "RF_PA-LIME",
+    "rra_score": 0.14257749996281058,
+    "rma_score": 0.07591786980628967,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Packet Length Mean",
+      "SYN Flag Count",
+      "ACK Flag Count"
+    ],
+    "n_expert_features": 8,
+    "n_resolved": 8
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "DNN_SHAP",
+    "rra_score": 0.09738324378963241,
+    "rma_score": 0.041607530851432754,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "DNN_LIME",
+    "rra_score": 0.039231888636582626,
+    "rma_score": 0.0,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "DNN_IG",
+    "rra_score": 0.06660905284265997,
+    "rma_score": 0.026264315471053123,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "DNN_DeepLIFT",
+    "rra_score": 0.056597068671758524,
+    "rma_score": 0.0057954732328653336,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "RF_SHAP",
+    "rra_score": 0.07053909713736632,
+    "rma_score": 0.05603973844251518,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "RF_LIME",
+    "rra_score": 0.04988351672476727,
+    "rma_score": 0.0018637840914084683,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "DNN_PA-SHAP",
+    "rra_score": 0.10698026856693713,
+    "rma_score": 0.05666985580960442,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "DNN_PA-LIME",
+    "rra_score": 0.04820867819578933,
+    "rma_score": 0.025677436962723732,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "DNN_PA-IG",
+    "rra_score": 0.09718016458283991,
+    "rma_score": 0.049175433814525604,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "DNN_PA-DeepLIFT",
+    "rra_score": 0.11435421846940487,
+    "rma_score": 0.052978336811065674,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "RF_PA-SHAP",
+    "rra_score": 0.08037531101149352,
+    "rma_score": 0.0594029895316841,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS GoldenEye",
+    "explainer_key": "RF_PA-LIME",
+    "rra_score": 0.07181814563541952,
+    "rma_score": 0.04065386578440666,
+    "expert_features": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "DNN_SHAP",
+    "rra_score": 0.25689450383327933,
+    "rma_score": 0.11174407292841003,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "DNN_LIME",
+    "rra_score": 0.04967702675392852,
+    "rma_score": 0.00030135408556076083,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "DNN_IG",
+    "rra_score": 0.09286745001030715,
+    "rma_score": 0.06794711947441101,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "DNN_DeepLIFT",
+    "rra_score": 0.2903324563997986,
+    "rma_score": 0.21275575459003448,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "RF_SHAP",
+    "rra_score": 0.07818831686676697,
+    "rma_score": 0.0530730082785205,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "RF_LIME",
+    "rra_score": 0.12963955962076262,
+    "rma_score": 0.0711423445906213,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "DNN_PA-SHAP",
+    "rra_score": 0.25268905239800216,
+    "rma_score": 0.11536775515827567,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "DNN_PA-LIME",
+    "rra_score": 0.1313240838857537,
+    "rma_score": 0.08010966330766678,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "DNN_PA-IG",
+    "rra_score": 0.13824284614603216,
+    "rma_score": 0.08552631735801697,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "DNN_PA-DeepLIFT",
+    "rra_score": 0.09053531435311463,
+    "rma_score": 0.03708774968981743,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "RF_PA-SHAP",
+    "rra_score": 0.07660072156862303,
+    "rma_score": 0.05061832118204863,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Hulk",
+    "explainer_key": "RF_PA-LIME",
+    "rra_score": 0.10317972557939974,
+    "rma_score": 0.06704122573137283,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Flow Bytes/s",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "DNN_SHAP",
+    "rra_score": 0.16508636421601608,
+    "rma_score": 0.09726416827661682,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "DNN_LIME",
+    "rra_score": 0.037400842086663784,
+    "rma_score": 0.0,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "DNN_IG",
+    "rra_score": 0.19157703445811491,
+    "rma_score": 0.09798093140125275,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "DNN_DeepLIFT",
+    "rra_score": 0.1357142857142857,
+    "rma_score": 0.06879082322120667,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "RF_SHAP",
+    "rra_score": 0.10153815220669547,
+    "rma_score": 0.10151607004093925,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "RF_LIME",
+    "rra_score": 0.15964376207394462,
+    "rma_score": 0.1200904758431914,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "DNN_PA-SHAP",
+    "rra_score": 0.226065462469458,
+    "rma_score": 0.12460347286687247,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "DNN_PA-LIME",
+    "rra_score": 0.2659413318455485,
+    "rma_score": 0.09523437172174454,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "DNN_PA-IG",
+    "rra_score": 0.11033558669026647,
+    "rma_score": 0.07030490040779114,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "DNN_PA-DeepLIFT",
+    "rra_score": 0.09570158773752466,
+    "rma_score": 0.061954397708177567,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "RF_PA-SHAP",
+    "rra_score": 0.15991627420198848,
+    "rma_score": 0.12227163857729734,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS Slowhttptest",
+    "explainer_key": "RF_PA-LIME",
+    "rra_score": 0.1590979248842394,
+    "rma_score": 0.08123666048049927,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Total Length of Fwd Packets",
+      "Fwd Packet Length Mean",
+      "Flow Packets/s"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "DNN_SHAP",
+    "rra_score": 0.0774124526496642,
+    "rma_score": 0.026893174887051882,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "DNN_LIME",
+    "rra_score": 0.09297744296657653,
+    "rma_score": 0.0674590993099693,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "DNN_IG",
+    "rra_score": 0.13068171131897882,
+    "rma_score": 0.06779152899980545,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "DNN_DeepLIFT",
+    "rra_score": 0.08352492135570583,
+    "rma_score": 0.0263656098395586,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "RF_SHAP",
+    "rra_score": 0.1257426394959669,
+    "rma_score": 0.08547093498838222,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "RF_LIME",
+    "rra_score": 0.053685343162976316,
+    "rma_score": 0.013772548923401469,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "DNN_PA-SHAP",
+    "rra_score": 0.10052952158305653,
+    "rma_score": 0.04631491579864379,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "DNN_PA-LIME",
+    "rra_score": 0.05099664559970421,
+    "rma_score": 0.03502610698342323,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "DNN_PA-IG",
+    "rra_score": 0.2280846230761916,
+    "rma_score": 0.14392274618148804,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "DNN_PA-DeepLIFT",
+    "rra_score": 0.1780431787657337,
+    "rma_score": 0.08964419364929199,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "RF_PA-SHAP",
+    "rra_score": 0.0731459133723694,
+    "rma_score": 0.07089690560529831,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "DoS slowloris",
+    "explainer_key": "RF_PA-LIME",
+    "rra_score": 0.10855133580745564,
+    "rma_score": 0.05433597043156624,
+    "expert_features": [
+      "Flow Duration",
+      "Fwd IAT Mean",
+      "Fwd IAT Max",
+      "Flow Packets/s",
+      "Fwd Packets/s",
+      "Total Fwd Packets"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "DNN_SHAP",
+    "rra_score": 0.15000713756313555,
+    "rma_score": 0.08447174161926925,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "DNN_LIME",
+    "rra_score": 0.08395636209655438,
+    "rma_score": 0.05907644161618642,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "DNN_IG",
+    "rra_score": 0.10296821431275213,
+    "rma_score": 0.02832801267504692,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "DNN_DeepLIFT",
+    "rra_score": 0.13657364522493182,
+    "rma_score": 0.015148213133215904,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "RF_SHAP",
+    "rra_score": 0.4891664457990987,
+    "rma_score": 0.22209825089397547,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "RF_LIME",
+    "rra_score": 0.13844056610001118,
+    "rma_score": 0.10436285337083769,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "DNN_PA-SHAP",
+    "rra_score": 0.17343185587325344,
+    "rma_score": 0.09353671765199012,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "DNN_PA-LIME",
+    "rra_score": 0.06129206980994808,
+    "rma_score": 0.05677932873368263,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "DNN_PA-IG",
+    "rra_score": 0.19232128415801886,
+    "rma_score": 0.126974955201149,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "DNN_PA-DeepLIFT",
+    "rra_score": 0.5675988561808424,
+    "rma_score": 0.5218460559844971,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "RF_PA-SHAP",
+    "rra_score": 0.49055281453240634,
+    "rma_score": 0.24039462110495072,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "FTP-Patator",
+    "explainer_key": "RF_PA-LIME",
+    "rra_score": 0.25034129772472224,
+    "rma_score": 0.08025573194026947,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "DNN_SHAP",
+    "rra_score": 0.3635848977114823,
+    "rma_score": 0.18800938943363302,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "DNN_LIME",
+    "rra_score": 0.328547064920083,
+    "rma_score": 0.25250264420536395,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "DNN_IG",
+    "rra_score": 0.16289174003277282,
+    "rma_score": 0.09723455458879471,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "DNN_DeepLIFT",
+    "rra_score": 0.6415670075097989,
+    "rma_score": 0.498760461807251,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "RF_SHAP",
+    "rra_score": 0.09171149261306036,
+    "rma_score": 0.05972867178374538,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "RF_LIME",
+    "rra_score": 0.11069540386634774,
+    "rma_score": 0.050808711696002685,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "DNN_PA-SHAP",
+    "rra_score": 0.3780120255161318,
+    "rma_score": 0.18265426071639665,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "DNN_PA-LIME",
+    "rra_score": 0.1263988399358534,
+    "rma_score": 0.07955144345760345,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "DNN_PA-IG",
+    "rra_score": 0.4546134409787731,
+    "rma_score": 0.2501692771911621,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "DNN_PA-DeepLIFT",
+    "rra_score": 0.6334594491767241,
+    "rma_score": 0.40039336681365967,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "RF_PA-SHAP",
+    "rra_score": 0.1632532550035879,
+    "rma_score": 0.10473868658725952,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "PortScan",
+    "explainer_key": "RF_PA-LIME",
+    "rra_score": 0.09386262866671924,
+    "rma_score": 0.06755825877189636,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Backward Packets",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "SYN Flag Count",
+      "RST Flag Count"
+    ],
+    "n_expert_features": 7,
+    "n_resolved": 7
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "DNN_SHAP",
+    "rra_score": 0.5873598551210949,
+    "rma_score": 0.34509926424678855,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "DNN_LIME",
+    "rra_score": 0.05339739336442041,
+    "rma_score": 0.0,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "DNN_IG",
+    "rra_score": 0.4944295607560913,
+    "rma_score": 0.3039082884788513,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "DNN_DeepLIFT",
+    "rra_score": 0.5083604870519636,
+    "rma_score": 0.2705284655094147,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "RF_SHAP",
+    "rra_score": 0.7019611448182875,
+    "rma_score": 0.31454217467004475,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "RF_LIME",
+    "rra_score": 0.339699244894895,
+    "rma_score": 0.37613182392848293,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "DNN_PA-SHAP",
+    "rra_score": 0.6472300903293638,
+    "rma_score": 0.3597883437211906,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "DNN_PA-LIME",
+    "rra_score": 0.06202896042328617,
+    "rma_score": 0.05397786200046539,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "DNN_PA-IG",
+    "rra_score": 0.1430549028956813,
+    "rma_score": 0.11154128611087799,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "DNN_PA-DeepLIFT",
+    "rra_score": 0.29156651005390494,
+    "rma_score": 0.22819854319095612,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "RF_PA-SHAP",
+    "rra_score": 0.7031716195250028,
+    "rma_score": 0.31939018705652067,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  },
+  {
+    "attack_type": "SSH-Patator",
+    "explainer_key": "RF_PA-LIME",
+    "rra_score": 0.08162795829166723,
+    "rma_score": 0.05899101123213768,
+    "expert_features": [
+      "Destination Port",
+      "Flow Duration",
+      "Fwd Packets/s",
+      "Total Length of Fwd Packets",
+      "Fwd IAT Mean",
+      "Init_Win_bytes_forward"
+    ],
+    "n_expert_features": 6,
+    "n_resolved": 6
+  }
+]

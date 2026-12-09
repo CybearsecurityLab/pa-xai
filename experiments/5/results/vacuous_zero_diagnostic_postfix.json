@@ -1,0 +1,19 @@
+{
+  "dataset": "unsw-nb15",
+  "n_flows": 200,
+  "n_impossible_features": 14,
+  "methods": {
+    "LEMNA": {
+      "impossible_mass_as_published": 0.19363037943379127,
+      "impossible_mass_when_impossible_features_vary": 0.0820952984789168,
+      "max_column_variance_as_published": 0.0,
+      "max_column_variance_with_variation": 0.033468525131231344
+    },
+    "xNIDS": {
+      "impossible_mass_as_published": 0.0,
+      "impossible_mass_when_impossible_features_vary": 0.032115980034040134,
+      "max_column_variance_as_published": 0.0,
+      "max_column_variance_with_variation": 0.033468525131231344
+    }
+  }
+}

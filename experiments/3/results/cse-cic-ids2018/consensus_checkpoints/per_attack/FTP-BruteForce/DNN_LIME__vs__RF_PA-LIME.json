@@ -1,15 +1,15 @@
 {
   "explainer_a": "DNN_LIME",
   "explainer_b": "RF_PA-LIME",
-  "spearman_mean": -0.28378086216399795,
-  "spearman_std": 0.08609366353154349,
-  "kendall_mean": -0.23133212814246024,
-  "kendall_std": 0.0697372447244208,
+  "spearman_mean": 0.016354888050967097,
+  "spearman_std": 0.05097165131852859,
+  "kendall_mean": 0.010552891538275669,
+  "kendall_std": 0.042360606024657174,
   "top_k_intersection": {
-    "5": 0.0,
-    "10": 0.0125
+    "5": 0.17500000000000002,
+    "10": 0.14821428571428572
   },
-  "wilcoxon_statistic": 84.0,
-  "wilcoxon_p_value": 7.839443544236886e-12,
+  "wilcoxon_statistic": 629.0,
+  "wilcoxon_p_value": 0.005985686909409505,
   "wilcoxon_reject_h0": true
 }

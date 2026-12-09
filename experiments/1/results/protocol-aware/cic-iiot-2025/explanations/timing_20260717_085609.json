@@ -1,0 +1,62 @@
+{
+  "CNN-LSTM_SHAP": {
+    "time_per_sample_ms": 452.1197170257568,
+    "total_time_s": 2260.598585128784,
+    "summary_plot_time_s": 1.8864426612854004
+  },
+  "CNN-LSTM_LIME": {
+    "time_per_sample_ms": 11.16442766189575,
+    "total_time_s": 55.82213830947876,
+    "summary_plot_time_s": 1.8987195491790771
+  },
+  "CNN-LSTM_IG": {
+    "time_per_sample_ms": 7.363639879226684,
+    "total_time_s": 36.81819939613342,
+    "summary_plot_time_s": 1.8165652751922607
+  },
+  "CNN-LSTM_DeepLIFT": {
+    "time_per_sample_ms": 9.052672719955444,
+    "total_time_s": 45.26336359977722,
+    "summary_plot_time_s": 1.7986218929290771
+  },
+  "CNN-LSTM_GradInput": {
+    "time_per_sample_ms": 0.046283102035522466,
+    "total_time_s": 0.2314155101776123,
+    "summary_plot_time_s": 1.7945051193237305
+  },
+  "CNN-LSTM_Occlusion": {
+    "time_per_sample_ms": 1.520982027053833,
+    "total_time_s": 7.604910135269165,
+    "summary_plot_time_s": 1.7919330596923828
+  },
+  "CNN-GRU_SHAP": {
+    "time_per_sample_ms": 1151.5039993286134,
+    "total_time_s": 5757.519996643066,
+    "summary_plot_time_s": 1.7930712699890137
+  },
+  "CNN-GRU_LIME": {
+    "time_per_sample_ms": 11.992186880111694,
+    "total_time_s": 59.96093440055847,
+    "summary_plot_time_s": 1.8132891654968262
+  },
+  "CNN-GRU_IG": {
+    "time_per_sample_ms": 28.59265489578247,
+    "total_time_s": 142.96327447891235,
+    "summary_plot_time_s": 1.7895519733428955
+  },
+  "CNN-GRU_DeepLIFT": {
+    "time_per_sample_ms": 22.219894599914554,
+    "total_time_s": 111.09947299957275,
+    "summary_plot_time_s": 1.7966790199279785
+  },
+  "CNN-GRU_GradInput": {
+    "time_per_sample_ms": 0.05837407112121582,
+    "total_time_s": 0.2918703556060791,
+    "summary_plot_time_s": 1.7716429233551025
+  },
+  "CNN-GRU_Occlusion": {
+    "time_per_sample_ms": 1.4611783027648926,
+    "total_time_s": 7.305891513824463,
+    "summary_plot_time_s": 2.1686630249023438
+  }
+}

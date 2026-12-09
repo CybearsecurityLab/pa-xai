@@ -1,0 +1,23 @@
+{
+  "claim": "a flow record exists because packets were observed, so every real flow carries at least one forward packet",
+  "populations": {
+    "CSE-CIC-IDS2018": {
+      "n_files": 10,
+      "n_flows": 16232943,
+      "min_fwd_packets": 1.0,
+      "flows_with_zero_fwd_packets": 0
+    },
+    "CIC-IDS-2017": {
+      "n_files": 16,
+      "n_flows": 5661486,
+      "min_fwd_packets": 1.0,
+      "flows_with_zero_fwd_packets": 0
+    },
+    "UNSW-NB15 (CICFlowMeter)": {
+      "n_files": 1,
+      "n_flows": 3540241,
+      "min_fwd_packets": 1.0,
+      "flows_with_zero_fwd_packets": 0
+    }
+  }
+}

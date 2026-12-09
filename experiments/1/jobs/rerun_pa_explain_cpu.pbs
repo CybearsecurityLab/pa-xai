@@ -13,6 +13,16 @@
 #PBS -N pa_xai_cpu
 #PBS -q batch
 #PBS -l select=1:ncpus=36:mem=128gb
+# LATENCY CONSISTENCY: the batch pool is heterogeneous (Intel Broadwell 36c,
+# AMD EPYC Rome/Milan/Genoa 48-192c). LIME's many-threaded per-instance work is
+# both CPU-model- and contention-sensitive, so numbers only compare across
+# datasets when every run uses the SAME CPU model + core count. `place=excl`
+# was tried but rarely schedules (whole free node is scarce). Instead pin every
+# run to one identical model via `-l select=...:host=nNNN` at submit time, and
+# target the big Genoa nodes (n097-n100/n102: EPYC 9654, 192c) where 36 of 192
+# cores leaves enough headroom that contention is negligible. See
+# submit_cpu_genoa.sh. maxMHz 3.7GHz; single-thread LIME-proxy ~0.90ms (vs
+# 2.12ms on the old Intel n001-n018 nodes).
 #PBS -l walltime=24:00:00
 #PBS -j oe
 

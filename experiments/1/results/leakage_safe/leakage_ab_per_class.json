@@ -1,0 +1,169 @@
+{
+  "cic-ids-2017": {
+    "BENIGN": {
+      "leakage_safe": {
+        "f1": 0.9961645590808429,
+        "support": 414737
+      },
+      "legacy_random": {
+        "f1": 0.996828548336086,
+        "support": 454620
+      },
+      "f1_inflation_pp": 0.066
+    },
+    "Bot": {
+      "leakage_safe": {
+        "f1": 0.0,
+        "support": 391
+      },
+      "legacy_random": {
+        "f1": 0.02512562814070352,
+        "support": 393
+      },
+      "f1_inflation_pp": 2.513
+    },
+    "DDoS": {
+      "leakage_safe": {
+        "f1": 0.9992771884584579,
+        "support": 25603
+      },
+      "legacy_random": {
+        "f1": 0.9990423515156253,
+        "support": 25606
+      },
+      "f1_inflation_pp": -0.023
+    },
+    "DoS GoldenEye": {
+      "leakage_safe": {
+        "f1": 0.9516539440203562,
+        "support": 2057
+      },
+      "legacy_random": {
+        "f1": 0.9479591836734694,
+        "support": 2059
+      },
+      "f1_inflation_pp": -0.369
+    },
+    "DoS Hulk": {
+      "leakage_safe": {
+        "f1": 0.9923130677847659,
+        "support": 34569
+      },
+      "legacy_random": {
+        "f1": 0.9913328446380061,
+        "support": 46215
+      },
+      "f1_inflation_pp": -0.098
+    },
+    "DoS Slowhttptest": {
+      "leakage_safe": {
+        "f1": 0.9353187529083294,
+        "support": 1046
+      },
+      "legacy_random": {
+        "f1": 0.9591357444809769,
+        "support": 1100
+      },
+      "f1_inflation_pp": 2.382
+    },
+    "DoS slowloris": {
+      "leakage_safe": {
+        "f1": 0.881162428645563,
+        "support": 1075
+      },
+      "legacy_random": {
+        "f1": 0.9606791778373548,
+        "support": 1159
+      },
+      "f1_inflation_pp": 7.952
+    },
+    "FTP-Patator": {
+      "leakage_safe": {
+        "f1": 0.9970426700464723,
+        "support": 1187
+      },
+      "legacy_random": {
+        "f1": 0.9984232103437402,
+        "support": 1588
+      },
+      "f1_inflation_pp": 0.138
+    },
+    "Heartbleed": {
+      "leakage_safe": {
+        "f1": 0.0,
+        "support": 0
+      },
+      "legacy_random": {
+        "f1": 1.0,
+        "support": 2
+      },
+      "f1_inflation_pp": 100.0
+    },
+    "Infiltration": {
+      "leakage_safe": {
+        "f1": 0.0,
+        "support": 18
+      },
+      "legacy_random": {
+        "f1": 0.0,
+        "support": 7
+      },
+      "f1_inflation_pp": 0.0
+    },
+    "PortScan": {
+      "leakage_safe": {
+        "f1": 0.9668471088847593,
+        "support": 18164
+      },
+      "legacy_random": {
+        "f1": 0.9959490013817359,
+        "support": 31786
+      },
+      "f1_inflation_pp": 2.91
+    },
+    "SSH-Patator": {
+      "leakage_safe": {
+        "f1": 0.9328914664457332,
+        "support": 644
+      },
+      "legacy_random": {
+        "f1": 0.6548773531089561,
+        "support": 1179
+      },
+      "f1_inflation_pp": -27.801
+    },
+    "Web Attack \u0096 Brute Force": {
+      "leakage_safe": {
+        "f1": 0.0,
+        "support": 294
+      },
+      "legacy_random": {
+        "f1": 0.0,
+        "support": 301
+      },
+      "f1_inflation_pp": 0.0
+    },
+    "Web Attack \u0096 Sql Injection": {
+      "leakage_safe": {
+        "f1": 0.0,
+        "support": 4
+      },
+      "legacy_random": {
+        "f1": 0.0,
+        "support": 4
+      },
+      "f1_inflation_pp": 0.0
+    },
+    "Web Attack \u0096 XSS": {
+      "leakage_safe": {
+        "f1": 0.0,
+        "support": 130
+      },
+      "legacy_random": {
+        "f1": 0.0,
+        "support": 130
+      },
+      "f1_inflation_pp": 0.0
+    }
+  }
+}

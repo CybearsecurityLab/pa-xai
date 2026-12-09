@@ -1,0 +1,14 @@
+{
+  "CNN-GRU_IG": {
+    "time_per_sample_ms": 33.67975873947143,
+    "total_time_s": 168.39879369735718
+  },
+  "CNN-LSTM_IG": {
+    "time_per_sample_ms": 15.139929676055909,
+    "total_time_s": 75.69964838027954
+  },
+  "DNN_IG": {
+    "time_per_sample_ms": 11.37866244316101,
+    "total_time_s": 56.893312215805054
+  }
+}

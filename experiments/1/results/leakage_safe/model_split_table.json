@@ -1,0 +1,137 @@
+[
+  {
+    "dataset": "cic-ids-2017",
+    "n_train": 1820713,
+    "n_test": 499919,
+    "n_features": 79,
+    "n_classes": 15,
+    "n_classes_present_in_test": 14,
+    "split_mode": "leakage_safe",
+    "split_unit": null,
+    "models": {
+      "DNN": {
+        "accuracy": 0.9118237154419015,
+        "f1_weighted": 0.9314385246275585,
+        "f1_macro": 0.5766674040180568
+      },
+      "RF": {
+        "accuracy": 0.9700891544430198,
+        "f1_weighted": 0.9723328770949766,
+        "f1_macro": 0.5997221530935297
+      },
+      "XGB": {
+        "accuracy": 0.9236496312402609,
+        "f1_weighted": 0.9404780360408918,
+        "f1_macro": 0.658315633218735
+      }
+    }
+  },
+  {
+    "dataset": "cse-cic-ids2018",
+    "n_train": 8498158,
+    "n_test": 2305133,
+    "n_features": 78,
+    "n_classes": 15,
+    "n_classes_present_in_test": 15,
+    "split_mode": "leakage_safe",
+    "split_unit": null,
+    "models": {
+      "DNN": {
+        "accuracy": 0.9662045530561577,
+        "f1_weighted": 0.9723129354430283,
+        "f1_macro": 0.6290297502413228
+      },
+      "RF": {
+        "accuracy": 0.972589000287619,
+        "f1_weighted": 0.9754441269846147,
+        "f1_macro": 0.7171523580255944
+      },
+      "XGB": {
+        "accuracy": 0.934038079364618,
+        "f1_weighted": 0.9556289657236243,
+        "f1_macro": 0.731220740204158
+      }
+    }
+  },
+  {
+    "dataset": "nsl-kdd",
+    "n_train": 133412,
+    "n_test": 22544,
+    "n_features": 122,
+    "n_classes": 5,
+    "n_classes_present_in_test": 5,
+    "split_mode": "official_cross_distribution",
+    "split_unit": null,
+    "models": {
+      "DNN": {
+        "accuracy": 0.7743967352732435,
+        "f1_weighted": 0.7470298739711426,
+        "f1_macro": 0.5781491081590362
+      },
+      "RF": {
+        "accuracy": 0.7547906316536551,
+        "f1_weighted": 0.7284193386131947,
+        "f1_macro": 0.5527521058849317
+      },
+      "XGB": {
+        "accuracy": 0.7861958836053939,
+        "f1_weighted": 0.7548418601364578,
+        "f1_macro": 0.5675945086705878
+      }
+    }
+  },
+  {
+    "dataset": "unsw-nb15",
+    "n_train": 231196,
+    "n_test": 61234,
+    "n_features": 77,
+    "n_classes": 10,
+    "n_classes_present_in_test": 10,
+    "split_mode": "leakage_safe",
+    "split_unit": null,
+    "models": {
+      "DNN": {
+        "accuracy": 0.8617434758467518,
+        "f1_weighted": 0.8711018951321027,
+        "f1_macro": 0.5023083668990352
+      },
+      "RF": {
+        "accuracy": 0.8663324296959206,
+        "f1_weighted": 0.8732713008553823,
+        "f1_macro": 0.5224651537865722
+      },
+      "XGB": {
+        "accuracy": 0.8924290426887024,
+        "f1_weighted": 0.8956606149449419,
+        "f1_macro": 0.5926475107557714
+      }
+    }
+  },
+  {
+    "dataset": "cic-iiot-2025",
+    "n_train": 377021,
+    "n_test": 86281,
+    "n_features": 71,
+    "n_classes": 8,
+    "n_classes_present_in_test": 8,
+    "split_mode": "leakage_safe",
+    "split_unit": null,
+    "models": {
+      "DNN": {
+        "accuracy": 0.7688367079658326,
+        "f1_weighted": 0.7503480265433897,
+        "f1_macro": 0.5764257879918081
+      },
+      "RF": {
+        "accuracy": 0.825801740823588,
+        "f1_weighted": 0.8183942361234638,
+        "f1_macro": 0.6649403782723117
+      },
+      "XGB": {
+        "accuracy": 0.8479966620692853,
+        "f1_weighted": 0.83408246893779,
+        "f1_macro": 0.6771767317841817
+      }
+    }
+  }
+]
